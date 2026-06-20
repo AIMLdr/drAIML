@@ -152,7 +152,8 @@ class OpenMind:
             keys = {
                 'together': os.getenv('TOGETHER_API_KEY'),
                 'groq': os.getenv('GROQ_API_KEY'),
-                'openai': os.getenv('OPENAI_API_KEY')
+                'openai': os.getenv('OPENAI_API_KEY'),
+                'mistral': os.getenv('MISTRAL_API_KEY')
             }
             
             # Set environment variables
@@ -283,7 +284,9 @@ class OpenMind:
                 return len(key) > 20
             elif service.lower() == 'groq':
                 return len(key) > 20
-                
+            elif service.lower() == 'mistral':
+                return len(key) > 20
+
             return True
             
         except Exception as e:

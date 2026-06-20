@@ -39,6 +39,14 @@ groq:
       - "medical_reasoning"
 
 together:
+  meta-llama/Llama-3.3-70B-Instruct-Turbo-Free:
+    name: "Meta LLaMA 3.3 70B (Free)"
+    tokens: 8192
+    developer: "Meta"
+    cost: "free"
+    type: "chat"
+    capabilities:
+      - "medical_reasoning"
   deepseek-ai/deepseek-r1:
     name: "DeepSeek R1"
     tokens: 32768
@@ -55,6 +63,33 @@ together:
     type: "chat"
     capabilities:
       - "medical_reasoning"
+
+mistral:
+  mistral-small-latest:
+    name: "Mistral Small (Free)"
+    tokens: 32000
+    developer: "Mistral"
+    cost: "free"
+    type: "chat"
+    capabilities:
+      - "medical_reasoning"
+  open-mistral-nemo:
+    name: "Mistral Nemo (Free)"
+    tokens: 128000
+    developer: "Mistral"
+    cost: "free"
+    type: "chat"
+    capabilities:
+      - "medical_reasoning"
+  mistral-large-latest:
+    name: "Mistral Large"
+    tokens: 128000
+    developer: "Mistral"
+    cost: "$2.00/1M tokens"
+    type: "chat"
+    capabilities:
+      - "medical_reasoning"
+      - "complex_analysis"
 
 ollama:
   local_models:

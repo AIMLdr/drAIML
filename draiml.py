@@ -8,7 +8,7 @@ import streamlit as st
 import time
 from datetime import datetime
 from socratic import SocraticReasoning
-from chatter import GPT4o, GroqModel, TogetherModel, OllamaHandler
+from chatter import GPT4o, GroqModel, TogetherModel, MistralModel, FreeTierModel, OllamaHandler
 from openmind import OpenMind
 from config import model_config
 from logger import get_logger
@@ -68,7 +68,9 @@ if 'model_instances' not in st.session_state:
         'ollama': None,
         'groq': None,
         'together': None,
-        'openai': None
+        'openai': None,
+        'mistral': None,
+        'free': None
     }
 
 if 'openmind' not in st.session_state:
@@ -95,6 +97,13 @@ def initialize_model(provider: str):
             st.info("Please select an AI Provider")
             return None
         
+        if provider == "Free Tier":
+            # mindX picks the best available free provider+model (local Ollama
+            # or a keyed free provider — Gemini/Mistral/Together). No key needed.
+            if not st.session_state.model_instances['free']:
+                st.session_state.model_instances['free'] = FreeTierModel()
+            return st.session_state.model_instances['free']
+
         if provider == "Together":
             key = st.session_state.openmind.get_api_key('together')
             if key:
@@ -120,6 +129,20 @@ def initialize_model(provider: str):
                 st.error("Groq API key not found")
                 return None
                 
+        elif provider == "Mistral":
+            key = st.session_state.openmind.get_api_key('mistral')
+            if key:
+                try:
+                    if not st.session_state.model_instances['mistral']:
+                        st.session_state.model_instances['mistral'] = MistralModel(key)
+                    return st.session_state.model_instances['mistral']
+                except Exception as e:
+                    st.error(f"Error initializing Mistral: {str(e)}")
+                    return None
+            else:
+                st.error("Mistral API key not found")
+                return None
+
         elif provider == "OpenAI":
             key = st.session_state.openmind.get_api_key('openai')
             if key:
@@ -283,7 +306,7 @@ def main():
             previous_provider = st.session_state.provider
             st.session_state.provider = st.selectbox(
                 "Select AI Provider", 
-                [None, "OpenAI", "Together", "Groq", "Ollama"],
+                [None, "Free Tier", "OpenAI", "Together", "Groq", "Mistral", "Ollama"],
                 format_func=lambda x: "Select Provider" if x is None else x
             )
             
@@ -293,7 +316,14 @@ def main():
             
             # Model selection based on provider
             if st.session_state.provider:
-                if st.session_state.provider == "Ollama":
+                if st.session_state.provider == "Free Tier":
+                    st.session_state.selected_model = None
+                    st.caption(
+                        "mindX auto-selects the best available free model "
+                        "(local Ollama, or a keyed free provider: Gemini / "
+                        "Mistral / Together). No API key required here."
+                    )
+                elif st.session_state.provider == "Ollama":
                     if ollama_models:
                         st.session_state.selected_model = st.selectbox(
                             "Select Ollama Model",
@@ -311,7 +341,7 @@ def main():
                         )
                         
                         # Display API key status and input
-                        if st.session_state.provider in ["OpenAI", "Together", "Groq"]:
+                        if st.session_state.provider in ["OpenAI", "Together", "Groq", "Mistral"]:
                             # Check if API key exists
                             existing_key = st.session_state.openmind.get_api_key(
                                 st.session_state.provider.lower()

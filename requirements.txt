@@ -1,23 +1,25 @@
-# interact with the OpenAI API
-openai
+# drAIML now consumes mindX's LLM provider layer (llm.llm_factory).
+# The provider SDKs (openai / groq / together) are NO LONGER drAIML deps —
+# mindX owns provider plumbing, rate limiting, free-tier routing and the
+# provider registry. Run drAIML where mindX is importable:
+#   * MINDX_HOME points at the mindX checkout (default /home/hacker/mindX)
+#   * use mindX's venv (.mindx_env) or a venv with mindX installed, so its
+#     provider deps (aiohttp, the chosen provider SDK, etc.) are available.
+#
+# Gutted (provided by mindX now):
+#   openai
+#   groq
+#   together
 
-# interact with llama3 groq API models
-groq
-
-# interact with the together.ai API models
-together
-
-# load API environment variables from a .env file
+# load API environment variables from a .env file (also read by the mindX factory)
 python-dotenv
 
-# for UI integration as fastapi
-# nicegui==1.4.29
+# direct (mindX-free) standalone provider calls — DRAIML_PROVIDER_MODE=direct
+# hits each provider's OpenAI-compatible REST endpoint with the client's own key
+requests
 
-# high performance asynchronous HTTP client/server
+# high performance asynchronous HTTP client/server (used by mindX provider handlers)
 aiohttp==3.9.5
-
-# concurrent async/await code for asynchronous I/O
-asyncio==3.4.3
 
 # For fast JSON processing
 ujson==5.10.0
