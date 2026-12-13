@@ -14,7 +14,7 @@ This is a plan, not a promise. Nothing below exists until the [changelog](../CHA
 | Emergency check | Rules caught 9 of the 30 newest emergencies. Bonsai caught 46 of 60 emergencies, but flagged 6 of 20 everyday descriptions. `qwen3:0.6b` caught 22 of the 30 newest, and flagged 6 of 30 everyday messages | Too many missed, and too many false alarms |
 | Corpus | 18,357 passages, half of them drug labels, 62 from guidelines | A fitting condition is listed for 37 of 53 held-out descriptions; the bar is 80% |
 | Private record | None: a chat ends with the tab | Wallet sign-in exists only for compute donors |
-| Ways to run a model | Built: browser, donated compute, local servers, Ollama cloud, Hugging Face, Groq, Together, OpenRouter, OpenAI | Most are not yet tried with a real question |
+| Ways to run a model | Built: browser, donated compute, local servers, Ollama cloud, Hugging Face, Groq, Mistral, Together, OpenRouter, OpenAI | Most are not yet tried with a real question |
 
 ## Rules for every release
 - Fixed emergency rules run first, before any model.
@@ -38,7 +38,7 @@ Released as 3.2.0 to 3.2.3, with two parts still open: measuring a larger model,
 | This computer | Ollama, llama.cpp, vLLM, LM Studio; find models automatically, with a setup check that names the fix |
 | Ollama cloud | Through the person's own signed-in Ollama, or a loopback-only relay in `serve.py` for people running drAIML locally. **No relay on our server**, because it would see health questions |
 | Hugging Face | Sign-in or token, as now |
-| API keys | Groq, Together, plus OpenRouter and OpenAI |
+| API keys | Groq, Mistral, Together, plus OpenRouter and OpenAI |
 | drAIML.dmind | Labelled not private; never receives record details |
 
 - Give each provider one capability entry: where data goes, size class, cost, limits. This replaces the hard-coded `SMALL`.

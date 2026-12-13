@@ -1,5 +1,5 @@
 """Chat engines. Every engine speaks the OpenAI chat-completions protocol, so one code path serves
-Hugging Face Inference Providers, Groq, Together, and any OpenAI-compatible endpoint (Ollama, vLLM,
+Hugging Face Inference Providers, Groq, Mistral, Together, and any OpenAI-compatible endpoint (Ollama, vLLM,
 llama.cpp server, LM Studio, a dedicated HF Inference Endpoint).
 
 Keys and tokens live only in the visitor's browser session. Nothing is stored server-side: there is
@@ -61,9 +61,11 @@ ENDPOINTS: dict[str, Endpoint] = {
         "groq", "Groq", "Groq", "https://api.groq.com/openai/v1", True, "Groq API key", "console.groq.com/keys",
         ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3-32b")),
     "together": Endpoint(
-        "together", "Together AI", "Together AI", "https://api.together.xyz/v1", True, "Together API key", "api.together.ai",
-        ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "deepseek-ai/DeepSeek-V3.1",
-         "Qwen/Qwen3-235B-A22B-Instruct-2507-tput", "zai-org/GLM-4.5-Air-FP8")),
+        "together", "Together AI", "Together AI", "https://api.together.ai/v1", True, "Together API key", "api.together.ai/settings/api-keys",
+        ("zai-org/GLM-5.3-Flash", "deepseek-ai/DeepSeek-V4.1-Flash", "thinkingmachines/Inkling-2-Small", "Qwen/Qwen3.5-9B")),
+    "mistral": Endpoint(
+        "mistral", "Mistral AI", "Mistral AI", "https://api.mistral.ai/v1", True, "Mistral API key", "console.mistral.ai/api-keys",
+        ("mistral-small-latest", "mistral-large-latest", "ministral-14b-latest", "ministral-8b-latest")),
     "openai": Endpoint(
         "openai", "OpenAI (closed models)", "OpenAI", "https://api.openai.com/v1", True, "OpenAI API key", "platform.openai.com/api-keys", new_params=True),
     "dmind": Endpoint(
@@ -80,10 +82,12 @@ class Model:
     open: bool | None = None      # open weights; None when the service does not say
     billions: float | None = None
     price: float | None = None    # US dollars per million tokens, in and out together
+    passed_on: bool = False       # the service sends the question to another company
     gigabytes: float | None = None   # what it takes on the person's own disk, and at least that in memory
 
     def note(self) -> str:
         return ", ".join(x for x in ("runs on ollama.com" if self.cloud else "", "not open" if self.open is False else "",
+                                     "passed to another company" if self.passed_on else "",
                                      f"{self.gigabytes:.1f} GB" if self.gigabytes and not self.cloud else "",
                                      f"${self.price:.2f} per million tokens" if self.price else "free" if self.price == 0 else "") if x)
 
@@ -109,7 +113,31 @@ def is_small(engine: str, model: str, known: Model | None = None) -> bool:
 def same(v: str) -> str:
     """One name for a model however it is reached: "groq|openai/gpt-oss-120b" and "custom|gpt-oss:120b-cloud" are the same voice."""
     name = v.partition("|")[2].split("/")[-1].lower()
-    return re.sub(r"[^a-z0-9.]", "", re.sub(r"[:-]?cloud$|:latest$|-tput$|-fp8$|:free$|:tee$", "", name))
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"[:-]?cloud$|[:-]latest$|-tput$|-fp8$|-fast$|-spot$|:free$|:tee$|^zai-", "", name))
+
+
+# Together sends these to their maker, under the maker's own data policy (docs.together.ai/docs/serverless/models, read 2026-12-13).
+_PASSED_ON = re.compile(r"^Qwen/Qwen[\d.]+-(Plus|Max|Flash)\b", re.I)
+# On Mistral these always think, and at full effort unless told otherwise (docs.mistral.ai, Reasoning).
+_THINKS = re.compile(r"^(mistral-large(-4.*|-latest)?|zai-glm-5-3.*)$")
+
+
+def passed_on(engine: str, model: str) -> bool:
+    return engine == "together" and bool(_PASSED_ON.match(model))
+
+
+def parts(content) -> list[tuple[str, str]]:
+    """The pieces of a reply. Mistral's models send a list while they think, and plain text after that."""
+    if isinstance(content, str):
+        return [("content", content)] if content else []
+    out = []
+    for c in content or []:
+        if c.get("type") == "thinking":
+            t = c.get("thinking") or ""
+            out.append(("reasoning", t if isinstance(t, str) else "".join(x.get("text") or "" for x in t)))
+        elif c.get("type") == "text":
+            out.append(("content", c.get("text") or ""))
+    return [(k, t) for k, t in out if t]
 
 
 def _cloud(model: str) -> bool:
@@ -151,6 +179,8 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
     url = (base_url or endpoint.base_url).rstrip("/") + "/chat/completions"
     payload = {"model": model, "messages": messages, "stream": True}
     payload |= {"max_completion_tokens": max_tokens} if endpoint.new_params else {"max_tokens": max_tokens, "temperature": temperature}
+    if endpoint.key == "mistral" and _THINKS.match(model):
+        payload["reasoning_effort"] = "low"
     from . import local
     native = endpoint.place == LOCAL and await local.is_ollama(base_url or endpoint.base_url, key)
     if native:
@@ -183,20 +213,27 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
                 yield "content", d["content"]
             whole = whole or bool(ev.get("done"))
             if ev.get("done_reason") == "length" and not wrote:
-                raise Stalled("it used its whole length thinking, before it wrote anything. Allow a longer answer under Settings")
+                raise Stalled(ALL_THINKING)
             continue
         for ch in ev.get("choices") or []:
             d = ch.get("delta") or {}
             r = d.get("reasoning_content") or d.get("reasoning")
             if r:
                 yield "reasoning", r
-            if d.get("content"):
-                yield "content", d["content"]
-            whole = whole or bool(ch.get("finish_reason"))
+            for kind, text in parts(d.get("content")):
+                wrote = wrote or kind == "content"
+                yield kind, text
+            end = ch.get("finish_reason")
+            if end == "error":
+                raise Stalled("the service reported an error part of the way through")
+            if end in ("length", "model_length") and not wrote:
+                raise Stalled(ALL_THINKING)
+            whole = whole or bool(end)
     if not whole:   # half a sentence about a medicine can say the opposite of the whole one
         raise Stalled("the reply was cut off")
 
 
+ALL_THINKING = "it used its whole length thinking, before it wrote anything. Allow a longer answer under Settings"
 PATIENCE = {LOCAL: 600, VISITOR: 300, REMOTE: 120, BROWSER: 600}
 
 
@@ -233,16 +270,27 @@ async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str 
         except (net.HTTPError, KeyError, TypeError, ValueError):
             pass        # another server: it has the OpenAI list
     j = await net.get_json(base + "/models", _headers(key))
-    out = []
+    out, others = [], set()
     for m in (j if isinstance(j, list) else j.get("data") or j.get("models") or []):
         mid = m.get("id") or m.get("name") or ""
-        if not mid or mid.startswith("~") or ":batch" in mid or NOT_CHAT.search(mid) or m.get("type", "chat") not in ("chat", "language", "model"):
+        if not mid or mid.startswith("~") or ":batch" in mid or NOT_CHAT.search(mid) or m.get("type", "chat") not in ("chat", "language", "model", "base", "fine-tuned"):
             continue
+        if (m.get("capabilities") or {}).get("completion_chat") is False or m.get("archived") or mid in others:
+            continue
+        if endpoint.key == "mistral":       # it lists a model once under each of its names
+            names = {mid, *(m.get("aliases") or [])}
+            others |= names
+            mid = next((s for s in endpoint.suggested if s in names), mid)
         if "text" not in (m.get("architecture") or {}).get("output_modalities", ["text"]):
             continue
         p = m.get("pricing") or {}
-        out.append(Model(mid, open=False if endpoint.key == "openai" else m.get("is_open_weight"), billions=billions(mid),
-                         price=_floats(p.get("prompt"), p.get("completion")) if endpoint.key == "openrouter" else None))
+        price = None
+        if endpoint.key == "openrouter":
+            price = _floats(p.get("prompt"), p.get("completion"))
+        elif endpoint.key == "together" and all(isinstance(p.get(x), (int, float)) for x in ("input", "output")):     # already per million
+            price = round(p["input"] + p["output"], 4)
+        out.append(Model(mid, open=False if endpoint.key == "openai" else m.get("is_open_weight"), billions=billions(mid), price=price,
+                         passed_on=passed_on(endpoint.key, mid)))
     return sorted(out, key=lambda m: (m.open is False, m.id.lower()))
 
 
@@ -264,4 +312,6 @@ def where(engine: str, model: str = "", base_url: str = "", known: Model | None 
         if local:
             return LOCAL, "Sent only to your own computer."
         return REMOTE, f"Your question is sent to {urlsplit(base_url).hostname or 'the address you entered'}. Leave out anything that identifies you."
+    if passed_on(engine, model):
+        return REMOTE, f"{ep.short} passes your question to the company that makes this model. Leave out anything that identifies you."
     return REMOTE, f"Your question is sent to {ep.short}{', through this computer' if engine == 'ollama' else ''}. Leave out anything that identifies you."

@@ -106,6 +106,8 @@ def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
 
 def failure(e: Exception) -> str:
     if isinstance(e, net.HTTPError):
+        if "third_party_data_sharing_blocked" in e.body:
+            return "Together AI passes this model's questions to another company, and your account does not allow that. Choose another model."
         hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
                 429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now."}.get(e.status, "")
         return f"The model did not answer ({e.message()}). {local.is_local(e.url) and local.hint(e) or hint}"
@@ -381,21 +383,25 @@ async def write(p: consult.Prepared, key) -> tuple[str, str]:
     return engines.split_think(text)[1], receipt
 
 
-async def second_reader(question: str, key) -> bool:
+UNCHECKED = "The model could not check whether this is an emergency."
+
+
+async def second_reader(question: str, key) -> bool | None:
     """The rules miss most emergencies worded in new ways, so the model is asked one question before it answers.
-    If it cannot say, the advice above the answer still stands."""
+    None if it could not say: the page then says so, and the advice above the answer still stands."""
     text = ""
     with st.spinner("Checking whether this could be an emergency…"):
         try:
             async for kind, d in engines.stream_chat(ep, ss.model, safety.reader_messages(question, ep.terse), key=key,
                                                      base_url=ss.custom_url if ss.engine == "custom" else None,
-                                                     max_tokens=12 if ep.terse else 600, temperature=0.0):
+                                                     max_tokens=safety.reader_room(ep.terse), temperature=0.0):
                 text += d if kind == "content" else ""
         except asyncio.CancelledError:
             raise
         except Exception:  # noqa: BLE001 — the answer itself will report the same failure
-            return False
-    return safety.reader_alarm(engines.split_think(text)[1])
+            return None
+    said = engines.split_think(text)[1]
+    return safety.reader_alarm(said) if said.strip() else None
 
 
 def member(v: str) -> council.Member:
@@ -404,10 +410,10 @@ def member(v: str) -> council.Member:
 
 
 async def causes(question: str, who: list[council.Member], not_now: bool) -> dict:
-    t = safety.triage(question)
+    t, silent = safety.triage(question), []
     if who and not not_now:
         with st.spinner("Checking whether this could be an emergency…"):
-            raised, _ = await council.alarm(question, who)      # one that failed is asked again, and named, below
+            raised, silent = await council.alarm(question, who)
         if raised:
             return {"role": "assistant", "kind": "emergency", "content": t.banner(), "raised": raised}
     index = await state.evidence_index()
@@ -418,7 +424,8 @@ async def causes(question: str, who: list[council.Member], not_now: bool) -> dic
     text = panel.as_text(r.causes, asks, len(names)) if r.causes else (
         "**No source links what you wrote to a condition.** That does not mean nothing is wrong. Describe what you feel, where, and for how long, "
         "or ask a clinician." if panel.symptoms(question) else "**Describe what you feel.** For example: itchy rash between my fingers, worse at night.")
-    return {"role": "assistant", "kind": "causes", "content": text, "voices": names, "asks": asks, "notice": t.notice() or NOTICE, "hits": [],
+    return {"role": "assistant", "kind": "causes", "content": text, "voices": names, "asks": asks,
+            "notice": (f"{', '.join(w for w, _ in silent)} could not check whether this is an emergency. " if silent else "") + (t.notice() or NOTICE), "hits": [],
             "errors": [f"{who} did not answer. {failure(e)}" for who, e in r.errors], "model": ", ".join(names),
             "left": [x for x in r.left if not x["urgent"]], "raise": [x["text"] for x in r.left if x["urgent"]],
             "causes": [{"name": c.name, "url": c.hit.url, "quotes": c.quotes, "said": c.said, "voices": c.voices, "doubts": c.doubts,
@@ -464,7 +471,8 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
                 show_early(consult.prepare(question, past, index, k=k_evidence, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
                            "What the search found first. Bonsai is getting ready, and may change the choice.")
             ready = bonsai.available() and await start_bonsai()
-        if ready and t.personal and not not_now and await second_reader(question, key):
+        checked = await second_reader(question, key) if ready and t.personal and not not_now else False
+        if checked:
             ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
             ss.gap = None
             return
@@ -487,7 +495,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
                 if cov.ok:
                     p.hits, p.envelope, p.coverage = hits, env, cov
                     p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=quotes)
-        base = {"role": "assistant", "notice": t.notice(), "hits": [h.__dict__ for h in p.hits],
+        base = {"role": "assistant", "notice": f"{UNCHECKED} {t.notice()}" if checked is None else t.notice(), "hits": [h.__dict__ for h in p.hits],
                 "legs": ui.legs_line(p.envelope)}
         if not p.coverage.ok and ss.mode != "psychotherapy":
             words = terms or gaps.suggest(p.coverage)

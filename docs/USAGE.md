@@ -46,7 +46,7 @@ which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured.
 | Bonsai | nowhere: it stays in your browser |
 | drAIML.dmind, donated compute | another visitor's computer. Not private. |
 | This computer, or your own address | the address shown. drAIML looks for Ollama, llama.cpp, vLLM and LM Studio. |
-| Hugging Face, Groq, Together, OpenRouter | that company, under your account or key |
+| Hugging Face, Groq, Mistral, Together, OpenRouter | that company, under your account or key. Together passes some models' questions to another company, and the page says which. |
 | OpenAI | OpenAI, under your key. Its models are not open. |
 | Ollama cloud | ollama.com, under your key |
 

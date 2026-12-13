@@ -33,7 +33,13 @@ Larger models on ollama.com, through your own Ollama or with a key. It needs an 
 
 ## Use a hosted service
 - **Hugging Face:** sign in on the online version, or use a token: see [Hugging Face](HUGGINGFACE.md).
-- **Others:** choose Groq, Together, OpenRouter or OpenAI under **Answered by** and enter your key.
+- **Mistral AI:** make a key at [console.mistral.ai](https://console.mistral.ai/api-keys), choose **Mistral AI** under **Answered by** and enter it. In Mistral's free mode,
+  what you send [may be used for training](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) unless you switch that off in its Admin panel.
+- **Together AI:** make a key at [api.together.ai](https://api.together.ai/settings/api-keys), choose **Together AI** and enter it. New accounts
+  [do not store questions](https://docs.together.ai/docs/privacy-and-security). Models marked "passed to another company" need a setting that turns storage on, so choose another.
+- **Others:** choose Groq, OpenRouter or OpenAI and enter your key.
+
+For any of these, **List … models** shows what your key can use. If a model stops because it used its whole length thinking, raise **Longest answer** under **Settings**.
 
 [Usage](USAGE.md#who-answers-and-where-your-question-goes) shows where each choice sends your question.
 

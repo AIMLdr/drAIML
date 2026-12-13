@@ -52,7 +52,8 @@ async def everyone(members: list[Member], messages: Callable, limit: Callable, w
 
 async def alarm(text: str, members: list[Member]) -> tuple[list[str], list[tuple[str, Exception]]]:
     """Which members say this could be an emergency, and which could not be asked. The fixed rules have run already."""
-    said = await everyone(members, lambda m: safety.reader_messages(text, m.terse), lambda m: 12 if m.terse else 600, 0.0)
+    said = await everyone(members, lambda m: safety.reader_messages(text, m.terse), lambda m: safety.reader_room(m.terse), 0.0)
+    said = [x if isinstance(x, Exception) or x.strip() else engines.Stalled("it gave no answer") for x in said]      # silence is not "no emergency"
     return ([m.label for m, x in zip(members, said) if isinstance(x, str) and safety.reader_alarm(x)],
             [(m.label, x) for m, x in zip(members, said) if isinstance(x, Exception)])
 

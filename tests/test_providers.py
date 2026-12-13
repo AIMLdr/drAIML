@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from draiml import engines, local, net
+from draiml import council, engines, local, net
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import serve  # noqa: E402
@@ -107,6 +107,60 @@ def test_openrouter_says_what_is_open_and_what_it_costs(monkeypatch):
     assert got["openai/gpt-oss-120b"].note() == "$0.50 per million tokens" and "not open" in got["a/closed"].note()
 
 
+def think(*text):
+    return {"type": "thinking", "thinking": [{"type": "text", "text": t} for t in text]}
+
+
+def test_mistral_sends_a_list_while_it_thinks(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(net, "post_sse", sse(says([think("h", "m")]), says([think("."), {"type": "text", "text": "Hel"}]), says("lo"), says("", "stop"), "[DONE]", seen=seen))
+    mistral = engines.ENDPOINTS["mistral"]
+    for model, effort in (("mistral-large-latest", "low"), ("mistral-small-latest", None), ("mistral-large-2512", None)):     # others refuse the setting
+        assert asyncio.run(engines.complete(mistral, model, [], key="k")) == ("hm.", "Hello")
+        assert seen["payload"].get("reasoning_effort") == effort and seen["url"] == "https://api.mistral.ai/v1/chat/completions"
+
+
+@pytest.mark.parametrize("key", ["mistral", "together"])
+def test_thinking_until_the_end_is_not_an_answer(monkeypatch, key):
+    for end in ("length", "model_length"):
+        monkeypatch.setattr(net, "post_sse", sse({"choices": [{"delta": {"reasoning": "hm"}}]}, says("", end), "[DONE]"))
+        with pytest.raises(engines.Stalled, match="thinking"):
+            ask(key)
+    monkeypatch.setattr(net, "post_sse", sse(says("Take this"), says("", "error"), "[DONE]"))
+    with pytest.raises(engines.Stalled):
+        ask(key)
+
+
+def test_a_model_that_says_nothing_has_not_ruled_out_an_emergency(monkeypatch):
+    who = council.Member("mistral", "mistral-small-latest", "Mistral", "k")
+    for reply, raised, failed in (("EMERGENCY", ["Mistral"], []), ("ROUTINE", [], []), ("", [], ["Mistral"]), ("<think>still going", [], ["Mistral"])):
+        monkeypatch.setattr(net, "post_sse", sse(says(reply, "stop")))
+        got = asyncio.run(council.alarm("my arm feels odd", [who]))
+        assert got[0] == raised and [w for w, _ in got[1]] == failed
+
+
+def test_mistral_lists_each_chat_model_once(monkeypatch):
+    chat, other = {"completion_chat": True}, {"completion_chat": False}
+    small = ["mistral-small-2603", "mistral-small-latest"]
+    rows = [{"id": i, "type": "base", "capabilities": chat, "aliases": [a for a in small if a != i]} for i in small]
+    rows += [{"id": "ministral-3b-2512", "type": "base", "capabilities": chat, "aliases": []}, {"id": "mistral-ocr-latest", "type": "base", "capabilities": other},
+             {"id": "ft:mine", "type": "fine-tuned", "capabilities": chat}, {"id": "ft:old", "type": "fine-tuned", "capabilities": chat, "archived": True}]
+    assert set(listed(monkeypatch, "mistral", {"/models": {"data": rows}})) == {"mistral-small-latest", "ministral-3b-2512", "ft:mine"}
+    assert engines.is_small("mistral", "ministral-3b-2512") and not engines.is_small("mistral", "ministral-14b-latest")
+
+
+def test_together_says_which_models_go_to_another_company(monkeypatch):
+    got = listed(monkeypatch, "together", {"/models": [{"id": "zai-org/GLM-5.3-Flash", "type": "chat", "pricing": {"input": 0.15, "output": 0.5}},
+                                                       {"id": "Qwen/Qwen4-Max", "type": "chat"}, {"id": "Qwen/Qwen-Image", "type": "image"}]})
+    assert set(got) == {"zai-org/GLM-5.3-Flash", "Qwen/Qwen4-Max"} and got["zai-org/GLM-5.3-Flash"].note() == "$0.65 per million tokens"
+    assert "another company" in got["Qwen/Qwen4-Max"].note() and "company that makes" in engines.where("together", "Qwen/Qwen4-Max")[1]
+    assert not any(engines.passed_on("together", m) for m in engines.ENDPOINTS["together"].suggested)
+
+
+def test_a_refusal_is_readable():
+    assert net.HTTPError(401, '{"detail":"Invalid API Key"}', "u").message() == "HTTP 401: Invalid API Key"
+
+
 def test_openai_models_are_marked_not_open(monkeypatch):
     got = listed(monkeypatch, "openai", {"/models": {"data": [{"id": "gpt-x"}, {"id": "text-embedding-3"}, {"id": "gpt-x-transcribe"}]}})
     assert list(got) == ["gpt-x"] and got["gpt-x"].open is False
@@ -123,6 +177,7 @@ def test_small_or_unknown_local_models_only_quote(engine, model, small):
 def test_one_model_by_two_routes_is_one_voice():
     assert engines.same("groq|openai/gpt-oss-120b") == engines.same("custom|gpt-oss:120b-cloud")
     assert engines.same("bonsai|Bonsai-1.7B-Q1_0") == engines.same("dmind|Bonsai-1.7B-Q1_0")
+    assert engines.same("together|zai-org/GLM-5.3-Flash") == engines.same("mistral|zai-glm-5-3-flash")
     assert engines.same("groq|openai/gpt-oss-120b") != engines.same("groq|openai/gpt-oss-20b")
 
 

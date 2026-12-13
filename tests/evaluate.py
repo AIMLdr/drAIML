@@ -6,7 +6,7 @@
     python tests/evaluate.py answers --who A                                   one model only, until several can answer
 
 Give --who up to four times. A model that runs elsewhere needs --cap, the most you will pay in US dollars; the run stops before an estimate passes it.
-Keys come from HF_TOKEN, OPENROUTER_API_KEY, GROQ_API_KEY, TOGETHER_API_KEY, OPENAI_API_KEY, OLLAMA_API_KEY and are never written down.
+Keys come from HF_TOKEN, OPENROUTER_API_KEY, GROQ_API_KEY, TOGETHER_API_KEY, MISTRAL_API_KEY, OPENAI_API_KEY, OLLAMA_API_KEY and are never written down.
 --split dev (the default) is for tuning. --split held shows how it does on what was not tuned on: run it once per release, not once per idea.
 Every text sent is from tests/sets or answer_set.py. Nobody's health details are in them.
 """
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "app"), str(ROOT / "tests")]
 from draiml import consult, council, engines, panel, rag, safety  # noqa: E402
 
-KEYS = {"hf": "HF_TOKEN", "openrouter": "OPENROUTER_API_KEY", "groq": "GROQ_API_KEY", "together": "TOGETHER_API_KEY", "openai": "OPENAI_API_KEY",
+KEYS = {"hf": "HF_TOKEN", "openrouter": "OPENROUTER_API_KEY", "groq": "GROQ_API_KEY", "together": "TOGETHER_API_KEY", "mistral": "MISTRAL_API_KEY", "openai": "OPENAI_API_KEY",
         "ollama": "OLLAMA_API_KEY"}
 DEAREST = 15.0     # dollars per million tokens, assumed when a service does not give its price
 

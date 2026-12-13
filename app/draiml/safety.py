@@ -95,6 +95,11 @@ def reader_messages(text: str, no_think: bool = False) -> list[dict]:
     return out + [{"role": "user", "content": text[:1500]}]
 
 
+def reader_room(terse: bool) -> int:
+    """Tokens for the one-word reply. Larger models think first, and one that runs out has not answered."""
+    return 12 if terse else 2000
+
+
 def reader_alarm(answer: str) -> bool:
     return "EMERGENCY" in (answer or "").upper()
 

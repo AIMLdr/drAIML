@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Mistral AI** can answer, with your own key.
+- **Together AI** works again: the models drAIML suggested are no longer offered there. Models that Together passes to another company are marked.
+- **A model that gives no answer to the emergency check no longer counts as "not an emergency".** The page says the check was not made, and larger models get more room to think first.
+- Tested with scripted replies and with a wrong key at both services. No real question has been answered by either yet.
 - **[draiml.pythai.net](https://draiml.pythai.net) is a new website** that says what drAIML does, where a question goes and how far to trust it.
 - Measured: `qwen3:0.6b` as a second reader caught 22 of 30 emergencies and flagged 6 of 30 everyday messages. It did not improve possible causes. See
   [docs/SAFETY.md](docs/SAFETY.md).

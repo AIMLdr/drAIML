@@ -25,7 +25,7 @@ class HTTPError(Exception):
             j = json.loads(self.body)
             err = j.get("error", j)
             if isinstance(err, dict):
-                err = err.get("message") or json.dumps(err)
+                err = err.get("message") or err.get("detail") or json.dumps(err)      # Mistral says "detail"
             return f"HTTP {self.status}: {err}"
         except Exception:
             return f"HTTP {self.status}: {self.body[:300]}"
