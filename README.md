@@ -32,6 +32,8 @@ models:
 Ask a health question. drAIML searches openly licensed medical sources, answers from what it finds, and shows every source. When it finds nothing,
 it says so and offers to look further. It runs in your browser, with no drAIML server behind it.
 
+**[Open drAIML](https://huggingface.co/spaces/PYTHAI/drAIML)** or read **[how to use it](docs/USAGE.md)**.
+
 **drAIML is information, not a diagnosis. No clinician has validated it. In an emergency call your local emergency number.**
 
 ![An answer in drAIML: each source named above its own highlighted sentences](docs/screenshots/answer.png)
@@ -60,11 +62,21 @@ it says so and offers to look further. It runs in your browser, with no drAIML s
 
 **Open medicine** shows which medicines have approved US generics, and which US patents are listed.
 
-## Run it
-```bash
-python3 serve.py    # then open http://127.0.0.1:8501
-```
-More in [docs/USAGE.md](docs/USAGE.md).
+## Use it
+- **Online:** [huggingface.co/spaces/PYTHAI/drAIML](https://huggingface.co/spaces/PYTHAI/drAIML). Nothing to install.
+- **On your computer:** it needs Python 3 and no packages.
+  ```bash
+  git clone https://github.com/AIMLdr/drAIML
+  cd drAIML
+  python3 serve.py    # then open http://127.0.0.1:8501
+  ```
+
+1. Type a question, or press an example.
+2. Accept the agreement to let Bonsai run in your browser (248 MB, downloaded once), or press **Not now** to read the sources' own words without it.
+3. Read the highlighted sentences. The full passages are under **Sources**.
+
+[docs/USAGE.md](docs/USAGE.md) covers the other models and where each one sends your question, the RAGEbar, and how to rebuild the corpus.
+[docs/SAFETY.md](docs/SAFETY.md) says what was measured and what was not.
 
 ## Where things are
 | | |

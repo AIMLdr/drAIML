@@ -34,6 +34,7 @@ body > header { position: relative; z-index: 20; display: grid; grid-template-co
 #root { flex: 1; min-height: 0; position: relative; isolation: isolate; z-index: 0; }
 @media (max-width: 760px) {
   body > header { grid-template-columns: auto 1fr; padding: 6px 16px 8px; gap: 4px 12px; }
+  #signin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* still read aloud */
   #bonsai-chip { display: none; }   /* the page says the same in words */
   #ragebar { grid-column: 1 / -1; grid-row: 2; }
 }
