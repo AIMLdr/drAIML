@@ -57,6 +57,7 @@ To let your own model write the answer, send it `p.messages` (chat format), then
 Grades: guideline, reference (patient information), label (drug label), review, rct, trial, observational, case, narrative, preclinical.
 
 ## Docs
+- [Website](https://draiml.pythai.net): what drAIML is, and how far to trust it, on one page
 - [README](https://github.com/AIMLdr/drAIML/blob/main/README.md): what drAIML is
 - [Installation](https://github.com/AIMLdr/drAIML/blob/main/docs/INSTALLATION.md): run it on a computer, with local or hosted models
 - [Ollama](https://github.com/AIMLdr/drAIML/blob/main/docs/OLLAMA.md): models on a computer or on Ollama cloud, step by step

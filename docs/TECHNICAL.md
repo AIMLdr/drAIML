@@ -42,6 +42,7 @@ Nothing a model writes is shown before step 4's checks.
 | `verify.py` | removes claims the sources do not support; picks quotations for small models |
 | `council.py`, `panel.py` | several models, and possible causes |
 | `engines.py` | every way to reach a model, its price, and where the question goes |
+| `local.py` | finds models on the person's computer, says what is missing, and gives Ollama room for the sources |
 | `bonsai.py` | talks to the model in the browser |
 | `medicines.py`, `catalogue.py` | medicine lookup; open models and datasets |
 | `ingest.py`, `licences.py`, `gaps.py` | reading sources, the licence gate, and unanswered questions |
@@ -54,6 +55,7 @@ Nothing a model writes is shown before step 4's checks.
 | `browseml/`, `bonsai.js`, `desk.js`, `webgpu/` | Bonsai's engine, its strip and controls, and the WebGPU helper |
 | `router/`, `dmind.js`, `donate.js` | [donated compute](../router/README.md) |
 | `serve.py` | the local file server, and the relay to Ollama cloud |
+| `site/` | the website, [draiml.pythai.net](https://draiml.pythai.net) |
 | `scripts/` | builders for the corpus and the lists |
 | `tests/` | [tests and measurements](../tests/README.md) |
 
@@ -61,6 +63,17 @@ Rules to keep:
 - `ragesearch.py` is a copy of the [RAGE search standard](https://github.com/GATERAGE/ragebar). Change it there, not here.
 - Patterns in `redflags.json` must work in both Python and JavaScript.
 - After any change under `app/`, run `python scripts/make_manifest.py`, or browsers may not load the new file.
+
+## Models on the person's computer
+- **Finding them:** choosing "This computer" asks the usual ports of Ollama, llama.cpp, vLLM and LM Studio. A server that refuses the page looks like one that is
+  not running, so `local.py` asks once more in a way that only shows whether something answers.
+- **Inside huggingface.co** browsers keep the app from the person's computer, and it links to its own address instead.
+- **Ollama** is called through its own `/api/chat`, not the OpenAI-style address, because only that one lets drAIML set how much the model reads (`num_ctx`). It asks for
+  4,096 to 65,536 tokens in a few steps, since Ollama loads the model again whenever this changes.
+
+## The website
+`site/` is plain files with no build step. A push to `main` that changes it publishes it through GitHub Pages (`.github/workflows/site.yml`). Its figures come from
+[SAFETY.md](SAFETY.md), and `tests/test_site.py` checks that they still agree.
 
 ## The corpus
 

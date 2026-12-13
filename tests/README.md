@@ -12,7 +12,8 @@ pytest -q tests
 | `test_core.py` | licences, model lists, network |
 | `test_v3.py` | emergency rules, search, answer checks, the page's files, `llms.txt` |
 | `test_panel.py` | possible causes |
-| `test_providers.py` | each way to reach a model, and the Ollama relay |
+| `test_providers.py` | each way to reach a model, models on the person's computer, and the Ollama relay |
+| `test_site.py` | the website, links between the docs, and that published figures match the results |
 | `test_router.py`, `test_webgpu_installer.py` | donated compute, and the WebGPU helper |
 
 **Measurements** say how good the answers are. They use the same code as the app.

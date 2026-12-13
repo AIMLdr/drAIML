@@ -10,8 +10,8 @@ This is a plan, not a promise. Nothing below exists until the [changelog](../CHA
 | Area | Today | Gap |
 |---|---|---|
 | Several models | **Possible causes** only | Ordinary questions still use one model |
-| Tried with | Bonsai, `qwen3:0.6b`, scripted stand-ins | No larger model measured |
-| Emergency check | Rules caught 9 of the 30 newest emergencies. Bonsai caught 46 of 60 emergencies, but flagged 6 of 20 everyday descriptions | Too many missed, and too many false alarms |
+| Tried with | Bonsai, `qwen3:0.6b`, scripted stand-ins. Adding `qwen3:0.6b` did not improve possible causes | No larger model measured |
+| Emergency check | Rules caught 9 of the 30 newest emergencies. Bonsai caught 46 of 60 emergencies, but flagged 6 of 20 everyday descriptions. `qwen3:0.6b` caught 22 of the 30 newest, and flagged 6 of 30 everyday messages | Too many missed, and too many false alarms |
 | Corpus | 18,357 passages, half of them drug labels, 62 from guidelines | A fitting condition is listed for 37 of 53 held-out descriptions; the bar is 80% |
 | Private record | None: a chat ends with the tab | Wallet sign-in exists only for compute donors |
 | Ways to run a model | Built: browser, donated compute, local servers, Ollama cloud, Hugging Face, Groq, Together, OpenRouter, OpenAI | Most are not yet tried with a real question |
@@ -28,14 +28,14 @@ This is a plan, not a promise. Nothing below exists until the [changelog](../CHA
 Built. See the [changelog](../CHANGELOG.md).
 
 ## 3.2: every way to run a model, and a way to measure them
-Released as 3.2.0, with two parts still open: measuring a larger model, and checking the licences of open test sets such as HealthBench.
+Released as 3.2.0 to 3.2.3, with two parts still open: measuring a larger model, and checking the licences of open test sets such as HealthBench.
 
 **Providers** (`engines.py`, `state.py`, `serve.py`, `views/consult.py`)
 
 | Route | How |
 |---|---|
 | This browser | Bonsai, as now |
-| This computer | Ollama, llama.cpp, vLLM; find models automatically, with a setup check that names the fix |
+| This computer | Ollama, llama.cpp, vLLM, LM Studio; find models automatically, with a setup check that names the fix |
 | Ollama cloud | Through the person's own signed-in Ollama, or a loopback-only relay in `serve.py` for people running drAIML locally. **No relay on our server**, because it would see health questions |
 | Hugging Face | Sign-in or token, as now |
 | API keys | Groq, Together, plus OpenRouter and OpenAI |

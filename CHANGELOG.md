@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- **[draiml.pythai.net](https://draiml.pythai.net) is a new website** that says what drAIML does, where a question goes and how far to trust it.
+- Measured: `qwen3:0.6b` as a second reader caught 22 of 30 emergencies and flagged 6 of 30 everyday messages. It did not improve possible causes. See
+  [docs/SAFETY.md](docs/SAFETY.md).
+- Tests now check the website, the links between the docs, and that published figures match the saved results.
+
 ## 3.2.3 (2026-12-13)
 - Fixed: inside the huggingface.co page, drAIML said no model server was running even when one was. Browsers block that page from reaching your computer, so it now
   says so and links to drAIML in its own tab.

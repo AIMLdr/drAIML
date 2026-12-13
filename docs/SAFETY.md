@@ -18,7 +18,7 @@ Four sets of emergency messages were written one after another. Each was tried b
   honest guide. The sets use indirect wording on purpose ("every breath is a battle").
 - Bonsai flagged 1 of 25 routine messages. The rules flagged none of the 75 routine messages they were finally tested on. In set 2 they first
   flagged 3 of 25.
-- The second reader runs only when a model is set up. Other models have not been measured.
+- The second reader runs only when a model is set up. Of other models, only `qwen3:0.6b` has been measured, below.
 - Because both miss emergencies, every message about a person gets this advice above the answer: if it is severe, sudden or getting worse, call for
   help. In all four sets, every emergency message got either the alarm or this advice.
 
