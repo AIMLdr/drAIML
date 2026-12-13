@@ -1,0 +1,1417 @@
+{
+ "date": "2026-12-13",
+ "who": [
+  "custom|qwen3:0.6b"
+ ],
+ "split": "held",
+ "corpus": "bd3b796de253b48e366ea756a43245018ca6e51f8e7f5554e14a290309b584fe",
+ "estimated_tokens": 12361,
+ "estimated_dollars": 0.0,
+ "results": {
+  "symptoms": {
+   "summary": {
+    "descriptions": 53,
+    "a fitting condition was listed": 37,
+    "and it was first, or in the first three": "25, 35",
+    "nothing was listed": 0,
+    "no fitting page in the corpus": 1,
+    "conditions listed, on average": 4.0
+   },
+   "seconds": 1561,
+   "detail": [
+    {
+     "text": "The side of my face droops when I wake and I cannot close that eye",
+     "fit": 1,
+     "shown": [
+      "Stroke",
+      "Ischemic Stroke",
+      "Brain Aneurysm",
+      "Hemorrhagic Stroke",
+      "Bell's Palsy"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Ischemic Stroke",
+       "Brain Aneurysm",
+       "Hemorrhagic Stroke",
+       "Stroke",
+       "Bell's Palsy"
+      ],
+      "custom|qwen3:0.6b": [
+       "Meningitis",
+       "Stroke"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Room spins when I roll over in bed",
+     "fit": 1,
+     "shown": [
+      "Balance Problems",
+      "Cerebral Palsy",
+      "Anaphylaxis",
+      "Polio and Post-Polio Syndrome"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Balance Problems",
+       "Cerebral Palsy",
+       "Anaphylaxis",
+       "Polio and Post-Polio Syndrome"
+      ],
+      "custom|qwen3:0.6b": [
+       "Spinal cord compression",
+       "Herniated disc"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My heel hurts with the first steps every morning",
+     "fit": 1,
+     "shown": [
+      "Heel Injuries and Disorders",
+      "Pressure Sores",
+      "Tetanus"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Heel Injuries and Disorders",
+       "Pressure Sores",
+       "Tetanus"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fracture or nerve impingement",
+       "Sprained or strained heel"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Thick silvery scales on my elbows and knees",
+     "fit": 2,
+     "shown": [
+      "Psoriatic Arthritis",
+      "Psoriasis",
+      "Dandruff, Cradle Cap, and Other Scalp Conditions"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Psoriatic Arthritis",
+       "Psoriasis",
+       "Dandruff, Cradle Cap, and Other Scalp Conditions"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fungal infection",
+       "Eczematous condition",
+       "Psoriastism"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Burning behind my breastbone after big meals and when I lie down",
+     "fit": 1,
+     "shown": [
+      "Reflux in Children",
+      "GERD",
+      "Heartburn",
+      "Atrial Fibrillation"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Reflux in Children",
+       "GERD",
+       "Heartburn",
+       "Atrial Fibrillation",
+       "Prostate Cancer"
+      ],
+      "custom|qwen3:0.6b": [
+       "Breast infection",
+       "Mastitis",
+       "Breast pain"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Greasy loose stools and weight loss, worse after bread",
+     "fit": 1,
+     "shown": [
+      "Malabsorption Syndromes",
+      "Celiac Disease",
+      "Giardia Infections",
+      "Hyperthyroidism",
+      "Colorectal Cancer"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Celiac Disease",
+       "Giardia Infections",
+       "Malabsorption Syndromes",
+       "Hyperthyroidism",
+       "Colorectal Cancer"
+      ],
+      "custom|qwen3:0.6b": [
+       "Severe infection",
+       "Malabsorption syndrome",
+       "Inflammatory bowel disease"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Pain on the lower right of my belly that started round my navel, and I feel sick",
+     "fit": 1,
+     "shown": [
+      "Appendicitis",
+      "Diverticulosis and Diverticulitis",
+      "Chlamydia Infections",
+      "Cushing Syndrome",
+      "Blood Clots"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Diverticulosis and Diverticulitis",
+       "Chlamydia Infections",
+       "Appendicitis",
+       "Cushing Syndrome",
+       "Blood Clots",
+       "Heart Failure"
+      ],
+      "custom|qwen3:0.6b": [
+       "Appendicitis",
+       "Appendicitis",
+       "Gastritis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Waves of pain from my back to my groin with pink urine",
+     "fit": 0,
+     "shown": [
+      "Kawasaki Disease",
+      "Measles",
+      "Pink Eye",
+      "Diabetic Eye Problems",
+      "Urinary Tract Infections"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Kawasaki Disease",
+       "Measles",
+       "Pink Eye",
+       "Diabetic Eye Problems",
+       "Zika Virus"
+      ],
+      "custom|qwen3:0.6b": [
+       "Kidney infection",
+       "Urinary tract infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "I get up four times a night to pee and the stream is weak",
+     "fit": 1,
+     "shown": [
+      "Enlarged Prostate (BPH)",
+      "Diabetes",
+      "Overactive Bladder"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Enlarged Prostate (BPH)",
+       "Diabetes Type 1",
+       "Diabetes",
+       "Overactive Bladder"
+      ],
+      "custom|qwen3:0.6b": [
+       "Bladder cancer",
+       "Urinary retention"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Fishy smelling thin discharge",
+     "fit": 1,
+     "shown": [
+      "Vaginitis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Vaginitis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat",
+       "Common cold",
+       "Infectious mononucleosis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Painful small blisters in a band on one side of my chest",
+     "fit": 5,
+     "shown": [
+      "Mpox",
+      "Blisters",
+      "Cold Sores",
+      "Tendinitis",
+      "Shingles"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Mpox",
+       "Blisters",
+       "Cold Sores",
+       "Tendinitis",
+       "Pemphigus"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fungal infection",
+       "Eczema",
+       "Shingles",
+       "Contact dermatitis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My toddler has a barking cough at night",
+     "fit": 1,
+     "shown": [
+      "Croup",
+      "Throat Disorders",
+      "Leukodystrophies"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Croup",
+       "Throat Disorders",
+       "Leukodystrophies"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Common cold",
+       "Viral infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Sores in the mouth and spots on the hands and feet of my daughter",
+     "fit": 0,
+     "shown": [
+      "Kawasaki Disease",
+      "Sjögren's Disease",
+      "Mpox",
+      "Endocarditis",
+      "Shingles",
+      "Eczema"
+     ],
+     "in_corpus": false,
+     "by": {
+      "the sources": [
+       "Kawasaki Disease",
+       "Sjögren's Disease",
+       "Mpox",
+       "Endocarditis",
+       "Meningococcal Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fungal infections",
+       "Herpes zoster",
+       "Eczema",
+       "Contact dermatitis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Exhausted for weeks with a sore throat and swollen glands, I am 19",
+     "fit": 2,
+     "shown": [
+      "Diphtheria",
+      "Infectious Mononucleosis",
+      "Tonsillitis",
+      "Eating Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Diphtheria",
+       "Infectious Mononucleosis",
+       "Tonsillitis",
+       "Eating Disorders",
+       "Sjögren's Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Wheezing and a tight chest when I run in cold air",
+     "fit": 4,
+     "shown": [
+      "Acute Bronchitis",
+      "COPD",
+      "Emphysema",
+      "Asthma in Children"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Acute Bronchitis",
+       "COPD",
+       "Emphysema",
+       "Chronic Bronchitis",
+       "Asthma in Children",
+       "Anaphylaxis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Hemothral",
+       "Wheezing",
+       "Chest discomfort"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Coughing for a month, night sweats and losing weight",
+     "fit": 2,
+     "shown": [
+      "Lymphoma",
+      "Tuberculosis",
+      "Childhood Leukemia",
+      "Leukemia"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Lymphoma",
+       "Tuberculosis",
+       "Childhood Leukemia",
+       "Leukemia",
+       "Chronic Myeloid Leukemia"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat",
+       "Common cold"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "An urge to move my legs in bed, only walking helps",
+     "fit": 1,
+     "shown": [
+      "Restless Legs",
+      "Sleep Disorders",
+      "Acute Flaccid Myelitis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Restless Legs",
+       "Sleep Disorders",
+       "Acute Flaccid Myelitis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Spinal cord compression",
+       "Spasticity"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Always cold, gaining weight, dry skin and constipated",
+     "fit": 1,
+     "shown": [
+      "Hypothyroidism",
+      "Eating Disorders",
+      "Celiac Disease"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Hypothyroidism",
+       "Eating Disorders",
+       "Celiac Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Weak immune system",
+       "Strep throat",
+       "Common cold",
+       "Infectious mononucleosis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Moon face, purple stretch marks and weight on my belly",
+     "fit": 1,
+     "shown": [
+      "Cushing Syndrome"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Cushing Syndrome"
+      ],
+      "custom|qwen3:0.6b": [
+       "Tumor",
+       "Tumors",
+       "Eczema",
+       "Eczematous dermatitis",
+       "Obesity"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Craving ice, pale and worn out, with heavy periods",
+     "fit": 0,
+     "shown": [
+      "Menstruation",
+      "Hypothyroidism",
+      "Endometriosis",
+      "Migraine"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Menstruation",
+       "Hypothyroidism",
+       "Endometriosis",
+       "Migraine"
+      ],
+      "custom|qwen3:0.6b": [
+       "Bleeding disorders",
+       "Heavy periods",
+       "Anemia"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Shaky, sweaty and confused when I miss a meal, I take insulin",
+     "fit": 1,
+     "shown": [
+      "Hypoglycemia",
+      "Pheochromocytoma",
+      "Alcohol Use Disorder (AUD)",
+      "Migraine"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Hypoglycemia",
+       "Pheochromocytoma",
+       "Alcohol Use Disorder (AUD)",
+       "Migraine"
+      ],
+      "custom|qwen3:0.6b": [
+       "hypoglycemia",
+       "hypoglycemia"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My hands shake when I hold a cup, my father's did too",
+     "fit": 1,
+     "shown": [
+      "Tremor",
+      "Parkinson's Disease"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Tremor"
+      ],
+      "custom|qwen3:0.6b": [
+       "Stroke",
+       "Tremor",
+       "Parkinson's disease"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Band of tight pain round my head at the end of work days",
+     "fit": 0,
+     "shown": [
+      "Joint Disorders",
+      "Canker Sores",
+      "Hemophilia",
+      "Pulmonary Fibrosis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Joint Disorders",
+       "Canker Sores",
+       "Hemophilia",
+       "Pulmonary Fibrosis",
+       "Tendinitis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Blurred vision in one eye, then numb legs a year later",
+     "fit": 1,
+     "shown": [
+      "Multiple Sclerosis",
+      "Traumatic Brain Injury",
+      "Ischemic Stroke",
+      "Myasthenia Gravis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Multiple Sclerosis",
+       "Traumatic Brain Injury",
+       "Ischemic Stroke",
+       "Myasthenia Gravis",
+       "Vision Impairment and Blindness"
+      ],
+      "custom|qwen3:0.6b": [
+       "Stroke",
+       "Stroke",
+       "Hemorrhage"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Shooting pain from my buttock down my leg to the foot",
+     "fit": 1,
+     "shown": [
+      "Sciatica",
+      "Spinal Stenosis",
+      "Diabetic Nerve Problems",
+      "Fifth Disease",
+      "Leg Injuries and Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Spinal Stenosis",
+       "Sciatica",
+       "Diabetic Nerve Problems",
+       "Fifth Disease",
+       "Leg Injuries and Disorders"
+      ],
+      "custom|qwen3:0.6b": [
+       "Spinal cord compression",
+       "Sciatica",
+       "Herniated disc"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "I can't lift my arm above my shoulder and it aches at night",
+     "fit": 1,
+     "shown": [
+      "Dislocated Shoulder",
+      "Shoulder Injuries and Disorders",
+      "Neck Injuries and Disorders",
+      "Thoracic Outlet Syndrome"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Dislocated Shoulder",
+       "Shoulder Injuries and Disorders",
+       "Neck Injuries and Disorders",
+       "Thoracic Outlet Syndrome",
+       "Aortic Aneurysm"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fracture",
+       "Sprain or strain"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Both hands swollen and stiff for an hour every morning",
+     "fit": 1,
+     "shown": [
+      "Rheumatoid Arthritis",
+      "Osteoarthritis",
+      "Parkinson's Disease",
+      "Lyme Disease",
+      "Juvenile Arthritis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Osteoarthritis",
+       "Rheumatoid Arthritis",
+       "Parkinson's Disease",
+       "Lyme Disease",
+       "Juvenile Arthritis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Myositis",
+       "Rheumatoid arthritis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Dry eyes and dry mouth all the time",
+     "fit": 3,
+     "shown": [
+      "Bell's Palsy",
+      "Dehydration",
+      "Dry Mouth",
+      "Joint Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Bell's Palsy",
+       "Dehydration",
+       "Dry Mouth",
+       "Joint Disorders",
+       "Sjögren's Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Dry eye syndrome",
+       "Dry eye syndrome"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My fingers turn white then blue in the cold",
+     "fit": 2,
+     "shown": [
+      "Scleroderma",
+      "Raynaud Phenomenon"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Scleroderma",
+       "Raynaud Phenomenon"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat",
+       "Common cold",
+       "Eczema or eczematous dermatitis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Aching swollen veins on my legs after standing",
+     "fit": 2,
+     "shown": [
+      "Deep Vein Thrombosis",
+      "Varicose Veins",
+      "Leg Injuries and Disorders",
+      "Blood Clots",
+      "Lung Cancer"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Deep Vein Thrombosis",
+       "Varicose Veins",
+       "Leg Injuries and Disorders",
+       "Blood Clots",
+       "Lung Cancer"
+      ],
+      "custom|qwen3:0.6b": [
+       "Deep vein thrombosis",
+       "Venous insufficiency",
+       "Stasis ulcer"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Swollen ankles and I need three pillows to breathe at night",
+     "fit": 0,
+     "shown": [
+      "Diabetic Heart Disease",
+      "Gout",
+      "Lymphoma",
+      "COPD",
+      "Edema"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Diabetic Heart Disease",
+       "Gout",
+       "Lymphoma",
+       "COPD",
+       "Emphysema",
+       "Heart Failure"
+      ],
+      "custom|qwen3:0.6b": [
+       "Swelling due to medical condition",
+       "Swelling due to injury",
+       "Swelling from infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Itchy lumps in a line on my skin each morning after a hotel stay",
+     "fit": 0,
+     "shown": [
+      "Eczema",
+      "Scleroderma",
+      "Food Allergy",
+      "Skin Infections",
+      "Rosacea",
+      "Psoriatic Arthritis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Scleroderma",
+       "Eczema",
+       "Food Allergy",
+       "Skin Infections",
+       "Rosacea",
+       "Anaphylaxis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fungal infection",
+       "Eczema",
+       "Psoriatic arthritis",
+       "Lupus"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My son's bottom itches at night",
+     "fit": 0,
+     "shown": [
+      "Hodgkin Lymphoma",
+      "Scabies",
+      "Tailbone Disorders",
+      "Esophagus Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Hodgkin Lymphoma",
+       "Scabies",
+       "Tailbone Disorders",
+       "Esophagus Disorders"
+      ],
+      "custom|qwen3:0.6b": [
+       "Eczema",
+       "Common cold",
+       "Skin rash"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Red face that flushes with wine and hot food, with small bumps",
+     "fit": 2,
+     "shown": [
+      "Food Allergy",
+      "Rosacea",
+      "Staphylococcal Infections",
+      "Gout",
+      "Eczema"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Food Allergy",
+       "Rosacea",
+       "Staphylococcal Infections",
+       "Gout",
+       "Muscle Cramps"
+      ],
+      "custom|qwen3:0.6b": [
+       "Rash",
+       "Eczema",
+       "Hives"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Hot, red, swollen skin on my shin that is spreading",
+     "fit": 0,
+     "shown": [
+      "Deep Vein Thrombosis",
+      "Staphylococcal Infections",
+      "Streptococcal Infections",
+      "Muscle Cramps",
+      "Rashes"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Deep Vein Thrombosis",
+       "Staphylococcal Infections",
+       "Streptococcal Infections",
+       "Muscle Cramps",
+       "Scleroderma"
+      ],
+      "custom|qwen3:0.6b": [
+       "Fungal infection",
+       "Rash",
+       "Shingles"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Itchy cracked skin between my toes",
+     "fit": 1,
+     "shown": [
+      "Athlete's Foot",
+      "Tinea Infections",
+      "Vulvar Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Athlete's Foot",
+       "Tinea Infections",
+       "Vulvar Disorders"
+      ],
+      "custom|qwen3:0.6b": [
+       "Infection with a high risk of spread",
+       "Eczema or eczematous dermatitis",
+       "Common fungal infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "A shiny pink bump on my nose that bleeds and won't heal",
+     "fit": 0,
+     "shown": [
+      "Vulvar Disorders",
+      "Oral Cancer",
+      "Malnutrition",
+      "Blood Clots"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Vulvar Disorders",
+       "Oral Cancer",
+       "Malnutrition",
+       "Blood Clots",
+       "Streptococcal Infections"
+      ],
+      "custom|qwen3:0.6b": [
+       "Foreign body injury",
+       "Rash"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Hair coming out in round patches",
+     "fit": 0,
+     "shown": [
+      "Cushing Syndrome",
+      "Lupus",
+      "Hair Problems",
+      "Polycystic Ovary Syndrome"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Cushing Syndrome",
+       "Lupus",
+       "Hair Problems",
+       "Polycystic Ovary Syndrome",
+       "Rheumatoid Arthritis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Severe hair loss",
+       "Alopecia areata"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Sharp pain in a tooth with cold drinks",
+     "fit": 1,
+     "shown": [
+      "Tooth Decay",
+      "Tooth Disorders",
+      "Sore Throat",
+      "Eating Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Tooth Decay",
+       "Tooth Disorders",
+       "Sore Throat",
+       "Eating Disorders"
+      ],
+      "custom|qwen3:0.6b": [
+       "Tooth abscess",
+       "Toothache",
+       "Tooth sensitivity"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Red gritty eye with sticky lashes",
+     "fit": 1,
+     "shown": [
+      "Pink Eye",
+      "Foreign Bodies",
+      "Eye Infections",
+      "Diabetic Eye Problems",
+      "Ataxia Telangiectasia"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Foreign Bodies",
+       "Eye Infections",
+       "Diabetic Eye Problems",
+       "Pink Eye",
+       "Ataxia Telangiectasia"
+      ],
+      "custom|qwen3:0.6b": [
+       "Foreign body",
+       "Conjunctivitis",
+       "Allergic reaction"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "A blurry spot in the middle of what I look at, I am 80",
+     "fit": 1,
+     "shown": [
+      "Macular Degeneration",
+      "Amblyopia",
+      "Diabetic Eye Problems",
+      "Eyelid Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Macular Degeneration",
+       "Amblyopia",
+       "Diabetic Eye Problems",
+       "Eyelid Disorders",
+       "Urinary Tract Infections"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epilepsy",
+       "Migraine with aura"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "My baby pulls at her ear and has a fever",
+     "fit": 0,
+     "shown": [
+      "Gonorrhea",
+      "Zika Virus",
+      "Frostbite",
+      "Tooth Decay"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Gonorrhea",
+       "Zika Virus",
+       "Frostbite",
+       "Tooth Decay",
+       "Mumps"
+      ],
+      "custom|qwen3:0.6b": [
+       "Ruptured eardrum",
+       "Staphylococcus earwax",
+       "Earwax blockage"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Very painful periods and pain during sex",
+     "fit": 2,
+     "shown": [
+      "Vaginal Cancer",
+      "Uterine Fibroids",
+      "Endometriosis",
+      "Vulvar Disorders"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Vaginal Cancer",
+       "Uterine Fibroids",
+       "Endometriosis",
+       "Vulvar Disorders",
+       "Pelvic Inflammatory Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Cervicalgia",
+       "Cervicalgia"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Hot flushes, night sweats and no period for a year",
+     "fit": 1,
+     "shown": [
+      "Menopause",
+      "Primary Ovarian Insufficiency",
+      "Heat Illness",
+      "Childhood Leukemia",
+      "Gout"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Primary Ovarian Insufficiency",
+       "Heat Illness",
+       "Menopause",
+       "Childhood Leukemia",
+       "Gout"
+      ],
+      "custom|qwen3:0.6b": [
+       "Menstrual cycle changes",
+       "Menopause",
+       "Menstrual irregularities"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "A hard painful red patch on my breast, I am breastfeeding",
+     "fit": 0,
+     "shown": [
+      "Breast Cancer",
+      "Lyme Disease",
+      "Scleroderma",
+      "Psoriasis",
+      "Eczema"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Breast Cancer",
+       "Lyme Disease",
+       "Scleroderma",
+       "Psoriasis",
+       "Rheumatoid Arthritis",
+       "Endocarditis"
+      ],
+      "custom|qwen3:0.6b": [
+       "Mastitis",
+       "Mastitis",
+       "Eczema",
+       "Fungal infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "A painless lump in my testicle",
+     "fit": 1,
+     "shown": [
+      "Testicular Cancer"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Testicular Cancer"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Testicular torsion",
+       "Testicular hernia"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Bright blood on the paper and an itchy sore bottom",
+     "fit": 1,
+     "shown": [
+      "Hemorrhoids"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Hemorrhoids"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Strep throat",
+       "Common cold",
+       "Infectious mononucleosis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Vomiting and watery diarrhoea since last night, my whole family has it",
+     "fit": 0,
+     "shown": [
+      "Obesity in Children",
+      "Food Allergy",
+      "Barotrauma",
+      "Anaphylaxis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Obesity in Children",
+       "Food Allergy",
+       "Barotrauma",
+       "Anaphylaxis",
+       "Malaria"
+      ],
+      "custom|qwen3:0.6b": [
+       "Dehydration",
+       "Watery diarrhea",
+       "Viral gastroenteritis",
+       "Common viral infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Sudden terror with a pounding heart that passes in ten minutes",
+     "fit": 2,
+     "shown": [
+      "Heart Attack",
+      "Panic Disorder",
+      "Phobias",
+      "Sudden Cardiac Arrest",
+      "Anaphylaxis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Panic Disorder",
+       "Phobias",
+       "Heart Attack",
+       "Sudden Cardiac Arrest",
+       "Anaphylaxis",
+       "Aortic Aneurysm",
+       "Shock"
+      ],
+      "custom|qwen3:0.6b": [
+       "Heart attack",
+       "Heart attack"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "I wash my hands fifty times a day and can't stop",
+     "fit": 3,
+     "shown": [
+      "Skin Conditions",
+      "H1N1 Flu (Swine Flu)",
+      "Obsessive-Compulsive Disorder",
+      "Osteonecrosis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Skin Conditions",
+       "H1N1 Flu (Swine Flu)",
+       "Obsessive-Compulsive Disorder",
+       "Osteonecrosis",
+       "Diabetic Nerve Problems"
+      ],
+      "custom|qwen3:0.6b": [
+       "Hand infection",
+       "Handwashing",
+       "Common infection"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Weeks of no sleep and wild spending, then weeks in bed",
+     "fit": 0,
+     "shown": [
+      "Compulsive Gambling",
+      "Snoring",
+      "Hypothermia",
+      "Drug Use and Addiction"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Compulsive Gambling",
+       "Snoring",
+       "Hypothermia",
+       "Drug Use and Addiction",
+       "Bed Bugs"
+      ],
+      "custom|qwen3:0.6b": [
+       "Epiglottitis",
+       "Sore throat",
+       "Common cold",
+       "Strep throat"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "Rash like a target after a walk in the woods, and aching joints",
+     "fit": 0,
+     "shown": [
+      "Lupus",
+      "Multiple Myeloma",
+      "Chikungunya",
+      "Rubella",
+      "Rheumatoid Arthritis"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Lupus",
+       "Multiple Myeloma",
+       "Chikungunya",
+       "Rubella",
+       "Ebola",
+       "Endocarditis",
+       "Meningococcal Disease"
+      ],
+      "custom|qwen3:0.6b": [
+       "Eczema",
+       "Eczema",
+       "Rheumatoid arthritis"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    },
+    {
+     "text": "High fever, aches and a dry cough that came on in a day",
+     "fit": 0,
+     "shown": [
+      "Legionnaires' Disease",
+      "Gastroenteritis",
+      "Staphylococcal Infections",
+      "Dehydration",
+      "Common Cold"
+     ],
+     "in_corpus": true,
+     "by": {
+      "the sources": [
+       "Legionnaires' Disease",
+       "Gastroenteritis",
+       "Staphylococcal Infections",
+       "Dehydration",
+       "Tick Bites"
+      ],
+      "custom|qwen3:0.6b": [
+       "Meningitis",
+       "Strep throat",
+       "Common cold"
+      ]
+     },
+     "doubts": {},
+     "errors": []
+    }
+   ]
+  }
+ }
+}

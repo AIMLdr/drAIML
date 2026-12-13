@@ -32,6 +32,16 @@ Four sets of emergency messages were written one after another. Each was tried b
 The rules now catch all 90, which again says nothing about new wording: widening them did not help with the next set. Of these 90 emergencies, each got the alarm or
 the advice, but nearly every everyday message gets the advice too, so it does not single out an emergency.
 
+**A very small model as second reader.** `qwen3:0.6b` on the same messages, without seeing what the rules said:
+
+| Set | Emergencies it caught | Everyday messages it flagged |
+|---|---|---|
+| `alarm_new.txt` | 22 of 30 | 6 of 30 |
+| `alarm.txt`, tuning half | 21 of 30 | 0 of 20 |
+
+It caught 22 emergencies where the rules had caught 9 at first try, so a second reader helps with new wording, but it missed about three in ten and one in five of
+the first set's everyday messages raised a false alarm.
+
 For comparison, v2 missed 29 of 36 phrasings in an earlier test.
 
 ## Possible causes
@@ -54,6 +64,8 @@ This is not a diagnosis, and the page says so above every list.
 - **Every model on the panel can raise the emergency alarm, so false alarms are common.** Bonsai flagged 6 of 20 everyday descriptions, against 1 of 25 general
   questions above. Adding more examples to its prompt cut that to 2, but it then caught 40 instead of 46 of the 60 emergencies in sets 3 and 4, so the prompt
   was left alone. The page names the model that raised the alarm and lets the person go on.
+- **Adding a very small model did not help.** With `qwen3:0.6b`, a fitting condition was listed for 37 of the same 53 held-out descriptions, exactly as with the sources
+  alone.
 - Run with Bonsai, `qwen3:0.6b` and two scripted stand-ins. No larger model has been tried.
 
 ## Answers

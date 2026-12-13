@@ -44,3 +44,6 @@ python tests/answer_set.py                                        # 48 questions
 | File | What was run |
 |---|---|
 | `2026-12-13-held-out-no-model.json` | search and fixed rules, held-out halves, at commit `3201624`, before the rules were widened |
+| `2026-12-13-qwen3-0.6b-alarm-new.json` | `qwen3:0.6b` on this computer, all of `alarm_new`, at commit `73d2e43` |
+| `2026-12-13-qwen3-0.6b-alarm.json` | the same, tuning half of `alarm` |
+| `2026-12-13-qwen3-0.6b-symptoms-held-out.json` | the same, held-out half of `symptoms` |
