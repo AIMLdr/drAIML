@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: true
 license: mit
-short_description: Open healthcare consultation with open medical AI
+short_description: Open medicine from an open corpus, with sources
 custom_headers:
   cross-origin-embedder-policy: credentialless
   cross-origin-opener-policy: same-origin
@@ -23,68 +23,47 @@ tags:
   - rag
   - browseml
   - webassembly
-datasets:
-  - PYTHAI/drAIML-evidence
-  - qiaojin/PubMedQA
-  - openlifescienceai/medmcqa
-  - GBaker/MedQA-USMLE-4-options
-  - FreedomIntelligence/medical-o1-reasoning-SFT
-  - UCSC-VLAA/MedReason
-  - BI55/MedText
-  - serhanayberkkilic/physiotherapy-evidence-qa
 models:
   - prism-ml/Bonsai-1.7B-gguf
-  - openai/gpt-oss-120b
-  - Qwen/Qwen3-235B-A22B-Instruct-2507
-  - deepseek-ai/DeepSeek-V3.1
-  - Intelligent-Internet/II-Medical-8B
-  - FreedomIntelligence/HuatuoGPT-o1-7B
-  - baichuan-inc/Baichuan-M2-32B
-  - BioMistral/BioMistral-7B
-  - microsoft/MediPhi-Instruct
-  - NeuML/pubmedbert-base-embeddings
 ---
 
-# drAIML 2.0.0 — open healthcare consultation
+# drAIML 3: open medicine from an open corpus
 
-drAIML is an open-source medical consultation assistant. Version 2.0 is a Streamlit app that runs **entirely
-in your browser** ([stlite](https://github.com/whitphx/stlite)). There is no drAIML server, and nothing about
-your consultation is stored.
+Ask a health question. drAIML searches openly licensed medical sources, answers from what it finds, and shows every source. When it finds nothing,
+it says so and offers to look further. It runs in your browser, with no drAIML server behind it.
 
-- **Triage first.** Emergency red flags are checked before any model runs.
-- **Bonsai in your browser.** Accept the drAIML agreement once and prism-ml's Bonsai-1.7B (1-bit, Apache-2.0)
-  is downloaded (248 MB, sha256-pinned) and run by the [browseML](https://github.com/browseML/browseML)
-  WebAssembly engine on your own computer: free, private, no account, no key. Every answer carries a bankML receipt.
-- **Help save lives.** The ❤️ Donate panel lets you sign in with login333 · drAIML (one signed message, no gas), choose and
-  confirm your CPU, RAM and GPU shares, and watch live measurements, earnings and payout requests. It lends a share of your computer (10% by default) to drAIML.dmind, the distributed mind,
-  through the same in-browser engine. Rewards: SHAMBA LUV, 1 LUV per generated token, measured to 18 decimals
-  (SCIEN·TIFIC), paid in LUV only. It waits while you ask, in a hidden
-  tab and on battery.
-- **WebGPU helper.** For a browser that has WebGPU switched off or finds no card ([webgpu/](webgpu/README.md), live at
-  `/webgpu/index.html`). It offers three things:
-  - a check that runs in any browser;
-  - a browser extension (Chrome, Brave, Edge, Vivaldi, Opera, Firefox) that shows the verdict as a badge and opens the
-    right flag pages;
-  - installers (`webgpu-enable.sh`, `webgpu-enable.ps1`) that switch WebGPU on as chrome://flags or about:config would,
-    with `--undo`.
-- **drAIML.dmind.** A host/router for inference delegation and maintenance ([router/](router/README.md)): it runs no
-  inference itself, it queues questions, hands them to donors and checks every receipt. Choose
-  "drAIML.dmind · donated compute" as the source to be answered by donors, free and with no key.
-- **Open evidence.** 43k passages from openly licensed health datasets
-  ([PYTHAI/drAIML-evidence](https://huggingface.co/datasets/PYTHAI/drAIML-evidence)), cited inline.
-- **Many models.** Every open chat model live on HF Inference Providers (sign in with Hugging Face; your own
-  account is billed), Groq or Together with your key, or medical specialists (II-Medical, HuatuoGPT-o1,
-  Baichuan-M2, BioMistral, MediPhi, Meditron-FO…) on your own machine via Ollama.
-- **Hippocratic review.** v1's principle checks score every answer.
-- **Open source or go away.** Only OSI-licensed models (including their base models) and OSI/CC-BY/CC0 datasets.
+**drAIML is information, not a diagnosis. No clinician has validated it. In an emergency call your local emergency number.**
 
-Guide with screenshots: [docs/USAGE.md](docs/USAGE.md)
+## What it does
+1. **Emergency check.** Fixed rules read your words first. If you write about a person, the model also says whether it could be an emergency.
+   Either one stops the answer and shows emergency guidance. [This check misses some emergencies](docs/SAFETY.md).
+2. **RAGE search.** The Retrieval Augmented Generative Engine searches MedlinePlus, FDA drug labels and open-access research by several methods and
+   fuses them by rank.
+3. **Gaps.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Reported gaps
+   feed the next corpus build.
+4. **Answer and check.** The model writes from the passages. Code then removes invented citations, figures the source does not contain, unsupported
+   cures, and unsupported advice to change a medicine. You see what was removed.
 
-Local specialists: `OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve`, then pick
-"Your endpoint" in the sidebar.
+**"Cure"** appears only when a cited source describes one.
 
-v1 (the original Streamlit app): [github.com/AIMLdr/drAIML](https://github.com/AIMLdr/drAIML) ·
-[aimldr.streamlit.app](https://aimldr.streamlit.app)
+**Open medicine** shows which medicines have approved US generics, and which US patents are listed.
 
-*Information only — not a diagnosis, not a substitute for a clinician. In an emergency call your local
-emergency number.*
+## Run it
+```bash
+python3 serve.py    # then open http://127.0.0.1:8501
+```
+More in [docs/USAGE.md](docs/USAGE.md).
+
+## Where things are
+| | |
+|---|---|
+| `app/draiml/` | triage, RAGE search, ingest, verification, engines |
+| `app/views/` | the pages |
+| `corpus/` | the corpus, built by `scripts/corpus.py` |
+| `directory/` | every open medical model and dataset found on Hugging Face |
+| `rage/` | the RAGEbar and the in-page search |
+| `browseml/` | the engine that runs Bonsai in the browser |
+| `router/`, `webgpu/` | donated compute, and the WebGPU helper |
+| `drAIMLfoundations.zip` | drAIML 1, as it was |
+
+Code: [MIT](LICENSE). Other people's work and the corpus's sources: [THIRD_PARTY.md](THIRD_PARTY.md). Changes: [CHANGELOG.md](CHANGELOG.md).

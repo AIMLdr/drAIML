@@ -243,7 +243,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
             ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)}\n\nHere is the evidence itself."})
             return
-        v = consult.review(text, p.hits)
+        v = consult.review(text, p.hits, small)
         if not v.text or (not v.answered and ss.mode != "psychotherapy"):
             ss.history.append({**base, "kind": "evidence", "content": "**The model's answer did not rest on the evidence, so it is not shown.** Here is the evidence itself."})
             return

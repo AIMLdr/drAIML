@@ -111,22 +111,45 @@ def why_remove(s: str, hits: dict[int, Hit]) -> str | None:
     return None
 
 
+def _stem(w: str) -> str:
+    """Enough to join treat, treated and treatment; antiviral and antivirals."""
+    return re.sub(r"(ments?|ings?|ed|es|s|e)$", "", w)[:7] if len(w) > 4 else w
+
+
 def attribute(s: str, hits: list[Hit]) -> int | None:
-    """The passage an uncited sentence restates: one that holds at least 70% of its content words (five or more).
-    Small models often copy a passage faithfully and forget the number."""
-    if NEGATED.search(s):  # word overlap cannot tell "is safe" from "is not safe"
+    """The passage an uncited sentence restates, if there is one. Either one sentence of it holds all the content words and
+    agrees on yes or no, or (for five words or more, none of them a negation) the passage holds at least 70% of them."""
+    body = CITE.sub("", s)
+    if body.rstrip(" *").endswith("?"):
         return None
-    words = set(query_terms(CITE.sub("", s)))
-    if len(words) < 5 or s.rstrip(" *").endswith("?"):
+    words = {_stem(w) for w in query_terms(body) if w not in FILLER}
+    no = bool(NEGATED.search(body))
+    if len(words) < 2:
         return None
-    share = [(sum(w in t for w in words) / len(words), -h.rank, h.rank) for h in hits for t in [set(toks(f"{h.title} {h.text}"))]]
+    for h in hits:
+        title = {_stem(w) for w in toks(h.title)}
+        for x in re.split(r"(?<=[.!?])\s+", h.text):
+            if bool(NEGATED.search(x)) == no and not x.endswith("?") and words <= (title | {_stem(w) for w in toks(x)}) and words & {_stem(w) for w in toks(x)}:
+                return h.rank
+    if no or len(words) < 5:
+        return None
+    share = [(sum(w in t for w in words) / len(words), -h.rank, h.rank) for h in hits for t in [{_stem(w) for w in toks(f"{h.title} {h.text}")}]]
     best = max(share, default=(0, 0, None))
     return best[2] if best[0] >= 0.7 else None
 
 
-def check(answer: str, hits: list[Hit]) -> Verdict:
+FILLER = frozenset("yes currently known facts fact given suggest suggests indicate indicates state usually often commonly used use uses".split())
+SEEK = re.compile(r"\b(doctor|clinician|pharmacist|nurse|emergency|urgent|midwife|professional|provider)\b", re.I)
+EMPTY = re.compile(r"\b(do(es)? not (say|answer|mention|describe|provide)|no (information|evidence|facts)|not (clear|enough))\b", re.I)
+
+
+def check(answer: str, hits: list[Hit], attribute_all: bool = False) -> Verdict:
+    """attribute_all is for small models, whose citation numbers mean little: their numbers are dropped, code looks for the
+    passage behind each sentence, and a sentence with none is removed unless it only sends the reader to a clinician."""
     table = {h.rank: h for h in hits}
-    v, lines = Verdict(""), []
+    v, lines, said = Verdict(""), [], set()
+    if attribute_all:
+        answer = re.sub(r"\[[^\]]{0,12}\]", "", answer or "")
     for line in (answer or "").split("\n"):
         kept = []
         head = re.match(r"^(\s*(?:[-*•]|\d+[.)]|#+)\s+)?", line)
@@ -134,7 +157,13 @@ def check(answer: str, hits: list[Hit]) -> Verdict:
         for s in sentences(rest):
             if not cites(s) and (n := attribute(s, hits)):
                 s = re.sub(r"([.!?]?)(\**)\s*$", rf" [{n}]\1\2", s, count=1)
+            same = tuple(toks(CITE.sub("", s)))
+            if len(same) > 3 and same in said:
+                continue  # small models loop
+            said.add(same)
             why = why_remove(s, table)
+            if not why and attribute_all and len(same) > 3 and not cites(s) and not s.rstrip(" *").endswith("?") and not SEEK.search(s) and not EMPTY.search(s):
+                why = "no passage found says this"
             if why:
                 v.removed.append({"text": CITE.sub("", s).strip(), "why": why})
                 continue

@@ -34,9 +34,11 @@ professional support when distress lasts or gets in the way of life. Use the hea
 **Something to try** · **Support options** · **A question for you**."""},
 }
 
-COMPACT = ("You are drAIML, a {role}. If this could be an emergency, first say to call the emergency number. Answer the question in plain language, under 150 words, using only the numbered notes. "
-           "After each fact put its note number, like [1]. Copy numbers and doses exactly from the notes. Say \"cure\" only if a "
-           "note does. If the notes do not answer the question, say so. End with when to see a clinician.")
+COMPACT = ("You are drAIML, a {role}. If this could be an emergency, first say to call the emergency number. "
+           "Answer the question from the facts you are given and nothing else. Use two to five short sentences in plain words. "
+           "Begin with the direct answer. Copy numbers exactly. Say \"cure\" only if a fact does. If the facts do not answer the "
+           "question, say so.")
+TREAT = re.compile(r"\b(cur(e|es|ed|able|ing)|treat\w*|therap\w*|medicines?|manag\w*|help(s|ed)?)\b", re.I)
 
 
 @dataclass
@@ -61,18 +63,30 @@ def retrieve(question: str, history: list[dict], index: EvidenceIndex, *, k: int
     return hits, env, rag.coverage(index, q, hits)
 
 
-def snippet(text: str, words: list[str], size: int) -> str:
-    """The sentences that speak to the question, in their own order, for a model that can read only a little."""
-    if len(text) <= size:
-        return text
-    ss = re.split(r"(?<=[.!?])\s+", text)
-    score = {i: sum(w in s.lower() for w in words) + (0.5 if i == 0 else 0) for i, s in enumerate(ss)}
-    pick, used = set(), 0
-    for i in sorted(score, key=lambda i: -score[i]):
-        if used + len(ss[i]) <= size:
-            pick.add(i)
-            used += len(ss[i]) + 1
-    return " ".join(ss[i] for i in sorted(pick)) or text[:size]
+def facts(question: str, hits: list[Hit], size: int = 1300) -> list[str]:
+    """The sentences that speak to the question, best first, for a model that can read only a little."""
+    words = rag.query_terms(question)
+    subject, treat = rag.subject_terms(question), bool(TREAT.search(question))
+    found, seen = [], set()
+    for h in hits:
+        title = set(rag.toks(h.title))
+        for n, x in enumerate(re.split(r"(?<=[.!?])\s+", h.text)):
+            body = set(rag.toks(x))
+            if not 5 <= len(body) <= 60 or x.endswith("?") or tuple(sorted(body)) in seen:
+                continue
+            seen.add(tuple(sorted(body)))
+            score = sum(any(v in body for v in rag.variants(w)) for w in words) + (2 if treat and TREAT.search(x) else 0)
+            if not any(v in body or v in title for w in subject for v in rag.variants(w)):
+                continue
+            found.append((score - 0.1 * h.rank - 0.02 * n, x.strip()))
+    out, used = [], 0
+    for _, x in sorted(found, key=lambda f: -f[0]):
+        if used + len(x) <= size:
+            out.append(x)
+            used += len(x)
+        if len(out) == 8:
+            break
+    return out
 
 
 def evidence_block(hits: list[Hit]) -> str:
@@ -88,10 +102,9 @@ def messages(question: str, history: list[dict], hits: list[Hit], *, mode: str =
     past = [{"role": m["role"], "content": CITE.sub("", m["content"])} for m in history
             if m["role"] in ("user", "assistant") and m.get("kind", "answer") == "answer"]
     if compact:
-        words = rag.subject_terms(question)
-        notes = "\n".join(f"[{h.rank}] {h.title}: {snippet(h.text, words, 420)}" for h in hits[:3])
-        sys = COMPACT.format(role=cfg["role"]) + (f"\n\nNotes:\n{notes}" if notes else "\n\nThere are no notes.")
-        return [{"role": "system", "content": sys}, *past[-2:], {"role": "user", "content": question}]
+        notes = "\n".join(f"- {x}" for x in facts(question, hits)) or "- none"
+        return [{"role": "system", "content": COMPACT.format(role=cfg["role"])}, *past[-2:],
+                {"role": "user", "content": f"Facts:\n{notes}\n\nQuestion: {question}"}]
     sys = f"{SYSTEM_PROMPT}\nThe reader is a {audience}." + (f"\n\n{cfg['brief']}" if cfg["brief"] else "")
     ev = evidence_block(hits) if hits else "EVIDENCE: no passage was found for this question. Say so."
     return [{"role": "system", "content": sys}, *past[-10:], {"role": "user", "content": f"{ev}\n\nQUESTION:\n{question}"}]
@@ -110,8 +123,8 @@ def prepare(question: str, history: list[dict], index: EvidenceIndex | None, *, 
     return p
 
 
-def review(answer: str, hits: list[Hit]) -> Verdict:
-    return check(answer, hits)
+def review(answer: str, hits: list[Hit], compact: bool = False) -> Verdict:
+    return check(answer, hits, attribute_all=compact)
 
 
 def transcript_markdown(history: list[dict]) -> str:

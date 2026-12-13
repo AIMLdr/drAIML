@@ -20,8 +20,8 @@ export function variants(w) {
   return out;
 }
 
-const PAIR = /\b(hepatitis|vitamin|influenza|flu|type|factor|group|stage|grade|covid|omega|phase|hpv|hiv)[ -]?([a-k]\d{0,2}|\d{1,2})\b/g;
-export const pairs = (q) => [...new Set([...q.toLowerCase().matchAll(PAIR)].filter((m) => m[2] !== "a" || ["hepatitis", "vitamin", "influenza"].includes(m[1])).map((m) => `${m[1]} ${m[2]}`))];
+const PAIR = /\b(hepatitis|vitamin|influenza|flu|type|factor|group|stage|grade|covid|omega|phase|hpv|hiv)[ -]?([a-z]\d{0,2}|\d{1,2})\b/g;
+export const pairs = (q) => [...new Set([...q.toLowerCase().matchAll(PAIR)].filter((m) => m[2] !== "i" && (m[2] !== "a" || ["hepatitis", "vitamin", "influenza"].includes(m[1]))).map((m) => `${m[1]} ${m[2]}`))];
 
 export class Rage {
   constructor({ sources, passages }, generic = new Set()) {

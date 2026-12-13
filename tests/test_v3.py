@@ -176,7 +176,7 @@ def test_prompts(index):
     assert full.hits[0].title == "Scabies"  # a short follow-up keeps its subject
     assert "EVIDENCE" in full.messages[-1]["content"] and full.messages[2]["content"] == "Permethrin ."
     small = consult.prepare("What cures scabies?", hist, index, compact=True)
-    assert "[1] Scabies" in small.messages[0]["content"] and len(small.messages) == 4
+    assert "Permethrin 5% cream cures" in small.messages[-1]["content"] and len(small.messages) == 4
     assert "PHYSIOTHERAPY" in consult.prepare("sore back", [], index, mode="physiotherapy").messages[0]["content"]
 
 
@@ -231,3 +231,17 @@ def test_shipped_corpus():
     assert {s["licence"] for s in d["sources"]} <= {"us-public-domain", "cc0", "cc-by", "cc-by-sa"}
     assert {p[5] for p in d["passages"]} <= set(rag.GRADES)
     assert all(p[0] and p[2] and p[3].startswith("https://") for p in d["passages"])
+
+
+def test_small_model_answers_are_attributed_by_code(index):
+    v = verify.check("Scabies is caused by tiny mites. [9] Scabies is caused by tiny mites. The moon treats scabies in winter months. See a doctor if it spreads.",
+                     hits(index), attribute_all=True)
+    assert v.cited == [] or v.cited == [1]
+    assert v.text.count("tiny mites") <= 1 and "moon" not in v.text and "See a doctor" in v.text and "[9]" not in v.text
+
+
+def test_attribution_respects_no(index):
+    h = hits(index)
+    assert verify.attribute("There is currently no cure for type 2 diabetes.", h) == 2
+    assert verify.attribute("There is a cure for type 2 diabetes.", h) is None
+    assert verify.attribute("Permethrin cures scabies.", h) == 1

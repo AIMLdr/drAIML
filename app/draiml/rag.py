@@ -42,7 +42,7 @@ GRADES = {
 }
 
 # Words that say what is wanted, not what it is about: they never decide whether the corpus covers a question.
-GENERIC = frozenset("""cure cures cured curing treat treats treated treating treatment treatments therapy therapies medicine
+GENERIC = frozenset("""curable incurable treatable infection infections hurt hurts hurting ache aches aching sore feel feels feeling felt keep keeps got getting get help helps helped bad badly really lot cure cures cured curing treat treats treated treating treatment treatments therapy therapies medicine
 medicines medication medications drug drugs dose doses dosage dosing best good safe safely safety effective help helps
 helping work works working symptom symptoms sign signs cause causes caused prevent prevents prevention preventing
 diagnosis diagnose disease diseases syndrome condition conditions illness problem problems patient patients people
@@ -72,12 +72,12 @@ def subject_terms(question: str) -> list[str]:
     return [t for t in query_terms(question) if t not in GENERIC and not t.isdigit()]
 
 
-PAIR = re.compile(r"\b(hepatitis|vitamin|influenza|flu|type|factor|group|stage|grade|covid|omega|phase|hpv|hiv)[ -]?([a-k]\d{0,2}|\d{1,2})\b")
+PAIR = re.compile(r"\b(hepatitis|vitamin|influenza|flu|type|factor|group|stage|grade|covid|omega|phase|hpv|hiv)[ -]?([a-z]\d{0,2}|\d{1,2})\b")
 
 
 def pairs(question: str) -> list[str]:
     """Names whose meaning hangs on a letter or number that search drops: hepatitis C, vitamin D, type 2."""
-    return list(dict.fromkeys(f"{a} {b}" for a, b in PAIR.findall(question.lower()) if b != "a" or a in ("hepatitis", "vitamin", "influenza")))
+    return list(dict.fromkeys(f"{a} {b}" for a, b in PAIR.findall(question.lower()) if b != "i" and (b != "a" or a in ("hepatitis", "vitamin", "influenza"))))
 
 
 def holds(text: str, pair: str) -> bool:

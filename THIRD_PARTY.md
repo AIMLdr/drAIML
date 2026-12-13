@@ -1,0 +1,22 @@
+# Third-party work in drAIML
+
+| What | Where | Licence |
+|---|---|---|
+| RAGE search (`ragesearch.py`), unchanged | `app/draiml/ragesearch.py` | Apache-2.0, [GATERAGE/ragebar](https://github.com/GATERAGE/ragebar) |
+| RAGEbar 1.1.0, modified (changes are listed at the top of the file) | `rage/ragebar.js`, `rage/ragebar.css` | Apache-2.0, `rage/LICENSE-APACHE` |
+| browseML / bankML engine | `browseml/` | MIT or Apache-2.0 |
+| Bonsai-1.7B, downloaded by the visitor | [prism-ml](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf) | Apache-2.0, see `browseml/BONSAI-NOTICE.txt` |
+| stlite, loaded from a CDN | `index.html` | Apache-2.0 |
+
+## The corpus
+
+Each passage carries its own source, licence and link.
+
+| Source | Terms |
+|---|---|
+| [MedlinePlus](https://medlineplus.gov) health topic summaries, US National Library of Medicine | US public domain. Attribution is requested. NLM does not endorse drAIML. No licensed encyclopaedia text or images are included. |
+| [openFDA](https://open.fda.gov/license) drug labels | CC0. FDA does not endorse drAIML. Do not rely on openFDA to make decisions about medical care. |
+| [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | US government work |
+| [Europe PMC](https://europepmc.org) abstracts of open-access articles | CC BY, CC BY-SA or CC0, checked for each article. Authors keep their copyright; each passage names its article. |
+
+The WHO Model List of Essential Medicines is CC BY-NC-SA, so drAIML links to it and copies nothing.
