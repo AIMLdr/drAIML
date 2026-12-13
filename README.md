@@ -41,7 +41,7 @@ it says so and offers to look further. It runs in your browser, with no drAIML s
    fuses them by rank.
 3. **Gaps.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Reported gaps
    feed the next corpus build.
-4. **Answer and check.** The model writes from the passages. Code then removes invented citations, figures the source does not contain, unsupported
+4. **Answer and check.** Small models, such as Bonsai, only choose sentences: you read the sources' own words. Larger models write, and code then removes invented citations, figures the source does not contain, unsupported
    cures, and unsupported advice to change a medicine. You see what was removed.
 
 **"Cure"** appears only when a cited source describes one.

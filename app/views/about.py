@@ -13,8 +13,8 @@ finds nothing.
 1. **Emergencies first.** Your words are checked against fixed rules. If you write about a person, the model is also asked whether it could be an emergency. If either says yes, you get emergency guidance and no AI answer.
 2. **RAGE.** The Retrieval Augmented Generative Engine searches the corpus on your computer, with several methods fused by rank.
 3. **Gaps.** If the corpus does not cover the question, drAIML asks before it searches open sources, and shows the words it will send.
-4. **The model.** It writes from the passages found. Bonsai runs in this browser; other models are optional.
-5. **Checks.** Before you see an answer, code removes invented citations, figures the source does not contain, unsupported
+4. **The model.** Bonsai runs in this browser and only chooses sentences, so you read the sources' own words. Larger models are optional, and write.
+5. **Checks.** Before you see what a larger model wrote, code removes invented citations, figures the source does not contain, unsupported
    claims of a cure, and advice to change a medicine without evidence. It tells you what it removed.
 
 **“Cure”** appears only when a cited source describes one. Many conditions have treatments and no cure.

@@ -42,7 +42,7 @@ GRADES = {
 }
 
 # Words that say what is wanted, not what it is about: they never decide whether the corpus covers a question.
-GENERIC = frozenset("""curable incurable treatable infection infections hurt hurts hurting ache aches aching sore feel feels feeling felt keep keeps got getting get help helps helped bad badly really lot cure cures cured curing treat treats treated treating treatment treatments therapy therapies medicine
+GENERIC = frozenset("""meal meals eating food foods curable incurable treatable infection infections hurt hurts hurting ache aches aching sore feel feels feeling felt keep keeps got getting get help helps helped bad badly really lot cure cures cured curing treat treats treated treating treatment treatments therapy therapies medicine
 medicines medication medications drug drugs dose doses dosage dosing best good safe safely safety effective help helps
 helping work works working symptom symptoms sign signs cause causes caused prevent prevents prevention preventing
 diagnosis diagnose disease diseases syndrome condition conditions illness problem problems patient patients people

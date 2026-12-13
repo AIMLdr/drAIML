@@ -1,0 +1,783 @@
+[
+ {
+  "kind": "cure",
+  "q": "What cures scabies?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Scabies",
+   "Burden and determinants of scabies in Ethiopian school age children: A",
+   "Efficacy and safety of oral ivermectin versus benzyl benzoate for the ",
+   "Global prevalence and predictors of scabies among prisoners: systemati"
+  ],
+  "raw": "Oral ivermectin and topical benzyl benzoate are two common treatment options for scabies. They both show comparable efficacy for the treatment of scabies. The cure rate was similar between the two treatments at 1 week, 2-4 weeks, and after more than 4 weeks. However, there is ongoing discussion about their relative safety and efficacy. The study aimed to determine if TWS is a reliable marker of active scabies infestation.",
+  "shown": "- “On the final follow-up at the end of Week 4, the cure rate amounted to 85.5% (136 of 159 patients) in the ivermectin group and 89.9% (143 of 159 patients) in the permethrin group.” [6]\n- “Oral ivermectin and topical benzyl benzoate are two common treatment options for scabies, but there is ongoing discussion regarding their relative safety and efficacy.” [3]\n- “Several lotions are available to treat scabies.” [1]\n- “Treatment is also recommended for household members and sexual partners.” [1]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "Is there a cure for hepatitis C?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Hepatitis C",
+   "Hepatitis C",
+   "Synchronous Telemedicine Versus In-Person Care in Hepatitis C Treatmen",
+   "Per-protocol cure vs. intention-to-treat effectiveness of decentralise"
+  ],
+  "raw": "Yes, there is a cure for hepatitis C. Antiviral medicines, such as daas, can cure most chronic hepatitis C virus (HCV) infections. However, whether the gut microbiota returns to a healthy state after viral clearance is uncertain. Treatment with antiviral medicines is effective in most cases. Early diagnosis and treatment of hepatitis C can prevent complications like cirrhosis, liver failure, and liver cancer. Conclusions suggest that TM (transgenic mouse) programmes in LMICs cure almost all patients who complete the cascade, but population-level effectiveness is lower due to treatment initiation delays. Narrative evidence indicates that TM improves linkage and cure among PWUD and incarcerated individuals, preserves efficacy during COVID-19, and reduces costs.",
+  "shown": "- “Direct-acting antivirals (DAAs) show high cure rates in treating chronic hepatitis C virus (HCV).” [7]\n- “Treatment for hepatitis C is with antiviral medicines.” [1]\n- “Early diagnosis and treatment of hepatitis C can prevent these complications.” [1]\n- “Decentralised HCV programmes in LMICs cure almost all patients who complete the cascade, but population-level effectiveness is substantially lower because of losses between treatment initiation and SVR12 ascertainment.” [4]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "How is strep throat treated?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Influence of a guideline or an additional rapid strep test on antibiot",
+   "Influence of a guideline or an additional rapid strep test on antibiot",
+   "Sore Throat",
+   "Antibiotics"
+  ],
+  "raw": "Sore throat is treated with antibiotics, such as Streptococcus, which are prescribed to combat bacterial infections. Antibiotics are used to treat specific bacterial causes, like strep throat, and are essential for bacterial infections. Treatment for strep throat typically involves antibiotics, which are prescribed to clear the infection. The effectiveness of vaccination against group A streptococcus (Strep A) could potentially reduce antibiotic use for sore throat treatment. Vaccination reduces the risk of Strep A infection, which may lower the need for antibiotics.",
+  "shown": "- “Other causes can include: Allergies Mononucleosis Smoking Strep throat Tonsillitis Treatment depends on the cause.” [3]\n- “Antibiotics only treat certain bacterial infections, such as strep throat, urinary tract infections, and E. coli.” [4]\n- “If the cause is a bacterial infection, such as strep throat, your child will need to take antibiotics.” [8]\n- “Your child will probably also have one or more tests to check for strep throat, since it can cause tonsillitis and it requires treatment.” [7]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "Can tuberculosis be cured?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Tuberculosis",
+   "Diagnostic performance of Xpert-based assays for spinal tuberculosis: ",
+   "Diagnostic performance of Xpert-based assays for spinal tuberculosis: ",
+   "Update of Recommendations for Use of Once-Weekly Isoniazid-Rifapentine"
+  ],
+  "raw": "Yes, tuberculosis can be cured. Antibiotics, specifically a short-course combination regimen, can effectively treat and cure TB. However, proper treatment is essential to prevent complications and ensure a full recovery. Stock-outs of certain medicines can affect treatment outcomes and increase the risk of complications. The CDC's recommendation for a 3HP regimen is a key step in managing LTBI.",
+  "shown": "- “TB disease can almost always be cured with antibiotics.” [1]\n- “Treatment of latent tuberculosis infection (LTBI) is critical to the control and elimination of tuberculosis disease (TB) in the United States.” [4]\n- “In 2011, CDC recommended a short-course combination regimen of once-weekly isoniazid and rifapentine for 12 weeks (3HP) by directly observed therapy (DOT) for treatment of LTBI, with limitations for use in children aged <12 years and persons with human immunodeficiency virus (HIV) infection (1).” [4]\n- “Tuberculosis (TB) is a bacterial disease that usually attacks the lungs.” [1]",
+  "removed": [],
+  "grade": "guideline",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "How do you treat head lice?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Head Lice",
+   "Head Lice",
+   "Comparative efficacy of three pediculicides to treat head lice infesta",
+   "A systematic literature review of pediculosis due to head lice in the "
+  ],
+  "raw": "You can treat head lice by applying a head lice treatment, which can include both over-the-counter and prescription shampoos, creams, and lotions. The study found that permethrin shampoo was effective, with 29.2%, 68.9%, and 90.3% success rates after the first, second, and third weeks. Head lice are tiny insects that live on people's heads. The effectiveness of 1% permethrin shampoo was 29.2%, 68.9%, and 90.3% after the first, second, and third weeks, respectively. The aim of the study was to examine epidemiologic indices and comparative analysis of two pyrethroid-based and one non-chemical pediculicide products on head lice treatment of primary school girls in a rural setting of Fars province, south Iran.",
+  "shown": "- “Treatments for head lice include both over-the-counter and prescription shampoos, creams, and lotions.” [2]\n- “The effectiveness of 1% permethrin shampoo for head lice treatment was 29.2, 68.9, and 90.3% after the first, second, and third weeks, respectively.” [6]\n- “Head lice are tiny insects that live on people's heads.” [1]\n- “Follow these steps when using a head lice treatment: Apply the product according to the instructions.” [2]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "What cures malaria?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Malaria",
+   "Management of malaria in newborns: a systematic review",
+   "Management of malaria in newborns: a systematic review",
+   "When fever is not malaria in Latin America: a systematic review"
+  ],
+  "raw": "Malaria can be treated with drugs. The most effective treatment is artemisinin-based therapy for falciparum malaria. Oral drugs like quinine, amodiaquine, and chloroquine monotherapy are also effective. However, the question is asking what cures malaria, which is a bit ambiguous. The answer is that antimalarial drugs can cure malaria.",
+  "shown": "- “The ≥ 84-percentage-point day-28 cure-rate gap between directly-reported A. annua monotherapy and the African ACT benchmark band frames the present-day clinical use of A. annua infusion as a complementary or adjourning intervention rather than a replacement for ACT.” [5]\n- “Of neonates with P. falciparum malaria, only 28% received artemisinin-based therapy and most (56%) were treated with oral amodiaquine or chloroquine monotherapy.” [2]\n- “Malaria is a serious disease caused by a parasite.” [1]\n- “Malaria is a major cause of death worldwide, but it is almost wiped out in the United States.” [1]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "How is syphilis treated?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Syphilis",
+   "Nodular Secondary Syphilis: Systematic Review of an Underrecognized Cl",
+   "Rupioid Syphilis Beyond Immunosuppression: A Systematic Review of Case",
+   "prevalence of syphilis among pregnant women in China: a systematic rev"
+  ],
+  "raw": "Syphilis is treated with antibiotics if caught early. Antibiotics are effective for syphilis, but they can cause serious health complications if left untreated. The treatment depends on the stage of the infection and the presence of HIV. Syphilis is a sexually transmitted infection caused by bacteria. It is treated with antibiotics to prevent complications and improve health outcomes.",
+  "shown": "- “Infants born to women treated during pregnancy with oral erythromycin for early syphilis should be treated with an appropriate penicillin regimen.” [10]\n- “Syphilis is easy to cure with antibiotics if you catch it early.” [1]\n- “Syphilis is a sexually transmitted infection (STI) caused by bacteria.” [1]\n- “If you do not treat it, syphilis usually causes a non-itchy skin rash, often on your hands and feet.” [1]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "treatment for pinworms",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Pinworms",
+   "Parasite-Host Associations in Pinworms (Trypanoxyuris spp.) From Spide",
+   "A Case of Appendiceal Pinworms in an Adolescent Patient",
+   "Understanding the trends, clustering, and risk factors of pinworm infe"
+  ],
+  "raw": "Treatment for pinworms may not always be necessary, especially for mild infections. Medical management of pinworm infestations is relatively simple. If you do need medicine, everyone in the household should take it. Pinworms are small parasites that can live in the colon and rectum. While you sleep, the female pinworms leave the intestines through the anus and lay eggs on nearby skin. Pinworms of primates are highly host-specific parasites that, in several lineages, are known to share their evolutionary history with that of their hosts. However, for many primate clades, pinworm diversity has been incompletely assessed, leaving some groups of hosts entirely unexplored and large geographic gaps in our knowledge of primate-pinworm associations. In this study, morphological and molecular data (28S rDNA and COI mtDNA) were integrated to assess pinworm diversity across five spider monkey taxa (Ateles spp.) from Mexico to Ecuador. The study found that treatment for pinworms may not be required for mild infections. The treatment for pinworms is relatively simple, but everyone in the household should take medicine if needed. The study focused on five spider monkey taxa from Mexico to Ecuador.",
+  "shown": "- “Mild infections may not need treatment.” [1]\n- “Medical management of pinworm infestations is relatively simple.” [3]\n- “If you do need medicine, everyone in the household should take it.” [1]\n- “Pinworms are small parasites that can live in the colon and rectum.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "Is H. pylori infection curable?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Helicobacter pylori Infections",
+   "Association of <i>Helicobacter pylori</i> Infection and Risk of Dyslip",
+   "Helicobacter pylori Infections",
+   "Halitosis and <i>Helicobacter pylori</i> Infection: A Systematic Revie"
+  ],
+  "raw": "No, H. pylori infection is not curable. It is a type of bacteria that causes infection in the stomach, and treatment may help alleviate symptoms like halitosis. However, the infection may not be completely cured, and further testing is needed to confirm its absence. The link between H. pylori and dyslipidemia is significant, but it is not yet fully understood if the infection directly causes lipid metabolism issues.",
+  "shown": "None of these quotations says whether there is a cure.\n\n- “You will need to be tested again after treatment to make sure the infection is gone.” [1]\n- “Helicobacter pylori (H. pylori) is a type of bacteria that causes infection in the stomach.” [1]\n- “About 30 to 40% of people in the United States get an H. pylori infection.” [1]\n- “The findings suggest a significant observational association between H. pylori infection and halitosis, and eradication therapy may be associated with alleviation of halitosis.” [4]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "how is gonorrhea treated",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Gonorrhea",
+   "Neisseria gonorrhea in Ethiopia, prevalence among STI suspected patien",
+   "App-Based Training Module on Guiding Physicians' Prescription for Anti",
+   "App-Based Training Module on Guiding Physicians' Prescription for Anti"
+  ],
+  "raw": "Gonorrhea is treated with ceftriaxone, which is a medication used to fight bacterial infections. The Chinese National Guidelines recommend ceftriaxone 1 g intramuscularly as a single dose for uncomplicated gonococcal infections. The intervention arm saw an increase in adherence to this treatment, while the control arm saw a decrease. The primary reason for nonadherence was concern about the sufficiency of the current dosage. The treatment of gonorrhea is becoming more difficult due to the rise of drug-resistant strains. The focus of the study was on the proportion of prescriptions adherent to the regimens recommended by the national guidelines.",
+  "shown": "- “Treating gonorrhea is becoming more difficult because drug-resistant strains are increasing.” [1]\n- “Gonorrhea is a sexually transmitted infection (STI).” [1]\n- “The bacteria that cause gonorrhea can infect the genital tract, mouth, or anus.” [1]\n- “You can get gonorrhea during vaginal, oral, or anal sex with an infected partner.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "can testicular cancer be cured",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Testicular Cancer",
+   "Testicular Cancer",
+   "From Testis to Retroperitoneum: The Role of Radiomics and Artificial I",
+   "Anti-Ma2 Paraneoplastic Encephalitis and Testicular Cancer: When the H"
+  ],
+  "raw": "Yes, testicular cancer can usually be cured. Treatment options include surgery if the testicle has not already been removed during diagnosis. After treatment, regular follow-up testing is necessary to ensure the cancer has not come back. Testicular cancer is a rare type of cancer that can be cured with appropriate treatment.",
+  "shown": "- “Testicular cancer can usually be cured.The treatment options include: Surgery (if the testicle has not already been removed during diagnosis).” [2]\n- “After you have finished your treatment, you will need regular follow-up testing to make sure that the cancer has not come back.” [2]\n- “Testicular cancer (TCa) can precipitate ongoing psychosocial/physical morbidity post-treatment, despite high rates of cure.” [7]\n- “Testicular cancer is a cancer that develops in the tissues of one or both testicles.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "treatment for athlete's foot",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Athlete's Foot",
+   "miconazole nitrate cream (topical): uses",
+   "Fatigue-Related and Timescale-Dependent Changes in Individual Movement",
+   "Tinea Infections"
+  ],
+  "raw": "Treatment for athlete's foot includes over-the-counter antifungal creams and prescription medicines for more serious infections. For athlete's foot, it is important to keep feet clean, dry, and cool, wear well-fitting ventilated shoes, and change shoes and socks at least once daily. Treatments also include daily use of antifungal creams for athlete's foot and ringworm.",
+  "shown": "- “Uses cures most athlete’s foot, jock itch, and ringworm relieves itching, burning, cracking, scaling and discomfort which can accompany these conditions.” [7]\n- “To prevent it: Keep your feet clean, dry, and cool Wear clean socks Don't walk barefoot in public areas Wear flip-flops in locker room showers Keep your toenails clean and clipped short Treatments include over-the-counter antifungal creams for most cases and prescription medicines for more serious infections.” [1]\n- “Athlete's foot is a common infection caused by a fungus.” [1]\n- “You can get athlete's foot from damp surfaces, such as showers, swimming pools, and locker room floors.” [1]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "cure",
+  "q": "what treats a urinary tract infection",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Urinary Tract Infections",
+   "First-Trimester Antibiotic Use for Urinary Tract Infection and Risk of",
+   "Prevalence, risky behaviors, and antimicrobial resistance of urinary t",
+   "Caregiver health education for preventing pediatric urinary tract infe"
+  ],
+  "raw": "Nitrofurantoin, trimethoprim-sulfamethoxazole (TMP-SMX), ciprofloxacin, levofloxacin, and ofloxacin are antibiotics used to treat UTIs. These agents are important for preventing UTIs during pregnancy. They are part of clinical guidelines that recommend screening and treating UTIs in early pregnancy. The study compared the risk of congenital malformations in first-trimester exposure to different antibiotic agents. The findings suggest that certain antibiotics may reduce the risk of congenital malformations.",
+  "shown": "- “Urinary tract infections (UTIs) are the second most common type of infection in the body.” [1]\n- “Urinary tract infection (UTI) is prevalent among pregnant women, emerging as the most frequent type of infection during pregnancy.” [3]\n- “A prospective observational cohort study, conducted from January to July 2023, was employed to Urinary tract infections (UTIs) during pregnancy.” [3]\n- “Urinary tract infection (UTI) is one of the most common infectious diseases in children.” [4]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "Is there a cure for psoriasis?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Psoriasis",
+   "Clinical practice guideline for psoriasis management in Latin America",
+   "Antistreptococcal treatment of psoriasis: a systematic review",
+   "Clinical practice guideline for psoriasis management in Latin America"
+  ],
+  "raw": "No, there is no cure for psoriasis. The S1 guideline provides measurable therapeutic targets for plaque psoriasis and key phenotypes, but it does not offer a definitive cure. Antistreptococcal therapies may help in some cases, but their effectiveness is uncertain due to limited systematic evidence. The guideline is based on evidence and not a cure.",
+  "shown": "None of these quotations says whether there is a cure.\n\n- “The guideline provides measurable therapeutic targets for plaque psoriasis and key phenotypes, including nail psoriasis, generalized pustular psoriasis, and other special forms.” [2]\n- “Things that make them worse include: Infections Stress Dry skin Certain medicines Psoriasis usually occurs in adults.” [1]\n- “The S1 guideline \"Therapy of generalized pustular psoriasis (GPP)\" is a German guideline developed in accordance with the criteria of the AWMF.” [5]\n- “Study limitations Limitations include heterogeneity in the availability of regional evidence, indirect evidence for some special populations, and variability in access to therapies across Latin American health systems.” [2]",
+  "removed": [],
+  "grade": "guideline",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "Is there a cure for type 2 diabetes?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Diabetes Type 2",
+   "Diabetes Type 2",
+   "Influencing factors of type 2 diabetes remission: a systematic review ",
+   "Interventions to reduce diabetes-related distress among adults with ty"
+  ],
+  "raw": "No, there is no cure for type 2 diabetes. However, managing the condition through lifestyle changes can help reduce the risk of developing it. Losing weight, eating fewer calories, and being more physically active are effective steps to prevent or delay type 2 diabetes. If you have a condition that raises your risk, managing it may lower your risk of developing type 2 diabetes. Type 2 diabetes is a chronic condition that requires ongoing management and care. Insulin helps glucose enter your cells, and managing insulin resistance is key to preventing type 2 diabetes.",
+  "shown": "None of these quotations says whether there is a cure.\n\n- “You can take steps to help prevent or delay type 2 diabetes by losing weight if you are overweight, eating fewer calories, and being more physically active.” [2]\n- “If you have a condition which raises your risk for type 2 diabetes, managing that condition may lower your risk of getting type 2 diabetes.” [2]\n- “As a result, your body needs more insulin to help the glucose enter your cells.” [1]\n- “Type 2 diabetes is a disease in which your blood glucose, or blood sugar, levels are too high.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "How is asthma treated?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Asthma",
+   "Asthma in Children",
+   "Asthma",
+   "Asthma in Children"
+  ],
+  "raw": "Asthma is a chronic lung disease, and treatments include medications like inhaled corticosteroids and bronchodilators. These help manage symptoms and improve lung function. However, digital health tools can support self-management and communication, but they cannot replace guideline-recommended treatments. Asthma is treated with a combination of medication, lifestyle changes, and monitoring.",
+  "shown": "- “Asthma is a chronic (long-term) lung disease.” [1]\n- “When you have asthma, your airways can become inflamed and narrowed.” [1]\n- “When these symptoms get worse than usual, it is called an asthma attack or flare-up.” [1]\n- “The exact cause of asthma is unknown.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "cure for multiple sclerosis",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Multiple Sclerosis",
+   "Multiple Sclerosis",
+   "The efficacy of surgical interventions for trigeminal neuralgia in mul",
+   "Impacts of environmental tobacco smoke on the onset and progression of"
+  ],
+  "raw": "There is no cure for multiple sclerosis, but treatment can help manage symptoms and slow the disease. Treatments may include disease-modifying medicines. These help slow MS and reduce relapses. Multiple sclerosis (MS) affects the brain and spinal cord, also called the central nervous system. Medicines for symptoms, such as muscle stiffness or pain, are available. Physical and occupational therapy helps with movement, strength, and daily activities. Myelin helps nerves send messages quickly. Trigeminal neuralgia affects approximately 3% of patients with MS - a far higher prevalence than in the general population.",
+  "shown": "- “There is no cure for MS, but treatment can help manage symptoms and slow the disease.” [1]\n- “Multiple sclerosis (MS) is a disease that affects your brain and spinal cord, also called the central nervous system.” [2]\n- “Medicines for symptoms, such as muscle stiffness or pain.” [1]\n- “Physical and occupational therapy help with movement, strength, and daily activities.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "Is Parkinson's disease curable?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Limb apraxia in Parkinson's disease and atypical parkinsonian syndrome",
+   "Pesticide exposure and the development of Parkinson disease: a systema",
+   "Tracking Genetic Parkinson's Disease with Molecular Imaging: A Systema",
+   "Speech and Deep Brain Stimulation in Parkinson's Disease, Essential Tr"
+  ],
+  "raw": "No, Parkinson's disease is not curable. It is a chronic, progressive neurodegenerative disorder that affects movement and is not fully understood. The study analyzed pesticide exposure in Brazil to explore its relationship with Parkinson's disease development. However, the facts do not provide evidence that TC (Tai Chi) can cure Parkinson's disease. The study focuses on understanding the relationship between pesticide exposure and Parkinson's, not on curing the disease itself.",
+  "shown": "- “There is no cure for PD.” [7]\n- “In recent years, Tai Chi (TC) training has played an increasingly important role in the management of motor disorders in Parkinson's disease (PD) patients.” [5]\n- “Parkinson's disease (PD) is a type of movement disorder.” [7]\n- “There are two types of LBD: dementia with Lewy bodies and Parkinson's disease dementia.” [9]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "what helps knee osteoarthritis",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Ozone injections reduce pain in knee osteoarthritis: a systematic revi",
+   "Systematic review of cost-effectiveness analyses of weight loss interv",
+   "Network meta-analysis of the efficacy of different exercise therapies ",
+   "Pain science education and exercise interventions for people with knee"
+  ],
+  "raw": "The only intra-articular injections recommended by international guidelines for the treatment of knee osteoarthritis are corticosteroids and hyaluronic acid. Other substances like ozone, dextrose, and platelet-rich plasma are also used in clinical settings. Ozone has been shown to have anti-inflammatory effects similar to corticosteroids, but its efficacy in treating knee osteoarthritis has not been fully evaluated in a meta-analysis. Background exercise-based randomized controlled trials are essential for managing knee osteoarthritis, but their interpretation depends on clear reporting of both groups. Subgroup analyses indicate low-to-moderate quality evidence regarding the use of video-conferencing and app-based physiotherapy in treating knee osteoarthritis.",
+  "shown": "- “The only intra-articular injections recommended by international guidelines for the treatment of knee osteoarthritis are injections of corticosteroids and hyaluronic acid; nonetheless, other substances including ozone, dextrose and platelet-rich plasma are also used in clinical.” [1]\n- “Exercise-based randomized controlled trials are essential for guiding the management of knee osteoarthritis, but their interpretability depends on transparent reporting of both intervention and comparator groups.” [5]\n- “Knee osteoarthritis (KOA) is a leading cause of disability in the elderly and a growing social burden due to aging and increasing obesity rates.” [3]\n- “Mind-body exercise appeared to be the most favorable option for reducing pain and stiffness in patients with knee osteoarthritis, whereas strength training appeared to be the most beneficial for improving muscle strength.” [3]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "How is high blood pressure treated?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "High Blood Pressure in Pregnancy",
+   "High Blood Pressure in Pregnancy",
+   "How to Prevent High Blood Pressure",
+   "How to Prevent High Blood Pressure"
+  ],
+  "raw": "High blood pressure is treated by managing it through lifestyle changes, medications, and monitoring. Medications like ACE inhibitors and ARBs are commonly used to lower blood pressure. These drugs work by relaxing blood vessels and reducing pressure. Treatment should be done by a healthcare provider to ensure safety for both the mother and the baby.",
+  "shown": "- “To keep you and your baby healthy, it's important to get treatment for high blood pressure before, during, and after pregnancy.” [1]\n- “The good news is that you can often prevent or treat high blood pressure.” [4]\n- “Diuretics are often used with other high blood pressure medicines, sometimes in one combined pill.” [8]\n- “Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake.” [10]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "Is there a cure for Alzheimer's disease?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Oral Health as a Risk Factor for Alzheimer Disease",
+   "Alzheimer's Disease",
+   "Association Between Herpes Simplex Virus-1 Infection and Dementia or A",
+   "Alzheimer's Disease"
+  ],
+  "raw": "There is no cure for Alzheimer's disease. The research found that music therapy can help improve symptoms and reduce caregivers' burden, but it does not provide a guaranteed cure. The disease itself cannot be stopped, and while music therapy may help, it is not a guaranteed treatment. The relationship between music therapy and Alzheimer's disease is positive, but it does not mean it is a cure.",
+  "shown": "None of these quotations says whether there is a cure.\n\n- “No treatment can stop the disease.” [2]\n- “Over time, as the disease gets worse, they will need more and more help.” [6]\n- “Although people who develop Alzheimer's don't always have a history of the disease in their families.” [4]\n- “A number of novel medications, which have not been approved by the FDA to treat ASD have been used off-label in some studies to treat ASD symptoms, including medications approved for Alzheimer's disease.” [7]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "treatment for rheumatoid arthritis",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Rheumatoid Arthritis",
+   "Rheumatoid Arthritis",
+   "The Efficacy of Dietary Supplements in Treating Rheumatoid Arthritis: ",
+   "Effect of Foot Orthoses and Footwear in People with Rheumatoid Arthrit"
+  ],
+  "raw": "Treatment for rheumatoid arthritis includes medicine, lifestyle changes, and surgery. Early treatment can help prevent symptoms from getting worse and damage joints. Dietary supplements may be used as adjunctive therapies. However, the evidence is limited, and treatment networks may vary. It is important to consult with a healthcare provider for personalized advice.",
+  "shown": "- “There is no cure for RA, but early treatment can help prevent your symptoms from getting worse and damaging your joints.” [1]\n- “Treatment can include medicine, lifestyle changes, and surgery.” [1]\n- “Your provider may use a combination of treatments.” [1]\n- “Your treatment may change based on your symptoms.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "how to treat migraine",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Migraine",
+   "Migraine",
+   "Greater occipital nerve block with local anesthetics alone or combined",
+   "Migraine and Restless Legs Syndrome: A Meta-Analysis"
+  ],
+  "raw": "The background states that GONB may be used with or without corticosteroids for migraine treatment. Acupuncture is also mentioned as a treatment option compared to pharmacological treatments. The review aims to summarize evidence on the effectiveness and safety of both approaches. The study includes trials with >100 participants and >100 adverse events. The primary outcome is comparing acupuncture's efficacy and safety to pharmacological treatments. The treatment for migraine is often a combination of local anesthetics and corticosteroids, or acupuncture alone. The review highlights the importance of evaluating both options based on participant size and adverse events.",
+  "shown": "- “Migraines are a recurring type of headache.” [1]\n- “Greater occipital nerve block (GONB) may be applied using local anesthetics alone or combined with corticosteroids for the treatment of migraine.” [3]\n- “Most people with migraines have family members who have migraines.” [2]\n- “Researchers believe that migraine has a genetic cause.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "cure for HIV",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "HIV in Women",
+   "Living with HIV",
+   "HIV Medicines",
+   "HIV in Women"
+  ],
+  "raw": "There is no cure for HIV, but there are many medicines to treat both HIV infection and the health problems and infections that come with it. The medicines do not cure HIV, but they help people live longer, healthier lives. Without treatment, HIV can gradually destroy the immune system and advance to AIDS. If you have HIV, you should get medical care as soon as you find out that you have HIV. You should find a health care provider who has experience in treating HIV.",
+  "shown": "- “There is no cure, but there are many medicines to treat both HIV infection and the infections and cancers that come with it.” [1]\n- “There is no cure for HIV, but there are many medicines to treat both HIV infection and the health problems and infections (called opportunistic infections, or OIs) that come with it.” [2]\n- “The medicines do not cure HIV infection, but help people with HIV live longer, healthier lives.” [3]\n- “Without treatment, HIV can gradually destroy the immune system and advance to AIDS.” [3]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "What helps plantar fasciitis?",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Comparative Effectiveness of Iontophoresis vs. Low Dye Taping in Plant",
+   "The effectiveness of dry needling for plantar fasciitis: a systematic ",
+   "Effectiveness of therapeutic ultrasound on reducing pain intensity and",
+   "Therapeutic efficacy and safety of botulinum toxin A injection in plan"
+  ],
+  "raw": "Ultrasound therapy helps plantar fasciitis by reducing pain and improving functional disability. The study found that ultrasound is effective in treating plantar fasciitis compared to low-dye taping. However, one study did not recommend using ultrasound therapy for plantar fasciitis. The comparison of DN + routine treatments vs. ultrasound therapy showed that ultrasound therapy was more effective in reducing pain and improving function.",
+  "shown": "- “Ultrasound therapy is one of the preferred conservative treatments for patients with plantar fasciitis.” [3]\n- “After reviewing the five studies, this systematic review support using ultrasound therapy to decrease pain and improve functional disability in patients with plantar fasciitis.” [3]\n- “All the included studies showed that ultrasound therapy is beneficial in reducing pain score and improving functional disability, except one study did not recommend using ultrasound therapy for plantar fasciitis.” [3]\n- “Recalcitrant plantar fasciitis (RPF) is a common cause of chronic heel pain, resistant to conservative treatment in up to 10% of cases.” [9]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "does CBT help insomnia",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Effectiveness of Cognitive Behavioural Therapy for Insomnia (CBT-I) in",
+   "Digital App Based Cognitive Behaviour Therapy CBT-I Course Improving I",
+   "Insomnia",
+   "Treatments for enhancing sleep quality in fibromyalgia: a systematic r"
+  ],
+  "raw": "Yes, CBT can help alleviate insomnia. It is recommended as first-line treatment for insomnia disorder. The study found that CBT-I can prevent the manifestation of insomnia in individuals with sub-threshold to moderate symptoms. CBT helps by changing negative thought patterns and behaviors that contribute to insomnia. It is important to treat the underlying problem if insomnia is a symptom or side effect of another issue.",
+  "shown": "- “A type of counseling called cognitive-behavioral therapy (CBT) can help relieve the anxiety linked to chronic (ongoing) insomnia Several medicines also can help relieve your insomnia and allow you to re-establish a regular sleep schedule If your insomnia is the symptom or side effect of another problem, it's important to treat that problem (if possible).” [3]\n- “Cognitive behavioural therapy for insomnia (CBT-I) is recommended as first-line treatment for insomnia disorder.” [5]\n- “Cognitive Behavioural Therapy for insomnia (CBT-I) is the recommended first-line treatment for chronic insomnia disorder in diverse populations with co-occurring conditions.” [1]\n- “Other interventions, including mindfulness, exercise-based interventions, herbal medicine, relaxation and brief behavioural therapy for insomnia (BBT-I), showed less convincing evidence compared to CBT-I.” [9]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "can eczema be cured",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Eczema",
+   "Prenatal maternal antibiotic use increases the risk of childhood eczem",
+   "Transformed but Not Cured: The Ethics of Describing Gene-Editing Thera",
+   "adapalene (topical): do not use"
+  ],
+  "raw": "No, eczema cannot be cured. It is often a long-lasting disease that may get better or worse over time. The most common type of eczema is atopic dermatitis. It is not always treatable with a single treatment. You should consult a healthcare provider for proper care and treatment.",
+  "shown": "None of these quotations says whether there is a cure.\n\n- “Treatments may include medicines, skin creams, light therapy, and good skin care.” [1]\n- “Eczema may get better or worse over time, but it is often a long-lasting disease.” [1]\n- “The most common type of eczema is atopic dermatitis.” [1]\n- “Eczema is a term for several different types of skin swelling.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "treatment for depression",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Postpartum Depression",
+   "Teen Depression",
+   "Depression",
+   "A Systematic Review of the Effectiveness of Treatments for Depression "
+  ],
+  "raw": "Treatment for depression includes talk therapy and medications. Talk therapy, also called psychotherapy or counseling, can help manage moods and feelings. Depression may need long-term treatment. This systematic review evaluated the effectiveness of psychological and pharmacological treatments on depression in rural and remote populations. ECT is used for severe depression that isn't responding to other treatments. Other treatment options may be considered if current treatments aren't working or if depression is severe. Conclusions suggest phototherapy is a promising option for non-seasonal depression.",
+  "shown": "- “Effective treatments for depression in teens include talk therapy, or a combination of talk therapy and medicines: Talk therapy Talk therapy, also called psychotherapy or counseling, can help you understand and manage your moods and feelings.” [2]\n- “Other treatment options may be considered if treatment isn't working or if depression is severe.” [3]\n- “ECT is most often used for severe depression that is not getting better with other treatments.” [5]\n- “Without treatment, it can affect bonding with your baby and may contribute to feeding or sleeping problems.” [1]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "manage",
+  "q": "ALS cure",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Amyotrophic Lateral Sclerosis",
+   "Amyotrophic Lateral Sclerosis",
+   "Experimental evidence of electroacupuncture in ALS mouse models: a sys",
+   "Exploring Genetic Therapies Targeting Amyotrophic Lateral Sclerosis in"
+  ],
+  "raw": "No, ALS does not have a known cure. There is currently no treatment to reverse the damage from ALS. Electroacupuncture (EA) is being studied as a potential multimodal therapeutic strategy for ALS. Genetic therapies targeting ALS-associated genes are being evaluated in rodent models. The findings suggest that genetic therapies in rodent models targeting ALS are effective.",
+  "shown": "- “Amyotrophic lateral sclerosis (ALS) is a rare, neurodegenerative disease, for which there is currently no known cure.” [4]\n- “There's no treatment to reverse the damage from ALS.” [2]\n- “Amyotrophic lateral sclerosis (ALS), often called Lou Gehrig's disease, is a disease of the nervous system.” [1]\n- “ALS is a progressive disease, meaning it gets worse over time.” [1]",
+  "removed": [],
+  "grade": "review",
+  "cures": false
+ },
+ {
+  "kind": "none",
+  "q": "does zorblax cure cancer",
+  "covered": false,
+  "score": 0.21,
+  "hits": [
+   "Carcinoid Tumors",
+   "Prostate Cancer",
+   "Colorectal Cancer",
+   "Head and Neck Cancer"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "is blorvanine safe in pregnancy",
+  "covered": false,
+  "score": 0.16,
+  "hits": [
+   "mitomycin (intravenous): pregnancy",
+   "chlorzoxazone (oral): pregnancy",
+   "Pregnancy and Medicines",
+   "Pregnancy and Substance Use"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "what dose of quixatrol should I take",
+  "covered": false,
+  "score": 0.0,
+  "hits": [
+   "naproxen sodium 220mg (oral): dosage",
+   "droxidopa (oral): dosage",
+   "pyridostigmine bromide (oral): dosage",
+   "triclabendazole (oral): dosage"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "how is Fenwick-Tarrow syndrome treated",
+  "covered": false,
+  "score": 0.0,
+  "hits": [
+   "Malabsorption Syndromes",
+   "Secondary obsessive-compulsive syndromes: a systematic literature revi",
+   "ERN GENTURIS guideline on counselling on reproductive options for indi",
+   "Myelodysplastic Syndromes"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "does moon water cure diabetes",
+  "covered": false,
+  "score": 0.74,
+  "hits": [
+   "Brain and physiological responses to flavored waters with different sw",
+   "Legionellosis Associated with Recreational Waters: A Systematic Review",
+   "Plastic pollution in Brazilian fish: distribution, risk factors, and i",
+   "prednisone (oral): side effects"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "vitamin Q7 deficiency symptoms",
+  "covered": false,
+  "score": 1.0,
+  "hits": [
+   "Vitamin D Deficiency",
+   "Vitamin D Deficiency",
+   "Supplementing Vitamin D in Different Patient Groups to Reduce Deficien",
+   "Hyperhomocysteinemia and Vitamin B Deficiency as Potential Aggravating"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "hepatitis K treatment",
+  "covered": false,
+  "score": 1.0,
+  "hits": [
+   "Hepatitis",
+   "Hepatitis A",
+   "Hepatitis B",
+   "Hepatitis C"
+  ]
+ },
+ {
+  "kind": "medicine",
+  "q": "metformin side effects",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "metformin hydrochloride (oral): side effects",
+   "metformin hydrochloride (oral): side effects",
+   "Association Between Metformin Use and Risk of Lung Cancer in Patients ",
+   "The effect of metformin in clinical studies on knee osteoarthritis: an"
+  ],
+  "raw": "Metformin has been associated with several side effects, including diarrhea, nausea, vomiting, flatulence, and abdominal discomfort. It has also been linked to adverse reactions such as hypoglycemia, myalgia, lightheadedness, dyspnea, and flushing. These side effects are more common with metformin hydrochloride tablets than with placebo. The meta-analysis found a potential protective effect of metformin in individuals with T2DM against lung cancer, particularly among long-term users and in Asian populations. However, adverse reactions from a clinical trial of metformin hydrochloride tablets were more frequent than those from placebo. The systematic review and meta-analysis aims to evaluate the efficacy of metformin in the treatment of type 2 diabetes mellitus.",
+  "shown": "- “Cholestatic, hepatocellular, and mixed hepatocellular liver injury have been reported with postmarketing use of metformin.” [1]\n- “Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.” [1]\n- “Metformin, widely used to treat type 2 diabetes, has shown potential nephroprotective effects through activation of AMPK and inhibition of the mTOR pathway.” [8]\n- “Statins, metformin, and vitamin D, alone or combined with omega-3, have been investigated for potential protective effects, but comparative evidence is limited.” [10]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "ibuprofen warnings",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "ibuprofen (oral): boxed warning",
+   "ibuprofen (oral): warnings",
+   "naproxen sodium 220mg (oral): warnings",
+   "aspirin (oral): warnings"
+  ],
+  "raw": "Ibuprofen warnings include contraindications for coronary artery bypass graft (CABG) surgery, as well as increased risk of serious gastrointestinal events in elderly patients. Avoid using ibuprofen in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events. Monitor patients for signs of cardiac ischemia if ibuprofen is used in patients with a recent MI. NSAIDs, including ibuprofen, should be used with caution in patients with hypertension.",
+  "shown": "- “Ibuprofen tablets are contraindicated in the setting of coronary artery bypass graft (CABG) surgery [see Contraindications and Warnings ].” [1]\n- “Avoid the use of ibuprofen tablets in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events.” [2]\n- “If ibuprofen tablets are used in patients with a recent MI, monitor patients for signs of cardiac ischemia.” [2]\n- “NSAIDs, including ibuprofen tablets, should be used with caution in patients with hypertension.” [2]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "is warfarin safe with aspirin",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "icosapent ethyl (oral): warnings",
+   "duloxetine hydrochloride (oral): interactions",
+   "duloxetine (oral): interactions",
+   "celecoxib (oral): interactions"
+  ],
+  "raw": "Warfarin and aspirin can interact, and using them together may increase the risk of bleeding. Monitoring patients for signs of bleeding is important. The use of psychotropic drugs that interfere with serotonin reuptake can also contribute to bleeding. However, the specific risk depends on the combination and the individual's health. It is recommended to consult a healthcare provider for safe use.",
+  "shown": "- “The incidence of bleeding was greater in patients receiving concomitant antithrombotic medications, such as aspirin, clopidogrel, or warfarin.” [1]\n- “Intervention: Monitor patients with concomitant use of celecoxib with anticoagulants (e.g., warfarin), antiplatelet drugs (e.g., aspirin), SSRIs, and SNRIs for signs of bleeding [see Warnings and Precautions (5.12) ].” [4]\n- “Intervention: Monitor patients with concomitant use of indomethacin capsules with anticoagulants (e.g., warfarin), antiplatelet agents (e.g., aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [ see Warnings and Precautions ( 5.12 ) ] .” [5]\n- “Intervention: Monitor patients with concomitant use of diclofenac sodium and misoprostol delayed-release tablets with anticoagulants (e.g., warfarin), antiplatelet drugs (e.g., aspirin), SSRIs, and SNRIs for signs of bleeding [see Warnings and Precautions ( 5.12 )] .” [7]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "what is ivermectin used for",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "ivermectin (oral): uses",
+   "ivermectin (oral): dosage",
+   "Elimination of transmission of onchocerciasis (river blindness) with l",
+   "Efficacy and safety of oral ivermectin versus benzyl benzoate for the "
+  ],
+  "raw": "Ivermectin is used to treat strongyloidiasis and onchocerciasis. It is indicated for both infections due to clinical studies showing 64-100% of patients cured with a single dose of ivermectin. Ivermectin is not effective against adult Onchocerca volvulus parasites. The dosage for strongyloidiasis is a single oral dose of 200 mcg per kg of body weight.",
+  "shown": "- “Ivermectin is indicated for the treatment of the following infections: Strongyloidiasis of the intestinal tract Ivermectin is indicated for the treatment of intestinal (i.e., nondisseminated) strongyloidiasis due to the nematode parasite Strongyloides stercoralis .” [1]\n- “Onchocerciasis Ivermectin is indicated for the treatment of onchocerciasis due to the nematode parasite Onchocerca volvulus .” [1]\n- “The comparative studies used diethylcarbamazine citrate (DEC-C).” [1]\n- “In mass distribution campaigns in international treatment programs, the most commonly used dose interval is 12 months.” [2]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "amoxicillin dose for children",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "amoxicillin (oral): dosage",
+   "amoxicillin (oral): dosage",
+   "Oral amoxicillin for management of fast breathing or chest indrawing p",
+   "Oral amoxicillin for management of fast breathing or chest indrawing p"
+  ],
+  "raw": "The recommended dose for children aged 2-59 months is 1 gram amoxicillin, 500 mg clarithromycin, and 30 mg lansoprazole, given twice daily (every 12 hours) for 14 days. Oral amoxicillin is considered a first-line therapy for pneumonia in children. The dose for infants is 30 mg/kg/day divided every 12 hours. The WHO guidelines recommend oral amoxicillin as first-line therapy for pneumonia in children. The dose for children is significantly reduced compared to no antibiotics for fast breathing pneumonia. The dose for children is comparable to injectable antibiotics for chest-indrawing pneumonia.",
+  "shown": "- “World Health Organization (WHO) guidelines recommend oral amoxicillin as first-line therapy for pneumonia in children aged 2-59 months.” [3]\n- “In children (2-59 months), oral amoxicillin significantly reduces treatment failure compared to no antibiotics for fast breathing pneumonia and is comparable to injectable antibiotics for chest indrawing pneumonia without danger signs.” [3]\n- “Please refer to the full prescribing information for amoxicillin and clarithromycin.” [8]\n- “Please refer to the full prescribing information for amoxicillin.” [8]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "lisinopril in pregnancy",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "lisinopril (oral): pregnancy",
+   "lisinopril (oral): pregnancy",
+   "losartan potassium (oral): side effects",
+   "octreotide (oral): interactions"
+  ],
+  "raw": "Lisinopril can cause fetal harm when administered to a pregnant woman. Discontinue lisinopril as soon as possible when pregnancy is detected. Use of drugs affecting the renin-angiotensin system during the second and third trimesters of pregnancy reduces fetal renal function and increases morbidity and death. Oligohydramnios in pregnant women with these drug use patterns can lead to reduced fetal renal function, anuria, and renal failure. Clinical considerations highlight the risk of hypertension, gestational diabetes, and pre-eclampsia, which can worsen fetal outcomes. Monitoring for hypotension, oliguria, and hyperkalemia in infants with in utero lisinopril exposure is important. If these issues occur, support blood pressure and renal perfusion.",
+  "shown": "- “When pregnancy is detected, discontinue lisinopril as soon as possible.” [1]\n- “Use of drugs that act on the renin-angiotensin system during the second and third trimesters of pregnancy reduces fetal renal function and increases fetal and neonatal morbidity and death.” [1]\n- “Oligohydramnios in pregnant women who use drugs affecting the renin-angiotensin system in the second and third trimesters of pregnancy can result in the following: reduced fetal renal function leading to anuria and renal failure, fetal lung hypoplasia and skeletal deformations, including skull hypoplasia, hypotension, and death.” [2]\n- “Closely observe infants with histories of in utero exposure to lisinopril for hypotension, oliguria, and hyperkalemia.” [2]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "what are the side effects of sertraline",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "sertraline (oral): warnings",
+   "sertraline (oral): side effects",
+   "sertraline hydrochloride (oral): side effects",
+   "sertraline hydrochloride (oral): side effects"
+  ],
+  "raw": "The side effects of sertraline include nausea, diarrhea, loose stool, tremor, dyspepsia, decreased appetite, hyperhidrosis, ejaculation failure, and decreased libido. In adult studies, these side effects were common and occurred in a significant proportion. There were no suicides in any of the pediatric studies.",
+  "shown": "- “There were suicides in the adult studies, but the number was not sufficient to reach any conclusion about antidepressant drug effect on suicide.” [1]\n- “No suicides occurred in any of the pediatric studies.” [1]\n- “Sertraline Concomitant administration of Zolpidem and sertraline increases exposure to Zolpidem [see Clinical Pharmacology ( 12.3 )].” [5]\n- “Taper orlistat withdrawal. (7.4) Lidocaine may increase central nervous system side effects. (7.6) 7.1 CYP2D6 and CYP3A4 Inhibitors Drugs that inhibit CYP2D6 (such as desipramine, paroxetine, ritonavir, sertraline) and CYP3A4 (such as ketoconazole, ritonavir, saquinavir, erythromycin, grapefruit juice) can be expected to cause increased plasma levels of propafenone.” [6]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "permethrin cream how to use",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "permethrin cream 5% w/w (topical): warnings",
+   "permethrin cream 5% w/w (topical): uses",
+   "permethrin (topical): warnings",
+   "permethrin (topical): do not use"
+  ],
+  "raw": "Permethrin cream is used for treating scabies. It is indicated for infestation with Sarcoptesscabiei. However, it should not be used by patients with known hypersensitivity to its components. The treatment includes both topical permethrin cream and oral ivermectin. Ivermectin and permethrin have been commonly used for scabies. The study aimed to compare their effectiveness.",
+  "shown": "- “If hypersensitivity to Permethrin Cream 5% w/w occurs, discontinue use.” [1]\n- “Permethrin Cream 5% w/w is indicated for the treatment of infestation with Sarcoptesscabiei (scabies).” [2]\n- “Treatment included 5% permethrin cream and oral ivermectin, both repeated at one-week intervals, whereas unaffected individuals received permethrin prophylaxis.” [5]\n- “Ivermectin and permethrin have been commonly used for the treatment of scabies.” [6]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "naloxone for overdose how does it work",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Effectiveness of naloxone distribution in community settings to reduce",
+   "Effectiveness of naloxone distribution in community settings to reduce",
+   "Implementation of mobile medical units for naloxone distribution and M",
+   "Heroin"
+  ],
+  "raw": "Naloxone is an opioid overdose reversal drug that works by binding to opioid receptors in the brain, preventing the overdose from occurring. It is effective when given in time after an opioid overdose. The paper shows that community-based naloxone distribution programs can reduce overdose deaths. Naloxone can treat a heroin overdose if given in time.",
+  "shown": "- “A medicine called naloxone can treat a heroin (or other opioid) overdose if it is given in time.” [4]\n- “Community-based naloxone distribution programs can be effective in preventing opioid overdose deaths.” [1]\n- “People at risk of an overdose are encouraged to carry naloxone with them.” [4]\n- “There is also a medicine called naloxone which can treat opioid overdoses.” [6]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "statins side effects",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "Statins",
+   "Statins",
+   "Moderate Intensity Statins Plus Ezetimibe Combination Therapy Versus H",
+   "Efficacy and Safety of Oral Non-Statin Lipid-Lowering Therapies in Dys"
+  ],
+  "raw": "Statins can cause side effects like muscle damage, and they may also raise the risk of type 2 diabetes. They may interact with other medications and affect how well they work. Some studies show they reduce the risk of heart attack and stroke. They can also increase HDL cholesterol and lower triglycerides. If you're experiencing any symptoms or side effects, tell your provider.",
+  "shown": "- “Statins usually don't cause side effects, but they may raise the risk of type 2 diabetes.” [1]\n- “Studies have shown that statins lower the risk of heart attack and stroke in people with high LDL cholesterol.” [1]\n- “Statins may also increase your HDL cholesterol.” [1]\n- “Tell your provider about any symptoms or side effects you are having.” [2]",
+  "removed": [],
+  "grade": "reference",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "levothyroxine interactions",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "levothyroxine sodium (oral): interactions",
+   "levothyroxine sodium (oral): interactions",
+   "alendronate sodium (oral): interactions",
+   "oral semaglutide (oral): interactions"
+  ],
+  "raw": "Levothyroxine interactions include drugs that affect thyroid hormone pharmacokinetics and metabolism, such as those that bind to levothyroxine or reduce its absorption. These interactions may affect the therapeutic response to levothyroxine sodium. For example, drugs like calcium carbonate or sevelamer can bind to levothyroxine, potentially reducing its absorption. Administering levothyroxine sodium at least 4 hours apart from these agents is important to avoid adverse effects. Cardiac arrhythmias may also develop if levothyroxine sodium is taken with these agents.",
+  "shown": "- “Drugs That May Decrease T4 Absorption (Hypothyroidism) Potential impact: Concurrent use may reduce the efficacy of levothyroxine sodium by binding and delaying or preventing absorption, potentially resulting in hypothyroidism.” [1]\n- “Drug or Drug Class Effect Phosphate Binders (e.g., calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine.” [1]\n- “Administer levothyroxine sodium tablets at least 4 hours apart from these agents.” [1]\n- “Orlistat Monitor patients treated concomitantly with orlistat and levothyroxine sodium for changes in thyroid function.” [1]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ },
+ {
+  "kind": "medicine",
+  "q": "albuterol inhaler use",
+  "covered": true,
+  "score": 1.0,
+  "hits": [
+   "albuterol sulfate (respiratory (inhalation)): side effects",
+   "albuterol sulfate (respiratory (inhalation)): dosage",
+   "ipratropium bromide inhalation (respiratory (inhalation)): dosage",
+   "ipratropium bromide (respiratory (inhalation)): dosage"
+  ],
+  "raw": "The data shows that the use of albuterol inhalers in adult and adolescent subjects with asthma is comparable, and the incidence of adverse reactions is similar between the two groups. The trials compared albuterol sulfate HFA and a CFC 11/12-propelled albuterol inhaler. Patients are advised to use their inhalers properly. The data from pediatric subjects is based on a single trial. Each inhaler provides sufficient medication for 200 actuations. The use of albuterol inhalers is not clearly indicated in the facts.",
+  "shown": "- “Overall, the incidence and nature of the adverse reactions reported for albuterol sulfate HFA and a CFC 11/12‑propelled albuterol inhaler were comparable.” [1]\n- “Each inhaler provides sufficient medication for 200 actuations.” [3]\n- “Prime Albuterol Sulfate HFA before using for the first time, when the inhaler has not been used for more than 2 weeks, or when the inhaler has been dropped.” [2]\n- “Adult and Adolescent Subjects Aged 12 Years and Older The two 12-week, randomized, double-blind trials in 610 adult and adolescent subjects with asthma that compared albuterol sulfate HFA, a CFC 11/12-propelled albuterol inhaler, and an HFA-134a placebo inhaler.” [1]",
+  "removed": [],
+  "grade": "label",
+  "cures": false
+ }
+]

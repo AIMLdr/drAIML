@@ -11,7 +11,7 @@ from pathlib import Path
 from . import rag
 from .rag import Coverage, EvidenceIndex, Hit
 from .safety import Triage, triage
-from .verify import CITE, Verdict, check
+from .verify import CITE, CURE, STUDY, Verdict, check, quote, source_sentences
 
 SYSTEM_PROMPT = (Path(__file__).parent / "prompt.txt").read_text(encoding="utf-8")
 
@@ -63,30 +63,22 @@ def retrieve(question: str, history: list[dict], index: EvidenceIndex, *, k: int
     return hits, env, rag.coverage(index, q, hits)
 
 
-def facts(question: str, hits: list[Hit], size: int = 1300) -> list[str]:
-    """The sentences that speak to the question, best first, for a model that can read only a little."""
-    words = rag.query_terms(question)
-    subject, treat = rag.subject_terms(question), bool(TREAT.search(question))
+def facts(question: str, hits: list[Hit], most: int = 8) -> list[tuple[str, int]]:
+    """Source sentences that speak to the question, best first, with the passage each comes from."""
+    words, subject, named = rag.query_terms(question), rag.subject_terms(question), rag.pairs(question)
+    treat, cure = bool(TREAT.search(question)), bool(CURE.search(question))
     found, seen = [], set()
     for h in hits:
         title = set(rag.toks(h.title))
-        for n, x in enumerate(re.split(r"(?<=[.!?])\s+", h.text)):
+        for n, x in enumerate(source_sentences(h)):
             body = set(rag.toks(x))
-            if not 5 <= len(body) <= 60 or x.endswith("?") or tuple(sorted(body)) in seen:
+            if x in seen or not all(any(v in body or v in title for v in rag.variants(w)) for w in subject[:4]):
                 continue
-            seen.add(tuple(sorted(body)))
-            score = sum(any(v in body for v in rag.variants(w)) for w in words) + (2 if treat and TREAT.search(x) else 0)
-            if not any(v in body or v in title for w in subject for v in rag.variants(w)):
-                continue
-            found.append((score - 0.1 * h.rank - 0.02 * n, x.strip()))
-    out, used = [], 0
-    for _, x in sorted(found, key=lambda f: -f[0]):
-        if used + len(x) <= size:
-            out.append(x)
-            used += len(x)
-        if len(out) == 8:
-            break
-    return out
+            seen.add(x)
+            score = sum(any(v in body for v in rag.variants(w)) for w in words) + 1.5 * (treat and bool(TREAT.search(x))) + 2 * (cure and bool(CURE.search(x)))
+            score += 1.5 * (h.grade in ("reference", "guideline", "label")) - 2.0 * bool(STUDY.search(x)) + sum(rag.holds(f"{h.title} {x}", w) for w in named)
+            found.append((score - 0.1 * h.rank - 0.03 * n, x, h.rank))
+    return [(x, n) for _, x, n in sorted(found, key=lambda f: -f[0])[:most]]
 
 
 def evidence_block(hits: list[Hit]) -> str:
@@ -102,7 +94,7 @@ def messages(question: str, history: list[dict], hits: list[Hit], *, mode: str =
     past = [{"role": m["role"], "content": CITE.sub("", m["content"])} for m in history
             if m["role"] in ("user", "assistant") and m.get("kind", "answer") == "answer"]
     if compact:
-        notes = "\n".join(f"- {x}" for x in facts(question, hits)) or "- none"
+        notes = "\n".join(f"- {x[:300]}" for x, _ in facts(question, hits)) or "- none"
         return [{"role": "system", "content": COMPACT.format(role=cfg["role"])}, *past[-2:],
                 {"role": "user", "content": f"Facts:\n{notes}\n\nQuestion: {question}"}]
     sys = f"{SYSTEM_PROMPT}\nThe reader is a {audience}." + (f"\n\n{cfg['brief']}" if cfg["brief"] else "")
@@ -118,13 +110,19 @@ def prepare(question: str, history: list[dict], index: EvidenceIndex | None, *, 
     if t.emergency and not not_now:
         return p  # no retrieval, no prompt: there is nothing to send to a model
     if index is not None:
-        p.hits, p.envelope, p.coverage = retrieve(question, history, index, k=k, mode=mode)
+        p.hits, p.envelope, p.coverage = retrieve(question, history, index, k=max(k, 10) if compact else k, mode=mode)
     p.messages = messages(question, history, p.hits, mode=mode, audience=audience, compact=compact)
     return p
 
 
-def review(answer: str, hits: list[Hit], compact: bool = False) -> Verdict:
-    return check(answer, hits, attribute_all=compact)
+def review(answer: str, hits: list[Hit], question: str = "", compact: bool = False) -> Verdict:
+    """What may be shown. A small model only points at source sentences; a larger one writes, and is checked."""
+    if not compact:
+        return check(answer, hits)
+    v = quote(answer, hits, facts(question, hits))
+    if v.text and CURE.search(question) and not CURE.search(v.text):
+        v.text = "None of these quotations says whether there is a cure.\n\n" + v.text
+    return v
 
 
 def transcript_markdown(history: list[dict]) -> str:

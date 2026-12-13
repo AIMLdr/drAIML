@@ -233,11 +233,23 @@ def test_shipped_corpus():
     assert all(p[0] and p[2] and p[3].startswith("https://") for p in d["passages"])
 
 
-def test_small_model_answers_are_attributed_by_code(index):
-    v = verify.check("Scabies is caused by tiny mites. [9] Scabies is caused by tiny mites. The moon treats scabies in winter months. See a doctor if it spreads.",
-                     hits(index), attribute_all=True)
-    assert v.cited == [] or v.cited == [1]
-    assert v.text.count("tiny mites") <= 1 and "moon" not in v.text and "See a doctor" in v.text and "[9]" not in v.text
+def test_small_models_choose_and_the_source_speaks(index):
+    h = hits(index)
+    v = verify.quote("Scabies is caused by tiny mites. [9] The moon treats scabies.", h, [])
+    assert v.text == "- “Scabies is caused by mites.” [1]" or v.text == ""  # five words: too short to quote alone
+    h[0].text = "Scabies is a skin condition caused by tiny mites. Children need 5 mg of cream at night for scabies."
+    v = verify.quote("Scabies skin condition is caused by tiny mites, and 5 mg of cream cures children.", h, [])
+    assert v.text == "- “Scabies is a skin condition caused by tiny mites.” [1]"  # its words, never the model's, and no dose
+
+
+def test_a_figure_must_be_for_the_right_people(index):
+    """Found by reading real answers: an adult three-drug dose was given as a child's dose."""
+    h = hits(index)[:1]
+    h[0].title, h[0].text = "amoxicillin (oral): dosage", ("The recommended adult oral dosage is 1 gram amoxicillin twice daily for 14 days. Other uses are listed below. "
+                                                          "Take it with food. Infants receive 30 mg/kg daily.")
+    assert verify.check("Children take 1 gram amoxicillin twice daily [1].", h).text == ""
+    assert verify.check("Adults take 1 gram amoxicillin twice daily [1].", h).removed == []
+    assert verify.check("Infants receive 30 mg/kg [1].", h).removed == []
 
 
 def test_attribution_respects_no(index):

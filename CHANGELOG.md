@@ -10,6 +10,7 @@ Built on v2.0.0 (Space `PYTHAI/drAIML`, commit `308911d`).
 - An emergency stops the consultation: no model is asked.
 - v2's "Hippocratic review" scored dangerous advice as low risk. It is replaced by checks that remove unsupported figures, cures, citations and
   medicine changes before an answer is shown.
+- Small models no longer write medical text: drAIML shows the sources' own sentences and leaves out doses.
 
 **Corpus**
 - Exam questions, AI-written cases and text of unclear origin are gone. Answers come from MedlinePlus, FDA labels and openly licensed research.

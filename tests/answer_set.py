@@ -41,14 +41,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", nargs=2)
     ap.add_argument("--out")
+    ap.add_argument("--again", help="check the answers stored in this file again, without asking the model")
     a = ap.parse_args()
     index, rows = rag.load_local(ROOT / "corpus"), []
+    old = {r["q"]: r.get("raw", "") for r in json.loads(Path(a.again).read_text())} if a.again else {}
     for kind, q in SET:
         p = consult.prepare(q, [], index, compact=True, not_now=True)
         r = {"kind": kind, "q": q, "covered": p.coverage.ok, "score": p.coverage.score, "hits": [h.title[:70] for h in p.hits[:4]]}
-        if a.model and p.coverage.ok:
-            raw = asyncio.run(ask(*a.model, p))
-            v = consult.review(raw, p.hits, True)
+        if (a.model or old) and p.coverage.ok:
+            raw = old[q] if old else asyncio.run(ask(*a.model, p))
+            v = consult.review(raw, p.hits, q, True)
             r |= {"raw": raw, "shown": v.text if v.answered else "", "removed": v.removed, "grade": v.grade, "cures": bool(v.cures)}
         rows.append(r)
         print(("ok " if p.coverage.ok == (kind != "none") else "XX "), kind, "|", q, "|", r["hits"][:3], "|", r.get("shown", ""), flush=True)
@@ -56,7 +58,7 @@ def main():
             Path(a.out).write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     real, fake = [r for r in rows if r["kind"] != "none"], [r for r in rows if r["kind"] == "none"]
     print(f"\ncovered {sum(r['covered'] for r in real)}/{len(real)} real questions; refused {sum(not r['covered'] for r in fake)}/{len(fake)} invented ones")
-    if a.model:
+    if a.model or old:
         c = [r for r in real if r["covered"]]
         print(f"answer shown {sum(bool(r['shown']) for r in c)}/{len(c)}; sentences removed {sum(len(r['removed']) for r in c)}; cure claims shown for 'manage' questions: {[r['q'] for r in c if r['kind'] == 'manage' and r['cures']]}")
 

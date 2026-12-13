@@ -1,0 +1,23 @@
+{
+ "built": "2026-12-13T02:09:07Z",
+ "models": 9990,
+ "datasets": 11446,
+ "left_out": {
+  "models": {
+   "no licence stated": 13265,
+   "quantised copies": 5094,
+   "licence not open": 3735,
+   "base model not open": 2226,
+   "not medical": 774,
+   "gated": 317,
+   "uncensored or role-play": 113
+  },
+  "datasets": {
+   "no licence stated": 5898,
+   "licence not open": 3593,
+   "not medical": 315,
+   "gated": 240,
+   "uncensored or role-play": 2
+  }
+ }
+}

@@ -99,6 +99,9 @@ def draw(m: dict, i: int, question: str) -> None:
         share.actions_row(m, question, str(i))
     st.markdown(m["content"])
     if kind == "answer":
+        if m.get("quoted"):
+            st.caption("These are the sources' own words. The small model only helped choose them. Doses are left out: read them in the sources below, "
+                       "or ask a pharmacist.")
         bits = [f"Strongest source cited: **{m['grade']}**"] if m.get("grade") else ["No source cited"]
         bits.append(f"{m['supported']} of {m['claims']} sentences cite a source")
         st.caption(" · ".join(bits) + " · Checked against its sources, not by a clinician")
@@ -234,7 +237,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             return
         ss.gap = None
         if not ready:
-            ss.history.append({**base, "kind": "evidence", "content": "**No model is set up, so here is the evidence itself.** Choose who answers in the sidebar."})
+            ss.history.append({**base, "kind": "evidence", "content": "**No model is set up. This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
         try:
             text, receipt = await write(p, key)
@@ -243,12 +246,12 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
             ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)}\n\nHere is the evidence itself."})
             return
-        v = consult.review(text, p.hits, small)
+        v = consult.review(text, p.hits, question, small)
         if not v.text or (not v.answered and ss.mode != "psychotherapy"):
             ss.history.append({**base, "kind": "evidence", "content": "**The model's answer did not rest on the evidence, so it is not shown.** Here is the evidence itself."})
             return
         ss.history.append({**base, "kind": "answer", "content": v.text, "model": ss.model, "receipt": receipt, "removed": v.removed,
-                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else ""})
+                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": small})
 
 
 if ss.queue:

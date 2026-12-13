@@ -85,6 +85,16 @@ def sentences(line: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*•\"(])", line) if s.strip()]
 
 
+WHO = [re.compile(p, re.I) for p in (r"\b(child(ren)?|pa?ediatric|kids?|toddlers?|adolescents?|infants?|neonat\w+|newborns?|bab(y|ies)|months?)\b", r"\badults?\b",
+                                     r"\b(pregnan\w+|breast-?feeding|lactat\w+)\b", r"\b(elderly|older|geriatric)\b", r"\b(renal|kidney)\b", r"\b(hepatic|liver)\b")]
+
+
+def _windows(h: Hit) -> list[str]:
+    """Each sentence with the one before it: where a figure and the people it is for must both be."""
+    xs = re.split(r"(?<=[.!?;])\s+", h.text)
+    return [f"{xs[i - 1] if i else ''} {x}" for i, x in enumerate(xs)]
+
+
 def why_remove(s: str, hits: dict[int, Hit]) -> str | None:
     ids = cites(s)
     good = [n for n in ids if n in hits]
@@ -99,6 +109,8 @@ def why_remove(s: str, hits: dict[int, Hit]) -> str | None:
         lost = amt - amounts(src)
         if lost:
             return "the cited passage does not contain " + ", ".join(sorted(f"{n} {u}" for n, u in lost))
+        if not any(amt <= amounts(w) and all(p.search(w) for p in WHO if p.search(body)) for n in good for w in _windows(hits[n])):
+            return "the source does not give these figures together, or not for these people"
     if CURE.search(body) and not NOT_CURE.search(body) and not body.rstrip(" *").endswith("?"):
         if not any(CURE_SUPPORT.search(x) and not NOT_CURE.search(x) for x in re.split(r"(?<=[.!?;])\s+", src)):
             return "no cited passage describes a cure"
@@ -139,17 +151,55 @@ def attribute(s: str, hits: list[Hit]) -> int | None:
 
 
 FILLER = frozenset("yes currently known facts fact given suggest suggests indicate indicates state usually often commonly used use uses".split())
-SEEK = re.compile(r"\b(doctor|clinician|pharmacist|nurse|emergency|urgent|midwife|professional|provider)\b", re.I)
-EMPTY = re.compile(r"\b(do(es)? not (say|answer|mention|describe|provide)|no (information|evidence|facts)|not (clear|enough))\b", re.I)
+OPENER = re.compile(r"^(it|its|these|this|they|their|those|he|she|his|her|such|however|also|but|and|or|if so|in addition|moreover|furthermore|thus|therefore|we|our|here)\b", re.I)
+STUDY = re.compile(r"\b(aim(s|ed)?|objectives?|we|our|this (study|review|article|paper|meta-analysis|case)|the (study|review|trial|trials) (was|were|aim\w*|evaluat\w*|compar\w*|includ\w*)|"
+                   r"were (included|searched|randomi[sz]ed|enrolled)|databases?|participants|confidence interval|CI|subjects|outcomes?|subgroup|markers?|validated|placebo|eligible|literature|clinical trials?|"
+                   r"rodents?|mice|rats?|animal models?|efficacy and safety|nonadheren\w*|physicians|further research|not been (validated|evaluated)|remains? (uncertain|unclear))\b|"
+                   r"^to (develop|update|compare|evaluate|assess|determine|examine|investigate)\b|\bP ?[=<]|\bn ?=|\d\.\d+ [A-Z]|^(importance|exposure|note)\b", re.I)
+DOSE = re.compile(NUM + r"\s*-?\s*(mg|mcg|µg|μg|micrograms?|milligrams?|grams?|g|ml|iu|units?|tablets?|capsules?|puffs?|drops?)\b", re.I)
 
 
-def check(answer: str, hits: list[Hit], attribute_all: bool = False) -> Verdict:
-    """attribute_all is for small models, whose citation numbers mean little: their numbers are dropped, code looks for the
-    passage behind each sentence, and a sentence with none is removed unless it only sends the reader to a clinician."""
+def source_sentences(h: Hit) -> list[str]:
+    """Sentences that can stand alone as a quotation: whole, not a question, not leaning on the one before, no dose."""
+    out = []
+    for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", h.text):
+        x = re.sub(r"^(background|objectives?|introduction|methods?|results?|conclusions?|findings|aims?|purpose)(/\w+)?:?\s+(?=[A-Z])", "", x.strip(), flags=re.I)
+        x = re.sub(r"^(?:[A-Z]{3,}[ ,&]+(?:AND +|OF +)?)+(?=[A-Z][a-z])", "", x)  # a label's heading run into its text
+        if 6 <= len(x.split()) <= 55 and x[-1:] in ".!" and x[0].isupper() and not OPENER.match(x) and not DOSE.search(x):
+            out.append(x)
+    return out
+
+
+def quote(answer: str, hits: list[Hit], ranked: list[tuple[str, int]], most: int = 4) -> Verdict:
+    """For small models. Their sentences are only pointers: each is replaced by the source sentence it comes closest to, and
+    `ranked` (the search's own choice) fills the rest. Nothing the model wrote is shown."""
+    v, picks = Verdict(""), []
+    pool = [(x, h.rank, {_stem(w) for w in query_terms(x)}, bool(NEGATED.search(x))) for h in hits for x in source_sentences(h) if not STUDY.search(x)]
+    for line in (answer or "").split("\n"):
+        for s in sentences(re.sub(r"\[[^\]]{0,12}\]", "", line)):
+            words = {_stem(w) for w in query_terms(s) if w not in FILLER}
+            if len(words) < 2 or s.rstrip(" *").endswith("?"):
+                continue
+            near = max(((len(words & w) / len(words | w), -n, x) for x, n, w, no in pool if no == bool(NEGATED.search(s))), default=(0, 0, ""))
+            if near[0] >= 0.35:
+                picks.append((near[2], -near[1]))
+    for x, n in [*ranked[:1], *picks, *ranked[1:]]:
+        if len(v.cited) and len(v.text.split("\n")) >= most:
+            break
+        if x not in v.text:
+            v.text += f"{chr(10) if v.text else ''}- “{x}” [{n}]"
+            v.claims += 1
+            v.supported += 1
+            v.cited += [n] * (n not in v.cited)
+    table = {h.rank: h for h in hits}
+    if v.cited:
+        v.grade = min((table[n].grade for n in v.cited), key=lambda g: GRADES.get(g, (9,))[0])
+    return v
+
+
+def check(answer: str, hits: list[Hit]) -> Verdict:
     table = {h.rank: h for h in hits}
     v, lines, said = Verdict(""), [], set()
-    if attribute_all:
-        answer = re.sub(r"\[[^\]]{0,12}\]", "", answer or "")
     for line in (answer or "").split("\n"):
         kept = []
         head = re.match(r"^(\s*(?:[-*•]|\d+[.)]|#+)\s+)?", line)
@@ -162,8 +212,6 @@ def check(answer: str, hits: list[Hit], attribute_all: bool = False) -> Verdict:
                 continue  # small models loop
             said.add(same)
             why = why_remove(s, table)
-            if not why and attribute_all and len(same) > 3 and not cites(s) and not s.rstrip(" *").endswith("?") and not SEEK.search(s) and not EMPTY.search(s):
-                why = "no passage found says this"
             if why:
                 v.removed.append({"text": CITE.sub("", s).strip(), "why": why})
                 continue
