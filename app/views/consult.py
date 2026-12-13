@@ -1,8 +1,9 @@
 import asyncio
+import re
 
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, engines, gaps, ingest, net, rag, safety, share, state, ui
+from draiml import bonsai, catalogue, consult, engines, gaps, ingest, net, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -23,6 +24,26 @@ ANSWERS = {"bonsai": "Bonsai, on this device", "dmind": "donated computers (not 
            "together": "Together AI", "custom": "your own endpoint"}
 
 
+SMALL = ("bonsai", "dmind")
+
+
+def label(v: str) -> str:
+    """A panel member, "engine|model", as a person reads it."""
+    engine, _, model = v.partition("|")
+    return "Bonsai" if engine == "bonsai" else f"{model.split('/')[-1]} ({engines.ENDPOINTS[engine].label.split(' (')[0].split(' · ')[0]})"
+
+
+def panel_options(hosted: list[dict]) -> list[str]:
+    """Models that could answer now: Bonsai in the browser, and those of every service the person has a key for."""
+    out = [f"bonsai|{bonsai.MODEL_ID}"] if bonsai.available() else []
+    if state.key_for("hf"):
+        out += [f"hf|{e['id']}" for e in hosted if e["curated"] and not e["vision"]]
+    for k in ("groq", "together"):
+        if state.key_for(k):
+            out += [f"{k}|{m}" for m in engines.ENDPOINTS[k].suggested]
+    return out + [f"custom|{m}" for m in ss.get("own_models", [])]
+
+
 def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
     if ss.engine == "bonsai":
         st.markdown(f"[{bonsai.TITLE}]({bonsai.MODEL_URL}) · Apache-2.0")
@@ -40,8 +61,8 @@ def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
 
 
 with controls:
-    m1, m2 = st.columns([3, 2], vertical_alignment="center")
-    who = st.popover(f"Answered by {ANSWERS[ss.engine]}")
+    m1, m2 = st.columns([5, 2], vertical_alignment="center")
+    who = st.popover("Add models" if ss.mode == "causes" else f"Answered by {ANSWERS[ss.engine]}")
 
 with who:
     labels = {k: v.label for k, v in engines.ENDPOINTS.items()}
@@ -52,7 +73,7 @@ with who:
         ss.model = ep.suggested[0] if ep.suggested else ("openai/gpt-oss-120b" if ss.engine == "hf" else "")
         for w in ("pick", "pick_sel", "pick_txt"):
             ss.pop(w, None)
-    hosted = await catalogue.hosted_engines() if ss.engine == "hf" else []  # noqa: F704
+    hosted = await catalogue.hosted_engines() if ss.engine == "hf" or (ss.mode == "causes" and state.key_for("hf")) else []  # noqa: F704
     if ss.engine == "custom":
         ss.custom_url = st.text_input("Address (OpenAI-compatible /v1)", ss.custom_url)
     ss.model = pick_model("Model", ss.model, "pick", hosted)
@@ -65,6 +86,12 @@ with who:
         if (bs.get("cached") or bs.get("loaded")) and st.button("Remove Bonsai from this browser"):
             await bonsai.forget()  # noqa: F704
             st.rerun()
+    if ss.engine == "custom" and st.button("Find the models at this address"):
+        try:
+            ss.own_models = await engines.list_endpoint_models(ep, state.key_for("custom"), ss.custom_url)  # noqa: F704
+            st.caption(f"Found {len(ss.own_models)}. They can join the panel under Possible causes.")
+        except Exception as e:  # noqa: BLE001
+            st.caption(f"No list from that address ({type(e).__name__}). Check it, and that it allows this page (OLLAMA_ORIGINS).")
     with st.expander("Keys and settings"):
         if ep.needs_key or ss.engine == "custom":
             if ss.engine == "hf" and ss.get("hf_oauth"):
@@ -98,6 +125,24 @@ for col, name, text, options, show in ((m1, "mode", "Kind of question", list(con
     col.segmented_control(text, options, format_func=show, key=f"{name}_pick", on_change=choose, args=(name,), label_visibility="collapsed")
 
 
+# ── the panel: which models look at a description together ──
+members: list[str] = []
+if ss.mode == "causes":
+    with controls:
+        options = panel_options(hosted)
+        ss.panel_pick = [v for v in ss.get("panel_pick", ss.get("panel", options[:1])) if v in options]  # its own key: a changing default loses picks
+        members = st.multiselect("Models on the panel", options, key="panel_pick", max_selections=panel.MAX_VOICES, format_func=label,
+                                 placeholder="No model yet: the sources answer alone",
+                                 help="Each model suggests causes by itself, then says which of the others' suggestions do not fit. Only causes that a source backs are shown.")
+        ss.panel = members
+        away = [label(v) for v in members if engines.where(v.partition("|")[0], v.partition("|")[2], ss.custom_url)[0] == "remote"]
+        if away:
+            st.warning(f"What you describe is sent to: {', '.join(away)}. Leave out anything that identifies you.")
+        elif len(options) < 2:
+            st.caption("The sources and Bonsai work together on this device. To add larger models, choose Hugging Face, Groq, Together or your own "
+                       "endpoint under “Add models”, and sign in or enter a key.")
+
+
 def ask(question: str, **kw) -> None:
     ss.queue = {"question": question, **kw}
 
@@ -105,45 +150,82 @@ def ask(question: str, **kw) -> None:
 # ── drawing one answer ──
 def draw(m: dict, i: int, question: str) -> None:
     kind = m.get("kind", "answer")
+    last = i == len(ss.history) - 1
+    who = {"causes": f"{len(m['voices'])} voices: the sources and {len(m['voices']) - 1} models" if len(m.get("voices", [])) > 2 else "from " + " and ".join(x for x in (", ".join(m.get("voices", [])[:-1]), (m.get("voices") or [""])[-1]) if x), "answer": ("chosen with " if m.get("quoted") else "written by ") + (m.get("model") or "a model").split("/")[-1]}.get(kind, "")
+    st.html(ui.window_head(kind, who))
     if kind == "emergency":
         st.error(m["content"])
-        st.button("This is not happening now. Answer my question.", key=f"notnow_{i}", on_click=ask, args=(question,),
-                  kwargs={"not_now": True}, disabled=i != len(ss.history) - 1)
+        if m.get("raised"):
+            st.caption(f"Raised by {', '.join(m['raised'])}, not by drAIML's fixed emergency rules. Models can be wrong in both directions. If you are unsure, call.")
+        st.button("This is not an emergency. Show possible causes." if m.get("raised") else "This is not happening now. Answer my question.", key=f"notnow_{i}", on_click=ask, args=(question,), kwargs={"not_now": True}, disabled=not last)
         return
     if m.get("notice"):
         st.warning(m["notice"])
-    page = ui.leaflet(m["content"], m.get("hits") or [])
+    if kind == "causes":
+        draw_causes(m, i, question, last)
+        return
+    hits = m.get("hits") or []
+    page = ui.leaflet(m["content"], hits)
     if page:
         st.html(page)
     else:
         st.markdown(m["content"])
+    used = {int(n) for n in re.findall(r"\[(\d{1,2})\]", m["content"])}
+    if hits:
+        st.html(ui.source_bar(hits, used))
     if kind == "answer":
         if m.get("quoted"):
-            st.caption("The highlighted sentences are the sources' own words. Doses are left out: read them in the sources below, "
-                       "or ask a pharmacist.")
+            st.caption("The highlighted sentences are the sources' own words. Doses are left out: read them in the sources below, or ask a pharmacist.")
         grade = f"The strongest source here is: {m['grade'].lower() if m['grade'][1:2].islower() else m['grade']}." if m.get("grade") else "No source is cited."
         count = "" if m.get("quoted") else f" {m['supported']} of {m['claims']} sentences cite a source."
-        st.caption(f"{grade}{count} {'Chosen' if m.get('quoted') else 'Written'} with {m.get('model', '')}. Checked against its sources, not by a clinician.")
+        st.caption(f"{grade}{count} Checked against its sources, not by a clinician.")
         if m["removed"]:
             with st.expander(f"Removed before you saw it: {len(m['removed'])}"):
-                for r in m["removed"]:
-                    st.markdown(f"- ~~{ui.esc(r['text'])}~~  \n  {r['why']}")
-    if kind == "answer":
-        share.actions_row(m, question, str(i))
-    if m.get("hits"):
-        with st.expander(f"Sources ({len(m['hits'])})", expanded=kind == "evidence" and not page):
-            for h in m["hits"]:
+                for x in m["removed"]:
+                    st.markdown(f"- ~~{ui.esc(x['text'])}~~  \n  {x['why']}")
+    if hits:
+        with st.expander(f"Sources ({len(hits)})", expanded=kind == "evidence" and not page):
+            for h in hits:
                 ui.passage(h, h["rank"], legs=ss.audience == "clinician")
             if ss.audience == "clinician":
                 st.caption(f"RAGE: {m.get('legs', '')}")
+        st.html(ui.action_bar(share.response_text(m, question), f"draiml-answer-{i}.txt"))
     if m.get("receipt"):
-        st.caption(f"🌱 {m['receipt']}")
+        st.caption(m["receipt"])
+
+
+def draw_causes(m: dict, i: int, question: str, last: bool) -> None:
+    if m["causes"]:
+        st.html(ui.causes_page(m))
+    else:
+        st.markdown(m["content"])
+    if m["raise"]:
+        st.warning(f"A model also named {', '.join(m['raise'])} as dangerous. The sources do not link it to what you wrote, so it has no quotation here. "
+                   "Ask a clinician about it.")
+    if m["asks"]:
+        st.markdown("**A clinician may ask**\n" + "\n".join(f"- {ui.esc(q)}" for q in m["asks"]))
+        st.caption("Written by the models, not taken from a source.")
+    if m["left"]:
+        with st.expander(f"Suggested but not shown as causes: {len(m['left'])}"):
+            for x in m["left"]:
+                st.markdown(f"- {ui.esc(x['text'])}: {x['why']}")
+    for e in m["errors"]:
+        st.caption(e)
+    if m["causes"]:
+        st.html(ui.action_bar(share.response_text(m, question), f"draiml-causes-{i}.txt"))
+    if last:
+        with st.form(f"more_{i}", border=False):
+            more = st.text_input("Add or correct a detail", placeholder="for example: it started on Monday, and I have no fever")
+            if st.form_submit_button("Look again") and more.strip():
+                ask(f"{question.rstrip(' .')}. {more.strip()}")
+                st.rerun()
 
 
 def asked(question: str) -> None:
     st.html(f'<h2 class="asked">{ui.esc(question)}</h2>')
 
 
+NOTICE = safety.triage("I feel unwell today and my body aches").notice()  # the standing advice above anything about a person
 last_q = ""
 for i, m in enumerate(ss.history):
     if m["role"] == "user":
@@ -210,6 +292,70 @@ def failure(e: Exception) -> str:
     return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
 
 
+async def say(v: str, messages: list[dict], limit: int, warmth: float = 0.2) -> str:
+    """One panel member's whole reply, without its reasoning."""
+    engine, _, model = v.partition("|")
+    text = ""
+    async for kind, d in engines.stream_chat(engines.ENDPOINTS[engine], model, messages, key=state.key_for(engine),
+                                             base_url=ss.custom_url if engine == "custom" else None, max_tokens=limit, temperature=warmth):
+        text += d if kind == "content" else ""
+    return engines.split_think(text)[1]
+
+
+async def everyone(who: list[str], messages, limit, warmth: float = 0.2) -> list:
+    """Ask every member at once. A member that fails returns its error; the others go on."""
+    out = await asyncio.gather(*(say(v, messages(v), limit(v), warmth) for v in who), return_exceptions=True)
+    for x in out:
+        if isinstance(x, asyncio.CancelledError):
+            raise x
+    return out
+
+
+async def causes(question: str, who: list[str], not_now: bool) -> dict:
+    """Alarm check by every member, suggestions by every member and the search, then each model's doubts about the joint list."""
+    small = lambda v: v.partition("|")[0] in SMALL  # noqa: E731
+    t = safety.triage(question)
+    errors = []
+    if who and not not_now:
+        with st.spinner("Checking whether this could be an emergency…"):
+            said = await everyone(who, lambda v: safety.reader_messages(question, small(v)), lambda v: 12 if small(v) else 600, 0.0)
+        alarm = [label(v) for v, x in zip(who, said) if isinstance(x, str) and safety.reader_alarm(x)]
+        if alarm:
+            return {"role": "assistant", "kind": "emergency", "content": t.banner(), "raised": alarm}
+    index = await state.evidence_index()
+    if index is None:
+        return {"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."}
+    wanted = panel.symptoms(question)
+    voices = [panel.Voice(panel.SOURCES, panel.suggest(index, wanted))]
+    if who and wanted:
+        with st.spinner(f"Asking {', '.join(label(v) for v in who)}…"):
+            for v, x in zip(who, await everyone(who, lambda v: panel.messages(question, small(v)), lambda v: 220 if small(v) else 2500)):
+                if isinstance(x, Exception):
+                    errors.append(f"{label(v)} did not answer. {failure(x)}")
+                else:
+                    voices.append(panel.read(label(v), x))
+    found, left = panel.combine(index, question, voices)
+    # only larger models review: a 1.7B model doubts at random
+    judges = [v for v in who if not small(v) and label(v) in [x.name for x in voices]]
+    if judges and len(found) > 1:
+        with st.spinner("Each model is reviewing the others' suggestions…"):
+            for v, x in zip(judges, await everyone(judges, lambda v: panel.doubt_messages(question, found), lambda v: 2500)):
+                if isinstance(x, str):
+                    names = panel.doubts(x, found)
+                    for c in found:
+                        if c.name in names and label(v) not in c.voices:   # doubting its own suggestion says nothing
+                            c.doubts.append(label(v))
+    names = [v.name for v in voices]
+    asks = panel.questions(voices)
+    text = panel.as_text(found, asks, len(names)) if found else (
+        "**No source links what you wrote to a condition.** That does not mean nothing is wrong. Describe what you feel, where, and for how long, "
+        "or ask a clinician." if wanted else "**Describe what you feel.** For example: itchy rash between my fingers, worse at night.")
+    return {"role": "assistant", "kind": "causes", "content": text, "voices": names, "asks": asks, "errors": errors, "notice": t.notice() or NOTICE,
+            "left": [x for x in left if not x["urgent"]], "raise": [x["text"] for x in left if x["urgent"]], "model": ", ".join(names), "hits": [],
+            "causes": [{"name": c.name, "url": c.hit.url, "quotes": c.quotes, "said": c.said, "voices": c.voices, "doubts": c.doubts,
+                        "urgent": c.urgent, "danger": c.danger} for c in found]}
+
+
 async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True) -> None:
     past = ss.history if new else ss.history[:-1]
     if new:
@@ -223,6 +369,13 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         if t.emergency and not not_now:
             ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
             ss.gap = None
+            return
+        if ss.mode == "causes":
+            who = list(members)
+            if any(v.startswith("bonsai|") for v in who) and not await start_bonsai():
+                who = [v for v in who if not v.startswith("bonsai|")]
+            ss.gap = None
+            ss.history.append(await causes(question, who, not_now))
             return
         key = state.key_for(ss.engine)
         ready = not (ep.needs_key and not key) and bool(ss.model)
@@ -310,9 +463,9 @@ if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
         c2.link_button("Report this gap (public)", gaps.report_url(words), use_container_width=True, help="Opens a GitHub issue holding only these words.")
 
 if ss.history:
-    prompt = st.chat_input("Ask another question")
+    prompt = st.chat_input("Describe something else" if ss.mode == "causes" else "Ask another question")
 else:
-    prompt = first.chat_input("Type your question", key="first_question")
+    prompt = first.chat_input("Describe what you feel, where, and for how long" if ss.mode == "causes" else "Type your question", key="first_question")
     with st.container(key="examples", gap=None):
         st.caption("Or start with one of these")
         for ex in consult.MODES[ss.mode]["examples"]:

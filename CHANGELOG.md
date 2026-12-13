@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 3.1.0 (2026-12-13)
+- [The roadmap to version 4](docs/ROADMAP.md).
+- **Possible causes**: describe what you feel and several models look at it together (up to four, and the sources always). Each suggests causes by itself,
+  then larger models say which suggestions do not fit. Only conditions whose patient page links them to what you wrote are shown, in that page's words.
+- **Question field**, adapted from Professor Codephreak's ultimate-input-field: undock, move, resize, recall earlier questions with the up arrow, RAGEbar
+  matches in the field, and an emergency warning as you type. If it cannot start, Streamlit's own box shows.
+- **Response windows**: each answer has a title bar (fold, full screen), bars for the sources read and the models that agree, and copy, save and listen.
+  Listen uses only voices on the device.
+- Deeper colours: bottle-green frame, pale glass background, panels with drawn edges and a solid foot, in light and dark.
 - README rewritten: what building drAIML taught us, where answers come from, dataset links, and the PYTHAI projects behind it. The About page has the same.
 - `docs/MODELS_AND_DATASETS.md`: every shortlisted model and dataset with its link and licence, written by `scripts/make_lists.py`.
 

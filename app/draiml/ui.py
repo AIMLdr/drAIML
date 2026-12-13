@@ -58,3 +58,63 @@ def leaflet(content: str, hits: list[dict]) -> str:
         out.append(f'<section><p class="from">{title}<br>{esc(kind)}{esc(year)}. Source {n}</p>'
                    + "".join(f"<blockquote><mark>{esc(q)}</mark></blockquote>" for q in quotes) + "</section>")
     return f'<div class="leaflet">{"".join(out)}</div>'
+
+
+TITLES = {"answer": "Answer", "evidence": "From the sources", "gap": "No good evidence", "causes": "Possible causes", "emergency": "Emergency"}
+
+
+def window_head(kind: str, who: str) -> str:
+    """The title bar of a response window. The page (windows.js) works its buttons."""
+    return (f'<div class="whead" data-kind="{esc(kind)}"><strong>{TITLES.get(kind, "Answer")}</strong><span class="who">{esc(who)}</span>'
+            '<span class="wbtns"><button type="button" data-act="fold" aria-expanded="true">Fold</button>'
+            '<button type="button" data-act="full" aria-pressed="false">Full screen</button></span></div>')
+
+
+def action_bar(text: str, name: str) -> str:
+    return ('<div class="acts"><button type="button" data-act="copy">Copy</button><button type="button" data-act="save">Save as text</button>'
+            f'<button type="button" data-act="listen">Listen</button><pre hidden data-name="{esc(name)}">{esc(text)}</pre></div>')
+
+
+def _strong(grade: str) -> str:
+    return "a" if grade in ("reference", "guideline", "label") else "b" if grade in ("review", "rct") else "c"
+
+
+def source_bar(hits: list[dict], used: set[int]) -> str:
+    """One segment for each passage found: filled when it is quoted or cited, outlined when not. Shade says what kind it is."""
+    if not hits:
+        return ""
+    from .rag import GRADES
+    segs = "".join(f'<i class="{_strong(h["grade"])}{" used" if h["rank"] in used else ""}" title="{h["rank"]}. {esc(h["title"])}: {esc(GRADES.get(h["grade"], (9, h["grade"]))[1])}"></i>'
+                   for h in hits)
+    kinds = [("a", "patient references, guidelines and drug labels"), ("b", "reviews and randomised trials"), ("c", "other studies")]
+    have = {_strong(h["grade"]) for h in hits}
+    key = "".join(f'<span><i class="{k} used"></i>{t}</span>' for k, t in kinds if k in have)
+    n = len({h["rank"] for h in hits} & used)
+    return f'<div class="bar"><p>{len(hits)} passages found, {n} used in this answer</p><div class="segs">{segs}</div><p class="key">{key}</p></div>'
+
+
+def voices_bar(cause: dict, voices: list[str]) -> str:
+    if len(voices) < 2:
+        return ""
+    segs = "".join(f'<i class="{"no" if v in cause["doubts"] else "used" if v in cause["voices"] else ""}" title="{esc(v)}"></i>' for v in voices)
+    line = f"Named by {len(cause['voices'])} of {len(voices)}: {', '.join(cause['voices'])}" + (f". Doubted by {', '.join(cause['doubts'])}" if cause["doubts"] else "")
+    return f'<div class="bar voices"><div class="segs">{segs}</div><p>{esc(line)}</p></div>'
+
+
+def lines(quote: str) -> str:
+    """The pages lost their list marks; a quotation that was a list is shown one item to a line, its words unchanged."""
+    parts = re.split(r"(?<=[a-z):])\s+(?=[A-Z][a-z]|An? )", quote)
+    return "<br>".join(esc(x) for x in parts) if len(parts) > 2 else esc(quote)
+
+
+def causes_page(m: dict) -> str:
+    """Conditions a source links to what the person wrote, each with that source's own words."""
+    out = ['<p class="says">Conditions to raise with a clinician. This is not a diagnosis. Common and rare ones are listed together, '
+           "and the order does not say how likely each one is.</p>"]
+    for c in m["causes"]:
+        flag = '<p class="flag">Can be an emergency. If this could fit, get medical help now.</p>' if c["danger"] else \
+               '<p class="flag soft">A model says this one should not be missed.</p>' if c["urgent"] else ""
+        out.append(f'<section class="cause{" danger" if c["danger"] else ""}"><h3>{esc(c["name"])}</h3>{flag}{voices_bar(c, m["voices"])}'
+                   f'<p class="from">You wrote: {esc(", ".join(c["said"]))}. Its symptoms, from <a href="{esc(c["url"])}" target="_blank" rel="noopener">MedlinePlus</a>:</p>'
+                   + "".join(f"<blockquote><mark>{lines(q)}</mark></blockquote>" for q in c["quotes"]) + "</section>")
+    return f'<div class="leaflet">{"".join(out)}</div>'

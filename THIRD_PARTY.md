@@ -7,6 +7,7 @@
 | browseML / bankML engine | `browseml/` | MIT or Apache-2.0 |
 | Bonsai-1.7B, downloaded by the visitor | [prism-ml](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf) | Apache-2.0, see `browseml/BONSAI-NOTICE.txt` |
 | Atkinson Hyperlegible Next typeface | `fonts/` | SIL Open Font License 1.1, `fonts/OFL.txt` |
+| Question field, adapted from [ultimate-input-field](https://github.com/Professor-Codephreak/ultimate-input-field) | `field.js` | MIT, Professor Codephreak |
 | stlite, loaded from a CDN | `index.html` | Apache-2.0 |
 
 ## The corpus

@@ -98,11 +98,12 @@ def test_bonsai_unavailable_outside_browser():
         asyncio.run(bonsai.ensure())
 
 
-def test_copy_button_text_cannot_close_its_script_block():
-    import json as _json
+def test_window_markup_escapes_what_models_and_people_write():
     pytest.importorskip("streamlit")
-    from draiml.share import script_literal
-    evil = "ok </script><img src=x onerror=alert(1)> &   done"
-    lit = script_literal(evil)
-    assert "</" not in lit and "<" not in lit and ">" not in lit and " " not in lit
-    assert _json.loads(lit) == evil          # still the same text once the browser parses the literal
+    from draiml import ui
+    evil = "ok </pre><img src=x onerror=alert(1)> & done"
+    for out in (ui.action_bar(evil, evil), ui.window_head("answer", evil),
+                ui.source_bar([{"rank": 1, "title": evil, "grade": "label"}], {1}),
+                ui.causes_page({"voices": [evil], "causes": [{"name": evil, "url": "https://x.example/", "quotes": [evil], "said": [evil], "voices": [evil],
+                                                              "doubts": [evil], "urgent": True, "danger": False}]})):
+        assert "<img" not in out and "&lt;img" in out

@@ -202,6 +202,8 @@ import { startBridge, captureWorkers } from "./bonsai.js";
 import { init as initDonate } from "./donate.js";
 import "./rage/ragebar.js";
 import { attachRage } from "./rage/rage.js";
+import { startField } from "./field.js";
+import { startWindows } from "./windows.js";
 
 // this tab's id: Python (in its Web Worker) and this page find each other by it over a BroadcastChannel
 const PAGE_ID = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2);
@@ -209,6 +211,8 @@ captureWorkers(PAGE_ID);   // before mount: Python reaches this page through a p
 startBridge(PAGE_ID, { signin: () => document.getElementById("signin").click() });
 initDonate();
 attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"));
+try { startField(document.getElementById("root")); } catch (e) { console.warn("[drAIML] question field", e); }   // Streamlit's own box remains
+startWindows(document.getElementById("root"));
 
 const KEY = "draiml-oauth";
 const vars = (window.huggingface && window.huggingface.variables) || {};
@@ -273,26 +277,31 @@ mount({
     "client.toolbarMode": "minimal",
     "theme.base": dark ? "dark" : "light",
     "theme.font": "'Atkinson Hyperlegible Next', system-ui, sans-serif",
-    "theme.primaryColor": dark ? "#56c4c0" : "#0b6b6a",
-    "theme.backgroundColor": dark ? "#132220" : "#ffffff",
-    "theme.secondaryBackgroundColor": dark ? "#0d1716" : "#f3f7f7",
-    "theme.textColor": dark ? "#e3efee" : "#12302f",
-    "theme.linkColor": dark ? "#56c4c0" : "#0b6b6a",
-    "theme.borderColor": dark ? "#2c4a48" : "#cfdcdb",
+    "theme.primaryColor": dark ? "#5fd0cb" : "#0a6261",
+    "theme.backgroundColor": dark ? "#081a1a" : "#dfecea",
+    "theme.secondaryBackgroundColor": dark ? "#12302f" : "#ffffff",
+    "theme.textColor": dark ? "#e6f3f1" : "#0d2b2a",
+    "theme.linkColor": dark ? "#5fd0cb" : "#0a6261",
+    "theme.borderColor": dark ? "#2f5b58" : "#9fbfbc",
   },
 }, document.getElementById("root"));
 
 // Streamlit stays at the bottom of a new answer, which is its last source. Start at the question instead.
 const root = document.getElementById("root");
-let shown = "", settle = 0;
+let shown = "", settle = 0, hold = 0;
+for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, () => clearInterval(hold), { passive: true, capture: true });
 function startAtQuestion() {
   const q = root.querySelectorAll(".asked"), a = root.querySelectorAll('[data-testid="stChatMessage"]');
   const app = root.querySelector('[data-testid="stApp"]');
   if (app && app.dataset.testScriptState === "running") return;        // another change follows when it stops
   const now = q.length && a.length ? `${q.length}|${[...a].at(-1).textContent.slice(0, 200)}` : "";
   if (now && now !== shown) {                                        // scrollIntoView would move the outer frame as well
-    const main = root.querySelector(".stMain");
-    main.scrollTop += [...q].at(-1).getBoundingClientRect().top - main.getBoundingClientRect().top - 64;
+    const go = () => {
+      const main = root.querySelector(".stMain"), last = [...root.querySelectorAll(".asked")].at(-1);
+      if (main && last) main.scrollTop += last.getBoundingClientRect().top - main.getBoundingClientRect().top - 64;
+    };
+    go(); clearInterval(hold);                                       // its own scroll can finish later, so stay here until it has
+    let n = 0; hold = setInterval(() => { go(); if (++n > 9) clearInterval(hold); }, 150);
   }
   shown = now;
 }

@@ -120,26 +120,28 @@ async function unpack(url) {
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 }
 
-export function attachRage(input, sos) {
-  const at = (p) => new URL(p, document.baseURI).href;
-  let engine = null, words = null, triage = null;
-  const flags = fetch(at("app/draiml/redflags.json")).then((r) => r.json()).then((r) => { triage = makeTriage(r); }).catch(() => {});
-  const load = () => (engine ||= (async () => {
-    words = await (await fetch(at("rage/words.json"))).json();
-    const meta = await (await fetch(at("corpus/meta.json"), { cache: "no-cache" })).json();
-    return new Rage(await unpack(at(`corpus/passages.json.gz?v=${meta.sha256.slice(0, 12)}`)), new Set(words.generic));
-  })().catch((e) => { engine = null; throw e; }));
+const at = (p) => new URL(p, document.baseURI).href;
+let engine = null, words = null, triage = null, flags = null;          // one corpus in memory, however many bars use it
+const load = () => (engine ||= (async () => {
+  words = await (await fetch(at("rage/words.json"))).json();
+  const meta = await (await fetch(at("corpus/meta.json"), { cache: "no-cache" })).json();
+  return new Rage(await unpack(at(`corpus/passages.json.gz?v=${meta.sha256.slice(0, 12)}`)), new Set(words.generic));
+})().catch((e) => { engine = null; throw e; }));
+
+export function attachRage(input, sos, { perPage = 8 } = {}) {
+  flags ||= fetch(at("app/draiml/redflags.json")).then((r) => r.json()).then((r) => { triage = makeTriage(r); }).catch(() => {});
   input.addEventListener("focus", () => { load().catch(() => {}); }, { once: true });
   window.Ragebar.attach(input, {
-    perPage: 8, debounce: 200,
-    source: async (q) => { await flags; return (await load()).search(q, words.ranks); },
-    parse: (env) => env.results.map((r) => ({ title: r.title, url: r.url, detail: [words.grades[r.grade], r.section, r.date.slice(0, 4)].filter(Boolean).join(" · ") })),
+    perPage, debounce: 250,
+    source: async (q) => { await flags; return (await load()).search(q, words.ranks, perPage); },
+    parse: (env) => env.results.map((r) => ({ title: r.title, url: r.url, detail: [words.grades[r.grade], r.section, r.date.slice(0, 4)].filter(Boolean).join(", ") })),
     onquery: (q) => {
       const t = triage ? triage(q) : { emergency: false };
       sos.hidden = !t.emergency;
       sos.textContent = t.emergency ? `This may be an emergency (${t.categories.join(", ")}). Call your local emergency number now: 911, 112, 999 or 000. Suicidal thoughts: 988 (US, Canada), 116 123 (UK, Ireland).` : "";
     },
   });
-  document.addEventListener("click", (e) => { if (!e.target.closest("#ragebar")) input.parentNode.classList.add("closed"); });
-  input.addEventListener("focus", () => input.parentNode.classList.remove("closed"));
+  const box = input.parentNode;
+  document.addEventListener("click", (e) => { if (!box.contains(e.target)) box.classList.add("closed"); });
+  input.addEventListener("focus", () => box.classList.remove("closed"));
 }

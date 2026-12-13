@@ -11,7 +11,20 @@
    Each source is named above its highlighted sentences. The full passages are under **Sources**.
 4. If the corpus has no answer, drAIML shows the words it would search for. Change them if you like, then press **Search**.
 
-**Copy answer** and **Save as text** are under each answer. Without a model you still get the evidence.
+The question field shows how many sources match as you type; **Matching sources** lists them. On a computer, **Undock** lets you move and resize it (arrow keys
+move it too, Escape docks it). Enter asks, Shift+Enter starts a new line, and the up arrow brings back earlier questions.
+
+Each answer has its own window. **Fold** closes it to its title, **Full screen** opens it for reading, and Escape returns. **Copy**, **Save as text** and
+**Listen** are under it. The bar shows how many passages were found and which were used. Without a model you still get the evidence.
+
+## Possible causes
+1. Choose **Possible causes** and describe what you feel, where, and for how long. Leave out anything that identifies you.
+2. Choose up to four models under **Models on the panel**. Bonsai is there already. Under **Add models**, sign in, enter a key, or enter your own endpoint
+   and press **Find the models at this address**. With no model, the sources answer alone.
+3. Each condition shows which models named it, which doubt it, your own words that match, and the source's sentence. Use **Add or correct a detail** to look again.
+
+This is a list to raise with a clinician, not a diagnosis. Any model can raise the emergency alarm, and small ones often do so wrongly: the page says
+which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured. With Bonsai it takes one to three minutes on an older computer.
 
 ## Who answers, and where your question goes
 

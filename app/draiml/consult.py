@@ -18,6 +18,9 @@ SYSTEM_PROMPT = (Path(__file__).parent / "prompt.txt").read_text(encoding="utf-8
 MODES: dict[str, dict] = {
     "general": {"label": "General", "focus": "", "role": "health information assistant", "brief": "",
                 "examples": ["What cures scabies?", "Is there a cure for hepatitis C?", "How is strep throat treated?"]},
+    "causes": {"label": "Possible causes", "focus": "", "role": "health information assistant", "brief": "",
+               "examples": ["Always thirsty, peeing a lot and losing weight", "Stiff painful knees in the morning",
+                            "Heartburn after meals and a sour taste"]},
     "physiotherapy": {
         "label": "Physiotherapy", "focus": "exercise rehabilitation physiotherapy", "role": "physiotherapy information assistant",
         "examples": ["Exercises for knee osteoarthritis", "What helps plantar fasciitis?", "Rotator cuff pain: what does the evidence say?"],

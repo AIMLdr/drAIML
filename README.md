@@ -54,6 +54,11 @@ nothing, it says so. It runs in your browser, and with its default model your qu
 2. Accept the agreement to let Bonsai run in your browser (248 MB, downloaded once), or press **Not now** to read the search's own quotations.
 3. Read the highlighted sentences. The full passages are under **Sources**.
 
+**Possible causes** lets several models look at what you feel, each on its own, and then question each other. You see only conditions that a source links
+to your words, in that source's words. It is a list to raise with a clinician, not a diagnosis.
+
+![Possible causes: each condition with the models that named it and the source's own sentence](docs/screenshots/causes.png)
+
 [docs/USAGE.md](docs/USAGE.md) covers the other models, where each one sends your question, and how to rebuild the corpus.
 
 | First page | On a phone | Emergency |
@@ -128,6 +133,10 @@ drAIML is made by [PYTHAI](https://pythai.net) and [Professor Codephreak](https:
 
 Also from PYTHAI: [mindX](https://mindx.pythai.net), [AgenticPlace](https://agenticplace.pythai.net), and more on
 [Hugging Face](https://huggingface.co/PYTHAI).
+
+## What comes next
+[The roadmap to version 4](docs/ROADMAP.md): several models consulting on every question, every way to run them, a private record named by a public key, and a
+larger corpus.
 
 ## Help improve it
 - **Clinicians:** review the [emergency rules](app/draiml/redflags.json) and the [answers](docs/answer-set-bonsai.json). This is what drAIML needs most.

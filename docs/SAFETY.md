@@ -24,6 +24,20 @@ Four sets of emergency messages were written one after another. Each was tried b
 
 For comparison, v2 missed 29 of 36 phrasings in an earlier test.
 
+## Possible causes
+
+This is not a diagnosis, and the page says so above every list.
+- A condition appears only if its MedlinePlus page links it to the person's own words, and it is shown with that page's sentence. Nothing a model writes about a
+  condition is shown. What a model suggested without a source is listed separately, with the reason.
+- How many models named a condition is shown as a count, never as a likelihood. Models share training data, so agreement is weak evidence.
+- **The match is by words, so it lists rare conditions beside common ones and can miss the right one.** On 17 descriptions tried while building it, the
+  sources alone gave nothing for "pain in my heel when I get up", and only anaphylaxis for "sneezing and itchy eyes every spring". Those descriptions were also
+  used to tune it, so expect worse on new ones.
+- **Every model on the panel can raise the emergency alarm, so false alarms are common.** Bonsai flagged 6 of 20 everyday descriptions, against 1 of 25 general
+  questions above. Adding more examples to its prompt cut that to 2, but it then caught 40 instead of 46 of the 60 emergencies in sets 3 and 4, so the prompt
+  was left alone. The page names the model that raised the alarm and lets the person go on.
+- Run with Bonsai, `qwen3:0.6b` and two scripted stand-ins. No larger model has been tried.
+
 ## Answers
 
 `tests/answer_set.py` holds 48 questions: 41 real, and 7 about things that do not exist.
