@@ -9,7 +9,7 @@ Streamlit runs in a Web Worker on the same origin. Python asks the page for a Me
 (huggingface.co's frame partitions BroadcastChannel, so the channel is only the fallback).
 Every message carries the page's id (DRAIML_PAGE_ID), so two open tabs never answer each other.
 
-    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "stop" | "forget", ...}
+    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "controls", ...}
     page -> Python: {to, id, type: "status" | "progress" | "ready" | "declined" | "piece" | "done" | "error", ...}
 """
 from __future__ import annotations
@@ -211,10 +211,7 @@ def request_signin() -> None:
         asyncio.ensure_future(_post({"id": f"signin-{next(_ids)}", "type": "signin"}))
 
 
-async def forget() -> None:
-    """Remove the model from this browser's storage and free the engine."""
-    rid, q = await _start("forget")
-    try:
-        await _next(q, 20)
-    finally:
-        _queues.pop(rid, None)
+def open_controls() -> None:
+    """Show the page's strip with what Bonsai uses, and the controls for it."""
+    if available():
+        asyncio.ensure_future(_post({"id": f"controls-{next(_ids)}", "type": "controls"}))

@@ -110,7 +110,7 @@ def failure(e: Exception) -> str:
                 429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now."}.get(e.status, "")
         return f"The model did not answer ({e.message()}). {hint}"
     if isinstance(e, bonsai.BonsaiError):
-        return f"Bonsai stopped: {e}. Reload the page and try again."
+        return "You stopped Bonsai. It starts again with your next question." if str(e) == "stopped" else f"Bonsai stopped: {e}. Reload the page and try again."
     if isinstance(e, engines.Stalled):
         return f"The model stopped: {e}. Nothing it wrote is shown. Try again, or choose another model."
     return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
@@ -185,9 +185,8 @@ with who:
         bs = await bonsai.status()  # noqa: F704
         st.caption("Ready." if bs.get("loaded") else "Saved in this browser; starts with your first question." if bs.get("cached")
                    else f"Downloads once ({bonsai.SIZE_MB} MB) after you accept the agreement.")
-        if (bs.get("cached") or bs.get("loaded")) and st.button("Remove Bonsai from this browser"):
-            await bonsai.forget()  # noqa: F704
-            st.rerun()
+        if st.button("What Bonsai uses on this computer", help="Processor cores, graphics card, memory, and removing it."):
+            bonsai.open_controls()
     with st.expander("Settings"):
         k_evidence = st.slider("Passages to read", 3, 10, 6)
         temperature = st.slider("Temperature", 0.0, 1.0, 0.2, 0.05)
@@ -332,9 +331,9 @@ for i, m in enumerate(ss.history):
 
 # ── the turn ──
 async def start_bonsai() -> bool:
-    with st.status("Bonsai · waiting for the agreement…") as box:
+    with st.status("Getting Bonsai ready…") as box:
         try:
-            await bonsai.ensure(lambda text, frac: box.update(label=f"Bonsai · {text}"))
+            await bonsai.ensure(lambda text, frac: box.update(label=f"Bonsai: {text}"))
         except bonsai.BonsaiError as e:
             box.update(label="Bonsai was not started" + ("" if str(e) == "declined" else f": {e}"), state="error")
             return False
@@ -425,7 +424,21 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             return
         key = state.key_for(ss.engine)
         ready = not (ep.needs_key and not key) and bool(ss.model)
+        early = st.empty()
+
+        def show_early(p: consult.Prepared, note: str) -> None:
+            page = ui.leaflet(consult.review("", p.hits, question, True).text, [h.__dict__ for h in p.hits]) if p.coverage and p.coverage.ok else ""
+            if page:
+                with early.container():
+                    if t.notice():
+                        st.warning(t.notice())
+                    st.caption(note)
+                    st.html(page)
         if ss.engine == "bonsai":
+            if bonsai.available() and not (await bonsai.status()).get("loaded") and (index := await state.evidence_index()):
+                # nobody should wait for a download to read what the search already has
+                show_early(consult.prepare(question, past, index, k=k_evidence, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
+                           "What the search found first. Bonsai is getting ready, and may change the choice.")
             ready = bonsai.available() and await start_bonsai()
         if ready and t.personal and not not_now and await second_reader(question, key):
             ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
@@ -464,23 +477,16 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             return
         ss.gap = None
         if not ready:
-            ss.history.append({**base, "kind": "evidence", "content": "**No model is set up. This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
+            ss.history.append({**base, "kind": "evidence", "content": ("**Bonsai is not running." if ss.engine == "bonsai" else "**No model is set up.") + " This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
-        early = st.empty()
         if quotes:  # the search already has good sentences; the model can take minutes on a slow device
-            page = ui.leaflet(consult.review("", p.hits, question, True).text, base["hits"])
-            if page:
-                with early.container():
-                    if base["notice"]:
-                        st.warning(base["notice"])
-                    st.caption("What the search found first. Bonsai is still reading, and may change the choice.")
-                    st.html(page)
+            show_early(p, "What the search found first. The model is still reading, and may change the choice.")
         try:
             text, receipt = await write(p, key)
         except asyncio.CancelledError:
             raise
         except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
-            ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)}\n\nHere is the evidence itself."})
+            ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)} This is what the sources say:\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
         v = consult.review(text, p.hits, question, quotes)
         if not v.text or (not v.answered and ss.mode != "psychotherapy"):

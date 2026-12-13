@@ -51,7 +51,7 @@ Nothing a model writes is shown before step 4's checks.
 | `app/views/` | one file for each page |
 | `index.html`, `ui.css`, `field.js`, `windows.js` | the frame, its look, the question field, the answer windows |
 | `rage/` | the RAGEbar; it searches the same index in JavaScript |
-| `browseml/`, `bonsai.js`, `webgpu/` | Bonsai's engine, and the WebGPU helper |
+| `browseml/`, `bonsai.js`, `desk.js`, `webgpu/` | Bonsai's engine, its strip and controls, and the WebGPU helper |
 | `router/`, `dmind.js`, `donate.js` | [donated compute](../router/README.md) |
 | `serve.py` | the local file server, and the relay to Ollama cloud |
 | `scripts/` | builders for the corpus and the lists |

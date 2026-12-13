@@ -332,3 +332,25 @@ def test_links_between_the_docs_lead_somewhere():
             assert to.exists(), f"{f.name}: {link}"
             if part:
                 assert part in [slug(h) for h in re.findall(r"^#+ (.+)$", to.read_text(encoding="utf-8"), re.M)], f"{f.name}: {link}"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node is not installed")
+def test_the_model_download_can_be_paused_resumed_and_cancelled(tmp_path):
+    (tmp_path / "t.mjs").write_text(f"""
+      const {{ download }} = await import("{(ROOT / 'browseml/browseml.js').as_uri()}");
+      const {{ filled, left }} = await import("{(ROOT / 'desk.js').as_uri()}");
+      const N = 1000, data = Uint8Array.from({{ length: N }}, (_, i) => i % 251);
+      globalThis.fetch = async (u, o) => {{
+        const [a, z] = o.headers.Range.match(/\\d+/g).map(Number); let at = a;
+        return new Response(new ReadableStream({{ pull(c) {{ if (o.signal?.aborted) return c.error(o.signal.reason); if (at > z) return c.close(); const e = Math.min(z + 1, at + 50); c.enqueue(data.slice(at, e)); at = e; }} }}), {{ status: 206 }});
+      }};
+      let gate = null, open, got = 0, pausedAt = 0, moved = 0;
+      const run = download("x", N, (n) => {{ got = n; if (n >= 300 && !pausedAt) {{ pausedAt = n; gate = new Promise((ok) => (open = ok)); }} }}, {{ piece: 200, hold: () => gate }});
+      await new Promise((r) => setTimeout(r, 60)); moved = got - pausedAt; gate = null; open();
+      const buf = await run, stop = new AbortController(); let why = "";
+      try {{ await download("x", N, (n) => {{ if (n >= 400) stop.abort(); }}, {{ piece: 200, signal: stop.signal }}); }} catch (e) {{ why = e.name; }}
+      console.log(JSON.stringify({{ moved, same: buf.every((v, i) => v === data[i]), why, cells: filled(25, 100, 4).concat(filled(100, 100, 2), filled(30, 100, 2)), left: [left(12), left(130), left(Infinity)] }}));
+    """)
+    out = json.loads(subprocess.run(["node", tmp_path / "t.mjs"], capture_output=True, text=True, check=True).stdout)
+    assert out["moved"] == 0 and out["same"] and out["why"] == "AbortError"
+    assert out["cells"][:6] == [1, 0, 0, 0, 1, 1] and round(out["cells"][6], 3) == .6 and out["left"] == ["about 15 s left", "about 3 min left", ""]

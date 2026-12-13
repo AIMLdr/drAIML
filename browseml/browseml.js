@@ -51,10 +51,10 @@ const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 /** Download the model (or take it from the cache), with progress as (bytes, total, phase); phase "retry" when a cut
  *  piece is asked for again (bytes: where it resumes). */
-async function fetchModel(progress, { signal } = {}) {
+async function fetchModel(progress, { signal, hold } = {}) {   // drAIML: `hold` waits while the visitor has paused the download
   const kept = await cached();
   if (kept && kept.byteLength === MODEL.bytes) { progress(kept.byteLength, MODEL.bytes, "cache"); return kept; }
-  const buf = await download(MODEL.sources, MODEL.bytes, progress, { signal });
+  const buf = await download(MODEL.sources, MODEL.bytes, progress, { signal, hold });
   // kept for the next visit (put finishes reading the buffer before it is handed to the engine); a private window or
   // a full disk just means downloading again
   try { const c = await caches.open(CACHE); await c.put(MODEL.url, new Response(buf, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(MODEL.bytes) } })); } catch {}
@@ -63,7 +63,7 @@ async function fetchModel(progress, { signal } = {}) {
 
 /** `total` bytes from `url` (or a list of sources holding the same bytes) in pieces, each retried from the byte where it
  *  was cut — on the next source when there is one; progress as fetchModel's. */
-export async function download(url, total, progress, { signal, piece = PIECE, pauseMs = 500 } = {}) {
+export async function download(url, total, progress, { signal, hold, piece = PIECE, pauseMs = 500 } = {}) {
   const sources = Array.isArray(url) ? url : [url];
   let prefer = 0;  // the source that answered last: the next piece asks it first
   const buf = new Uint8Array(total);
@@ -75,17 +75,18 @@ export async function download(url, total, progress, { signal, piece = PIECE, pa
       // a retry asks from the exact byte: what arrived of the cut piece is already in buf
       const from = got;
       try {
+        if (hold) await hold();
         // the source that answered last first; a retry moves to the next one (and back), so one source down is no stop
         const at = (prefer + tryNo - 1) % sources.length;
         const r = await fetch(sources[at], { headers: { Range: `bytes=${from}-${end}` }, signal });
         if (r.status === 200 && from === 0) {
           // a server that ignores Range sends the whole file: take it as one stream
-          await readInto(r, buf, 0, total, seen);
+          await readInto(r, buf, 0, total, seen, hold);
           if (got !== total) throw new Error(`the download stopped at ${got} of ${total} bytes`);
           break;
         }
         if (r.status !== 206) throw Object.assign(new Error(`the model could not be downloaded: HTTP ${r.status}`), { final: r.status >= 400 && r.status < 500 });
-        await readInto(r, buf, from, end + 1, seen);
+        await readInto(r, buf, from, end + 1, seen, hold);
         if (got !== end + 1) throw new Error(`a piece stopped at ${got} of ${end + 1} bytes`);
         prefer = at;
         break;
@@ -101,11 +102,12 @@ export async function download(url, total, progress, { signal, piece = PIECE, pa
 }
 
 /** Read a response's body into buf from `at`, never past `limit`; `seen` gets the running end. */
-async function readInto(r, buf, at, limit, seen) {
+async function readInto(r, buf, at, limit, seen, hold) {
   const reader = r.body.getReader();
   let n = at;
   try {
     for (;;) {
+      if (hold) await hold();
       const { done, value } = await reader.read();
       if (done) return;
       if (n + value.length > limit) throw new Error("the download is longer than the model");
@@ -159,7 +161,7 @@ export function load(progress = () => {}, log = () => {}, opts = {}) {
 /** The last load, measured: when each phase ended (ms from the start), the bytes fetched (0: from this browser's
  *  cache), retried pieces, and the engine's WebAssembly memory once open. null before a load finishes. */
 export let loadStats = null;
-async function loadOnce(progress, log, { threads: want, ctx = 4096, cacheRam = 0, gpu = "off", gpuTime = 80, bytes: given = null, from = "" } = {}) {
+async function loadOnce(progress, log, { threads: want, ctx = 4096, cacheRam = 0, gpu = "off", gpuTime = 80, bytes: given = null, from = "", signal, hold } = {}) {
   const t0 = performance.now(), st = { fetched: 0, retries: 0, source: "download" };
   const seen = (got, total, phase) => {
     if (phase === "retry") st.retries++;
@@ -170,8 +172,9 @@ async function loadOnce(progress, log, { threads: want, ctx = 4096, cacheRam = 0
   // the model's bytes: handed over (read from a folder on this computer: no download, nothing kept here), or from
   // this browser's cache, or downloaded from its sources
   if (given) { st.source = from || "folder"; progress(given.byteLength, MODEL.bytes, "folder"); }
-  const [bytes, fork] = await Promise.all([given ? Promise.resolve(given) : fetchModel(seen), fetch(MODEL.fork).then((r) => { if (!r.ok) throw new Error("the model's FORK.json is missing"); return r.text(); })]);
+  const [bytes, fork] = await Promise.all([given ? Promise.resolve(given) : fetchModel(seen, { signal, hold }), fetch(MODEL.fork).then((r) => { if (!r.ok) throw new Error("the model's FORK.json is missing"); return r.text(); })]);
   st.modelMs = Math.round(performance.now() - t0);
+  if (signal && signal.aborted) throw signal.reason;
   progress(MODEL.bytes, MODEL.bytes, "verify");
   worker = new Worker(new URL("./browseml-worker.js", import.meta.url), { type: "module" });
   const verified = await new Promise((resolve, reject) => {

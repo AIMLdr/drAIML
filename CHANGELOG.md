@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.1 (2026-12-13)
+- **Fixed: agreeing to run Bonsai looked as if nothing had happened.** The agreement stayed over the page for the whole download, and on a phone its progress was
+  below the edge of the screen. It now closes at once, is shorter, and fits a phone.
+- **See the model arrive.** A strip under the header shows each part of the download, its speed and the time left. Pause it, resume it or cancel it.
+- **Control what it uses.** While Bonsai answers, the strip shows the processor cores in use and a Stop button that ends it at once. Under **Controls**: how many
+  cores, the graphics card, freeing its memory, and removing it.
+- The search's own quotations appear while Bonsai downloads, and stay if you stop it.
+
 ## 3.2.0 (2026-12-13)
 - **More ways to run a model:** local servers found by a button (Ollama, llama.cpp, vLLM), Ollama cloud, OpenRouter and OpenAI. Each says where your question
   goes, what it costs when the service tells us, and whether the model is open.

@@ -8,6 +8,7 @@ const AGREE_KEY = "draiml-bonsai-agreement";
 const AGREEMENT_VERSION = 1;
 
 import { Donor } from "./dmind.js";
+import * as desk from "./desk.js";
 
 let engine = null;              // the browseml.js module, imported on first use
 let visitorBusy = false;        // the visitor's own question is being answered: lending waits
@@ -23,43 +24,65 @@ async function sha256hex(text) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-const mb = (n) => (n / 1048576).toFixed(0);
 
 // ── the Agreement ─────────────────────────────────────────────────────────────────────────────────────────────────
+// It closes as soon as it is answered: the strip under the header (desk.js) shows the model arriving.
 function agreement(cachedAlready) {
   return new Promise((resolve) => {
     const dlg = document.getElementById("bonsai-agreement");
-    const go = dlg.querySelector("[data-agree]");
-    const no = dlg.querySelector("[data-decline]");
+    const go = dlg.querySelector("[data-agree]"), no = dlg.querySelector("[data-decline]");
     go.textContent = cachedAlready ? "Agree and start Bonsai" : "Agree and download 248 MB";
-    dlg.querySelector("[data-progress]").hidden = true;
-    go.disabled = false; no.disabled = false;
-    const done = (yes) => { go.onclick = no.onclick = dlg.oncancel = null; resolve(yes); };
-    go.onclick = () => { remember(); done(true); };
-    no.onclick = () => { dlg.close(); done(false); };
-    dlg.oncancel = () => done(false);
-    dlg.showModal();
-    go.focus();
+    dlg.querySelector("[data-use]").textContent = `${desk.prefs().cores} of ${desk.reported()}`;
+    const done = (yes) => { go.onclick = no.onclick = dlg.onclose = null; if (yes) remember(); if (dlg.open) dlg.close(); resolve(yes); };
+    go.onclick = () => done(true);
+    no.onclick = () => done(false);
+    dlg.onclose = () => done(false);          // Escape, or anything else that closes it
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector(".agree").scrollTop = 0;
+    go.focus({ preventScroll: true });
   });
 }
 
-function showProgress(text, frac) {
-  const dlg = document.getElementById("bonsai-agreement");
-  const box = dlg.querySelector("[data-progress]");
-  box.hidden = false;
-  box.querySelector("span").textContent = text;
-  const bar = box.querySelector("i");
-  bar.style.width = frac == null ? "100%" : `${Math.round(frac * 100)}%`;
-  dlg.querySelector("[data-agree]").disabled = true;
-  chip(text);
-}
+// ── what the person can do to the model ─────────────────────────────────────────────────────────────────────────────
+let cancel = null;                            // ends the load in progress
+let paused = null, resume = null;             // a promise while the download is paused
+let halted = false;                           // the person pressed Stop: what is still asked of this answer is refused
+let idleTimer = 0;
+const IDLE_MS = 5 * 60 * 1000;
 
-function chip(text, state = "busy") {
-  const c = document.getElementById("bonsai-chip");
-  if (!c) return;
-  c.hidden = !text;
-  c.textContent = text;
-  c.dataset.state = state;
+const controls = {
+  pause() { if (!paused) { paused = new Promise((ok) => { resume = ok; }); desk.tell({ phase: "paused" }); } },
+  resume() { if (paused) { resume(); paused = resume = null; desk.tell({ phase: "download" }); } },
+  cancel() { controls.resume(); if (cancel) cancel(); },
+  /** Ends the engine, whatever it is doing. While it reads, nothing else would stop it before it has read everything. */
+  async stop() { halted = true; (await mod()).exit(); if (donor.running) donor.stop(); desk.tell({ phase: "stopped", memory: 0 }); },
+  async unload() {
+    const b = await mod();
+    if (visitorBusy || b.isBusy()) return;
+    if (donor.running) donor.stop();
+    b.unload(); desk.tell({ phase: "asleep", memory: 0 });
+  },
+  async forget() {
+    const b = await mod();
+    halted = visitorBusy; if (donor.running) donor.stop();
+    try { b.exit(); } catch {}
+    await b.forget();
+    try { localStorage.removeItem(AGREE_KEY); } catch {}
+    desk.tell({ phase: "away", memory: 0 });
+  },
+  restart: () => reloadEngine().catch((e) => desk.tell({ phase: "failed", error: String((e && e.message) || e) })),
+  graphics: () => ({ gpu: donor.ledger.gpu, gpuPct: donor.ledger.gpuPct }),
+  setGraphics: (gpu, gpuPct) => donor.settings({ gpu, gpuPct }),
+  /** Frees the memory after five quiet minutes, if the person chose that. */
+  idle() {
+    clearTimeout(idleTimer);
+    if (desk.prefs().free) idleTimer = setTimeout(async () => { if ((await mod()).isReady() && !donor.running) controls.unload(); }, IDLE_MS);
+  },
+};
+/** Draw what is already true: Bonsai may be saved here from an earlier visit. */
+export async function showDesk() {
+  desk.startDesk(controls);
+  if (await (await mod()).isCached()) desk.tell({ phase: "asleep" });
 }
 
 // ── the engine, shared by the bridge (Python) and the donation panel ─────────────────────────────────────────────
@@ -77,31 +100,39 @@ export function ensureEngine(onProgress = () => {}) {
 }
 async function ensureOnce(onProgress) {
   const b = await mod();
+  halted = false;
   if (b.isReady()) return { model: b.MODEL.title, threads: b.loadStats && b.loadStats.threads };
   const cachedAlready = await b.isCached();
-  if (!(agreed() && cachedAlready)) {
-    if (!(await agreement(cachedAlready))) return null;
-  } else {
-    document.getElementById("bonsai-agreement").showModal();
-  }
-  const say = (text, frac) => { showProgress(text, frac); onProgress(text, frac); };
-  say(cachedAlready ? "Opening Bonsai from this browser…" : "Downloading Bonsai…", 0);
-  // half the cores (at most 4): Streamlit's own Python worker shares this tab, and all cores at once
-  // crashed a 4-core, 6 GB laptop while the engine opened
-  const threads = Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
+  if (!(agreed() && cachedAlready) && !(await agreement(cachedAlready))) return null;
+
+  let said = "", frac = 0, last = 0;
+  const say = (text, f, always) => {            // Python redraws its page for each of these, so not for every chunk
+    said = text; frac = f;
+    if (always || performance.now() - last > 400) { last = performance.now(); onProgress(text, f); }
+  };
+  const beat = setInterval(() => say(said, frac, true), 30000);      // a long pause is not a lost page
+  const ended = new AbortController();
+  const cancelled = new Promise((_, no) => { cancel = () => { ended.abort(); b.exit(); no(new DOMException("cancelled", "AbortError")); }; });
+  cancelled.catch(() => {});
   const e = donor.engineOptions();   // the visitor's GPU choice (off unless they turned it on)
   try {
-    const info = await b.load((got, total, phase) => {
-      if (phase === "download") say(`Downloading Bonsai · ${mb(got)} of ${mb(total)} MB`, got / total);
-      else if (phase === "retry") say(`Connection cut at ${mb(got)} MB · resuming…`, got / total);
-      else if (phase === "cache") say("Bonsai found in this browser", 1);
-      else if (phase === "verify") say("Checking the model against its sha256 pin and starting bankML…", null);
-    }, () => {}, { threads, ...e });
-    chip("Bonsai · ready in this browser", "ready");
+    const info = await Promise.race([cancelled, b.load((got, total, phase) => {
+      if (ended.signal.aborted) return;
+      if (phase === "download" || phase === "retry") {
+        if (!paused) desk.tell({ phase, got, total });
+        say(paused ? "download paused" : phase === "retry" ? "connection dropped, trying again" : `${desk.mb(got)} of ${desk.mb(total)} MB`, got / total);
+      } else if (phase === "verify") { desk.tell({ phase: "open" }); say("checking and starting", null, true); }
+    }, () => {}, { threads: desk.prefs().cores, signal: ended.signal, hold: () => paused, ...e })]);
+    desk.tell({ phase: "ready", threads: info.threads, memory: b.memoryBytes, card: b.gpuStatus ? "The graphics card helps." : "" });
+    controls.idle();
     if (donor.ledger.on && !donor.running) donor.start();   // a donation pledged earlier resumes with the engine
     return { model: b.MODEL.title, sha256: info.sha256, threads: info.threads };
+  } catch (err) {
+    if (ended.signal.aborted) { desk.tell({ phase: (await b.isCached()) ? "asleep" : "away" }); return null; }
+    desk.tell({ phase: "failed", error: String((err && err.message) || err) });
+    throw err;
   } finally {
-    document.getElementById("bonsai-agreement").close();
+    clearInterval(beat); cancel = null; controls.resume();
   }
 }
 /** Start the engine again with new options (the GPU share): waits for the answer being written, if any. */
@@ -161,14 +192,18 @@ export function startBridge(pageId, { signin } = {}) {
         reply(id, info ? { type: "ready", info } : { type: "declined" });
       } else if (type === "chat") {
         const b = await mod();
+        if (halted) throw new Error("stopped");
         if (!b.isReady()) throw new Error("Bonsai is not loaded yet");
         let text = "";
-        visitorBusy = true;
+        visitorBusy = true; clearTimeout(idleTimer);
+        desk.tell({ phase: "reading", threads: b.loadStats && b.loadStats.threads });
         const result = await b.chat({ messages: m.messages, max_tokens: m.max_tokens || 700, temperature: m.temperature ?? 0.3, repeat_penalty: m.repeat_penalty ?? 1.1 },
-          (piece) => { text += piece; reply(id, { type: "piece", text: piece }); }).finally(() => { visitorBusy = false; });
+          (piece) => { if (!text) desk.tell({ phase: "writing" }); text += piece; reply(id, { type: "piece", text: piece }); })
+          .catch((e) => { throw halted ? new Error("stopped") : e; }).finally(() => { visitorBusy = false; controls.idle(); if (b.isReady()) desk.tell({ phase: "ready", memory: b.memoryBytes }); });
         const rc = result && result.bankml_receipt;
         const ok = !!rc && (await sha256hex(text)) === rc.response_sha256;
         const t = (result && result.timings) || {};
+        desk.tell({ tps: t.predicted_per_second || 0 });
         const speed = t.predicted_per_second ? ` · ${t.predicted_per_second.toFixed(1)} tok/s` : "";
         reply(id, { type: "done", verdict: rc ? `${ok ? "✓" : "✗"} bankML receipt · answer sha256 ${ok ? "matches" : "does NOT match"}${speed}` : "no receipt" });
       } else if (type === "donate") {
@@ -183,18 +218,11 @@ export function startBridge(pageId, { signin } = {}) {
         reply(id, { type: "done" });
       } else if (type === "signin") {
         if (signin) signin();
-      } else if (type === "forget") {
-        const b = await mod();
-        try { b.exit(); } catch {}
-        await b.forget();
-        try { localStorage.removeItem(AGREE_KEY); } catch {}
-        chip("");
+      } else if (type === "controls") {
+        desk.show(true);
         reply(id, { type: "done" });
       }
     } catch (e) {
-      const dlg = document.getElementById("bonsai-agreement");
-      if (dlg.open && type === "ensure") dlg.close();
-      chip("");
       reply(id, { type: "error", message: String((e && e.message) || e) });
     }
   };

@@ -5,6 +5,7 @@
 // verifies the sign-in, keeps the ledger and records payout claims, which the drAIML operator pays.
 
 import { donor, ensureEngine, reloadEngine } from "./bonsai.js";
+import { prefs } from "./desk.js";
 import { LOGIN_KEY, login, format18 } from "./dmind.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -81,10 +82,10 @@ function wanted() {
            gpu: $("#dn-gpu-on").checked, gpuPct: +$("#dn-gpu").value };
 }
 function describe(w) {
-  const threads = Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
+  const threads = prefs().cores;
   return [
     ["CPU", w.cpu ? `${w.pct}% of its time on ${threads} of ${navigator.hardwareConcurrency || "?"} cores — after each job it rests ${((100 - w.pct) / w.pct).toFixed(0)}× as long` : "not shared"],
-    ["RAM", w.ram ? `Bonsai stays loaded (about 320 MB) · jobs up to ${w.jobTokens} tokens` : "not shared"],
+    ["RAM", w.ram ? `Bonsai stays loaded (300 to 400 MB) · jobs up to ${w.jobTokens} tokens` : "not shared"],
     ["GPU", w.gpu ? `up to ${w.gpuPct}% of the graphics card's time (WebGPU, low-power), when this browser has a verified card` : "off"],
     ["Rewards", login() ? `SHAMBA LUV to ${short(login().address)} · 1 LUV per token your computer writes` : "not signed in — your work counts, but no wallet earns it"],
     ["Pauses", "while you ask a question, when this tab is hidden, and on battery"],

@@ -61,4 +61,4 @@ pytest -q tests
 [Technical](TECHNICAL.md) explains the code.
 
 ## Remove it
-Delete the folder. To remove Bonsai, press **Remove Bonsai from this browser** under **Answered by**, or clear the site's data in your browser.
+Delete the folder. To remove Bonsai, press **What Bonsai uses on this computer** under **Answered by**, then **Remove from this browser**, or clear the site's data in your browser.

@@ -15,6 +15,21 @@ move it too, Escape docks it). Enter asks, Shift+Enter starts a new line, and th
 Each answer has its own window. **Fold** closes it to its title, **Full screen** opens it for reading, and Escape returns. **Copy**, **Save as text** and
 **Listen** are under it. The bar shows how many passages were found and which were used. Without a model you still get the evidence.
 
+## Bonsai on your computer
+After you agree, a strip under the header shows Bonsai arriving. Carry on reading: what the search found is already on the page.
+
+| You want to | Do this |
+|---|---|
+| stop or delay the download | **Pause** or **Cancel** in the strip. A cancelled download starts again from the beginning. |
+| stop an answer | **Stop** in the strip. Bonsai ends at once and frees its memory. |
+| use less of your computer, or answer sooner | **Controls**, then **Processor cores**. One core is always left free. |
+| use the graphics card | **Controls**. It is off until you turn it on, and is used only if it passes a check. |
+| get the memory back (300 to 400 MB) | **Free the memory now**, or have it freed after 5 quiet minutes |
+| remove Bonsai (248 MB) | **Remove from this browser**, pressed twice |
+
+To open the controls later, press **Bonsai** in the header, or **What Bonsai uses on this computer** under **Answered by**. Between questions it uses no processor
+time, unless you [donate compute](../router/README.md).
+
 ## Possible causes
 1. Choose **Possible causes** and describe what you feel, where, and for how long. Leave out anything that identifies you.
 2. Choose up to four models under **Models on the panel**. Bonsai is there already. Under **Add models**, choose a service, enter its key if it asks for one, and

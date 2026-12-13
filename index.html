@@ -29,18 +29,15 @@
   dialog#bonsai-agreement { max-width: min(560px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line);
     border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   dialog#bonsai-agreement::backdrop { background: rgba(6, 20, 19, .55); }
-  .agree { padding: 20px 22px 18px; max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box; }
-  .agree h2 { margin: 0 0 4px; font-size: 1.2rem; }
-  .agree .lede { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
-  .agree h3 { margin: 14px 0 4px; font-size: 1rem; font-weight: 700; color: var(--ink); }
-  .agree p, .agree li { font-size: 0.93rem; line-height: 1.45; margin: 0 0 6px; }
-  .agree ul { margin: 0; padding-left: 18px; }
+  dialog#bonsai-agreement[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); overflow: hidden; }
+  .agree { padding: 20px 22px 8px; overflow-y: auto; min-height: 0; }
+  .agree h2 { margin: 0 0 8px; font-size: 1.3rem; line-height: 1.2; }
+  .agree p, .agree li { line-height: 1.45; margin: 0 0 8px; }
+  .agree ul { margin: 0; padding-left: 20px; }
   .agree a { color: var(--accent); }
   .agree .warn { color: var(--warn); font-weight: 600; }
-  .agree .row { position: sticky; bottom: -18px; background: var(--surface); padding: 10px 0 18px; margin-bottom: -18px; display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
-  .agree .prog { margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
-  .agree .prog b { display: block; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
-  .agree .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .agree summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
+  .agree-row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
   button.hf:disabled { opacity: .55; cursor: default; }
   #dmind-chip { cursor: pointer; }
   dialog.panel { max-width: min(620px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line); border-radius: 14px;
@@ -88,7 +85,7 @@
     <p id="rage-sos" role="alert" hidden></p>
   </search>
   <div class="account">
-  <span class="chip" id="bonsai-chip" hidden role="status"></span>
+  <button class="chip" id="bonsai-chip" hidden title="What Bonsai uses, and your controls"></button>
   <button class="hf" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">Donate compute</button>
   <span class="chip" id="dmind-chip" hidden role="status" title="Your donation to drAIML.dmind: 1 LUV per token you generated"></span>
   <span class="who" id="who"></span>
@@ -96,6 +93,29 @@
   <button class="hf" id="signout" hidden>Sign out</button>
   </div>
 </header>
+<section id="desk" hidden aria-label="Bonsai on this computer">
+  <div class="line">
+    <p class="say"><b data-title role="status"></b> <span data-detail></span></p>
+    <div class="cells" hidden></div>
+    <div class="acts">
+      <button class="hf" data-do="pause" hidden>Pause</button><button class="hf" data-do="resume" hidden>Resume</button>
+      <button class="hf" data-do="cancel" hidden>Cancel</button><button class="hf stop" data-do="stop" hidden>Stop</button>
+      <button class="hf" data-more aria-expanded="false" aria-controls="desk-more">Controls</button>
+    </div>
+  </div>
+  <div class="more" id="desk-more" hidden>
+    <div class="knob"><label for="dk-cores">Processor cores <output data-cores></output></label><input type="range" id="dk-cores" min="1" step="1" />
+      <p>More answers sooner. Fewer leaves room for your other programs. One is always left free.</p></div>
+    <div class="knob" data-graphics><label><input type="checkbox" id="dk-gpu" /> Use the graphics card</label>
+      <label for="dk-share" class="sub">At most <output data-share></output></label><input type="range" id="dk-share" min="25" max="100" step="5" />
+      <p>Only if this browser's card passes a check. Also used if you donate compute.</p></div>
+    <div class="knob"><label><input type="checkbox" id="dk-free" /> Free the memory after 5 quiet minutes</label>
+      <p>Bonsai then takes a few seconds to start again. Nothing is downloaded twice.</p></div>
+    <p class="using" data-using></p>
+    <div class="acts"><button class="hf primary" data-apply hidden></button><button class="hf" data-unload hidden>Free the memory now</button>
+      <button class="hf" data-forget hidden>Remove from this browser</button></div>
+  </div>
+</section>
 <div id="root"><div id="boot"><div><strong>Starting drAIML</strong><br />It runs on your own device, so the first visit takes 20 to 40 seconds.<div class="bar"><i></i></div></div></div></div>
 
 <dialog id="donate" class="panel" aria-labelledby="dn-title">
@@ -166,40 +186,31 @@
 
 <dialog id="bonsai-agreement" aria-labelledby="agree-title">
   <div class="agree">
-    <h2 id="agree-title">drAIML agreement</h2>
-    <p class="lede">Before drAIML puts a medical consultation model inside your browser, please read and agree.</p>
-    <h3>What happens</h3>
+    <h2 id="agree-title">Let Bonsai run in your browser?</h2>
+    <p>Bonsai is a small AI model. It reads the sources for you on this computer, so what you type stays here.</p>
     <ul>
-      <li>drAIML downloads <a href="https://huggingface.co/prism-ml/Bonsai-1.7B-gguf" target="_blank" rel="noopener">Bonsai-1.7B</a>
-        (1-bit, 248 MB) once, from Prism ML's Hugging Face repository at a fixed revision, checks it against its published
-        sha256 and keeps it in this browser's storage.</li>
-      <li>The <a href="https://github.com/browseML/browseML" target="_blank" rel="noopener">browseML</a> engine runs it on your
-        own computer. What you type is not sent anywhere: no server, no account, no key, no cost.</li>
-      <li>drAIML's open medical evidence is searched in your browser and given to the model with your question.</li>
-    </ul>
-    <h3>Your health</h3>
-    <ul>
-      <li>drAIML gives information, <strong>not a diagnosis</strong>, and does not replace a doctor, physiotherapist or therapist.</li>
-      <li>Bonsai is a small model: it is quick and private, but makes mistakes more often than large models. Check anything
-        important with a clinician.</li>
+      <li><strong>Information, not a diagnosis.</strong> drAIML does not replace a doctor, physiotherapist or therapist. Bonsai is small and makes mistakes, so check
+        anything important with a clinician.</li>
       <li class="warn">In an emergency, call your local emergency number now.</li>
+      <li>It downloads once: 248 MB, kept in this browser until you remove it.</li>
+      <li>While it answers, it uses <span data-use>some</span> processor cores and 300 to 400 MB of memory. You can change that, pause it, stop it or remove it at any time.</li>
     </ul>
-    <h3>Licences</h3>
-    <p>Bonsai-1.7B © Prism ML, Apache-2.0, built from Qwen3-1.7B (Apache-2.0). Created using Bonsai by Prism ML.
-      browseML: MIT or Apache-2.0. drAIML: MIT.</p>
-    <p>You can remove the model at any time under <em>Answered by</em> on the Consultation page.</p>
-    <div class="prog" data-progress hidden role="status" aria-live="polite"><span></span><b><i></i></b></div>
-    <div class="row">
-      <button class="hf" data-decline>Not now</button>
-      <button class="hf primary" data-agree>Agree and download 248 MB</button>
-    </div>
+    <details><summary>Where it comes from, and licences</summary>
+      <p><a href="https://huggingface.co/prism-ml/Bonsai-1.7B-gguf" target="_blank" rel="noopener">Bonsai-1.7B</a> (1-bit) comes from Prism ML's Hugging Face repository at a
+        fixed revision, or from browseML's copy of it, and is checked against its published sha256. <a href="https://github.com/browseML/browseML" target="_blank" rel="noopener">browseML</a> runs it.</p>
+      <p>Bonsai-1.7B © Prism ML, Apache-2.0, built from Qwen3-1.7B (Apache-2.0). Created using Bonsai by Prism ML. browseML: MIT or Apache-2.0. drAIML: MIT.</p>
+    </details>
+  </div>
+  <div class="agree-row">
+    <button class="hf" data-decline>Not now</button>
+    <button class="hf primary" data-agree>Agree and download 248 MB</button>
   </div>
 </dialog>
 
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.js";
 import { oauthLoginUrl, oauthHandleRedirectIfPresent } from "https://cdn.jsdelivr.net/npm/@huggingface/hub@2.17.10/+esm";
-import { startBridge, captureWorkers } from "./bonsai.js";
+import { startBridge, captureWorkers, showDesk } from "./bonsai.js";
 import { init as initDonate } from "./donate.js";
 import "./rage/ragebar.js";
 import { attachRage } from "./rage/rage.js";
@@ -211,6 +222,7 @@ const PAGE_ID = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random
 captureWorkers(PAGE_ID);   // before mount: Python reaches this page through a port on its worker
 startBridge(PAGE_ID, { signin: () => document.getElementById("signin").click() });
 initDonate();
+showDesk();
 attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"));
 try { startField(document.getElementById("root")); } catch (e) { console.warn("[drAIML] question field", e); }   // Streamlit's own box remains
 startWindows(document.getElementById("root"));
