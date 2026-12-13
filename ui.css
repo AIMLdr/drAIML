@@ -23,11 +23,12 @@ html, body { margin: 0; height: 100%; background: var(--surface); color: var(--i
 body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 .sos { background: var(--warn); color: var(--warn-ink); font-size: 1rem; font-weight: 600; text-align: center; padding: 5px 12px; }
 .sos a { color: inherit; text-underline-offset: 3px; padding: 4px 2px; }
-body > header { position: relative; z-index: 20; display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; align-items: start; gap: 8px 20px;
+body > header { position: relative; z-index: 20; display: grid; grid-template-columns: 1fr minmax(0, 560px) minmax(max-content, 1fr); align-items: start; gap: 8px 20px;
   padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; height: 42px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--ink); }
 .brand svg { width: 30px; height: 30px; flex: none; }
 .brand rect { fill: var(--accent); } .brand path { fill: var(--accent-ink); }
+.account button { white-space: nowrap; }
 .account { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 42px; flex-wrap: wrap; }
 .sos a:focus-visible, .brand:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 /* Streamlit stacks its parts up to a million high; isolating it keeps the search results above it */

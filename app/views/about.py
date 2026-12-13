@@ -27,6 +27,20 @@ stays on this computer. A live search sends only the words you approve.
 
 **Emergencies.** {CRISIS_LINES}
 """)
+st.subheader("What building it taught us")
+st.markdown("""
+- **A correct citation does not make an answer safe.** Bonsai gave an adult dose as a child's dose, with every figure in the passage it cited. Small models now only quote, and doses are left out.
+- **Emergency rules look better than they are.** On messages they had never seen, fixed rules caught 38 of 132.
+- **A small model helps as a second reader.** Asked only whether a message could be an emergency, Bonsai caught 46 of 60.
+- **Public is not the same as open.** 13,265 medical models and 5,898 datasets on Hugging Face state no licence, so the directory leaves them out.
+""")
+st.subheader("Links")
+st.markdown("""
+- **drAIML:** [how to use it](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md), [safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md), [report a problem](https://github.com/AIMLdr/drAIML/issues)
+- **Sources:** [MedlinePlus](https://medlineplus.gov), [openFDA](https://open.fda.gov), [Europe PMC](https://europepmc.org)
+- **Built with:** [RAGE](https://rage.pythai.net), [RAGEbar](https://github.com/GATERAGE/ragebar), [browseML](https://github.com/browseML/browseML), [bankML](https://github.com/cryptoAGI/bankml), [Bonsai](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf)
+- **PYTHAI:** [pythai.net](https://pythai.net), [Hugging Face](https://huggingface.co/PYTHAI), [mindX](https://mindx.pythai.net), [DeltaVerse](https://deltaverse.pythai.net), [AgenticPlace](https://agenticplace.pythai.net)
+""")
 with st.expander("The oath", expanded=True):
     st.text((Path(__file__).resolve().parents[1] / "draiml" / "oath.txt").read_text(encoding="utf-8"))
 st.caption("MIT © 2025–2026 Gregory L. Magnusson · PYTHAI · RAGE and RAGEbar: GATERAGE, Apache-2.0")

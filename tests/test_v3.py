@@ -284,3 +284,12 @@ def test_a_leaflet_names_each_source_once_and_escapes_everything():
     assert page.count("<section>") == 2 and page.count("<mark>") == 3 and "None says." in page
     assert "<i>" not in page and "<b>" not in page and "javascript:" not in page and "a=1&amp;b=2" in page
     assert ui.leaflet("A model wrote this [1].", hits) == ""
+
+
+def test_the_model_and_dataset_list_is_current():
+    import json, runpy
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    build = runpy.run_path(str(root / "scripts/make_lists.py"))["build"]
+    read = lambda p: json.loads((root / p).read_text(encoding="utf-8"))  # noqa: E731
+    assert (root / "docs/MODELS_AND_DATASETS.md").read_text(encoding="utf-8") == build(read("app/data/catalogue.json"), read("directory/meta.json"))

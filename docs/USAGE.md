@@ -36,6 +36,7 @@ python scripts/corpus.py build            # rebuild the corpus; --topics 25 for 
 python scripts/corpus.py gaps --issues    # collect gaps reported on GitHub, for the next build
 python scripts/corpus.py verify           # check the files against their hashes
 python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
+python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist
 python scripts/build_directory.py         # list every open medical model and dataset
 python scripts/make_manifest.py           # after any change under app/
 pytest -q tests

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- README rewritten: what building drAIML taught us, where answers come from, dataset links, and the PYTHAI projects behind it. The About page has the same.
+- `docs/MODELS_AND_DATASETS.md`: every shortlisted model and dataset with its link and licence, written by `scripts/make_lists.py`.
+
 ## 3.0.0 (2026-12-12)
 
 Built on v2.0.0 (Space `PYTHAI/drAIML`, commit `308911d`).
