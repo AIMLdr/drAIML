@@ -1,0 +1,109 @@
+# description | patient pages that would be a fitting suggestion (any one is enough). Written 2026-12-13 by the developer, not a clinician,
+# before any of them was tried. Odd lines are for development; even lines are held out: never tune on them.
+My scalp flakes and itches, white bits on my shoulders | dandruff; psoriasis; eczema
+The side of my face droops when I wake and I cannot close that eye | bell's palsy; stroke
+Ringing in my ears that never stops | tinnitus
+Room spins when I roll over in bed | vertigo; meniere; balance problems; benign paroxysmal; dizziness
+Pain in my big toe, red, hot and so sore I can't bear a sheet on it | gout
+My heel hurts with the first steps every morning | heel; plantar fasciitis; foot injuries
+Red ring on my arm with clear skin in the middle that itches | tinea; ringworm; lyme
+Thick silvery scales on my elbows and knees | psoriasis
+Watery eyes, sneezing and a runny nose whenever the pollen is high | allergy; hay fever; allergies; rhinitis
+Burning behind my breastbone after big meals and when I lie down | gerd; heartburn; reflux
+Cramps, bloating and diarrhoea that ease after I go | irritable bowel
+Greasy loose stools and weight loss, worse after bread | celiac; malabsorption; pancreatitis
+Bloody diarrhoea and cramps on and off for months | ulcerative colitis; crohn; inflammatory bowel
+Pain on the lower right of my belly that started round my navel, and I feel sick | appendicitis
+Sharp pain under my right ribs after fatty food | gallstones; gallbladder
+Waves of pain from my back to my groin with pink urine | kidney stones
+I rush to the toilet and leak before I get there | urinary incontinence; overactive bladder; bladder
+I get up four times a night to pee and the stream is weak | prostate
+Itching, thick white discharge and soreness down below | yeast; vaginitis; candid
+Fishy smelling thin discharge | bacterial vaginosis; vaginitis
+Painful blisters on my lip that come back every winter | cold sores; herpes simplex
+Painful small blisters in a band on one side of my chest | shingles
+My child has spots that turn to blisters all over and a fever | chickenpox
+My toddler has a barking cough at night | croup
+My little boy has red cheeks like he was slapped | fifth disease; parvovirus
+Sores in the mouth and spots on the hands and feet of my daughter | hand, foot, and mouth; coxsackie
+White patches on my tonsils, fever and swollen neck glands | strep; tonsillitis; mononucleosis; sore throat
+Exhausted for weeks with a sore throat and swollen glands, I am 19 | mononucleosis
+Face pain and pressure with thick green snot for two weeks | sinusitis
+Wheezing and a tight chest when I run in cold air | asthma
+Cough with phlegm every winter for years and short of breath, I smoked | copd; chronic bronchitis; emphysema
+Coughing for a month, night sweats and losing weight | tuberculosis; lung cancer
+I snore loudly, stop breathing at night and fall asleep at my desk | sleep apnea
+An urge to move my legs in bed, only walking helps | restless legs
+I lie awake for hours most nights | insomnia; sleep disorders
+Always cold, gaining weight, dry skin and constipated | hypothyroidism
+Heart racing, losing weight, shaky hands and always hot | hyperthyroidism; graves
+Moon face, purple stretch marks and weight on my belly | cushing
+Dizzy when standing, tanned skin without sun and craving salt | addison; adrenal
+Craving ice, pale and worn out, with heavy periods | anemia
+Tingling feet, sore tongue and forgetful, I am vegan | b12; vitamin b; anemia
+Shaky, sweaty and confused when I miss a meal, I take insulin | hypoglycemia; diabetes
+Slow movements, a tremor when my hand rests and small handwriting | parkinson
+My hands shake when I hold a cup, my father's did too | essential tremor; tremor
+My mother keeps forgetting words and got lost near home | alzheimer; dementia; mild cognitive
+Band of tight pain round my head at the end of work days | tension headache; headache
+Stabbing pain behind one eye with a running nose, every night at the same time | cluster headache; headache
+Blurred vision in one eye, then numb legs a year later | multiple sclerosis; optic neuritis
+Wrist and thumb go numb at night after typing all day | carpal tunnel
+Shooting pain from my buttock down my leg to the foot | sciatica; herniated disk
+Outside of my elbow hurts when I lift a jug | tennis elbow; elbow
+I can't lift my arm above my shoulder and it aches at night | rotator cuff; shoulder; frozen shoulder; bursitis
+Stiff lower back in the morning that eases when I move, I'm 25 | ankylosing spondylitis; spondyl; back pain
+Both hands swollen and stiff for an hour every morning | rheumatoid
+Aching all over, poor sleep and foggy head for years | fibromyalgia; chronic fatigue; myalgic
+Dry eyes and dry mouth all the time | sjögren; sjogren; dry eye; dry mouth
+Rash across my nose and cheeks, sore joints and tired, worse in the sun | lupus
+My fingers turn white then blue in the cold | raynaud
+My ankle is fat and bruised after I twisted it | sprain; ankle injuries
+Aching swollen veins on my legs after standing | varicose
+My legs cramp when I walk and stop when I rest, I smoke | peripheral arterial; claudication
+Swollen ankles and I need three pillows to breathe at night | heart failure
+Flutters in my chest and a pulse that skips | arrhythmia; atrial fibrillation; palpitations
+Itchy lumps in a line on my skin each morning after a hotel stay | bed bugs
+My daughter scratches her head and I saw tiny white eggs in her hair | lice
+My son's bottom itches at night | pinworm
+Pimples on my face and back since I was 14 | acne
+Red face that flushes with wine and hot food, with small bumps | rosacea
+Yellow crusts round my child's mouth that spread | impetigo
+Hot, red, swollen skin on my shin that is spreading | cellulitis; skin infections
+Yellow thick crumbling toenails | fungal infections; nail diseases; tinea; athlete
+Itchy cracked skin between my toes | athlete's foot; tinea; fungal
+A mole that changed colour and has ragged edges | melanoma; moles; skin cancer
+A shiny pink bump on my nose that bleeds and won't heal | skin cancer; basal cell
+White patches on my skin that are growing | vitiligo
+Hair coming out in round patches | alopecia; hair loss
+Gums red, puffy and bleeding when I brush | gum disease; periodontal; gingiv
+Sharp pain in a tooth with cold drinks | tooth decay; tooth disorders; toothache; dental
+Jaw clicks and aches when I chew | temporomandibular; tmj; jaw
+Red gritty eye with sticky lashes | pink eye; conjunctivitis; blepharitis; eyelid
+Halos round lights and cloudy sight, I am 72 | cataract; glaucoma
+A blurry spot in the middle of what I look at, I am 80 | macular
+Ear ache after swimming, worse when I pull the ear | swimmer's ear; ear infections; ear disorders
+My baby pulls at her ear and has a fever | ear infections
+Periods have stopped, more facial hair and spots | polycystic ovary
+Very painful periods and pain during sex | endometriosis; period pain; menstruation; fibroids
+Heavy periods with clots and a swollen belly | fibroids; menstruation; vaginal bleeding
+Hot flushes, night sweats and no period for a year | menopause
+Sick every morning, I am eight weeks pregnant | morning sickness
+A hard painful red patch on my breast, I am breastfeeding | mastitis; breastfeeding; breast diseases
+A dull ache and a bag-of-worms feel above my testicle | varicocele; testicular disorders
+A painless lump in my testicle | testicular cancer; testicular disorders
+A bulge in my groin when I cough | hernia
+Bright blood on the paper and an itchy sore bottom | hemorrhoids; anal disorders
+Hard stools once every four days | constipation
+Vomiting and watery diarrhoea since last night, my whole family has it | gastroenteritis; norovirus; food poisoning; foodborne
+Worrying about everything for months, tense and on edge | anxiety
+Sudden terror with a pounding heart that passes in ten minutes | panic disorder
+Nightmares and jumpy since the crash last year | post-traumatic
+I wash my hands fifty times a day and can't stop | obsessive
+No joy in anything, tired and tearful for two months | depression
+Weeks of no sleep and wild spending, then weeks in bed | bipolar
+Fever, shaking chills and sweats after a trip to Ghana | malaria; travel
+Rash like a target after a walk in the woods, and aching joints | lyme; tick
+Stiff neck, fever and light hurts my eyes | mening
+High fever, aches and a dry cough that came on in a day | flu; influenza; covid
+Lost my smell, with a cough and a temperature | covid; smell

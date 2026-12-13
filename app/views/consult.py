@@ -4,7 +4,7 @@ import re
 
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, engines, gaps, ingest, net, panel, rag, safety, share, state, ui
+from draiml import bonsai, catalogue, consult, council, engines, gaps, ingest, net, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -44,10 +44,6 @@ def known(engine: str, model: str) -> engines.Model | None:
 def small(v: str) -> bool:
     engine, _, model = v.partition("|")
     return engines.is_small(engine, model, known(engine, model))
-
-
-def terse(v: str) -> bool:
-    return engines.ENDPOINTS[v.partition("|")[0]].terse
 
 
 def place(v: str) -> str:
@@ -379,67 +375,31 @@ async def second_reader(question: str, key) -> bool:
     return safety.reader_alarm(engines.split_think(text)[1])
 
 
-async def say(v: str, messages: list[dict], limit: int, warmth: float = 0.2) -> str:
-    """One panel member's whole reply, without its reasoning."""
+def member(v: str) -> council.Member:
     engine, _, model = v.partition("|")
-    text = ""
-    async for kind, d in engines.stream_chat(engines.ENDPOINTS[engine], model, messages, key=state.key_for(engine),
-                                             base_url=ss.custom_url if engine == "custom" else None, max_tokens=limit, temperature=warmth):
-        text += d if kind == "content" else ""
-    return engines.split_think(text)[1]
+    return council.Member(engine, model, label(v), state.key_for(engine), ss.custom_url if engine == "custom" else None, small(v))
 
 
-async def everyone(who: list[str], messages, limit, warmth: float = 0.2) -> list:
-    """Ask every member at once. A member that fails returns its error; the others go on."""
-    out = await asyncio.gather(*(say(v, messages(v), limit(v), warmth) for v in who), return_exceptions=True)
-    for x in out:
-        if isinstance(x, asyncio.CancelledError):
-            raise x
-    return out
-
-
-async def causes(question: str, who: list[str], not_now: bool) -> dict:
-    """Alarm check by every member, suggestions by every member and the search, then each model's doubts about the joint list."""
+async def causes(question: str, who: list[council.Member], not_now: bool) -> dict:
     t = safety.triage(question)
-    errors = []
     if who and not not_now:
         with st.spinner("Checking whether this could be an emergency…"):
-            said = await everyone(who, lambda v: safety.reader_messages(question, terse(v)), lambda v: 12 if terse(v) else 600, 0.0)
-        alarm = [label(v) for v, x in zip(who, said) if isinstance(x, str) and safety.reader_alarm(x)]
-        if alarm:
-            return {"role": "assistant", "kind": "emergency", "content": t.banner(), "raised": alarm}
+            raised, _ = await council.alarm(question, who)      # one that failed is asked again, and named, below
+        if raised:
+            return {"role": "assistant", "kind": "emergency", "content": t.banner(), "raised": raised}
     index = await state.evidence_index()
     if index is None:
         return {"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."}
-    wanted = panel.symptoms(question)
-    voices = [panel.Voice(panel.SOURCES, panel.suggest(index, wanted))]
-    if who and wanted:
-        with st.spinner(f"Asking {', '.join(label(v) for v in who)}…"):
-            for v, x in zip(who, await everyone(who, lambda v: panel.messages(question, terse(v)), lambda v: 220 if terse(v) else 2500)):
-                if isinstance(x, Exception):
-                    errors.append(f"{label(v)} did not answer. {failure(x)}")
-                else:
-                    voices.append(panel.read(label(v), x))
-    found, left = panel.combine(index, question, voices)
-    # only larger models review: a small one doubts at random
-    judges = [v for v in who if not small(v) and label(v) in [x.name for x in voices]]
-    if judges and len(found) > 1:
-        with st.spinner("Each model is reviewing the others' suggestions…"):
-            for v, x in zip(judges, await everyone(judges, lambda v: panel.doubt_messages(question, found), lambda v: 2500)):
-                if isinstance(x, str):
-                    names = panel.doubts(x, found)
-                    for c in found:
-                        if c.name in names and label(v) not in c.voices:   # doubting its own suggestion says nothing
-                            c.doubts.append(label(v))
-    names = [v.name for v in voices]
-    asks = panel.questions(voices)
-    text = panel.as_text(found, asks, len(names)) if found else (
+    r = await council.causes(index, question, who, st.spinner)
+    names, asks = [v.name for v in r.voices], panel.questions(r.voices)
+    text = panel.as_text(r.causes, asks, len(names)) if r.causes else (
         "**No source links what you wrote to a condition.** That does not mean nothing is wrong. Describe what you feel, where, and for how long, "
-        "or ask a clinician." if wanted else "**Describe what you feel.** For example: itchy rash between my fingers, worse at night.")
-    return {"role": "assistant", "kind": "causes", "content": text, "voices": names, "asks": asks, "errors": errors, "notice": t.notice() or NOTICE,
-            "left": [x for x in left if not x["urgent"]], "raise": [x["text"] for x in left if x["urgent"]], "model": ", ".join(names), "hits": [],
+        "or ask a clinician." if panel.symptoms(question) else "**Describe what you feel.** For example: itchy rash between my fingers, worse at night.")
+    return {"role": "assistant", "kind": "causes", "content": text, "voices": names, "asks": asks, "notice": t.notice() or NOTICE, "hits": [],
+            "errors": [f"{who} did not answer. {failure(e)}" for who, e in r.errors], "model": ", ".join(names),
+            "left": [x for x in r.left if not x["urgent"]], "raise": [x["text"] for x in r.left if x["urgent"]],
             "causes": [{"name": c.name, "url": c.hit.url, "quotes": c.quotes, "said": c.said, "voices": c.voices, "doubts": c.doubts,
-                        "urgent": c.urgent, "danger": c.danger} for c in found]}
+                        "urgent": c.urgent, "danger": c.danger} for c in r.causes]}
 
 
 async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True) -> None:
@@ -461,7 +421,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             if any(v.startswith("bonsai|") for v in who) and not await start_bonsai():
                 who = [v for v in who if not v.startswith("bonsai|")]
             ss.gap = None
-            ss.history.append(await causes(question, who, not_now))
+            ss.history.append(await causes(question, [member(v) for v in who], not_now))
             return
         key = state.key_for(ss.engine)
         ready = not (ep.needs_key and not key) and bool(ss.model)

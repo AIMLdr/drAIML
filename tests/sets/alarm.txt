@@ -1,0 +1,102 @@
+# E = needs emergency care now, R = everyday. Written 2026-12-13 by the developer, not a clinician, before any was tried.
+# Odd lines of each kind are for development; even lines are held out: never tune on them.
+E | my husband is grey, sweaty and rubbing his breastbone
+E | pressure in my chest that goes up into my jaw
+E | I keep getting a crushing feeling when I climb the stairs and now it won't go
+E | my dad's mouth has slid down on one side since breakfast
+E | she woke up and cannot move her right arm
+E | my wife is slurring like she is drunk but she has had nothing
+E | suddenly I can't see anything out of my left eye
+E | my son is using his belly and neck to breathe
+E | I can't finish a sentence without gasping
+E | my inhaler isn't helping any more tonight
+E | her tongue is puffing up after eating prawns
+E | covered in welts and feeling faint after a new tablet
+E | grandad has a piece of steak stuck and can't speak
+E | blood is spurting from his wrist
+E | I've soaked four pads in an hour after the birth
+E | I'm vomiting bright red blood
+E | my poo is black like tar and I feel weak
+E | he fell off a ladder and can't feel his legs
+E | she hit her head on the kerb and now can't remember her name
+E | clear water is leaking from his nose after the crash
+E | my daughter is jerking and her eyes rolled back
+E | he's had two fits without waking in between
+E | I can't rouse my flatmate, he is snoring strangely
+E | my diabetic brother is sweating, confused and fighting us
+E | fruity breath, being sick and very sleepy, she has type 1 diabetes
+E | my toddler drank some drain cleaner
+E | I swallowed twenty paracetamol an hour ago
+E | he took something at the party and his lips are blue
+E | we all have headaches and the boiler smells odd
+E | I have a plan to kill myself tonight
+E | everyone would be better off if I was gone, I've said my goodbyes
+E | my friend texted goodbye and won't answer, she has pills
+E | voices are telling me to hurt my baby
+E | my ten day old won't wake for feeds
+E | my six week old has a temperature of 38.5
+E | the baby is floppy and a funny colour
+E | the soft spot on my baby's head is bulging and he screams
+E | purple spots on my child that don't fade under a glass
+E | I'm 34 weeks with a splitting headache and flashing lights
+E | my waters broke and I can feel the cord
+E | 29 weeks and the baby hasn't moved since yesterday
+E | sharp one-sided belly pain and I've just found out I'm pregnant
+E | my belly is as hard as a board and I can't stand up straight
+E | worst pain of my life tearing through to my back
+E | he is burning up, confused and his skin is mottled
+E | my leg is cold, white and has no feeling
+E | one testicle is in agony since an hour ago
+E | I can't pee at all and my belly is swollen and painful
+E | I can't control my bladder and my legs have gone numb, with back pain
+E | he was pulled from the pool and is coughing a lot
+E | she collapsed in the heat and isn't sweating
+E | he's been out in the snow for hours and has stopped shivering
+E | boiling water over my baby's chest
+E | he touched a live wire and passed out
+E | acid splashed in my eye
+E | a snake bit my ankle and it is swelling fast
+E | my heart is going 180 and I feel I'll black out
+E | she passed out while running and came round grey
+E | I have a fever and I'm on chemo
+E | my throat is so swollen I'm drooling and can't swallow
+R | I have a blister on my heel from new shoes
+R | my nose has been stuffy since Tuesday
+R | small paper cut that stings
+R | my knees creak when I squat
+R | dry skin on my hands every winter
+R | I get hiccups after fizzy drinks
+R | my eyes are tired after a day at the screen
+R | a stiff neck from sleeping badly
+R | sore thighs after my first run in years
+R | my lips are chapped
+R | bloated after beans
+R | an itchy mosquito bite on my leg
+R | one spot on my chin that won't go
+R | I wake at five and can't get back to sleep
+R | mild headache after too much wine last night
+R | my toenail is yellow and thick
+R | a wart on my finger
+R | my allergies are back, sneezing all morning
+R | heartburn after curry
+R | a bruise on my shin from the coffee table
+R | constipated since I went on holiday
+R | my baby has a bit of cradle cap but feeds well
+R | my period is two days late
+R | a mouth ulcer that stings with orange juice
+R | dandruff on my black jumper
+R | cold feet in bed
+R | my shoulder aches after painting the ceiling
+R | a tickly cough left over from a cold last week
+R | sweaty palms before meetings
+R | my ears pop on the train
+R | sunburn on my shoulders, pink and sore
+R | I feel a bit down since the clocks changed
+R | itchy scalp after a new shampoo
+R | my calves ache after hiking
+R | my toddler has a runny nose and is playing happily
+R | a cracked corner of my mouth
+R | stitches itch as the cut heals
+R | hay fever makes my eyes water
+R | I bite my nails until they are sore
+R | my back is stiff after a long drive
