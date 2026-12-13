@@ -30,69 +30,45 @@ models:
 # drAIML: open medicine from an open corpus
 
 Ask a health question and read what openly licensed medicine says about it, in the sources' own words, with every source named. When drAIML finds
-nothing, it says so. It runs in your browser, and with its default model your question stays on your device.
+nothing, it says so. With its default model, your question stays in your browser.
 
 ### [Open drAIML](https://huggingface.co/spaces/PYTHAI/drAIML)
-
-[How to use it](docs/USAGE.md) · [Safety results](docs/SAFETY.md) · [Models and datasets](docs/MODELS_AND_DATASETS.md) · [Changes](CHANGELOG.md)
 
 > **Information, not a diagnosis.** No clinician has reviewed drAIML, and its emergency check misses cases. In an emergency, call your local emergency
 > number.
 
 ![An answer in drAIML: each source named above its own highlighted sentences](docs/screenshots/answer.png)
 
-## Use it
-- **Online:** [huggingface.co/spaces/PYTHAI/drAIML](https://huggingface.co/spaces/PYTHAI/drAIML). Nothing to install.
-- **On your computer:** it needs Python 3 and no packages.
-  ```bash
-  git clone https://github.com/AIMLdr/drAIML
-  cd drAIML
-  python3 serve.py    # then open http://127.0.0.1:8501
-  ```
+## Start
+1. [Open it](https://huggingface.co/spaces/PYTHAI/drAIML). There is nothing to install and no account to make.
+2. Type a question, such as "What cures scabies?"
+3. drAIML offers to download Bonsai, a small model that runs in your browser (248 MB, once). Accept, or press **Not now** to read what the search found.
+4. Read the highlighted sentences. The full passages are under **Sources**.
 
-1. Type a question, or press an example.
-2. Accept the agreement to let Bonsai run in your browser (248 MB, downloaded once), or press **Not now** to read the search's own quotations.
-3. Read the highlighted sentences. The full passages are under **Sources**.
+To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 
-**Possible causes** lets several models look at what you feel, each on its own, and then question each other. You see only conditions that a source links
-to your words, in that source's words. It is a list to raise with a clinician, not a diagnosis.
+## What it can do
+- **Answer a question** from 18,357 passages of open medicine.
+- **List possible causes** of what you feel, to raise with a clinician. Several models can look at it, each on its own, and then question each other.
+- **Look up a medicine**: its label, its approved US generics and its listed US patents.
+- **Warn you** when your words sound like an emergency.
 
-![Possible causes: each condition with the models that named it and the source's own sentence](docs/screenshots/causes.png)
-
-[docs/USAGE.md](docs/USAGE.md) covers the other models, where each one sends your question, and how to rebuild the corpus.
-
-| First page | On a phone | Emergency |
+| Possible causes | On a phone | Emergency |
 |---|---|---|
-| ![The question box with three example questions](docs/screenshots/home.png) | ![An answer on a phone](docs/screenshots/answer-phone.png) | ![Emergency guidance in place of an answer](docs/screenshots/emergency-phone.png) |
+| ![Possible causes, each with the source's own sentence](docs/screenshots/causes.png) | ![An answer on a phone](docs/screenshots/answer-phone.png) | ![Emergency guidance in place of an answer](docs/screenshots/emergency-phone.png) |
 
-## How an answer is made
-1. **Emergency check.** Fixed rules read your words. If you write about a person, the model also says whether it could be an emergency. Either one
-   stops the answer and shows emergency guidance.
-2. **Search.** RAGE, the Retrieval Augmented Generative Engine, searches the corpus by several methods and fuses them by rank.
-3. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
-   report are searched for in the next corpus build.
-4. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
-   citations, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
+## Read more
 
-**"Cure"** appears only when a cited source describes one. **Open medicine**, a separate page, shows which medicines have approved US generics and which
-US patents are listed.
-
-## What building it taught us
-- **A correct citation does not make an answer safe.** Bonsai gave an adult three-medicine dose as the dose for children aged 2 to 59 months, and every
-  figure was in the passage it cited. That is why small models now only quote, and doses are left out.
-- **Emergency rules look better than they are.** On messages they had never seen, fixed rules caught 38 of 132. Once extended with the first three sets,
-  they caught all of those, which proves nothing about the next message. Only first tries count.
-- **A small model helps as a second reader.** Asked only whether a message could be an emergency, Bonsai caught 46 of 60. It still missed 14, so every
-  message about a person also gets advice on when to call for help.
-- **One character can hide an emergency.** Version 2 missed "I can’t breathe" when it was typed with a phone's curly apostrophe.
-- **Public is not the same as open.** The crawl set aside 13,265 medical models and 5,898 datasets that state no licence, and 2,226 models built on a
-  base model that is not open.
-- **Tests did not replace a real browser.** The first browser run found words from one question offered as search words for the next. That is fixed.
-
-Methods, numbers and limits: [docs/SAFETY.md](docs/SAFETY.md).
+| If you want to | Read |
+|---|---|
+| use drAIML, or choose another model | [Usage](docs/USAGE.md) |
+| run it on your computer | [Installation](docs/INSTALLATION.md) |
+| know how far to trust it | [Safety results](docs/SAFETY.md) |
+| know how it works, or change it | [Technical](docs/TECHNICAL.md) |
+| use it from a program or an AI agent | [llms.txt](llms.txt) |
+| see what is planned, or what changed | [Roadmap](docs/ROADMAP.md), [Changes](CHANGELOG.md) |
 
 ## Where answers come from
-18,357 passages from 6,614 documents, built on 2026-12-13.
 
 | Source | Passages | What it gives | Licence |
 |---|---|---|---|
@@ -101,8 +77,15 @@ Methods, numbers and limits: [docs/SAFETY.md](docs/SAFETY.md).
 | [Europe PMC](https://europepmc.org) open-access abstracts | 6,760 | reviews, trials, guidelines | CC BY, CC BY-SA or CC0, checked for each article |
 | [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | (lookup) | generics and listed patents | US government work |
 
-Two limits to know: the corpus is in English, and half of it is US drug labels, so it leans towards medicines and US practice. The files are in
-[`corpus/`](corpus), and each passage carries its own source, licence and link.
+The corpus is in English, and half of it is US drug labels, so it leans towards medicines and US practice.
+
+## What building it taught us
+- **A correct citation does not make an answer safe.** Bonsai gave an adult three-medicine dose as the dose for children aged 2 to 59 months, and every
+  figure was in the passage it cited. Small models now only quote, and doses are left out.
+- **Emergency rules look better than they are.** On messages they had never seen, fixed rules caught 81 of 222. Adding the missed ones to the rules did not
+  help with the next set.
+- **A small model helps as a second reader, but is not enough.** Asked only whether a message could be an emergency, Bonsai caught 46 of 60.
+- **Public is not the same as open.** We set aside 13,265 public medical models and 5,898 datasets that state no licence.
 
 ## Open medical datasets
 drAIML lists these for people who build medical AI. **It does not answer from them.**
@@ -134,22 +117,10 @@ drAIML is made by [PYTHAI](https://pythai.net) and [Professor Codephreak](https:
 Also from PYTHAI: [mindX](https://mindx.pythai.net), [AgenticPlace](https://agenticplace.pythai.net), and more on
 [Hugging Face](https://huggingface.co/PYTHAI).
 
-## What comes next
-[The roadmap to version 4](docs/ROADMAP.md): several models consulting on every question, every way to run them, a private record named by a public key, and a
-larger corpus.
-
 ## Help improve it
 - **Clinicians:** review the [emergency rules](app/draiml/redflags.json) and the [answers](docs/answer-set-bonsai.json). This is what drAIML needs most.
 - **Anyone:** [report a wrong answer or a gap](https://github.com/AIMLdr/drAIML/issues). Issues are public, so leave out personal health details.
-- **Developers:** see [Maintain it](docs/USAGE.md#maintain-it).
+- **Developers:** start with [Technical](docs/TECHNICAL.md) and [the tests](tests/README.md).
 
-| Folder | What is in it |
-|---|---|
-| `app/` | the pages, emergency check, search, answer checks |
-| `corpus/`, `directory/` | the corpus, and the list of open medical models and datasets |
-| `index.html`, `ui.css`, `fonts/`, `rage/` | the page around the app, its look, and the RAGEbar |
-| `browseml/`, `router/`, `webgpu/` | Bonsai's engine, donated compute, and the WebGPU helper |
-| `scripts/`, `tests/` | builders and tests |
-| [`drAIMLfoundations.zip`](drAIMLfoundations.zip) | the original drAIML, archived unchanged from commit `ce5af60` |
-
-Code: [MIT](LICENSE). Other people's work: [THIRD_PARTY.md](THIRD_PARTY.md).
+The original drAIML is kept unchanged in [`drAIMLfoundations.zip`](drAIMLfoundations.zip). Code: [MIT](LICENSE). Other people's work:
+[THIRD_PARTY.md](THIRD_PARTY.md).

@@ -310,3 +310,25 @@ def test_wordings_once_missed_raise_the_alarm_and_everyday_ones_do_not():
 def test_every_emergency_category_is_checked_and_has_advice():
     from draiml import safety
     assert set(safety.TOGETHER) <= set(safety.RULES) == set(safety.ACTIONS)
+
+
+def test_the_code_in_llms_txt_runs_and_answers():
+    import re, subprocess, sys
+    code = re.search(r"```python\n(.*?)```", (ROOT / "llms.txt").read_text(encoding="utf-8"), re.S)[1]
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    assert "scabies" in out.stdout.lower() and "https://" in out.stdout
+
+
+def test_links_between_the_docs_lead_somewhere():
+    import re
+    slug = lambda h: re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")  # noqa: E731
+    for f in [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "tests/README.md", *(ROOT / "docs").glob("*.md")]:
+        for link in re.findall(r"\]\(([^)\s]+)\)", f.read_text(encoding="utf-8")):
+            if link.startswith(("http", "mailto")):
+                continue
+            path, _, part = link.partition("#")
+            to = (f.parent / path).resolve() if path else f
+            assert to.exists(), f"{f.name}: {link}"
+            if part:
+                assert part in [slug(h) for h in re.findall(r"^#+ (.+)$", to.read_text(encoding="utf-8"), re.M)], f"{f.name}: {link}"

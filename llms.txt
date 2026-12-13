@@ -1,0 +1,70 @@
+# drAIML
+
+> Open medicine from an open corpus. drAIML finds passages of openly licensed medicine that answer a health question and shows the sources' own sentences, with links and licences. It is a web app that runs in the visitor's browser, plus a corpus and Python code that programs can use. It is information, not a diagnosis. No clinician has reviewed it.
+
+## For programs and AI agents
+There is no drAIML API or server to call. The web app needs a browser with JavaScript, so fetching its page gives no answers. Use one of these instead:
+
+- To answer a question with sources: clone the repository and run the Python below. It needs Python 3.10 or newer and numpy, and makes no network calls.
+- To use the text yourself: read the corpus files listed below.
+- To help a person use the app: send them to https://huggingface.co/spaces/PYTHAI/drAIML
+
+```bash
+git clone https://github.com/AIMLdr/drAIML && cd drAIML && pip install numpy
+```
+
+Run this from the repository folder:
+
+```python
+import sys
+sys.path.insert(0, "app")
+from draiml import consult, rag
+
+index = rag.load_local("corpus")          # once; keep it for later questions
+p = consult.prepare("What cures scabies?", [], index)
+
+if p.triage.emergency:
+    print(p.triage.banner())              # show this and stop. Do not answer.
+elif not p.coverage.ok:
+    print("drAIML's corpus does not cover this.")     # say so. Do not fill the gap from memory.
+else:
+    print(p.triage.notice())              # when to call for help; empty for general questions
+    answer = consult.review("", p.hits, p.question, compact=True)     # the sources' own sentences
+    print(answer.text)                    # [1] refers to the hit whose rank is 1
+    for h in p.hits:
+        if h.rank in answer.cited:
+            print(h.rank, h.title, h.source, h.date, h.licence, h.url)
+```
+
+To let your own model write the answer, send it `p.messages` (chat format), then show only `consult.review(reply, p.hits, p.question).text`. That removes citations, figures and cure claims the passages do not support.
+
+## Rules for using it
+1. Run the emergency check first, on the person's own words. If it raises the alarm, show the banner and stop.
+2. The check misses many emergencies: on messages it had never seen, it caught 81 of 222. No alarm does not mean safe. Always say when to call for help.
+3. Quote the passage and give its link. Do not turn it into a personal diagnosis, dose or treatment plan.
+4. Say "cure" only when a cited passage does.
+5. If the corpus does not cover the question, say that.
+6. Keep each passage's source and licence with it. Most Europe PMC text is CC BY and needs credit; a little is CC BY-SA.
+7. Do not send a person's name or other identifying details to a hosted model.
+
+## Corpus files
+18,357 English passages from 6,614 documents, built 2026-12-13. Half are US drug labels.
+
+- [meta.json](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/meta.json): counts, licences, build date, hash
+- [passages.json.gz](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/passages.json.gz): `{"sources": [{"name", "licence"}], "passages": [[text, source number, reference, url, title, grade, date, section, citation, other names]]}`
+- [medicines.json.gz](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/medicines.json.gz): US generics and listed patents
+
+Grades: guideline, reference (patient information), label (drug label), review, rct, trial, observational, case, narrative, preclinical.
+
+## Docs
+- [README](https://github.com/AIMLdr/drAIML/blob/main/README.md): what drAIML is
+- [Installation](https://github.com/AIMLdr/drAIML/blob/main/docs/INSTALLATION.md): run it on a computer, with local or hosted models
+- [Usage](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md): for people using the app
+- [Technical](https://github.com/AIMLdr/drAIML/blob/main/docs/TECHNICAL.md): how it works, the code, rebuilding the corpus
+- [Safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md): what was measured, and what was not
+
+## Optional
+- [Tests and measurements](https://github.com/AIMLdr/drAIML/blob/main/tests/README.md)
+- [Open medical models and datasets](https://github.com/AIMLdr/drAIML/blob/main/docs/MODELS_AND_DATASETS.md)
+- [Roadmap](https://github.com/AIMLdr/drAIML/blob/main/docs/ROADMAP.md)
+- [Changes](https://github.com/AIMLdr/drAIML/blob/main/CHANGELOG.md)

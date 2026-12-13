@@ -36,7 +36,7 @@ st.markdown("""
 """)
 st.subheader("Links")
 st.markdown("""
-- **drAIML:** [how to use it](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md), [safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md), [report a problem](https://github.com/AIMLdr/drAIML/issues)
+- **drAIML:** [how to use it](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md), [how it works](https://github.com/AIMLdr/drAIML/blob/main/docs/TECHNICAL.md), [safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md), [report a problem](https://github.com/AIMLdr/drAIML/issues)
 - **Sources:** [MedlinePlus](https://medlineplus.gov), [openFDA](https://open.fda.gov), [Europe PMC](https://europepmc.org)
 - **Built with:** [RAGE](https://rage.pythai.net), [RAGEbar](https://github.com/GATERAGE/ragebar), [browseML](https://github.com/browseML/browseML), [bankML](https://github.com/cryptoAGI/bankml), [Bonsai](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf)
 - **PYTHAI:** [pythai.net](https://pythai.net), [Hugging Face](https://huggingface.co/PYTHAI), [mindX](https://mindx.pythai.net), [DeltaVerse](https://deltaverse.pythai.net), [AgenticPlace](https://agenticplace.pythai.net)

@@ -9,6 +9,7 @@
   they still miss most: see [docs/SAFETY.md](docs/SAFETY.md).
 - `tests/evaluate.py` measures the search, one model, or several, with the app's own code. A run that costs money needs a cap.
 - A reply that was cut off is reported, not shown as an answer. The same model reached two ways counts once.
+- Docs: a shorter README, [Installation](docs/INSTALLATION.md), [Technical](docs/TECHNICAL.md), a [test guide](tests/README.md) with results, and `llms.txt` for programs and AI agents.
 - Fixed: every second change of "Who answers" was lost, and its button showed the choice before.
 
 ## 3.1.0 (2026-12-13)

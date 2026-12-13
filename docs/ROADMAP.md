@@ -11,10 +11,10 @@ This is a plan, not a promise. Nothing below exists until the [changelog](../CHA
 |---|---|---|
 | Several models | **Possible causes** only | Ordinary questions still use one model |
 | Tried with | Bonsai, `qwen3:0.6b`, scripted stand-ins | No larger model measured |
-| Emergency reader | Bonsai caught 46 of 60 emergencies, but flagged 6 of 20 everyday descriptions | Too many false alarms |
-| Corpus | 18,357 passages, half of them drug labels, 62 from guidelines | Nothing for heel pain; only anaphylaxis for hay fever |
+| Emergency check | Rules caught 9 of the 30 newest emergencies. Bonsai caught 46 of 60 emergencies, but flagged 6 of 20 everyday descriptions | Too many missed, and too many false alarms |
+| Corpus | 18,357 passages, half of them drug labels, 62 from guidelines | A fitting condition is listed for 37 of 53 held-out descriptions; the bar is 80% |
 | Private record | None: a chat ends with the tab | Wallet sign-in exists only for compute donors |
-| Ways to run a model | Browser, donated compute, Hugging Face, Groq, Together, your own endpoint | Ollama cloud, OpenAI and OpenRouter |
+| Ways to run a model | Built: browser, donated compute, local servers, Ollama cloud, Hugging Face, Groq, Together, OpenRouter, OpenAI | Most are not yet tried with a real question |
 
 ## Rules for every release
 - Fixed emergency rules run first, before any model.

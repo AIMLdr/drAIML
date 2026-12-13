@@ -1,8 +1,6 @@
-# Using drAIML 3
+# Using drAIML
 
-## Run it
-- **Online:** [huggingface.co/spaces/PYTHAI/drAIML](https://huggingface.co/spaces/PYTHAI/drAIML)
-- **On your computer:** `python3 serve.py`, then open http://127.0.0.1:8501. It needs no packages. The browser downloads Streamlit's parts on the first visit.
+Open [drAIML online](https://huggingface.co/spaces/PYTHAI/drAIML), or [run it on your computer](INSTALLATION.md).
 
 ## Ask
 1. Pick who answers under **Answered by**. **Bonsai** runs in your browser: 248 MB, downloaded once after you accept the agreement.
@@ -32,35 +30,28 @@ which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured.
 |---|---|
 | Bonsai | nowhere: it stays in your browser |
 | drAIML.dmind, donated compute | another visitor's computer. Not private. |
-| This computer or your own address | the address shown. **Find models on this computer** looks for Ollama, llama.cpp and vLLM. |
+| This computer, or your own address | the address shown. **Find models on this computer** looks for Ollama, llama.cpp and vLLM. |
 | Hugging Face, Groq, Together, OpenRouter | that company, under your account or key |
 | OpenAI | OpenAI, under your key. Its models are not open. |
 | Ollama cloud | ollama.com, under your key |
 
 Keys stay in the tab and are forgotten when it closes. The page shows a price when the service gives one; the service bills you, not drAIML.
+Leave out names, dates of birth and anything else that identifies a person, whichever model you use.
 
-**Ollama on your computer, from the online version.** Ollama must allow the page first: stop it, then run
-`OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve`. If you run drAIML yourself with `serve.py`, nothing needs setting.
-
-**Ollama cloud, two ways.** ollama.com does not accept calls from web pages, so either:
-- run `ollama signin` and use the `cloud` models in your own Ollama, or
-- run drAIML with `python3 serve.py`, choose **Ollama cloud** and enter a key. `serve.py` passes the request on from your computer. The online version cannot do this.
+Local models and Ollama cloud need a little setup: see [Installation](INSTALLATION.md#use-a-model-on-your-computer).
 
 ## Look things up
 - **RAGEbar** (top of every page): searches the corpus as you type, in your browser.
 - **Open medicine:** a condition or medicine, its generics, listed US patents, label text and studies.
 - **Models and datasets:** a shortlist checked against the Hub, and the full list of open medical repositories.
 
-## Maintain it
-```bash
-pip install numpy pytest pyyaml huggingface_hub
-python scripts/corpus.py build            # rebuild the corpus; --topics 25 for a quick trial
-python scripts/corpus.py gaps --issues    # collect gaps reported on GitHub, for the next build
-python scripts/corpus.py verify           # check the files against their hashes
-python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
-python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist
-python scripts/build_directory.py         # list every open medical model and dataset
-python scripts/make_manifest.py           # after any change under app/
-pytest -q tests
-python tests/evaluate.py symptoms alarm   # measure the search and the rules; --who adds a model, --help explains
-```
+## When something goes wrong
+
+| You see | Do this |
+|---|---|
+| "The corpus does not cover this well" | Change the words, or press **Search** to look in Europe PMC and openFDA. Only the words shown are sent. |
+| An emergency warning you did not expect | If it is not happening now, press the button under it to go on. |
+| "did not answer" after a model's name | The others continue. The reason follows: often a wrong key, or no credit left. |
+| Bonsai is slow | It can take minutes on an older computer. [WebGPU](../webgpu/README.md) can make it faster. |
+| No Ollama models found | Ollama must allow the page: see [Installation](INSTALLATION.md#use-a-model-on-your-computer). |
+| A wrong or unsafe answer | [Report it](https://github.com/AIMLdr/drAIML/issues). Issues are public, so leave out health details. |

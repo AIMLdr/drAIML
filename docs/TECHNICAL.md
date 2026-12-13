@@ -1,0 +1,95 @@
+# How drAIML works
+
+drAIML is a folder of files with no server of its own. [stlite](https://github.com/whitphx/stlite) runs Streamlit and Python in the visitor's browser,
+where the corpus is searched and the answers are checked.
+
+```
+index.html  the page: loads Python, passes it app/, draws the question field and windows
+  app/      pages, emergency rules, search, checks        (Python, in the browser)
+  corpus/   18,357 passages and their search index        (files)
+  a model   Bonsai in the browser, or the one you choose  (optional)
+```
+
+## How an answer is made
+1. **Emergency check.** Fixed rules read your words. If you write about a person, the model also says whether it could be an emergency. Either one
+   stops the answer and shows emergency guidance.
+2. **Search.** RAGE, the Retrieval Augmented Generative Engine, searches the corpus by several methods and fuses them by rank.
+3. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
+   report are searched for in the next corpus build.
+4. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
+   citations, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
+
+**"Cure"** appears only when a cited source describes one. **Open medicine**, a separate page, shows which medicines have approved US generics and which
+US patents are listed.
+
+Nothing a model writes is shown before step 4's checks.
+
+## Possible causes
+[`council.py`](../app/draiml/council.py) runs the steps and [`panel.py`](../app/draiml/panel.py) judges the results.
+1. The emergency rules run, then every model is asked whether this could be an emergency. Any of them can stop the process.
+2. The search and each model suggest conditions without seeing each other's.
+3. A condition stays only if its MedlinePlus page has a symptom sentence that matches the person's words. That sentence is what they read.
+4. Models larger than 4 billion parameters see the joint list without names, and say which conditions do not fit.
+5. The page shows who named a condition and who doubts it. It is a count, never a probability.
+
+## The code
+
+| File in `app/draiml/` | What it does |
+|---|---|
+| `safety.py`, `redflags.json` | emergency rules; the page's RAGEbar uses the same file |
+| `rag.py`, `ragesearch.py` | search, and whether the corpus covers a question |
+| `consult.py` | builds what a model is given, and decides what may be shown |
+| `verify.py` | removes claims the sources do not support; picks quotations for small models |
+| `council.py`, `panel.py` | several models, and possible causes |
+| `engines.py` | every way to reach a model, its price, and where the question goes |
+| `bonsai.py` | talks to the model in the browser |
+| `medicines.py`, `catalogue.py` | medicine lookup; open models and datasets |
+| `ingest.py`, `licences.py`, `gaps.py` | reading sources, the licence gate, and unanswered questions |
+
+| Elsewhere | What is in it |
+|---|---|
+| `app/views/` | one file for each page |
+| `index.html`, `ui.css`, `field.js`, `windows.js` | the frame, its look, the question field, the answer windows |
+| `rage/` | the RAGEbar; it searches the same index in JavaScript |
+| `browseml/`, `bonsai.js`, `webgpu/` | Bonsai's engine, and the WebGPU helper |
+| `router/`, `dmind.js`, `donate.js` | [donated compute](../router/README.md) |
+| `serve.py` | the local file server, and the relay to Ollama cloud |
+| `scripts/` | builders for the corpus and the lists |
+| `tests/` | [tests and measurements](../tests/README.md) |
+
+Rules to keep:
+- `ragesearch.py` is a copy of the [RAGE search standard](https://github.com/GATERAGE/ragebar). Change it there, not here.
+- Patterns in `redflags.json` must work in both Python and JavaScript.
+- After any change under `app/`, run `python scripts/make_manifest.py`, or browsers may not load the new file.
+
+## The corpus
+
+| File in `corpus/` | Content |
+|---|---|
+| `passages.json.gz` | `sources` (name and licence), and `passages`: lists of text, source number, reference, address, title, grade, date, section, citation, other names |
+| `bm25.npz` | the search index, as NumPy arrays |
+| `medicines.json.gz` | generics and listed patents |
+| `meta.json` | counts, licences, build date, and a hash of the passages |
+
+Search is `ragesearch/1`: BM25 and title matches, joined by rank. There are no embeddings, so wording matters. A source enters the corpus only if
+`licences.py` accepts its licence; text marked non-commercial or no-derivatives is refused.
+
+## Maintain it
+```bash
+pip install numpy pytest streamlit pyyaml huggingface_hub
+python scripts/corpus.py build            # rebuild the corpus; --topics 25 for a quick trial
+python scripts/corpus.py gaps --issues    # collect gaps reported on GitHub, for the next build
+python scripts/corpus.py verify           # check the files against their hashes
+python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
+python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist
+python scripts/build_directory.py         # list every open medical model and dataset
+python scripts/make_manifest.py           # after any change under app/
+pytest -q tests
+python tests/evaluate.py symptoms alarm   # measure the search and the rules
+```
+
+## Privacy and security
+- There is no drAIML server for consultations, no record and no analytics. A chat ends with the tab.
+- Bonsai's questions stay in the browser. Every other choice sends the question where the page says.
+- The relay in `serve.py` answers only its own page on this computer, passes on two kinds of request, and neither stores nor logs them.
+- Keys are held in the tab's memory and sent only to the service they belong to.
