@@ -7,7 +7,10 @@ no server — drAIML runs in the browser.
 """
 from __future__ import annotations
 
+import asyncio
 import json
+import os
+import re
 from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import AsyncIterator
@@ -17,49 +20,98 @@ from . import net
 HF_ROUTER = "https://router.huggingface.co/v1"
 
 
+RELAY = os.environ.get("DRAIML_RELAY", "")      # set by the page when serve.py runs it on this computer
+BROWSER, LOCAL, VISITOR, REMOTE = "this computer", "your endpoint", "another visitor", "remote"
+
+
 @dataclass(frozen=True)
 class Endpoint:
+    """One way to run a model, and everything the app needs to know about it."""
     key: str
-    label: str
+    label: str                    # in the list of ways to run a model
+    short: str                    # in a sentence: "Answered by …"
     base_url: str
     needs_key: bool = True
     key_label: str = "API key"
     key_help: str = ""
-    # open-licence models this provider is known to host (the visitor can type any other id)
-    suggested: tuple[str, ...] = field(default_factory=tuple)
+    suggested: tuple[str, ...] = field(default_factory=tuple)   # open models it is known to host; any other id can be typed
+    place: str = REMOTE           # where a question goes
+    terse: bool = False           # Bonsai: thinking is switched off, so the emergency check needs only one word back
+    lists: bool = True            # it can say which models it has
+    new_params: bool = False      # OpenAI's newer models refuse max_tokens and temperature
 
 
 ENDPOINTS: dict[str, Endpoint] = {
     "bonsai": Endpoint(
-        "bonsai", "Bonsai · in this browser (free, private, no key)", "", False, "",
-        "prism-ml's Bonsai-1.7B (1-bit, Apache-2.0) run by browseML's WebAssembly engine on your own computer. "
-        "Downloaded once (248 MB) after you accept the drAIML agreement.",
-        ("Bonsai-1.7B-Q1_0",)),
-    "dmind": Endpoint(
-        "dmind", "drAIML.dmind · donated compute (free, not private)", "https://deltaverse.pythai.net/draiml-dmind/v1",
-        False, "",
-        "⚠️ Not private: your question is sent to drAIML.dmind and then to another visitor's computer, which runs "
-        "Bonsai-1.7B on it. Leave out anything that identifies you. Needs at least one donor online.",
-        ("Bonsai-1.7B-Q1_0",)),
+        "bonsai", "Bonsai, in this browser (free, private, no key)", "Bonsai, on this device", "", False,
+        suggested=("Bonsai-1.7B-Q1_0",), place=BROWSER, terse=True, lists=False),
+    "custom": Endpoint(
+        "custom", "This computer, or your own address (Ollama, llama.cpp, vLLM, LM Studio)", "your own endpoint", "http://localhost:11434/v1",
+        False, "API key (optional)", "Any address that speaks the OpenAI protocol and ends in /v1.", place=LOCAL),
+    "ollama": Endpoint(
+        "ollama", "Ollama cloud", "Ollama cloud", RELAY.rstrip("/") + "/v1" if RELAY else "", True, "Ollama API key", "ollama.com/settings/keys"),
     "hf": Endpoint(
-        "hf", "Hugging Face · Inference Providers", HF_ROUTER, True, "HF token",
+        "hf", "Hugging Face Inference Providers", "Hugging Face", HF_ROUTER, True, "HF token",
         "Sign in with Hugging Face (top bar), or paste a fine-grained token with "
-        "'Make calls to Inference Providers'. Calls bill your own HF account."),
+        "'Make calls to Inference Providers'. Calls bill your own HF account.", lists=False),
+    "openrouter": Endpoint(
+        "openrouter", "OpenRouter", "OpenRouter", "https://openrouter.ai/api/v1", True, "OpenRouter API key", "openrouter.ai/keys",
+        ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "deepseek/deepseek-v3.2", "qwen/qwen3-next-80b-a3b-instruct")),
     "groq": Endpoint(
-        "groq", "Groq", "https://api.groq.com/openai/v1", True, "Groq API key",
-        "console.groq.com/keys",
+        "groq", "Groq", "Groq", "https://api.groq.com/openai/v1", True, "Groq API key", "console.groq.com/keys",
         ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3-32b")),
     "together": Endpoint(
-        "together", "Together AI", "https://api.together.xyz/v1", True, "Together API key",
-        "api.together.ai",
+        "together", "Together AI", "Together AI", "https://api.together.xyz/v1", True, "Together API key", "api.together.ai",
         ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "deepseek-ai/DeepSeek-V3.1",
          "Qwen/Qwen3-235B-A22B-Instruct-2507-tput", "zai-org/GLM-4.5-Air-FP8")),
-    "custom": Endpoint(
-        "custom", "Your endpoint (Ollama · vLLM · llama.cpp · HF Endpoint)", "http://localhost:11434/v1",
-        False, "API key (optional)",
-        "Any OpenAI-compatible /v1 URL. For Ollama on this computer run it with "
-        "OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space so the browser may call it."),
+    "openai": Endpoint(
+        "openai", "OpenAI (closed models)", "OpenAI", "https://api.openai.com/v1", True, "OpenAI API key", "platform.openai.com/api-keys", new_params=True),
+    "dmind": Endpoint(
+        "dmind", "drAIML.dmind, donated compute (free, not private)", "donated computers (not private)", "https://deltaverse.pythai.net/draiml-dmind/v1",
+        False, suggested=("Bonsai-1.7B-Q1_0",), place=VISITOR, terse=True, lists=False),
 }
+
+
+@dataclass(frozen=True)
+class Model:
+    """What a service says about one of its models."""
+    id: str
+    cloud: bool = False           # offered by a local Ollama, but run by ollama.com
+    open: bool | None = None      # open weights; None when the service does not say
+    billions: float | None = None
+    price: float | None = None    # US dollars per million tokens, in and out together
+
+    def note(self) -> str:
+        return ", ".join(x for x in ("runs on ollama.com" if self.cloud else "", "not open" if self.open is False else "",
+                                     f"${self.price:.2f} per million tokens" if self.price else "free" if self.price == 0 else "") if x)
+
+
+SMALL_BILLIONS = 4.0              # at or below this a model only chooses quotations
+_SIZE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*([bm])(?![a-z0-9])", re.I)
+
+
+def billions(text: str) -> float | None:
+    """Size from a name or a size field: "qwen3:0.6b", "751.63M", "Llama-3.2-3B-Instruct"."""
+    m = _SIZE.search(text.replace("_", "-"))
+    return None if not m else float(m[1]) / (1000 if m[2].lower() == "m" else 1)
+
+
+def is_small(engine: str, model: str, known: Model | None = None) -> bool:
+    """A small model points at source sentences and never writes. One of unknown size on the person's own address counts as small."""
+    if ENDPOINTS[engine].terse:
+        return True
+    size = (known.billions if known else None) or billions(model)
+    return size <= SMALL_BILLIONS if size is not None else ENDPOINTS[engine].place == LOCAL and not (known and known.cloud) and not _cloud(model)
+
+
+def same(v: str) -> str:
+    """One name for a model however it is reached: "groq|openai/gpt-oss-120b" and "custom|gpt-oss:120b-cloud" are the same voice."""
+    name = v.partition("|")[2].split("/")[-1].lower()
+    return re.sub(r"[^a-z0-9.]", "", re.sub(r"[:-]?cloud$|:latest$|-tput$|-fp8$|:free$|:tee$", "", name))
+
+
+def _cloud(model: str) -> bool:
+    return model.split(":")[-1].endswith("cloud")
 
 
 def _headers(key: str | None) -> dict:
@@ -95,10 +147,18 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
             messages[-1]["content"] += " /no_think"
         max_tokens = min(max_tokens, 600)
     url = (base_url or endpoint.base_url).rstrip("/") + "/chat/completions"
-    payload = {"model": model, "messages": messages, "stream": True,
-               "max_tokens": max_tokens, "temperature": temperature}
-    async for data in net.post_sse(url, payload, _headers(key)):
+    payload = {"model": model, "messages": messages, "stream": True}
+    payload |= {"max_completion_tokens": max_tokens} if endpoint.new_params else {"max_tokens": max_tokens, "temperature": temperature}
+    events, whole = net.post_sse(url, payload, _headers(key)), False
+    while True:
+        try:    # the first word can take minutes on a person's own computer; a hosted model that is silent this long has stalled
+            data = await asyncio.wait_for(anext(events), PATIENCE[endpoint.place])
+        except StopAsyncIteration:
+            break
+        except asyncio.TimeoutError:
+            raise Stalled(f"no reply for {PATIENCE[endpoint.place] // 60} minutes") from None
         if data == "[DONE]":
+            whole = True
             break
         try:
             ev = json.loads(data)
@@ -113,6 +173,16 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
                 yield "reasoning", r
             if d.get("content"):
                 yield "content", d["content"]
+            whole = whole or bool(ch.get("finish_reason"))
+    if not whole:   # half a sentence about a medicine can say the opposite of the whole one
+        raise Stalled("the reply was cut off")
+
+
+PATIENCE = {LOCAL: 600, VISITOR: 300, REMOTE: 120, BROWSER: 600}
+
+
+class Stalled(Exception):
+    """The model stopped before it had finished."""
 
 
 async def complete(endpoint: Endpoint, model: str, messages: list[dict], **kw) -> tuple[str, str]:
@@ -125,22 +195,63 @@ async def complete(endpoint: Endpoint, model: str, messages: list[dict], **kw) -
     return ("".join(reasoning) + think).strip(), answer
 
 
-async def list_endpoint_models(endpoint: Endpoint, key: str | None = None,
-                               base_url: str | None = None) -> list[str]:
-    url = (base_url or endpoint.base_url).rstrip("/") + "/models"
-    j = await net.get_json(url, _headers(key))
-    return sorted(m.get("id") for m in (j.get("data") or j.get("models") or []) if m.get("id"))
+def _floats(*xs) -> float | None:
+    try:
+        return round(sum(float(x) for x in xs) * 1e6, 4)
+    except (TypeError, ValueError):
+        return None
 
 
-def where(engine: str, model: str = "", base_url: str = "") -> tuple[str, str]:
+async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str | None = None) -> list[Model]:
+    """The chat models a service offers, with what it says about each."""
+    base = (base_url or endpoint.base_url).rstrip("/")
+    if endpoint.place == LOCAL:
+        try:    # Ollama says which of its models really run on ollama.com; the OpenAI list does not
+            tags = (await net.get_json(base.removesuffix("/v1") + "/api/tags", _headers(key)))["models"]
+            return sorted((Model(m["name"], bool(m.get("remote_host")) or _cloud(m["name"]), None, billions((m.get("details") or {}).get("parameter_size") or ""))
+                           for m in tags if "bert" not in (m.get("details") or {}).get("family", "")), key=lambda m: (m.cloud, m.id))
+        except (net.HTTPError, KeyError, TypeError, ValueError):
+            pass        # another server: it has the OpenAI list
+    j = await net.get_json(base + "/models", _headers(key))
+    out = []
+    for m in (j if isinstance(j, list) else j.get("data") or j.get("models") or []):
+        mid = m.get("id") or m.get("name") or ""
+        if not mid or mid.startswith("~") or ":batch" in mid or NOT_CHAT.search(mid) or m.get("type", "chat") not in ("chat", "language", "model"):
+            continue
+        if "text" not in (m.get("architecture") or {}).get("output_modalities", ["text"]):
+            continue
+        p = m.get("pricing") or {}
+        out.append(Model(mid, open=False if endpoint.key == "openai" else m.get("is_open_weight"), billions=billions(mid),
+                         price=_floats(p.get("prompt"), p.get("completion")) if endpoint.key == "openrouter" else None))
+    return sorted(out, key=lambda m: (m.open is False, m.id.lower()))
+
+
+NOT_CHAT = re.compile(r"embed|whisper|tts|speech|audio|image|dall-e|moderation|rerank|guard|realtime|transcribe|davinci|babbage|sora|minilm|bge-", re.I)
+LOCAL_SERVERS = (("Ollama", "http://localhost:11434/v1"), ("llama.cpp", "http://localhost:8080/v1"), ("vLLM", "http://localhost:8000/v1"), ("LM Studio", "http://localhost:1234/v1"))
+
+
+async def find_local(key: str | None = None) -> list[tuple[str, str, list[Model]]]:
+    """Model servers running on this computer: (name, address, models)."""
+    async def look(name, url):
+        try:
+            return name, url, await asyncio.wait_for(find_models(ENDPOINTS["custom"], key, url), 6)
+        except Exception:  # noqa: BLE001: nothing there, or it does not allow this page; the caller explains both
+            return name, url, []
+    return [x for x in await asyncio.gather(*(look(*s) for s in LOCAL_SERVERS)) if x[2]]
+
+
+def where(engine: str, model: str = "", base_url: str = "", known: Model | None = None) -> tuple[str, str]:
     """(place, sentence): where a question goes when this engine answers it."""
-    if engine == "bonsai":
-        return "this computer", "Runs in this browser. Your question is not sent anywhere."
-    if engine == "dmind":
-        return "another visitor", "Your question is sent to another visitor's computer. Leave out anything that identifies you."
+    ep = ENDPOINTS[engine]
+    if ep.place == BROWSER:
+        return BROWSER, "Runs in this browser. Your question is not sent anywhere."
+    if ep.place == VISITOR:
+        return VISITOR, "Your question is sent to another visitor's computer. Leave out anything that identifies you."
     if engine == "custom":
         local = urlsplit(base_url).hostname in ("localhost", "127.0.0.1", "::1")
-        if local and not model.split(":")[-1].endswith("cloud"):  # Ollama's ":cloud" models run on ollama.com
-            return "your endpoint", "Sent only to your own computer."
-        return "remote", "Sent over the network to ollama.com." if local else "Sent over the network to the address you entered."
-    return "remote", f"Your question is sent to {ENDPOINTS[engine].label}."
+        if local and (_cloud(model) or (known and known.cloud)):
+            return REMOTE, "Your Ollama passes your question to ollama.com. Leave out anything that identifies you."
+        if local:
+            return LOCAL, "Sent only to your own computer."
+        return REMOTE, f"Your question is sent to {urlsplit(base_url).hostname or 'the address you entered'}. Leave out anything that identifies you."
+    return REMOTE, f"Your question is sent to {ep.short}{', through this computer' if engine == 'ollama' else ''}. Leave out anything that identifies you."

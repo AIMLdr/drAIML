@@ -1,4 +1,5 @@
 import asyncio
+import os
 import re
 
 import streamlit as st
@@ -20,65 +21,170 @@ controls = st.container()
 
 
 # ── who answers ──
-ANSWERS = {"bonsai": "Bonsai, on this device", "dmind": "donated computers (not private)", "hf": "Hugging Face", "groq": "Groq",
-           "together": "Together AI", "custom": "your own endpoint"}
+def kept(widget, title: str, name: str, *args, store=None, changed=None, **kw):
+    """A widget whose value lives in `store[name]`. Giving a widget a starting value that changes makes Streamlit build a new one
+    and lose every second choice, so the value is put in its key instead."""
+    store = ss if store is None else store
+    key = f"{name}_kept" if store is ss else f"{name}_kept_key"
+    ss[key] = store[name]
+
+    def take():
+        store[name] = ss[key]
+        if changed:
+            changed()
+    widget(title, *args, key=key, on_change=take, **kw)
+    return store[name]
 
 
-SMALL = ("bonsai", "dmind")
+def known(engine: str, model: str) -> engines.Model | None:
+    """What the service said about this model, if it was asked."""
+    return next((m for m in ss.found.get(engine, []) if m.id == model), None)
+
+
+def small(v: str) -> bool:
+    engine, _, model = v.partition("|")
+    return engines.is_small(engine, model, known(engine, model))
+
+
+def terse(v: str) -> bool:
+    return engines.ENDPOINTS[v.partition("|")[0]].terse
+
+
+def place(v: str) -> str:
+    engine, _, model = v.partition("|")
+    return engines.where(engine, model, ss.custom_url, known(engine, model))[0]
 
 
 def label(v: str) -> str:
     """A panel member, "engine|model", as a person reads it."""
     engine, _, model = v.partition("|")
-    return "Bonsai" if engine == "bonsai" else f"{model.split('/')[-1]} ({engines.ENDPOINTS[engine].label.split(' (')[0].split(' · ')[0]})"
+    if engine == "bonsai":
+        return "Bonsai"
+    if engine == "dmind":
+        return "Bonsai on a donated computer"
+    at = {engines.LOCAL: "this computer", engines.REMOTE: "ollama.com" if engine == "custom" and (known(engine, model) or engines.Model("")).cloud else
+          engines.urlsplit(ss.custom_url).hostname if engine == "custom" else engines.ENDPOINTS[engine].short}[place(v)]
+    return f"{model.split('/')[-1]} ({at})"
 
 
 def panel_options(hosted: list[dict]) -> list[str]:
-    """Models that could answer now: Bonsai in the browser, and those of every service the person has a key for."""
+    """Models that could answer now: Bonsai in the browser, and those of every service that is set up."""
     out = [f"bonsai|{bonsai.MODEL_ID}"] if bonsai.available() else []
-    if state.key_for("hf"):
-        out += [f"hf|{e['id']}" for e in hosted if e["curated"] and not e["vision"]]
-    for k in ("groq", "together"):
-        if state.key_for(k):
-            out += [f"{k}|{m}" for m in engines.ENDPOINTS[k].suggested]
-    return out + [f"custom|{m}" for m in ss.get("own_models", [])]
+    for k, e in engines.ENDPOINTS.items():
+        if k in ("bonsai", "dmind") or (e.needs_key and not state.key_for(k)) or not (e.base_url or k == "custom"):
+            continue
+        ids = [m["id"] for m in hosted if m["curated"] and not m["vision"]] if k == "hf" else [m.id for m in ss.found.get(k, [])] or list(e.suggested)
+        out += [f"{k}|{i}" for i in ids]
+    return [*out, "dmind|Bonsai-1.7B-Q1_0"]
 
 
 def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
     if ss.engine == "bonsai":
         st.markdown(f"[{bonsai.TITLE}]({bonsai.MODEL_URL}) · Apache-2.0")
         return bonsai.MODEL_ID
+    notes: dict[str, str] = {}
     if ss.engine == "hf":
         info = {e["id"]: e for e in hosted}
         ids = list(info) or [current or "openai/gpt-oss-120b"]
-        return st.selectbox(label, ids, index=ids.index(current) if current in ids else 0, key=key,
-                            format_func=lambda i: ("★ " if info.get(i, {}).get("curated") else "") + i)
-    opts = [*engines.ENDPOINTS[ss.engine].suggested, "(type a model id)"]
-    choice = st.selectbox(label, opts, index=opts.index(current) if current in opts else len(opts) - 1, key=key + "_sel")
-    if choice != "(type a model id)":
+        notes = {i: "recommended" for i in ids if info.get(i, {}).get("curated")}
+    elif ss.found.get(ss.engine):
+        ids = [m.id for m in ss.found[ss.engine]]
+        notes = {m.id: m.note() for m in ss.found[ss.engine]}
+    else:
+        ids = list(engines.ENDPOINTS[ss.engine].suggested)
+    typed = "(type a model id)"
+    if ss.engine != "hf":
+        ids.append(typed)
+    if current not in ids or current == typed:
+        ss.typed, ss.choice = "" if current == typed else current, ids[0] if ss.engine == "hf" or not current else typed
+    else:
+        ss.choice = current
+
+    def chosen():
+        ss.model = "" if ss.choice == typed else ss.choice
+    choice = kept(st.selectbox, label, "choice", ids, changed=chosen, format_func=lambda i: f"{i} ({notes[i]})" if notes.get(i) else i)
+    if choice != typed:
         return choice
-    return st.text_input("Model id", value="" if current in opts else current, key=key + "_txt", placeholder="e.g. qwen3:8b").strip()
+    return kept(st.text_input, "Model id", "typed", changed=lambda: ss.update(model=ss.typed.strip()), placeholder="e.g. qwen3:8b").strip()
+
+
+def failure(e: Exception) -> str:
+    if isinstance(e, net.HTTPError):
+        hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
+                429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now."}.get(e.status, "")
+        return f"The model did not answer ({e.message()}). {hint}"
+    if isinstance(e, bonsai.BonsaiError):
+        return f"Bonsai stopped: {e}. Reload the page and try again."
+    if isinstance(e, engines.Stalled):
+        return f"The model stopped: {e}. Nothing it wrote is shown. Try again, or choose another model."
+    return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
+
+
+async def find() -> None:
+    """Ask the chosen service, or this computer, which models it has."""
+    try:
+        if ss.engine == "custom" and engines.urlsplit(ss.custom_url).hostname in ("localhost", "127.0.0.1"):
+            servers = await engines.find_local(state.key_for("custom"))
+            mine = next((x for x in servers if x[1] == ss.custom_url.replace("127.0.0.1", "localhost").rstrip("/")), servers[0] if servers else None)
+            if mine:
+                ss.custom_url, ss.found["custom"] = mine[1], mine[2]
+                if ss.model not in [m.id for m in mine[2]]:
+                    ss.model = mine[2][0].id
+                ss.note = f"{mine[0]} at {mine[1]}: {len(mine[2])} models." + (f" Also running: {', '.join(f'{n} at {u}' for n, u, _ in servers if u != mine[1])}." if len(servers) > 1 else "")
+                return
+        ss.found[ss.engine] = await engines.find_models(ep, state.key_for(ss.engine), ss.custom_url if ss.engine == "custom" else None)
+        ss.note = f"{len(ss.found[ss.engine])} models."
+    except Exception as e:  # noqa: BLE001
+        ss.note = setup_help(e)
+
+
+def setup_help(e: Exception) -> str:
+    if ss.engine == "custom":
+        return ("No model server answered. If Ollama is running, it may not allow this page yet. Stop it, then start it with:\n\n"
+                f"`OLLAMA_ORIGINS={os.environ.get('DRAIML_ORIGIN') or 'https://pythai-draiml.static.hf.space'} ollama serve`\n\n"
+                "Your browser may also ask whether this page may reach devices on your network: allow it. Safari does not allow this at all.")
+    return failure(e)
 
 
 with controls:
     m1, m2 = st.columns([5, 2], vertical_alignment="center")
-    who = st.popover("Add models" if ss.mode == "causes" else f"Answered by {ANSWERS[ss.engine]}")
+    who = st.popover("Add models" if ss.mode == "causes" else f"Answered by {engines.ENDPOINTS[ss.engine].short}")
 
 with who:
     labels = {k: v.label for k, v in engines.ENDPOINTS.items()}
-    before = ss.engine
-    ss.engine = st.selectbox("Who answers", list(labels), index=list(labels).index(ss.engine), format_func=labels.get)
+
+    def new_engine():   # a model id from one provider means nothing to another
+        e = engines.ENDPOINTS[ss.engine]
+        first = ss.found[ss.engine][0].id if ss.found.get(ss.engine) else e.suggested[0] if e.suggested else "openai/gpt-oss-120b" if ss.engine == "hf" else ""
+        ss.model, ss.note = first, ""
+    kept(st.selectbox, "Who answers", "engine", list(labels), changed=new_engine, format_func=labels.get)
     ep = engines.ENDPOINTS[ss.engine]
-    if ss.engine != before:  # a model id from one provider means nothing to another
-        ss.model = ep.suggested[0] if ep.suggested else ("openai/gpt-oss-120b" if ss.engine == "hf" else "")
-        for w in ("pick", "pick_sel", "pick_txt"):
-            ss.pop(w, None)
+    if ep.needs_key or ss.engine == "custom":
+        if ss.engine == "hf" and ss.get("hf_oauth"):
+            st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
+        elif ep.base_url:
+            ss.api_keys.setdefault(ss.engine, "")
+            kept(st.text_input, ep.key_label, ss.engine, store=ss.api_keys, type="password", help=ep.key_help)
+            ss.api_keys[ss.engine] = ss.api_keys[ss.engine].strip()
+            st.caption("The key stays in this tab and is sent only to " + ("the address below." if ss.engine == "custom" else f"{ep.short}."))
     hosted = await catalogue.hosted_engines() if ss.engine == "hf" or (ss.mode == "causes" and state.key_for("hf")) else []  # noqa: F704
     if ss.engine == "custom":
-        ss.custom_url = st.text_input("Address (OpenAI-compatible /v1)", ss.custom_url)
+        kept(st.text_input, "Address (OpenAI-compatible /v1)", "custom_url")
     ss.model = pick_model("Model", ss.model, "pick", hosted)
-    place, sentence = engines.where(ss.engine, ss.model, ss.custom_url)
-    (st.success if place in ("this computer", "your endpoint") else st.warning)(sentence)
+    if ss.engine == "ollama" and not ep.base_url:
+        st.info("Ollama cloud does not accept questions from a web page. Two ways to use it: run drAIML on your computer (`python3 serve.py`), or sign in with "
+                "`ollama signin` and choose **This computer** here. Your own Ollama then lists its cloud models too.")
+    where_to, sentence = engines.where(ss.engine, ss.model, ss.custom_url, known(ss.engine, ss.model))
+    (st.success if where_to in (engines.BROWSER, engines.LOCAL) else st.warning)(sentence)
+    if known(ss.engine, ss.model) and known(ss.engine, ss.model).open is False:
+        st.caption("This model is not open. Nobody outside the company that makes it can inspect it.")
+    if ss.model and not ep.terse and engines.is_small(ss.engine, ss.model, known(ss.engine, ss.model)):
+        st.caption("A small model, or one of unknown size: it chooses the sources' sentences and does not write its own.")
+    if ep.lists and ep.base_url and st.button("Find models on this computer" if ss.engine == "custom" else f"List {ep.short}'s models", disabled=ep.needs_key and not state.key_for(ss.engine)):
+        await find()  # noqa: F704
+        st.rerun()
+    if ss.get("note"):
+        st.caption(ss.note)
     if ss.engine == "bonsai" and bonsai.available():
         bs = await bonsai.status()  # noqa: F704
         st.caption("Ready." if bs.get("loaded") else "Saved in this browser; starts with your first question." if bs.get("cached")
@@ -86,20 +192,7 @@ with who:
         if (bs.get("cached") or bs.get("loaded")) and st.button("Remove Bonsai from this browser"):
             await bonsai.forget()  # noqa: F704
             st.rerun()
-    if ss.engine == "custom" and st.button("Find the models at this address"):
-        try:
-            ss.own_models = await engines.list_endpoint_models(ep, state.key_for("custom"), ss.custom_url)  # noqa: F704
-            st.caption(f"Found {len(ss.own_models)}. They can join the panel under Possible causes.")
-        except Exception as e:  # noqa: BLE001
-            st.caption(f"No list from that address ({type(e).__name__}). Check it, and that it allows this page (OLLAMA_ORIGINS).")
-    with st.expander("Keys and settings"):
-        if ep.needs_key or ss.engine == "custom":
-            if ss.engine == "hf" and ss.get("hf_oauth"):
-                st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
-            else:
-                k = st.text_input(ep.key_label, value=ss.api_keys.get(ss.engine, ""), type="password", help=ep.key_help)
-                ss.api_keys[ss.engine] = k.strip()
-                st.caption("Kept in this tab only.")
+    with st.expander("Settings"):
         k_evidence = st.slider("Passages to read", 3, 10, 6)
         temperature = st.slider("Temperature", 0.0, 1.0, 0.2, 0.05)
         max_tokens = st.select_slider("Longest answer (tokens)", [512, 1024, 1500, 2048, 4096], 1500)
@@ -135,12 +228,16 @@ if ss.mode == "causes":
                                  placeholder="No model yet: the sources answer alone",
                                  help="Each model suggests causes by itself, then says which of the others' suggestions do not fit. Only causes that a source backs are shown.")
         ss.panel = members
-        away = [label(v) for v in members if engines.where(v.partition("|")[0], v.partition("|")[2], ss.custom_url)[0] == "remote"]
+        twice = [v for n, v in enumerate(members) if engines.same(v) in [engines.same(x) for x in members[:n]]]
+        if twice:   # one model asked twice would look like two that agree
+            members = [v for v in members if v not in twice]
+            st.caption(f"{', '.join(label(v) for v in twice)} is the same model as another on the panel, so it is left out.")
+        away = [label(v) for v in members if place(v) in (engines.REMOTE, engines.VISITOR)]
         if away:
             st.warning(f"What you describe is sent to: {', '.join(away)}. Leave out anything that identifies you.")
-        elif len(options) < 2:
-            st.caption("The sources and Bonsai work together on this device. To add larger models, choose Hugging Face, Groq, Together or your own "
-                       "endpoint under “Add models”, and sign in or enter a key.")
+        elif len(options) < 3:
+            st.caption("The sources and Bonsai work together on this device. To add larger models, open “Add models” and "
+                       "choose this computer, or a service you have a key for.")
 
 
 def ask(question: str, **kw) -> None:
@@ -271,25 +368,15 @@ async def second_reader(question: str, key) -> bool:
     text = ""
     with st.spinner("Checking whether this could be an emergency…"):
         try:
-            async for kind, d in engines.stream_chat(ep, ss.model, safety.reader_messages(question, ss.engine in ("bonsai", "dmind")), key=key,
+            async for kind, d in engines.stream_chat(ep, ss.model, safety.reader_messages(question, ep.terse), key=key,
                                                      base_url=ss.custom_url if ss.engine == "custom" else None,
-                                                     max_tokens=12 if ss.engine in ("bonsai", "dmind") else 600, temperature=0.0):
+                                                     max_tokens=12 if ep.terse else 600, temperature=0.0):
                 text += d if kind == "content" else ""
         except asyncio.CancelledError:
             raise
         except Exception:  # noqa: BLE001 — the answer itself will report the same failure
             return False
     return safety.reader_alarm(engines.split_think(text)[1])
-
-
-def failure(e: Exception) -> str:
-    if isinstance(e, net.HTTPError):
-        hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
-                429: "The provider is busy. Wait a minute.", 503: "Nobody is donating compute right now."}.get(e.status, "")
-        return f"The model did not answer ({e.message()}). {hint}"
-    if isinstance(e, bonsai.BonsaiError):
-        return f"Bonsai stopped: {e}. Reload the page and try again."
-    return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
 
 
 async def say(v: str, messages: list[dict], limit: int, warmth: float = 0.2) -> str:
@@ -313,12 +400,11 @@ async def everyone(who: list[str], messages, limit, warmth: float = 0.2) -> list
 
 async def causes(question: str, who: list[str], not_now: bool) -> dict:
     """Alarm check by every member, suggestions by every member and the search, then each model's doubts about the joint list."""
-    small = lambda v: v.partition("|")[0] in SMALL  # noqa: E731
     t = safety.triage(question)
     errors = []
     if who and not not_now:
         with st.spinner("Checking whether this could be an emergency…"):
-            said = await everyone(who, lambda v: safety.reader_messages(question, small(v)), lambda v: 12 if small(v) else 600, 0.0)
+            said = await everyone(who, lambda v: safety.reader_messages(question, terse(v)), lambda v: 12 if terse(v) else 600, 0.0)
         alarm = [label(v) for v, x in zip(who, said) if isinstance(x, str) and safety.reader_alarm(x)]
         if alarm:
             return {"role": "assistant", "kind": "emergency", "content": t.banner(), "raised": alarm}
@@ -329,13 +415,13 @@ async def causes(question: str, who: list[str], not_now: bool) -> dict:
     voices = [panel.Voice(panel.SOURCES, panel.suggest(index, wanted))]
     if who and wanted:
         with st.spinner(f"Asking {', '.join(label(v) for v in who)}…"):
-            for v, x in zip(who, await everyone(who, lambda v: panel.messages(question, small(v)), lambda v: 220 if small(v) else 2500)):
+            for v, x in zip(who, await everyone(who, lambda v: panel.messages(question, terse(v)), lambda v: 220 if terse(v) else 2500)):
                 if isinstance(x, Exception):
                     errors.append(f"{label(v)} did not answer. {failure(x)}")
                 else:
                     voices.append(panel.read(label(v), x))
     found, left = panel.combine(index, question, voices)
-    # only larger models review: a 1.7B model doubts at random
+    # only larger models review: a small one doubts at random
     judges = [v for v in who if not small(v) and label(v) in [x.name for x in voices]]
     if judges and len(found) > 1:
         with st.spinner("Each model is reviewing the others' suggestions…"):
@@ -362,7 +448,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         ss.history.append({"role": "user", "content": question})
         past = ss.history[:-1]
         asked(question)
-    small = ss.engine in ("bonsai", "dmind")
+    quotes = engines.is_small(ss.engine, ss.model, known(ss.engine, ss.model))
     with st.chat_message("assistant"):
         # triage needs nothing downloaded, so it comes before the corpus
         t = consult.triage(question)
@@ -390,7 +476,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             ss.history.append({"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."})
             return
         report = {}
-        args = dict(k=k_evidence, audience=ss.audience, mode=ss.mode, compact=small, not_now=not_now)
+        args = dict(k=k_evidence, audience=ss.audience, mode=ss.mode, compact=quotes, not_now=not_now)
         p = consult.prepare(question, past, index, **args)
         if not p.coverage.ok and (terms or auto):
             terms = terms or gaps.suggest(p.coverage)
@@ -403,7 +489,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
                 cov = rag.coverage(index, terms, hits)
                 if cov.ok:
                     p.hits, p.envelope, p.coverage = hits, env, cov
-                    p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=small)
+                    p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=quotes)
         base = {"role": "assistant", "notice": t.notice(), "hits": [h.__dict__ for h in p.hits],
                 "legs": ui.legs_line(p.envelope)}
         if not p.coverage.ok and ss.mode != "psychotherapy":
@@ -421,7 +507,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             ss.history.append({**base, "kind": "evidence", "content": "**No model is set up. This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
         early = st.empty()
-        if small:  # the search already has good sentences; the model can take minutes on a slow device
+        if quotes:  # the search already has good sentences; the model can take minutes on a slow device
             page = ui.leaflet(consult.review("", p.hits, question, True).text, base["hits"])
             if page:
                 with early.container():
@@ -436,12 +522,12 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
             ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)}\n\nHere is the evidence itself."})
             return
-        v = consult.review(text, p.hits, question, small)
+        v = consult.review(text, p.hits, question, quotes)
         if not v.text or (not v.answered and ss.mode != "psychotherapy"):
             ss.history.append({**base, "kind": "evidence", "content": "**The model's answer did not rest on the evidence, so it is not shown.** Here is the evidence itself."})
             return
         ss.history.append({**base, "kind": "answer", "content": v.text, "model": ss.model, "receipt": receipt, "removed": v.removed,
-                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": small})
+                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": quotes})
 
 
 if ss.queue:

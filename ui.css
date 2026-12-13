@@ -185,3 +185,6 @@ body.reading .dfield, body.reading > header { display: none; }
 body.reading #root { transform: translateZ(0); } /* a full window fills the page below the emergency line, which stays */
 @media (max-width: 760px) { .dfloat { display: none; } .dfield:not(.floating) .dbar .rb-stat { flex-basis: 100%; } #root .whead .who { flex-basis: 100%; order: 3; } }
 @media (prefers-reduced-motion: reduce) { .dfield *, #root .bar * { transition: none !important; } }
+[data-testid="stPopoverBody"] { background: var(--surface) !important; border: 1.5px solid var(--edge) !important; border-radius: 14px !important; box-shadow: 0 5px 0 var(--foot) !important; }
+[data-baseweb="select"] *, [data-testid="stSelectbox"] *, [data-testid="stMultiSelect"] *, [role="listbox"] * { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif !important; }
+[data-testid="stSelectbox"] [role="group"], [data-testid="stPopoverBody"] [data-testid="stSelectbox"] [role="group"], [data-testid="stPopoverBody"] [data-testid="stTextInputRootElement"] { border: 1.5px solid var(--line); }

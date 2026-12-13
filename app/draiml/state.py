@@ -53,8 +53,7 @@ def init():
     ss.setdefault("model", "Bonsai-1.7B-Q1_0")
     ss.setdefault("api_keys", {})
     ss.setdefault("custom_url", "http://localhost:11434/v1")
-    ss.setdefault("second_on", False)
-    ss.setdefault("model2", "Qwen/Qwen3-235B-A22B-Instruct-2507")
+    ss.setdefault("found", {})   # engine -> the models its service listed, when asked
 
 
 def key_for(engine: str) -> str | None:
