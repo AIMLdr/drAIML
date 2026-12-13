@@ -257,3 +257,11 @@ def test_attribution_respects_no(index):
     assert verify.attribute("There is currently no cure for type 2 diabetes.", h) == 2
     assert verify.attribute("There is a cure for type 2 diabetes.", h) is None
     assert verify.attribute("Permethrin cures scabies.", h) == 1
+
+
+def test_animal_studies_are_never_quoted(index):
+    h = hits(index)[0]
+    h.text = "Survival improved greatly in every group given the new cream."
+    assert verify.source_sentences(h)
+    h.grade = "preclinical"
+    assert verify.source_sentences(h) == []

@@ -162,6 +162,8 @@ DOSE = re.compile(NUM + r"\s*-?\s*(mg|mcg|µg|μg|micrograms?|milligrams?|grams?
 def source_sentences(h: Hit) -> list[str]:
     """Sentences that can stand alone as a quotation: whole, not a question, not leaning on the one before, no dose."""
     out = []
+    if h.grade == "preclinical":  # an animal result quoted alone reads like a result in people
+        return out
     for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", h.text):
         x = re.sub(r"^(background|objectives?|introduction|methods?|results?|conclusions?|findings|aims?|purpose)(/\w+)?:?\s+(?=[A-Z])", "", x.strip(), flags=re.I)
         x = re.sub(r"^(?:[A-Z]{3,}[ ,&]+(?:AND +|OF +)?)+(?=[A-Z][a-z])", "", x)  # a label's heading run into its text
