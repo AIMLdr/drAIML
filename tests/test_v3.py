@@ -276,6 +276,7 @@ def test_only_follow_ups_borrow_the_previous_question():
 
 
 def test_a_leaflet_names_each_source_once_and_escapes_everything():
+    pytest.importorskip("streamlit")
     from draiml import ui
     hits = [{"rank": 1, "title": "Scabies <b>", "url": "javascript:alert(1)", "grade": "reference", "date": "2026-01"},
             {"rank": 2, "title": "Label", "url": "https://x.example/?a=1&b=2", "grade": "label", "date": ""}]
