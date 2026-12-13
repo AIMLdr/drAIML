@@ -28,6 +28,8 @@ This is a plan, not a promise. Nothing below exists until the [changelog](../CHA
 Built. See the [changelog](../CHANGELOG.md).
 
 ## 3.2: every way to run a model, and a way to measure them
+Released as 3.2.0, with two parts still open: measuring a larger model, and checking the licences of open test sets such as HealthBench.
+
 **Providers** (`engines.py`, `state.py`, `serve.py`, `views/consult.py`)
 
 | Route | How |

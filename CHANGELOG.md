@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (3.2)
+## 3.2.0 (2026-12-13)
 - **More ways to run a model:** local servers found by a button (Ollama, llama.cpp, vLLM), Ollama cloud, OpenRouter and OpenAI. Each says where your question
   goes, what it costs when the service tells us, and whether the model is open.
 - `serve.py` can pass requests to Ollama cloud, which refuses calls from web pages. It listens only on your own computer and keeps nothing.
