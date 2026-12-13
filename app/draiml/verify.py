@@ -164,7 +164,9 @@ def source_sentences(h: Hit) -> list[str]:
     out = []
     if h.grade == "preclinical":  # an animal result quoted alone reads like a result in people
         return out
-    for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", h.text):
+    if h.grade == "selfcare" and h.section.startswith("When"):  # "You could have a blood clot" means nothing without its list
+        return out
+    for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n", h.text):
         x = re.sub(r"^(background|objectives?|introduction|methods?|results?|conclusions?|findings|aims?|purpose)(/\w+)?:?\s+(?=[A-Z])", "", x.strip(), flags=re.I)
         x = re.sub(r"^(?:[A-Z]{3,}[ ,&]+(?:AND +|OF +)?)+(?=[A-Z][a-z])", "", x)  # a label's heading run into its text
         if 6 <= len(x.split()) <= 55 and x[-1:] in ".!" and x[0].isupper() and not OPENER.match(x) and not DOSE.search(x):

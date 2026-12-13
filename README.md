@@ -50,7 +50,8 @@ Website: [draiml.pythai.net](https://draiml.pythai.net)
 To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 
 ## What it can do
-- **Answer a question** from 18,357 passages of open medicine.
+- **Answer a question** from 18,449 passages of open medicine.
+- **Say what to do now** for 46 everyday problems, such as a sprain, a burn or a nosebleed, and when to get help.
 - **List possible causes** of what you feel, to raise with a clinician. Several models can look at it, each on its own, and then question each other.
 - **Look up a medicine**: its label, its approved US generics and its listed US patents.
 - **Warn you** when your words sound like an emergency.
@@ -76,6 +77,7 @@ To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 | Source | Passages | What it gives | Licence |
 |---|---|---|---|
 | [MedlinePlus](https://medlineplus.gov), US National Library of Medicine | 2,023 | conditions in plain language | US public domain |
+| [NHS website](https://www.nhs.uk) | 92 | first aid and self-care steps, and when to get help | Open Government Licence v3.0 |
 | [openFDA drug labels](https://open.fda.gov/apis/drug/label/) | 9,574 | uses, warnings, interactions | CC0 |
 | [Europe PMC](https://europepmc.org) open-access abstracts | 6,760 | reviews, trials, guidelines | CC BY, CC BY-SA or CC0, checked for each article |
 | [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | (lookup) | generics and listed patents | US government work |

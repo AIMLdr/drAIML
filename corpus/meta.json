@@ -1,10 +1,10 @@
 {
  "version": "3.0.0",
  "standard": "ragesearch/1",
- "built": "2026-12-13T02:18:35Z",
- "count": 18357,
- "documents": 6614,
- "sha256": "bd3b796de253b48e366ea756a43245018ca6e51f8e7f5554e14a290309b584fe",
+ "built": "2026-12-13T22:26:25Z",
+ "count": 18449,
+ "documents": 6660,
+ "sha256": "c3ff4bd4648f4eea43872ff87b42bf0058f0df9f6386b234aff4471e76ff382c",
  "sources": [
   {
    "name": "MedlinePlus",
@@ -30,10 +30,16 @@
    "name": "Europe PMC",
    "licence": "cc0",
    "count": 15
+  },
+  {
+   "name": "NHS website",
+   "licence": "ogl-uk-3.0",
+   "count": 92
   }
  ],
  "grades": {
   "guideline": 62,
+  "selfcare": 92,
   "label": 9574,
   "review": 5483,
   "reference": 2023,

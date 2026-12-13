@@ -30,6 +30,7 @@ FIELDS = ("text", "source", "ref", "url", "title", "grade", "date", "section", "
 # What kind of source a passage is. Set from source metadata, never by a model. Lower rank = stronger.
 GRADES = {
     "guideline": (1, "Practice guideline"),
+    "selfcare": (1, "First aid and self-care advice"),
     "label": (1, "Approved drug label"),
     "review": (2, "Systematic review or meta-analysis"),
     "reference": (2, "Patient reference (US National Library of Medicine)"),

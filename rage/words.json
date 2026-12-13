@@ -176,6 +176,7 @@
  ],
  "ranks": {
   "guideline": 1,
+  "selfcare": 1,
   "label": 1,
   "review": 2,
   "reference": 2,
@@ -188,6 +189,7 @@
  },
  "grades": {
   "guideline": "Practice guideline",
+  "selfcare": "First aid and self-care advice",
   "label": "Approved drug label",
   "review": "Systematic review or meta-analysis",
   "reference": "Patient reference (US National Library of Medicine)",

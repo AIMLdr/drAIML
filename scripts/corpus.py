@@ -4,6 +4,7 @@
     python scripts/corpus.py build --topics 40          small build for a trial
     python scripts/corpus.py gaps --issues              read "corpus gap: …" issues on GitHub into corpus/gaps.json
     python scripts/corpus.py gaps --add "lenacapavir"   add search words by hand
+    python scripts/corpus.py firstaid                   after scripts/firstaid.py: put the new cards in the corpus
     python scripts/corpus.py stats | verify
 
 Responses are cached in build/cache, so a rebuild asks only for what is new; --refresh asks again.
@@ -31,14 +32,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
-from draiml import gaps as gapmod, ingest, net, rag  # noqa: E402
+from draiml import firstaid, gaps as gapmod, ingest, net, rag  # noqa: E402
 
 OUT, CACHE = ROOT / "corpus", ROOT / "build" / "cache"
 MEDLINE = "https://medlineplus.gov/xml.html"
 ORANGE = "https://www.fda.gov/media/76860/download"
 REPO = "AIMLdr/drAIML"
 MAX_MB = 20  # the visitor downloads this
-OPEN = {"cc0", "cc-by", "cc-by-sa", "us-public-domain"}
+OPEN = {"cc0", "cc-by", "cc-by-sa", "us-public-domain", "ogl-uk-3.0"}
 
 # Biologics, newer and combination medicines that the Orange Book's generic ranking would miss.
 EXTRA_MEDICINES = """sofosbuvir|ledipasvir|velpatasvir|glecaprevir|lenacapavir|dolutegravir|nirsevimab|insulin glargine|
@@ -247,7 +248,7 @@ async def build(a) -> None:
         gaps[g]["tried"] = date.today().isoformat()
 
     rows, seen = [], set()
-    for p in topics + [p for k in labs for p in labs[k]] + [p for k in arts for p in arts[k]]:
+    for p in topics + firstaid.passages() + [p for k in labs for p in labs[k]] + [p for k in arts for p in arts[k]]:
         h = hashlib.sha256(f"{p['ref']}|{p['text']}".encode()).hexdigest()
         if h not in seen and p["licence"] in OPEN:
             seen.add(h)
@@ -282,6 +283,14 @@ def write(rows: list[dict], medicines: dict, gaps: dict, failures: list[str], to
     (ROOT / "build" / "failures.txt").write_text("\n".join(failures))
     print(f"installed corpus/: {len(rows)} passages in {took:.0f}s; {len(failures)} lookups failed (build/failures.txt)")
     stats()
+
+
+def add_firstaid() -> None:
+    """Put the current first aid cards in the corpus, and leave everything else as it is."""
+    ix = rag.load_local(OUT)
+    rows = [{**ix.record(i), "aka": ix.record(i).get("aka", "")} for i in range(ix.N)]
+    rows = [p for p in rows if p["grade"] != "selfcare"] + firstaid.passages()
+    write(rows, json.loads(gzip.decompress((OUT / "medicines.json.gz").read_bytes())), read_gaps(), [""] * ix.meta["failures"], 0.0)
 
 
 def verify(folder: Path = OUT) -> list[str]:
@@ -320,6 +329,7 @@ def main():
     g = sub.add_parser("gaps")
     g.add_argument("--issues", action="store_true")
     g.add_argument("--add", nargs="*")
+    sub.add_parser("firstaid")
     sub.add_parser("stats")
     sub.add_parser("verify")
     a = ap.parse_args()
@@ -327,6 +337,8 @@ def main():
         asyncio.run(build(a))
     elif a.cmd == "gaps":
         asyncio.run(gaps_cmd(a))
+    elif a.cmd == "firstaid":
+        add_firstaid()
     elif a.cmd == "stats":
         stats()
     else:

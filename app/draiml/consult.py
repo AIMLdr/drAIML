@@ -17,7 +17,7 @@ SYSTEM_PROMPT = (Path(__file__).parent / "prompt.txt").read_text(encoding="utf-8
 
 MODES: dict[str, dict] = {
     "general": {"label": "General", "focus": "", "role": "health information assistant", "brief": "",
-                "examples": ["What cures scabies?", "Is there a cure for hepatitis C?", "How is strep throat treated?"]},
+                "examples": ["Swollen ankle, what should I do?", "What cures scabies?", "Is there a cure for hepatitis C?", "How is strep throat treated?"]},
     "causes": {"label": "Possible causes", "focus": "", "role": "health information assistant", "brief": "",
                "examples": ["Always thirsty, peeing a lot and losing weight", "Stiff painful knees in the morning",
                             "Heartburn after meals and a sour taste"]},
@@ -84,7 +84,7 @@ def facts(question: str, hits: list[Hit], most: int = 8) -> list[tuple[str, int]
                 continue
             seen.add(x)
             score = sum(any(v in body for v in rag.variants(w)) for w in words) + 1.5 * (treat and bool(TREAT.search(x))) + 2 * (cure and bool(CURE.search(x)))
-            score += 1.5 * (h.grade in ("reference", "guideline", "label")) - 2.0 * bool(STUDY.search(x)) + sum(rag.holds(f"{h.title} {x}", w) for w in named)
+            score += 1.5 * (h.grade in ("reference", "guideline", "label", "selfcare")) - 2.0 * bool(STUDY.search(x)) + sum(rag.holds(f"{h.title} {x}", w) for w in named)
             found.append((score - 0.1 * h.rank - 0.03 * n, x, h.rank))
     return [(x, n) for _, x, n in sorted(found, key=lambda f: -f[0])[:most]]
 

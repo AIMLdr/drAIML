@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- **First aid comes first.** "Swollen ankle, what should I do?" used to return ten studies and no advice. It now opens with what to do (rest it, wrapped ice, support,
+  raise it), asks what happened, then gives the steps and the signs that need a doctor. It needs no model and no download.
+- **46 first aid and self-care topics** in the NHS website's own words, each with its link and date. They are in the corpus too.
+- **An answer that cannot be shown no longer ends in a list of studies.** drAIML gives the sources' best sentences, or says plainly that they do not answer the question,
+  and asks for more detail. The sources stay folded.
+- Emergency guidance for an injury also shows what to do while you wait.
+- Fixed: the page could slide down to the end of a new answer, mostly on phones.
+
 ## 3.2.4 (2026-12-13)
 - **Mistral AI** can answer, with your own key.
 - **Together AI** works again: the models drAIML suggested are no longer offered there. Models that Together passes to another company are marked.

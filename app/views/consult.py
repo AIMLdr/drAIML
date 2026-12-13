@@ -4,7 +4,7 @@ import re
 
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, council, engines, gaps, ingest, local, net, panel, rag, safety, share, state, ui
+from draiml import bonsai, catalogue, consult, council, engines, firstaid, gaps, ingest, local, net, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -269,7 +269,14 @@ def draw(m: dict, i: int, question: str) -> None:
         st.error(m["content"])
         if m.get("raised"):
             st.caption(f"Raised by {', '.join(m['raised'])}, not by drAIML's fixed emergency rules. Models can be wrong in both directions. If you are unsure, call.")
+        if m.get("cards"):
+            st.markdown("**While you wait for help**")
+            st.html(firstaid.page(m["cards"]))
+            licence()
         st.button("This is not an emergency. Show possible causes." if m.get("raised") else "This is not happening now. Answer my question.", key=f"notnow_{i}", on_click=ask, args=(question,), kwargs={"not_now": True}, disabled=not last)
+        return
+    if kind == "firstaid":
+        draw_firstaid(m, i, question, last)
         return
     if m.get("notice"):
         st.warning(m["notice"])
@@ -296,7 +303,7 @@ def draw(m: dict, i: int, question: str) -> None:
                 for x in m["removed"]:
                     st.markdown(f"- ~~{ui.esc(x['text'])}~~  \n  {x['why']}")
     if hits:
-        with st.expander(f"Sources ({len(hits)})", expanded=kind == "evidence" and not page):
+        with st.expander(f"Sources ({len(hits)})", expanded=False):
             for h in hits:
                 ui.passage(h, h["rank"], legs=ss.audience == "clinician")
             if ss.audience == "clinician":
@@ -304,6 +311,42 @@ def draw(m: dict, i: int, question: str) -> None:
         st.html(ui.action_bar(share.response_text(m, question), f"draiml-answer-{i}.txt"))
     if m.get("receipt"):
         st.caption(m["receipt"])
+    if last and kind == "evidence":
+        more_detail(i, question)
+
+
+def licence() -> None:
+    st.caption(f"{firstaid.UK}  \nInformation from the NHS website is licensed under the [Open Government Licence v3.0]({firstaid.OGL}). The NHS has not reviewed drAIML.")
+
+
+def more_detail(i: int, question: str, example: str = "it started yesterday after a fall, and I can still walk") -> None:
+    with st.form(f"more_{i}", border=False):
+        more = st.text_input("Tell me more: what happened, when it started, and what else you feel", placeholder=f"for example: {example}")
+        if st.form_submit_button("Look again") and more.strip():
+            ask(f"{question.rstrip(' .?!')}. {more.strip()}")
+            st.rerun()
+
+
+def draw_firstaid(m: dict, i: int, question: str, last: bool) -> None:
+    """The conclusion first, then the steps and warning signs in the source's words, then what drAIML needs to know."""
+    found = m["cards"]
+    asks = firstaid.asked(found)
+    st.html(f'<p class="conclusion">{ui.esc(firstaid.TOPICS[found[0]].lead)}</p>')
+    if asks:
+        st.markdown(f"**{asks[0]}** The advice differs, so both are below.")
+        if last:
+            for col, (name, adds) in zip(st.columns(len(asks[1])), asks[1].items()):
+                col.button(name, key=f"which_{i}_{name}", use_container_width=True, on_click=ask, args=(f"{question.rstrip(' .?!')}. {adds}",), kwargs={"chosen": True})
+    st.warning(m["notice"])
+    st.html(firstaid.page(found))
+    st.caption("The summary at the top is drAIML's. The steps and warning signs are the source's own words. No model wrote any of this.")
+    licence()
+    st.html(ui.action_bar(firstaid.text(found), f"draiml-first-aid-{i}.txt"))
+    if last:
+        a, b = st.columns(2)
+        a.button("A warning sign applies", key=f"warn_{i}", use_container_width=True, on_click=ask, args=(question,), kwargs={"warning": True})
+        b.button("Look further in the sources", key=f"deeper_{i}", use_container_width=True, on_click=ask, args=(question,), kwargs={"deeper": True})
+        more_detail(i, question)
 
 
 def draw_causes(m: dict, i: int, question: str, last: bool) -> None:
@@ -350,6 +393,13 @@ for i, m in enumerate(ss.history):
 
 
 # ── the turn ──
+def no_answer(why: str, hits: list, question: str) -> str:
+    """What to say when there is no checked answer: the sources' best sentences, or plainly that they do not answer it."""
+    best = consult.review("", hits, question, True).text
+    return f"{why} " + (f"This is what the sources say:\n\n{best}" if best else
+                        "**The sources found do not answer this clearly.** Tell me more below, or ask a pharmacist, a nurse advice line or a clinician. What was found is under Sources.")
+
+
 async def start_bonsai() -> bool:
     with st.status("Getting Bonsai ready…") as box:
         try:
@@ -432,8 +482,10 @@ async def causes(question: str, who: list[council.Member], not_now: bool) -> dic
                         "urgent": c.urgent, "danger": c.danger} for c in r.causes]}
 
 
-async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True) -> None:
-    past = ss.history if new else ss.history[:-1]
+async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True, deeper: bool = False, chosen: bool = False) -> None:
+    """deeper: the first aid card has been read, and the person wants the search and the model as well.
+    chosen: a button said which first aid card it is."""
+    past = ss.history if new else ss.history[:-2] if deeper else ss.history[:-1]
     if new:
         ss.history.append({"role": "user", "content": question})
         past = ss.history[:-1]
@@ -443,7 +495,13 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         # triage needs nothing downloaded, so it comes before the corpus
         t = consult.triage(question)
         if t.emergency and not not_now:
-            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
+            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner(), "cards": firstaid.match(question, emergency=True)})
+            ss.gap = None
+            return
+        aid = firstaid.match(question) if ss.mode in ("general", "physiotherapy") and not deeper else []
+        card = {"role": "assistant", "kind": "firstaid", "cards": aid, "content": firstaid.text(aid), "notice": t.notice() or NOTICE}
+        if aid and (chosen or not_now or not firstaid.long(question)):
+            ss.history.append(card)
             ss.gap = None
             return
         if ss.mode == "causes":
@@ -465,7 +523,9 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
                         st.warning(t.notice())
                     st.caption(note)
                     st.html(page)
-        if ss.engine == "bonsai":
+        if aid and ss.engine == "bonsai":      # first aid does not wait for a download: without the model's check, the page says so
+            ready = bonsai.available() and bool((await bonsai.status()).get("loaded"))
+        elif ss.engine == "bonsai":
             if bonsai.available() and not (await bonsai.status()).get("loaded") and (index := await state.evidence_index()):
                 # nobody should wait for a download to read what the search already has
                 show_early(consult.prepare(question, past, index, k=k_evidence, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
@@ -474,6 +534,10 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         checked = await second_reader(question, key) if ready and t.personal and not not_now else False
         if checked:
             ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
+            ss.gap = None
+            return
+        if aid:
+            ss.history.append({**card, "notice": f"{UNCHECKED} {card['notice']}" if checked is None or not ready else card["notice"]})
             ss.gap = None
             return
         index = await state.evidence_index()
@@ -509,7 +573,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             return
         ss.gap = None
         if not ready:
-            ss.history.append({**base, "kind": "evidence", "content": ("**Bonsai is not running." if ss.engine == "bonsai" else "**No model is set up.") + " This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
+            ss.history.append({**base, "kind": "evidence", "content": ("**Bonsai is not running." if ss.engine == "bonsai" else "**No model is set up.") + "** " + no_answer("", p.hits, question).strip()})
             return
         if quotes or ss.engine == "custom":  # the search already has good sentences; the model can take minutes on a slow device
             show_early(p, "What the search found first. The model is still reading, and " + ("may change the choice." if quotes else "its answer will replace this."))
@@ -518,11 +582,11 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         except asyncio.CancelledError:
             raise
         except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
-            ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)} This is what the sources say:\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
+            ss.history.append({**base, "kind": "evidence", "content": no_answer(failure(e), p.hits, question)})
             return
         v = consult.review(text, p.hits, question, quotes)
         if not v.text or (not v.answered and ss.mode != "psychotherapy"):
-            ss.history.append({**base, "kind": "evidence", "content": "**The model's answer did not rest on the evidence, so it is not shown.** Here is the evidence itself."})
+            ss.history.append({**base, "kind": "evidence", "content": no_answer("The model's answer did not rest on the sources, so it is not shown.", p.hits, question)})
             return
         ss.history.append({**base, "kind": "answer", "content": v.text, "model": ss.model, "receipt": receipt, "removed": v.removed,
                            "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": quotes})
@@ -533,8 +597,13 @@ if ss.queue:
     if ss.history and ss.history[-1]["role"] == "assistant" and (job.get("not_now") or job.get("terms")):
         ss.history.pop()  # this turn answers the same question again
         await turn(job["question"], not_now=True, terms=job.get("terms", ""), new=False)  # noqa: F704
+    elif job.get("warning"):
+        t = safety.Triage(True)
+        ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
+    elif job.get("deeper"):
+        await turn(job["question"], new=False, deeper=True)  # noqa: F704
     else:
-        await turn(job["question"])  # noqa: F704
+        await turn(job["question"], chosen=job.get("chosen", False))  # noqa: F704
     st.rerun()
 
 if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":

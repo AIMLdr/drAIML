@@ -215,3 +215,15 @@ body > header #bonsai-chip { color: var(--frame-ink); border-color: var(--edge);
 body > header #bonsai-chip[data-state="ready"]::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7fe0d8; margin-right: 7px; }
 #desk button:focus-visible, #bonsai-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 760px) { #desk .line { padding: 8px 16px; } #desk .cells { flex-basis: 100%; order: 3; max-width: none; } #desk .more { padding: 12px 16px 16px; } }
+
+/* ── first aid: the conclusion, the steps, when to get help ── */
+#root .conclusion { margin: .25rem 0 .75rem; font-size: 1.45rem; line-height: 1.4; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+#root .leaflet .care h3 { margin: 0 0 .5rem; padding: 0; font-size: 1.3rem; }
+#root .leaflet .care h4 { margin: 1rem 0 .3rem; padding: 0; font-size: 1.05rem; }
+#root .leaflet .care .lead { font-weight: 600; }
+#root .leaflet .care p, #root .leaflet .care li { font-size: 1.08rem; line-height: 1.55; overflow-wrap: anywhere; }
+#root .leaflet .care ul { margin: 0 0 .6rem; padding-left: 1.3rem; }
+#root .leaflet .care .now, #root .leaflet .care .soon { margin: 1rem 0; padding: 0 0 0 1rem; border-left: 5px solid var(--warn); }
+#root .leaflet .care .soon { border-left-color: var(--accent); }
+#root .leaflet .care .now h4 { color: var(--warn); }
+#root .leaflet .care .from { margin-top: .75rem; font-size: .95rem; }

@@ -1,0 +1,5260 @@
+{
+ "source": "NHS website",
+ "licence": "ogl-uk-3.0",
+ "cards": {
+  "sprains-and-strains": {
+   "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+   "title": "Sprains and strains",
+   "about": "Sprains and strains are common injuries affecting the muscles and ligaments. Most can be treated at home without seeing a GP.",
+   "reviewed": "23 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How to treat sprains and strains yourself",
+     [
+      [
+       "p",
+       "For the first 2 to 3 days after a sprain or strain, follow the 5 steps known as PRICE therapy to help bring down swelling and support the injury:"
+      ],
+      [
+       "li",
+       "Protection – protect the injury, for example by using a support, or shoes that support your foot or ankle."
+      ],
+      [
+       "li",
+       "Rest – stop any exercise or activities and try not to put any weight on the injury."
+      ],
+      [
+       "li",
+       "Ice – apply an ice pack (or a bag of frozen vegetables wrapped in a tea towel) to the injury for up to 20 minutes every 2 to 3 hours."
+      ],
+      [
+       "li",
+       "Compression – wrap a bandage around the injury to support it during the day."
+      ],
+      [
+       "li",
+       "Elevate – keep it raised on a pillow as much as possible."
+      ],
+      [
+       "p",
+       "To help prevent swelling, try to avoid heat (such as hot baths and heat packs), alcohol and massages for the first couple of days."
+      ],
+      [
+       "p",
+       "When you can move the injured area without pain stopping you, try to keep moving it so the joint or muscle does not become stiff."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "li",
+       "you heard a crack when you had your injury"
+      ],
+      [
+       "li",
+       "the injured body part has changed shape or is pointing at an odd angle"
+      ],
+      [
+       "li",
+       "the injured body part is numb, tingling or has pins and needles"
+      ],
+      [
+       "li",
+       "the skin around the injury has changed colour, such as looking blue or grey, or is cold to touch"
+      ],
+      [
+       "p",
+       "You may have broken a bone and will need an X-ray."
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You've had an injury and:"
+      ],
+      [
+       "li",
+       "it's very painful, or the pain is getting worse"
+      ],
+      [
+       "li",
+       "there's a large amount of swelling or bruising, or the swelling or bruising is getting worse"
+      ],
+      [
+       "li",
+       "you cannot put any weight on it or walk more than a few steps"
+      ],
+      [
+       "li",
+       "it feels very stiff or is difficult to move"
+      ],
+      [
+       "li",
+       "it's not feeling any better after treating it yourself"
+      ],
+      [
+       "li",
+       "you also have a very high temperature, or feel hot, cold or shivery – this could be an infection"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ],
+      [
+       "p",
+       "You could also go to an urgent treatment centre."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you think you have a sprain or strain and it's getting worse or not feeling better after treating it yourself"
+      ]
+     ]
+    ]
+   ]
+  },
+  "oedema": {
+   "url": "https://www.nhs.uk/conditions/oedema/",
+   "title": "Swollen ankles, feet and legs (oedema)",
+   "about": "Swelling in the ankles, feet or legs often goes away on its own. You may need to get medical advice if you have other symptoms or do not know what's causing it.",
+   "reviewed": "26 February 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "raise your legs or the swollen area on a chair or pillows when you can"
+      ],
+      [
+       "p",
+       "get some gentle exercise, like walking, to improve your blood flow"
+      ],
+      [
+       "p",
+       "wear wide, comfortable shoes with a low heel and soft sole"
+      ],
+      [
+       "p",
+       "wash, dry and moisturise your feet to avoid infections"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not stand or sit for long periods of time"
+      ],
+      [
+       "p",
+       "do not wear clothes, socks or shoes that are too tight"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if:",
+     [
+      [
+       "li",
+       "you feel short of breath or are struggling to breathe"
+      ],
+      [
+       "li",
+       "your chest feels tight, heavy or painful"
+      ],
+      [
+       "li",
+       "you're coughing up blood"
+      ],
+      [
+       "li",
+       "your heartbeat is more noticeable (palpitations)"
+      ],
+      [
+       "li",
+       "you're feeling lightheaded, faint, confused, sick or clammy"
+      ],
+      [
+       "p",
+       "You could have a blood clot in your lungs, which needs immediate treatment in hospital."
+      ],
+      [
+       "p",
+       "Do not drive yourself to A&E."
+      ],
+      [
+       "p",
+       "The person you speak to at 999 will give you advice about what to do."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you have swelling in 1 ankle, foot or leg and you don't know what's causing it"
+      ],
+      [
+       "li",
+       "you have a lot of swelling following an injury or the swelling is getting worse"
+      ],
+      [
+       "li",
+       "the swelling is severe, painful or starts very suddenly"
+      ],
+      [
+       "li",
+       "you also have swelling in other areas of your body such as your face or tummy"
+      ],
+      [
+       "li",
+       "the swollen area is red or feels hot to the touch"
+      ],
+      [
+       "li",
+       "your temperature is very high, or you feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "you have diabetes and your feet, ankles or legs are swollen"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "p",
+       "Both of your ankles, feet or legs are swollen and:"
+      ],
+      [
+       "li",
+       "it has not improved after treating it at home for a few days"
+      ],
+      [
+       "li",
+       "it gets worse"
+      ],
+      [
+       "li",
+       "you have been diagnosed with a condition that affects your heart, kidneys or leg veins"
+      ]
+     ]
+    ]
+   ]
+  },
+  "burns-and-scalds": {
+   "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+   "title": "Burns and scalds",
+   "about": "Burns and scalds can often be treated at home if they're small. But if they're severe, you may need treatment in hospital.",
+   "reviewed": "31 March 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "What to do if you have a burn or scald",
+     [
+      [
+       "p",
+       "You should treat all burns and scalds straight away."
+      ],
+      [
+       "li",
+       "Hold the burn or scald under cool running water for 20 minutes. Do this as soon as possible, within 3 hours of it happening. If there's no running water available, you can use cool bottled water or a wet towel."
+      ],
+      [
+       "li",
+       "Remove any clothing or jewellery that's near the affected area – but do not remove anything that is stuck to the affected area."
+      ],
+      [
+       "li",
+       "When the burn or scald has cooled, lay cling film over it if you can. Do not wrap the cling film around it."
+      ]
+     ]
+    ],
+    [
+     "Do",
+     [
+      [
+       "p",
+       "take painkillers such as paracetamol or ibuprofen to help with pain"
+      ],
+      [
+       "p",
+       "use an emollient ointment on the affected area if it becomes itchy and dry as it heals – you can ask a pharmacist for advice about what to use"
+      ]
+     ]
+    ],
+    [
+     "Don't",
+     [
+      [
+       "p",
+       "do not put any creams, oils or butter on burns or scalds"
+      ],
+      [
+       "p",
+       "do not use plasters or sticky dressings to cover a burn or scald"
+      ],
+      [
+       "p",
+       "do not burst any blisters"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "p",
+       "You have a burn or scald that:"
+      ],
+      [
+       "li",
+       "is very large or deep"
+      ],
+      [
+       "li",
+       "is on your face, genitals or bottom"
+      ],
+      [
+       "li",
+       "has been caused by an acid or chemical, or by electricity"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you or your child has a burn or scald and you're not sure what to do"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "nosebleed": {
+   "url": "https://www.nhs.uk/conditions/nosebleed/",
+   "title": "Nosebleed",
+   "about": "Nosebleeds are not usually a sign of anything serious. They're common, particularly in children, and most can be easily treated at home.",
+   "reviewed": "05 December 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How to stop a nosebleed yourself",
+     [
+      [
+       "p",
+       "If you have a nosebleed, you should:"
+      ],
+      [
+       "li",
+       "sit down and lean forward, with your head tilted forward and your mouth open"
+      ],
+      [
+       "li",
+       "pinch your nose just above your nostrils for 10 to 15 minutes"
+      ],
+      [
+       "li",
+       "breathe through your mouth"
+      ],
+      [
+       "p",
+       "Holding an icepack (or a bag of frozen peas wrapped in a tea towel) on the top of the nose may help reduce the blood flow. But the evidence to show it works is not very strong."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E if:",
+     [
+      [
+       "p",
+       "You have a nosebleed and:"
+      ],
+      [
+       "li",
+       "your nosebleed lasts longer than 10 to 15 minutes"
+      ],
+      [
+       "li",
+       "the bleeding seems excessive"
+      ],
+      [
+       "li",
+       "you're swallowing a large amount of blood that makes you vomit"
+      ],
+      [
+       "li",
+       "the bleeding started after a blow to your head"
+      ],
+      [
+       "li",
+       "you're feeling weak or dizzy"
+      ],
+      [
+       "li",
+       "you're having difficulty breathing"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "a child under 2 years old has had a nosebleed"
+      ],
+      [
+       "li",
+       "you have regular nosebleeds"
+      ],
+      [
+       "li",
+       "you have symptoms of anaemia – such as a faster heartbeat (palpitations), shortness of breath and skin that is paler than normal for you"
+      ],
+      [
+       "li",
+       "you have a nosebleed and you're taking a medicine that helps prevent blood clots, such as warfarin"
+      ],
+      [
+       "li",
+       "you have a nosebleed and you have a condition that means your blood cannot clot properly, such as haemophilia"
+      ],
+      [
+       "p",
+       "The GP might want to test you for haemophilia or for other conditions like anaemia."
+      ]
+     ]
+    ]
+   ]
+  },
+  "cuts-and-grazes": {
+   "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+   "title": "Cuts and grazes",
+   "about": "Most cuts and grazes can be treated at home and will start to heal in a few days. But some wounds may need to be treated by a medical professional if there's a risk of infection or the cut is serious.",
+   "reviewed": "02 April 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "What to do if the wound is bleeding a lot",
+     [
+      [
+       "li",
+       "Wash your hands thoroughly and dry them. Put on disposable gloves if you have some."
+      ],
+      [
+       "li",
+       "Check the wound and make sure there's nothing stuck in it."
+      ],
+      [
+       "li",
+       "If there's nothing in the wound, put pressure on it using a bandage or a clean, folded cloth (such as a tea towel)."
+      ],
+      [
+       "li",
+       "If there's something stuck in the wound, do not try to take it out. Make sure not to press down on the object. Press firmly either side of it to push the edges of the wound together."
+      ],
+      [
+       "li",
+       "If the wound is on your hand or arm, raise it above your head. If the wound is on your lower limb, lie down and raise it above the level of your heart. This will help reduce the blood flow."
+      ],
+      [
+       "li",
+       "If blood comes through the bandage or cloth, apply another bandage or cloth on top to put pressure on the wound."
+      ],
+      [
+       "li",
+       "When the bleeding is under control, keep the dressing in place by tying a knot in a bandage over the wound. Support the injured part of your body with a sling or bandage."
+      ],
+      [
+       "li",
+       "Check your circulation every 10 minutes to make sure the bandage is not too tight. Press on your skin beyond the bandage for 5 seconds until it turns pale, then check that the colour comes back within 2 seconds. If the colour does not come back within 2 seconds, loosen the bandage slightly."
+      ]
+     ]
+    ],
+    [
+     "How to clean and dress a cut or graze",
+     [
+      [
+       "p",
+       "If the bleeding has stopped, you can clean a small wound and then put a plaster or dressing over it."
+      ],
+      [
+       "li",
+       "Wash your hands thoroughly and dry them. Put on disposable gloves if you have some."
+      ],
+      [
+       "li",
+       "Clean the wound by rinsing it with bottled or tap water, or by using sterile wipes."
+      ],
+      [
+       "li",
+       "Pat the area dry using a gauze swab or a clean tea towel."
+      ],
+      [
+       "li",
+       "Cover the wound with sterile gauze or a clean cloth."
+      ],
+      [
+       "li",
+       "Clean the skin around the wound using soap and water. Wipe away from the wound using a clean swab or cloth for each stroke."
+      ],
+      [
+       "li",
+       "Remove the gauze or cloth and put on a sterile dressing or a plaster."
+      ],
+      [
+       "p",
+       "Keep the dressing clean and dry by using a waterproof dressing or keeping it away from water and changing it as often as you need. You can take it off after a few days, once the wound has closed."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "li",
+       "you have a cut and cannot stop the bleeding"
+      ],
+      [
+       "li",
+       "the blood comes out in spurts and is bright red and hard to control"
+      ],
+      [
+       "li",
+       "you lose feeling near the wound or have trouble moving it"
+      ],
+      [
+       "li",
+       "you have a bad cut on your face or the palm of your hand"
+      ],
+      [
+       "li",
+       "the wound is very large or deep"
+      ],
+      [
+       "li",
+       "there's something stuck in the cut, such as a shard of glass – do not try to take it out yourself"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "a wound has soil, pus or body fluids in it, or it's still dirty after cleaning it"
+      ],
+      [
+       "li",
+       "you were bitten by a person or a wild or stray animal"
+      ],
+      [
+       "li",
+       "a cut is swollen, red and getting more painful or pus is coming out of it"
+      ],
+      [
+       "li",
+       "a cut is larger than around 5cm (2 inches)"
+      ],
+      [
+       "li",
+       "you've cut yourself and also feel generally unwell or have a high temperature"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "insect-bites-and-stings": {
+   "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+   "title": "Insect bites and stings",
+   "about": "Insect bites or stings are not usually serious and get better in a few days. But sometimes they can become infected or cause a serious allergic reaction.",
+   "reviewed": "01 October 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Removing stingers, ticks or caterpillars",
+     [
+      [
+       "p",
+       "If anything is left on or in your skin, the first thing you need to do is remove it carefully."
+      ]
+     ]
+    ],
+    [
+     "Easing your symptoms",
+     [
+      [
+       "p",
+       "If there's nothing in your skin, or you've removed it, wash your skin with soap and water to help lower the chance of infection."
+      ],
+      [
+       "p",
+       "The bite or sting should get better in a few days. There are some things you can do to ease your symptoms."
+      ]
+     ]
+    ],
+    [
+     "Do",
+     [
+      [
+       "p",
+       "put an ice pack wrapped in a cloth, or a clean cloth soaked in cold water, on the bite or sting for up to 20 minutes, if it's swollen"
+      ],
+      [
+       "p",
+       "keep the area raised if you can"
+      ],
+      [
+       "p",
+       "take painkillers such as paracetamol or ibuprofen if the sting is painful"
+      ],
+      [
+       "p",
+       "use antihistamines to relieve any itching (but do not use antihistamine cream if you had caterpillar hairs on your skin)"
+      ],
+      [
+       "p",
+       "use a hydrocortisone skin cream to reduce itching and swelling"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not scratch the bite or sting, as it could get infected"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if:",
+     [
+      [
+       "li",
+       "you or a child suddenly has swollen lips, mouth, throat or tongue"
+      ],
+      [
+       "li",
+       "you or a child are breathing very fast or struggling to breathe (you may become very wheezy or sound like you're choking or gasping for air)"
+      ],
+      [
+       "li",
+       "you or a child are struggling to swallow"
+      ],
+      [
+       "li",
+       "you or a child have blue, grey or pale skin, tongue or lips (on black or brown skin, this may be easier to see on the palms of the hands or soles of the feet)"
+      ],
+      [
+       "li",
+       "you or a child feel very confused, drowsy or dizzy"
+      ],
+      [
+       "li",
+       "someone faints and cannot be woken up"
+      ],
+      [
+       "li",
+       "a child is limp, floppy or not responding like they normally do (their head may fall to the side, backwards or forwards, or they may find it difficult to lift their head or focus on your face)"
+      ],
+      [
+       "p",
+       "You or the person who's unwell may also have a rash that's swollen, raised or itchy."
+      ],
+      [
+       "p",
+       "These can be signs of a serious allergic reaction and may need immediate treatment in hospital."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get an urgent GP appointment or help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You or your child has been bitten or stung by an insect and:"
+      ],
+      [
+       "li",
+       "the symptoms get worse or are not getting any better"
+      ],
+      [
+       "li",
+       "you were stung in your mouth or throat, or near your eyes"
+      ],
+      [
+       "li",
+       "you have tummy pain and are being sick"
+      ],
+      [
+       "li",
+       "you feel dizzy or lightheaded"
+      ],
+      [
+       "li",
+       "you have a high temperature and swollen glands"
+      ],
+      [
+       "li",
+       "you were stung more than once"
+      ],
+      [
+       "li",
+       "you've had a serious allergic reaction to an insect bite or sting before"
+      ],
+      [
+       "li",
+       "you have any other symptoms you're worried about"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 to get advice about a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a pharmacist if:",
+     [
+      [
+       "p",
+       "You or your child aged 1 year or older has an insect bite or sting and:"
+      ],
+      [
+       "li",
+       "the skin around it feels hot when you touch it or it looks red – redness can be harder to see on brown and black skin"
+      ],
+      [
+       "li",
+       "it's painful"
+      ],
+      [
+       "li",
+       "the area looks swollen"
+      ],
+      [
+       "li",
+       "there's pus or fluid coming out of the bite or sting"
+      ],
+      [
+       "p",
+       "A pharmacist can recommend treatments, such as antihistamines and steroid creams, and give the same antibiotics as a GP if the bite or sting is infected. They can also give advice or direct you to other medical help if you need it."
+      ]
+     ]
+    ],
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "a child under 1 year old has an insect bite or sting"
+      ],
+      [
+       "li",
+       "you think you or your child have been bitten by a tick and have flu-like symptoms, or a round or oval rash that has a ring around it like a bullseye"
+      ]
+     ]
+    ]
+   ]
+  },
+  "animal-and-human-bites": {
+   "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
+   "title": "Animal and human bites",
+   "about": "Most animal and human bites are not serious, but you may need to get medical help if the bite is severe or there are signs of infection.",
+   "reviewed": "27 October 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "clean the wound with soap and warm water"
+      ],
+      [
+       "p",
+       "gently squeeze the wound so it bleeds slightly (unless it's already bleeding) – this can help reduce the risk of infection"
+      ],
+      [
+       "p",
+       "press a dry dressing or clean cloth firmly onto the wound to stop the bleeding if it's bleeding heavily"
+      ],
+      [
+       "p",
+       "after cleaning the wound, gently pat it dry and cover it with a clean dressing"
+      ],
+      [
+       "p",
+       "take paracetamol or ibuprofen to help ease any pain and swelling – children under 16 should not take aspirin"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E if:",
+     [
+      [
+       "p",
+       "You've been bitten by an animal or person and:"
+      ],
+      [
+       "li",
+       "the wound is large or deep"
+      ],
+      [
+       "li",
+       "you cannot stop the bleeding"
+      ],
+      [
+       "p",
+       "If a body part, such as part of a finger or ear has been torn off, wrap it in clean tissue and put it in a plastic bag. Put some ice around the bag and take it with you to hospital."
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You've been bitten and:"
+      ],
+      [
+       "li",
+       "you think there may be objects like teeth, hair or dirt in the wound"
+      ],
+      [
+       "li",
+       "the bite is hot or swollen (it may also be painful, red or darker than the surrounding skin, which may be harder to see on black or brown skin)"
+      ],
+      [
+       "li",
+       "you have a high temperature, or feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "fluid is leaking from the bite"
+      ],
+      [
+       "li",
+       "the bite smells unpleasant"
+      ],
+      [
+       "li",
+       "you were bitten on your hands, feet, face or head"
+      ],
+      [
+       "li",
+       "you were bitten by a person"
+      ],
+      [
+       "li",
+       "you have not had a tetanus vaccine in the last 10 years"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "jellyfish-and-other-sea-creature-stings": {
+   "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/",
+   "title": "Jellyfish and other sea creature stings",
+   "about": "Most stings from sea creatures in the UK are not serious and can be treated with first aid. Sometimes you may need to go to hospital.",
+   "reviewed": "19 June 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Important: Get help if possible",
+     [
+      [
+       "p",
+       "If you've been stung by a sea creature such as a jellyfish, get local medical advice as soon as possible. You could ask a lifeguard or someone with first aid training for help."
+      ],
+      [
+       "p",
+       "If help is not available:"
+      ]
+     ]
+    ],
+    [
+     "Do",
+     [
+      [
+       "p",
+       "rinse the affected area with seawater (not fresh water)"
+      ],
+      [
+       "p",
+       "remove any spines from the skin using tweezers or the edge of a bank card"
+      ],
+      [
+       "p",
+       "soak the area in very warm water (as hot as can be tolerated) for at least 30 minutes – use hot flannels or towels if you cannot soak it"
+      ],
+      [
+       "p",
+       "take painkillers like paracetamol or ibuprofen"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not pee on the sting"
+      ],
+      [
+       "p",
+       "do not apply ice or a cold pack"
+      ],
+      [
+       "p",
+       "do not touch any tentacles or spines with your bare hands"
+      ],
+      [
+       "p",
+       "do not cover or close the wound"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E or call 999 if:",
+     [
+      [
+       "p",
+       "you've been stung by a sea creature and have:"
+      ],
+      [
+       "li",
+       "difficulty breathing"
+      ],
+      [
+       "li",
+       "chest pain"
+      ],
+      [
+       "li",
+       "fits or seizures"
+      ],
+      [
+       "li",
+       "severe swelling around the affected area"
+      ],
+      [
+       "li",
+       "severe bleeding"
+      ],
+      [
+       "li",
+       "vomiting"
+      ],
+      [
+       "li",
+       "lightheadedness or loss of consciousness"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": [
+    [
+     "Go to a minor injuries unit if:",
+     [
+      [
+       "li",
+       "you've been stung by a sea creature and you have severe pain that is not going away"
+      ],
+      [
+       "li",
+       "you've been stung by a sea creature on your mouth or throat or near your eyes"
+      ],
+      [
+       "li",
+       "you've been stung by a stingray"
+      ],
+      [
+       "li",
+       "you've been stung by a sea creature in a tropical country"
+      ],
+      [
+       "li",
+       "you have a high temperature or a wound that does not get better after being stung by a sea creature while travelling outside the UK"
+      ]
+     ]
+    ]
+   ]
+  },
+  "head-injury-and-concussion": {
+   "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+   "title": "Head injury and concussion",
+   "about": "Most head injuries are not serious, but it's important to get medical help for any symptoms. You might have concussion (a temporary brain injury) that can last a few weeks.",
+   "reviewed": "29 May 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "hold an ice pack (or a bag of frozen peas) wrapped in a tea towel to the area regularly for short periods in the first few days to bring down any swelling"
+      ],
+      [
+       "p",
+       "rest and avoid stress – you or your child do not need to stay awake if you're tired"
+      ],
+      [
+       "p",
+       "take painkillers such as paracetamol for headaches – if your child has a headache you can use paracetamol for children"
+      ],
+      [
+       "p",
+       "make sure an adult stays with you or your child for at least the first 24 hours"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not go back to work or school until you're feeling better"
+      ],
+      [
+       "p",
+       "do not drive until you feel you have fully recovered"
+      ],
+      [
+       "p",
+       "do not play contact sports for at least 3 weeks – children should avoid rough play for a few days"
+      ],
+      [
+       "p",
+       "do not take drugs"
+      ],
+      [
+       "p",
+       "do not drink alcohol until you're feeling better"
+      ],
+      [
+       "p",
+       "do not take sleeping pills while you're recovering unless a doctor advises you to"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if:",
+     [
+      [
+       "p",
+       "Someone has hit their head and:"
+      ],
+      [
+       "li",
+       "has been knocked out and has not woken up"
+      ],
+      [
+       "li",
+       "cannot stay awake or keep their eyes open"
+      ],
+      [
+       "li",
+       "has a fit (seizure)"
+      ],
+      [
+       "li",
+       "has fallen from a height of more than 1 metre or 5 stairs"
+      ],
+      [
+       "li",
+       "has problems with their vision or hearing"
+      ],
+      [
+       "li",
+       "has a black eye, but did not hit their eye"
+      ],
+      [
+       "li",
+       "has clear fluid coming from their ears or nose"
+      ],
+      [
+       "li",
+       "is bleeding from their ears or has bruising behind their ears"
+      ],
+      [
+       "li",
+       "has new numbness or weakness in any part of their body"
+      ],
+      [
+       "li",
+       "has problems with walking, balance, understanding, speaking or writing"
+      ],
+      [
+       "li",
+       "hit their head at high speed, such as in a road accident"
+      ],
+      [
+       "li",
+       "has a head wound with something inside it or has a dent in their head"
+      ],
+      [
+       "li",
+       "has a bruise, swelling or large cut on their head and they are under 1 year old"
+      ],
+      [
+       "li",
+       "their behaviour has changed, like being more irritable or distracted, or losing interest in things around them"
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You or someone else have recently had a head injury and:"
+      ],
+      [
+       "li",
+       "are being sick (vomiting)"
+      ],
+      [
+       "li",
+       "feel dizzy"
+      ],
+      [
+       "li",
+       "have a condition that thins your blood or take medicine that thins your blood"
+      ],
+      [
+       "li",
+       "were drinking alcohol or taking drugs at the time of the injury"
+      ],
+      [
+       "li",
+       "have any other symptoms you're worried about"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ],
+      [
+       "p",
+       "If you’re told to go to A&E, do not drive yourself there if you have hit your head."
+      ],
+      [
+       "p",
+       "The person you speak to will give you advice about what to do."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "symptoms of a head injury last more than 2 weeks"
+      ],
+      [
+       "li",
+       "you're not sure if it's safe to drive or return to work, school or sports after a head injury"
+      ]
+     ]
+    ]
+   ]
+  },
+  "broken-ankle": {
+   "url": "https://www.nhs.uk/conditions/broken-ankle/",
+   "title": "Broken ankle",
+   "about": "Get medical advice as soon as possible if you think you've broken your ankle. It may need treatment to heal properly.",
+   "reviewed": "05 November 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "While you're waiting to see a doctor",
+     [
+      [
+       "p",
+       "If you think you've broken your ankle, there are some things you can do while you're waiting to see a doctor."
+      ],
+      [
+       "p",
+       "You should:"
+      ],
+      [
+       "li",
+       "raise your ankle if possible"
+      ],
+      [
+       "li",
+       "gently hold an ice pack (or a bag of frozen peas) wrapped in a towel on your ankle for 15 to 20 minutes every 2 to 3 hours"
+      ],
+      [
+       "li",
+       "stop any bleeding – put pressure around the wound using a clean cloth or dressing but do not press on the broken bone"
+      ],
+      [
+       "li",
+       "wrap your ankle loosely in a bandage to help support it (if your ankle is not at an odd angle)"
+      ],
+      [
+       "li",
+       "remove any jewellery on your ankle or toes"
+      ],
+      [
+       "li",
+       "use painkillers such as paracetamol or ibuprofen gel (or ibuprofen tablets if needed)"
+      ],
+      [
+       "li",
+       "not eat or drink anything in case you need surgery"
+      ],
+      [
+       "li",
+       "not move or put weight on your ankle if possible"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E if:",
+     [
+      [
+       "p",
+       "You've had an injury and:"
+      ],
+      [
+       "li",
+       "your ankle is at an odd angle"
+      ],
+      [
+       "li",
+       "a bone is sticking out of your ankle"
+      ],
+      [
+       "li",
+       "you have a bad cut or wound on your ankle"
+      ],
+      [
+       "li",
+       "you're in severe pain"
+      ],
+      [
+       "li",
+       "your toes look blue or white, or feel numb"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You've injured your ankle and:"
+      ],
+      [
+       "li",
+       "it's very painful, or the pain is getting worse"
+      ],
+      [
+       "li",
+       "there's a large amount of swelling or bruising, or the swelling or bruising is getting worse"
+      ],
+      [
+       "li",
+       "it hurts to put weight on it"
+      ],
+      [
+       "li",
+       "it feels very stiff or is difficult to move"
+      ],
+      [
+       "li",
+       "you also have a very high temperature, or feel hot, cold or shivery – this could be an infection"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "broken-arm-or-wrist": {
+   "url": "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
+   "title": "Broken arm or wrist",
+   "about": "Get medical advice as soon as possible if you think you have broken your arm or wrist. Any possible breaks need to be treated as soon as possible.",
+   "reviewed": "02 October 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "use a towel as a sling to support the affected arm"
+      ],
+      [
+       "p",
+       "gently hold an ice pack (or a bag of frozen peas) wrapped in a tea towel to the injured area for up to 20 minutes every 2 to 3 hours"
+      ],
+      [
+       "p",
+       "stop any bleeding by applying pressure to the wound with a clean pad or dressing if possible"
+      ],
+      [
+       "p",
+       "remove any jewellery such as rings or watches – your fingers, wrist or hand could swell up"
+      ],
+      [
+       "p",
+       "use painkillers such as paracetamol or ibuprofen gel if a healthcare professional has advised you to"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not eat or drink anything in case you need surgery to fix the bone when you get to hospital"
+      ],
+      [
+       "p",
+       "do not try to use the affected arm or wrist"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E or call 999 if:",
+     [
+      [
+       "p",
+       "You've injured your arm or wrist and:"
+      ],
+      [
+       "li",
+       "the affected arm or wrist is numb, is tingling or has pins and needles"
+      ],
+      [
+       "li",
+       "you have a bad cut that is bleeding heavily"
+      ],
+      [
+       "li",
+       "a bone is sticking out of your skin"
+      ],
+      [
+       "li",
+       "your arm or wrist has changed colour, shape or is at an odd angle"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You've injured your arm or wrist and:"
+      ],
+      [
+       "li",
+       "it's very painful, you cannot use it due to the pain, or the pain is getting worse"
+      ],
+      [
+       "li",
+       "there's a large amount of swelling or bruising, or the swelling or bruising is getting worse"
+      ],
+      [
+       "li",
+       "it feels very stiff or is difficult to move"
+      ],
+      [
+       "li",
+       "you also have a very high temperature, or feel hot, cold or shivery – this could be an infection"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "broken-toe": {
+   "url": "https://www.nhs.uk/conditions/broken-toe/",
+   "title": "Broken toe",
+   "about": "A broken toe can be painful, but you do not usually need to go to hospital. There are things you can do to treat it at home.",
+   "reviewed": "06 March 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "take ibuprofen or paracetamol for the pain and swelling"
+      ],
+      [
+       "p",
+       "rest your foot and keep it raised while it's swollen"
+      ],
+      [
+       "p",
+       "hold an ice pack (or a bag of frozen peas) wrapped in a towel on your toe for up to 20 minutes every few hours for the first few days after you injured your toe"
+      ],
+      [
+       "p",
+       "wear wide, comfortable flat shoes with stiff soles"
+      ],
+      [
+       "p",
+       "strap up your broken toe for 2 to 3 weeks – put a small piece of cotton wool or gauze between your sore toe and the toe next to it, then tape them together to support the sore toe"
+      ]
+     ]
+    ],
+    [
+     "Don't",
+     [
+      [
+       "p",
+       "do not strap up your toe if it's pointing out at an odd angle or you have hurt your big toe – get medical advice"
+      ],
+      [
+       "p",
+       "do not put ice directly on your skin"
+      ],
+      [
+       "p",
+       "do not walk or stand for long periods for the few first days after you injured your toe – it may help to walk with a support or crutches for a few weeks"
+      ],
+      [
+       "p",
+       "do not wear tight, pointy shoes"
+      ],
+      [
+       "p",
+       "do not play any sports like football, rugby or hockey for 6 weeks or until the pain eases"
+      ],
+      [
+       "p",
+       "do not try to treat your child's toe – take them to an urgent treatment centre or A&E"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E if:",
+     [
+      [
+       "li",
+       "you think you have broken your big toe"
+      ],
+      [
+       "li",
+       "your toe is pointing out at an odd angle"
+      ],
+      [
+       "li",
+       "the bone is sticking out of your toe"
+      ],
+      [
+       "li",
+       "you feel tingling in your toe or foot, or it feels numb"
+      ],
+      [
+       "li",
+       "your child has hurt or broken their toe"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you have a bad cut or wound after injuring your toe"
+      ],
+      [
+       "li",
+       "you have severe toe pain"
+      ],
+      [
+       "p",
+       "You may need further treatment in hospital, such as a boot, cast or surgery."
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "pain and swelling has not started to ease 5 days after you injured your toe"
+      ],
+      [
+       "li",
+       "it still hurts to walk 6 weeks after injuring your toe"
+      ],
+      [
+       "li",
+       "you have diabetes and have injured your toe – foot problems can be more serious if you have diabetes"
+      ],
+      [
+       "p",
+       "They may send you for an X-ray to see if you need any further treatment."
+      ]
+     ]
+    ]
+   ]
+  },
+  "blisters": {
+   "url": "https://www.nhs.uk/conditions/blisters/",
+   "title": "Blisters",
+   "about": "Blisters often heal on their own within a week. They can be painful while they heal, but you will not usually need to see a GP.",
+   "reviewed": "22 November 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "keep the blister as clean as possible – gently wash the skin and pat it dry"
+      ],
+      [
+       "p",
+       "cover blisters with a soft plaster or padded dressing"
+      ],
+      [
+       "p",
+       "wash your hands before touching a burst blister"
+      ],
+      [
+       "p",
+       "allow the fluid in a burst blister to drain before covering it with a plaster or dressing"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not burst a blister yourself"
+      ],
+      [
+       "p",
+       "do not peel the skin off a burst blister"
+      ],
+      [
+       "p",
+       "do not pick at the edges of the remaining skin"
+      ],
+      [
+       "p",
+       "do not wear the shoes or use the equipment that caused your blister until it heals"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "a blister is very painful or keeps coming back"
+      ],
+      [
+       "li",
+       "the skin looks infected – it's hot and the blister is filled with green or yellow pus"
+      ],
+      [
+       "li",
+       "the skin around the blister looks red, but this can be harder to see on brown or black skin"
+      ],
+      [
+       "li",
+       "a blister is in an unusual place – such as your eyelids, mouth or genitals"
+      ],
+      [
+       "li",
+       "several blisters have appeared for no reason"
+      ],
+      [
+       "li",
+       "a blister was caused by a burn or scald, sunburn, or an allergic reaction"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "sunburn": {
+   "url": "https://www.nhs.uk/conditions/sunburn/",
+   "title": "Sunburn",
+   "about": "Sunburn is damage to the skin caused by too much sun. You can treat it yourself. It usually gets better within 7 days.",
+   "reviewed": "24 November 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "get out of the sun as soon as possible"
+      ],
+      [
+       "p",
+       "cool your skin with a cool shower, bath or damp towel (take care not to let a baby or young child get too cold)"
+      ],
+      [
+       "p",
+       "apply aftersun cream or spray, or an unperfumed moisturiser"
+      ],
+      [
+       "p",
+       "avoid alcohol and drink plenty of water to cool down and prevent dehydration"
+      ],
+      [
+       "p",
+       "take painkillers, such as paracetamol or ibuprofen for any pain – follow the instructions in the leaflet"
+      ],
+      [
+       "p",
+       "cover sunburnt skin from direct sunlight until skin has fully healed"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not use petroleum jelly on sunburnt skin"
+      ],
+      [
+       "p",
+       "do not put ice or ice packs on sunburnt skin"
+      ],
+      [
+       "p",
+       "do not pop any blisters"
+      ],
+      [
+       "p",
+       "do not scratch or try to remove peeling skin"
+      ],
+      [
+       "p",
+       "do not wear tight-fitting clothes over sunburnt skin"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You've been out in the sun and:"
+      ],
+      [
+       "li",
+       "your skin is blistered or swollen"
+      ],
+      [
+       "li",
+       "your temperature is very high, or you feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "you feel very tired, dizzy or sick"
+      ],
+      [
+       "li",
+       "you have a headache"
+      ],
+      [
+       "li",
+       "you have muscle cramps"
+      ],
+      [
+       "li",
+       "your baby or young child has sunburn"
+      ],
+      [
+       "p",
+       "Severe sunburn can lead to heat exhaustion and heatstroke, which can be very serious."
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "heat-exhaustion-heatstroke": {
+   "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+   "title": "Heat exhaustion and heatstroke",
+   "about": "Heat exhaustion does not usually need emergency medical help if you can cool down within 30 minutes. If it turns into heatstroke, it needs to be treated as an emergency.",
+   "reviewed": "28 May 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Things you can do to cool someone down",
+     [
+      [
+       "p",
+       "If someone has heat exhaustion, follow these 4 steps:"
+      ],
+      [
+       "li",
+       "Move them to a cool place."
+      ],
+      [
+       "li",
+       "Remove all unnecessary clothing like a jacket or socks."
+      ],
+      [
+       "li",
+       "Give them plenty of water to drink – you can also give them an isotonic sports drink or oral rehydration powder that you mix with water, which will help replace salt lost through sweating."
+      ],
+      [
+       "li",
+       "Cool their skin – spray or sponge them with cool water and fan them. Cold packs, wrapped in a cloth and put under the armpits or on the neck are good too."
+      ],
+      [
+       "p",
+       "Stay with them until they're better."
+      ],
+      [
+       "p",
+       "They should start to cool down and feel better within 30 minutes."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 now if:",
+     [
+      [
+       "p",
+       "You or someone else have signs of heatstroke, including:"
+      ],
+      [
+       "li",
+       "still being unwell after 30 minutes of resting in a cool place, being cooled and drinking fluids"
+      ],
+      [
+       "li",
+       "a very high temperature"
+      ],
+      [
+       "li",
+       "hot skin that's not sweating and might look red (this can be harder to see on brown or black skin)"
+      ],
+      [
+       "li",
+       "a fast heartbeat"
+      ],
+      [
+       "li",
+       "fast breathing or shortness of breath"
+      ],
+      [
+       "li",
+       "confusion and lack of coordination"
+      ],
+      [
+       "li",
+       "a seizure or fit"
+      ],
+      [
+       "li",
+       "loss of consciousness"
+      ],
+      [
+       "p",
+       "Do not drive yourself to A&E."
+      ],
+      [
+       "p",
+       "The person you speak to at 999 will give you advice about what to do."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Get help from NHS 111 now if:",
+     [
+      [
+       "li",
+       "you or someone else have symptoms of heat exhaustion that you're struggling to treat or you need advice about"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "hypothermia": {
+   "url": "https://www.nhs.uk/conditions/hypothermia/",
+   "title": "Hypothermia",
+   "about": "Hypothermia is a dangerous drop in body temperature below 35C (normal body temperature is around 37C). It's a medical emergency that needs to be treated in hospital.",
+   "reviewed": "09 June 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "move the person indoors or somewhere sheltered as quickly as possible"
+      ],
+      [
+       "p",
+       "remove any wet clothing, wrap them in a blanket, sleeping bag or dry towel, making sure their head is covered"
+      ],
+      [
+       "p",
+       "give them a warm non-alcoholic drink and some sugary food like chocolate if they're fully awake"
+      ],
+      [
+       "p",
+       "keep them awake by talking to them until help arrives"
+      ],
+      [
+       "p",
+       "make sure you or someone else stays with them"
+      ],
+      [
+       "p",
+       "There are things you should not do because they will not help and could make things worse."
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not use a hot bath, hot water bottle or heat lamp to warm them up"
+      ],
+      [
+       "p",
+       "do not rub their arms, legs, feet or hands"
+      ],
+      [
+       "p",
+       "do not give them alcohol to drink"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E or call 999 if:",
+     [
+      [
+       "li",
+       "you think you or your child have hypothermia"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": []
+  },
+  "frostbite": {
+   "url": "https://www.nhs.uk/conditions/frostbite/",
+   "title": "Frostbite",
+   "about": "Frostbite happens when your skin freezes after being in very cold temperatures. The skin needs to be warmed as soon as possible. Get medical help if you think you or someone else has frostbite.",
+   "reviewed": "09 June 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "go indoors or somewhere sheltered as quickly as possible"
+      ],
+      [
+       "p",
+       "remove clothing and jewellery, such as gloves, rings and boots from the affected area"
+      ],
+      [
+       "p",
+       "wrap yourself in something warm like a blanket, sleeping bag or dry towel"
+      ],
+      [
+       "p",
+       "put your hands in your armpits (if your hands are affected)"
+      ],
+      [
+       "p",
+       "if you're with someone who has frostbite, place the affected body part in your lap and gently warm it with your hands"
+      ],
+      [
+       "p",
+       "place the affected body part in warm (not hot) water, dry it and put on a light dressing, such as a gauze bandage, if you have one"
+      ],
+      [
+       "p",
+       "raise the body part to reduce swelling"
+      ],
+      [
+       "p",
+       "take paracetamol to ease any pain – do not give aspirin to children under 16"
+      ],
+      [
+       "p",
+       "have a warm drink or water"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not rub the affected area"
+      ],
+      [
+       "p",
+       "do not use things like a fire, radiator, hot water bottle or heat lamp to warm the affected area"
+      ],
+      [
+       "p",
+       "do not have a hot bath to warm yourself up"
+      ],
+      [
+       "p",
+       "do not drink alcohol"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "p",
+       "You've been exposed to very cold temperatures and:"
+      ],
+      [
+       "li",
+       "have hard, frozen skin"
+      ],
+      [
+       "li",
+       "have swelling and loss of feeling in the affected area"
+      ],
+      [
+       "li",
+       "have blisters filled with blood or a clear or milky fluid"
+      ],
+      [
+       "li",
+       "you're constantly shivering, have slurred speech, slow breathing and are tired and confused"
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": []
+  },
+  "chilblains": {
+   "url": "https://www.nhs.uk/conditions/chilblains/",
+   "title": "Chilblains",
+   "about": "Chilblains are small, itchy patches that can appear on your skin after you've been in the cold. They usually clear up on their own. You may need to see a GP if they do not go away.",
+   "reviewed": "22 April 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "try to avoid being outside when it's cold or damp – if you do go out, wear warm, waterproof clothing, gloves and thick socks"
+      ],
+      [
+       "p",
+       "dry and slowly warm your skin if you've been exposed to cold"
+      ]
+     ]
+    ],
+    [
+     "Don't",
+     [
+      [
+       "p",
+       "do not put your feet or hands on a radiator or under hot water to warm them up"
+      ],
+      [
+       "p",
+       "do not smoke, have drinks that contain caffeine, or take medicine for a blocked nose (decongestants) – these can affect the flow of blood in your fingers and toes"
+      ],
+      [
+       "p",
+       "do not scratch or pick at your skin"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "p",
+       "You have chilblains and:"
+      ],
+      [
+       "li",
+       "your skin is not getting better after 2 to 3 weeks"
+      ],
+      [
+       "li",
+       "there is pus coming out of your skin"
+      ],
+      [
+       "li",
+       "your temperature is very high, or you feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "you keep getting chilblains"
+      ],
+      [
+       "li",
+       "you have diabetes – foot problems can be more serious if you have diabetes"
+      ],
+      [
+       "p",
+       "Sometimes a GP may prescribe a medicine that helps to widen your blood vessels, which can help chilblains."
+      ]
+     ]
+    ]
+   ]
+  },
+  "dehydration": {
+   "url": "https://www.nhs.uk/conditions/dehydration/",
+   "title": "Dehydration",
+   "about": "Dehydration means your body loses more fluids than you take in. If it's not treated, it can get worse and become a serious problem.",
+   "reviewed": "01 May 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Things you can do to treat dehydration",
+     [
+      [
+       "p",
+       "You should drink fluids if you have symptoms of dehydration."
+      ],
+      [
+       "p",
+       "If you feel sick or have been sick, you may find it hard to drink, so start with small sips and then gradually drink more. Avoid caffeinated drinks and alcohol as both will dehydrate you."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "p",
+       "You or somebody else has signs of dehydration and:"
+      ],
+      [
+       "li",
+       "blue, grey, pale or blotchy skin, lips or tongue – on brown or black skin, this may be easier to see on the palms of the hands or soles of the feet"
+      ],
+      [
+       "li",
+       "skin that feels cold"
+      ],
+      [
+       "li",
+       "difficulty breathing, or is taking lots of quick breaths"
+      ],
+      [
+       "li",
+       "are confused"
+      ],
+      [
+       "li",
+       "are sleepier than normal or difficult to wake"
+      ],
+      [
+       "p",
+       "These could be signs of shock, which is a serious complication of dehydration."
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you're feeling unusually tired (or your child seems drowsy)"
+      ],
+      [
+       "li",
+       "you feel dizzy when you stand up and it does not go away"
+      ],
+      [
+       "li",
+       "you have dark yellow pee or you're peeing less than normal (or your baby has fewer wet nappies)"
+      ],
+      [
+       "li",
+       "you or your child are breathing quickly or have a fast heart rate"
+      ],
+      [
+       "li",
+       "your baby or child have few or no tears when they cry"
+      ],
+      [
+       "li",
+       "your baby has a soft spot on their head that sinks inwards (sunken fontanelle)"
+      ],
+      [
+       "p",
+       "These can be signs of serious dehydration that need urgent treatment."
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "eye-injuries": {
+   "url": "https://www.nhs.uk/conditions/eye-injuries/",
+   "title": "Eye injuries",
+   "about": "Minor eye injuries, such as shampoo or dust in your eye, often get better on their own within a day. Get medical help if you have a chemical in your eye or something pierces it.",
+   "reviewed": "12 March 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "wash your eye with clean water if there's something in it"
+      ],
+      [
+       "p",
+       "follow the advice on the packaging if any cosmetics or household products get in your eyes"
+      ],
+      [
+       "p",
+       "take painkillers like paracetamol or ibuprofen to help ease any pain or discomfort"
+      ]
+     ]
+    ],
+    [
+     "Don't",
+     [
+      [
+       "p",
+       "do not try to remove any object that's pierced your eye"
+      ],
+      [
+       "p",
+       "do not touch or rub your eye until it's better"
+      ],
+      [
+       "p",
+       "do not wear make-up around your eye until it's better"
+      ],
+      [
+       "p",
+       "do not wear contact lenses until your eye is better"
+      ]
+     ]
+    ],
+    [
+     "How to wash your eye",
+     [
+      [
+       "p",
+       "You should:"
+      ],
+      [
+       "li",
+       "use clean water (not hot) – this can be from a tap or shower, or bottled water if you're not at home"
+      ],
+      [
+       "li",
+       "hold your eye open"
+      ],
+      [
+       "li",
+       "run lots of water over your eyeball for at least 20 minutes"
+      ],
+      [
+       "p",
+       "Make sure the flow of water is not too strong."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E or call 999 if:",
+     [
+      [
+       "li",
+       "a strong chemical, such as oven cleaner or bleach, is in your eye – keep rinsing your eye with water while waiting for medical help, and take the container with you as the information on it may help with treatment"
+      ],
+      [
+       "li",
+       "a sharp object has pierced your eye"
+      ],
+      [
+       "li",
+       "something has hit your eye at high speed – for example, while using power tools or mowing the lawn"
+      ],
+      [
+       "li",
+       "there are any changes to your sight after an eye injury"
+      ],
+      [
+       "li",
+       "you have severe pain in your eye"
+      ],
+      [
+       "li",
+       "you have a headache or sensitivity to light"
+      ],
+      [
+       "li",
+       "you're feeling sick or being sick after an eye injury"
+      ],
+      [
+       "li",
+       "you cannot move your eye or keep it open"
+      ],
+      [
+       "li",
+       "blood or pus is coming from your eye"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you've injured your eye and it is not getting better after 24 hours"
+      ],
+      [
+       "li",
+       "you're worried about an eye injury – particularly if it's a child that's injured"
+      ],
+      [
+       "li",
+       "it's very painful"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Always call 111 if you need help for a child under 5 years old."
+      ],
+      [
+       "p",
+       "You could also visit an optician for advice."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "knocked-out-tooth": {
+   "url": "https://www.nhs.uk/conditions/knocked-out-tooth/",
+   "title": "Knocked-out tooth",
+   "about": "You can usually save a knocked-out tooth by either putting it back in place, or in milk, as soon as possible before seeing a dentist. You should never put a baby tooth back in.",
+   "reviewed": "06 February 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "What to do if a tooth has been knocked out",
+     [
+      [
+       "p",
+       "There are things you can do yourself before seeing a dentist if your tooth has been knocked out."
+      ],
+      [
+       "li",
+       "Hold the tooth by the white bit that sticks out of the gum (the crown) – do not touch the root."
+      ],
+      [
+       "li",
+       "If the tooth is dirty, rinse it gently in milk, saline or saliva."
+      ],
+      [
+       "li",
+       "Try to put it back into the hole in the gum."
+      ],
+      [
+       "li",
+       "Bite down gently on a clean cloth to hold the tooth in place if it goes back in easily."
+      ],
+      [
+       "li",
+       "Go to a dentist as soon as possible."
+      ]
+     ]
+    ],
+    [
+     "Important",
+     [
+      [
+       "p",
+       "Do not put a baby tooth back in as it could damage the tooth growing underneath."
+      ],
+      [
+       "p",
+       "If you cannot put the tooth back in, you can put it in either milk or saliva."
+      ],
+      [
+       "p",
+       "Spit into a container (if it's your tooth) or get your child to spit into a container (if it's theirs) if you're putting the tooth in saliva."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Ask for an emergency dentist appointment if:",
+     [
+      [
+       "li",
+       "you have knocked out a tooth, even if you cannot find it"
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": []
+  },
+  "fainting": {
+   "url": "https://www.nhs.uk/symptoms/fainting/",
+   "title": "Fainting",
+   "about": "Fainting is when you pass out for a short time. It's not usually a sign of something serious, but if it happens you should see a GP.",
+   "reviewed": "17 August 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "If you see someone faint",
+     [
+      [
+       "p",
+       "If you're with someone who has fainted, try to keep calm."
+      ],
+      [
+       "p",
+       "First, check if they’re responding by gently shaking their shoulders and asking them loudly if they’re OK. If they do not respond, shout for help, and gently tilt back their head and lift their chin to help them breathe more easily."
+      ],
+      [
+       "p",
+       "Check if they’re breathing by listening for at least 10 seconds. If they’re breathing normally, lay them on their back and raise their legs."
+      ],
+      [
+       "p",
+       "If they’re pregnant (especially if they’re more than 28 weeks pregnant), it’s better to lay them on their side."
+      ],
+      [
+       "p",
+       "Usually, the person who has fainted will wake up within 30 seconds."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if someone:",
+     [
+      [
+       "li",
+       "is not breathing"
+      ],
+      [
+       "li",
+       "cannot be woken up within 1 minute"
+      ],
+      [
+       "li",
+       "has not fully recovered or has difficulty with speech or movement"
+      ],
+      [
+       "li",
+       "has chest pain or a pounding, fluttering or irregular heartbeat (heart palpitations)"
+      ],
+      [
+       "li",
+       "has seriously hurt themselves before or after fainting"
+      ],
+      [
+       "li",
+       "is shaking or jerking (having a seizure or fit)"
+      ],
+      [
+       "li",
+       "fainted while exercising"
+      ],
+      [
+       "li",
+       "fainted while lying down"
+      ],
+      [
+       "p",
+       "Do not drive yourself to A&E."
+      ],
+      [
+       "p",
+       "The person you speak to at 999 will give you advice about what to do."
+      ],
+      [
+       "p",
+       "You must tell the Driver and Vehicle Licensing Agency (DVLA) if you're fainting regularly as it could affect your ability to drive."
+      ],
+      [
+       "p",
+       "Find out how to tell the DVLA about fainting (syncope) or blackouts on GOV.UK"
+      ],
+      [
+       "p",
+       "You must not drive if your GP has referred you to a specialist and you are waiting to be assessed."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you have fainted"
+      ],
+      [
+       "p",
+       "It’s probably nothing serious, but it’s important to get checked by a GP to find out what might have caused it."
+      ]
+     ]
+    ]
+   ]
+  },
+  "diarrhoea-and-vomiting": {
+   "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+   "title": "Diarrhoea and vomiting",
+   "about": "Diarrhoea and vomiting are common in adults, children and babies. They're often caused by a stomach bug and should stop in a few days.",
+   "reviewed": "21 December 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "stay at home and get plenty of rest"
+      ],
+      [
+       "p",
+       "drink lots of fluids, such as water or squash – take small sips if you feel sick"
+      ],
+      [
+       "p",
+       "carry on breast or bottle feeding your baby – if they're being sick, try giving small feeds more often than usual"
+      ],
+      [
+       "p",
+       "give babies on formula or solid foods small sips of water between feeds"
+      ],
+      [
+       "p",
+       "eat when you feel able to – it may help to avoid foods that are fatty or spicy"
+      ],
+      [
+       "p",
+       "take paracetamol if you're in discomfort – check the leaflet before giving it to your child"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not have fruit juice or fizzy drinks – they can make diarrhoea worse"
+      ],
+      [
+       "p",
+       "do not make baby formula weaker – use it at its usual strength"
+      ],
+      [
+       "p",
+       "do not give children under 12 medicine to stop diarrhoea"
+      ],
+      [
+       "p",
+       "do not give aspirin to children under 16"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if you or your child:",
+     [
+      [
+       "li",
+       "vomit blood or have vomit that looks like ground coffee"
+      ],
+      [
+       "li",
+       "have green vomit (adults)"
+      ],
+      [
+       "li",
+       "have yellow-green or green vomit (children)"
+      ],
+      [
+       "li",
+       "may have swallowed something poisonous"
+      ],
+      [
+       "li",
+       "have a stiff neck and pain when looking at bright lights"
+      ],
+      [
+       "li",
+       "have a sudden, severe headache"
+      ],
+      [
+       "li",
+       "have a sudden, severe tummy ache"
+      ],
+      [
+       "li",
+       "have blue, grey, pale or blotchy skin, lips or tongue - on brown or black skin this may be easier to see on the palms of the hands or soles of the feet"
+      ],
+      [
+       "li",
+       "are having severe difficulty breathing, or taking lots of quick, short breaths"
+      ],
+      [
+       "li",
+       "are confused or not responding as usual"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Call 111 now if:",
+     [
+      [
+       "li",
+       "you're worried about a baby under 12 months"
+      ],
+      [
+       "li",
+       "your child stops breast or bottle feeding while they're ill"
+      ],
+      [
+       "li",
+       "a child under 5 years has signs of dehydration, such as fewer wet nappies"
+      ],
+      [
+       "li",
+       "you or your child (aged 5 years or over) still have signs of dehydration after using oral rehydration sachets"
+      ],
+      [
+       "li",
+       "you or your child keep being sick and cannot keep fluid down"
+      ],
+      [
+       "li",
+       "you or your child have bloody diarrhoea or bleeding from the bottom"
+      ],
+      [
+       "li",
+       "you or your child have diarrhoea for more than 7 days or vomiting for more than 2 days"
+      ],
+      [
+       "p",
+       "111 will tell you what to do. They can arrange a phone call from a nurse or doctor if you need one."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "food-poisoning": {
+   "url": "https://www.nhs.uk/conditions/food-poisoning/",
+   "title": "Food poisoning",
+   "about": "Food poisoning is rarely serious and usually gets better within a week. You can normally treat yourself or your child at home.",
+   "reviewed": "19 December 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "stay at home and get plenty of rest"
+      ],
+      [
+       "p",
+       "drink lots of fluids, such as water or squash – take small sips if you feel sick"
+      ],
+      [
+       "p",
+       "carry on breast or bottle feeding your baby – if they're being sick, try giving small feeds more often than usual"
+      ],
+      [
+       "p",
+       "give babies on formula or solid foods small sips of water between feeds"
+      ],
+      [
+       "p",
+       "eat when you feel able to – it may help to avoid foods that are fatty or spicy"
+      ],
+      [
+       "p",
+       "take paracetamol if you're in discomfort – check the leaflet before giving it to your child"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not have fruit juice or fizzy drinks – they can make diarrhoea worse"
+      ],
+      [
+       "p",
+       "do not make baby formula weaker – use it at its usual strength"
+      ],
+      [
+       "p",
+       "do not give children under 12 medicine to stop diarrhoea"
+      ],
+      [
+       "p",
+       "do not give aspirin to children under 16"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if you or your child:",
+     [
+      [
+       "li",
+       "vomit blood or have vomit that looks like ground coffee"
+      ],
+      [
+       "li",
+       "have green vomit (adults)"
+      ],
+      [
+       "li",
+       "have yellow-green or green vomit (children)"
+      ],
+      [
+       "li",
+       "may have swallowed something poisonous"
+      ],
+      [
+       "li",
+       "have a stiff neck and pain when looking at bright lights"
+      ],
+      [
+       "li",
+       "have a sudden, severe headache"
+      ],
+      [
+       "li",
+       "have a sudden, severe tummy ache"
+      ],
+      [
+       "li",
+       "have blue, grey, pale or blotchy skin, lips or tongue - on brown or black skin this may be easier to see on the palms of the hands or soles of the feet"
+      ],
+      [
+       "li",
+       "are having severe difficulty breathing, or taking lots of quick, short breaths"
+      ],
+      [
+       "li",
+       "are confused or not responding as usual"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Call 111 now if:",
+     [
+      [
+       "li",
+       "you're worried about a baby under 12 months"
+      ],
+      [
+       "li",
+       "your child stops breast or bottle feeding while they're ill"
+      ],
+      [
+       "li",
+       "a child under 5 years has signs of dehydration, such as fewer wet nappies"
+      ],
+      [
+       "li",
+       "you or your child (aged 5 years or over) still have signs of dehydration after using oral rehydration sachets"
+      ],
+      [
+       "li",
+       "you or your child keep being sick and cannot keep fluid down"
+      ],
+      [
+       "li",
+       "you or your child have bloody diarrhoea or bleeding from the bottom"
+      ],
+      [
+       "li",
+       "you or your child have diarrhoea for more than 7 days or vomiting for more than 2 days"
+      ],
+      [
+       "p",
+       "111 will tell you what to do. They can arrange a phone call from a nurse or doctor if you need one."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "fever-in-adults": {
+   "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+   "title": "High temperature (fever) in adults",
+   "about": "A high temperature (fever) is usually a symptom of an infection. It often improves on its own and there are things you can do at home to help treat it.",
+   "reviewed": "19 October 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "get lots of rest"
+      ],
+      [
+       "p",
+       "drink plenty of fluids (water is best) to avoid dehydration – drink enough so your pee is light yellow and clear"
+      ],
+      [
+       "p",
+       "take paracetamol or ibuprofen if you feel uncomfortable"
+      ],
+      [
+       "p",
+       "Try to stay at home and avoid contact with other people until you do not have a high temperature."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if you have:",
+     [
+      [
+       "li",
+       "a high temperature and you've been treating it at home but it's not getting better or is getting worse"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "fever-in-children": {
+   "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+   "title": "High temperature (fever) in children",
+   "about": "A high temperature (fever) is very common in young children. The temperature usually returns to normal within 1 to 4 days.",
+   "reviewed": "03 January 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "give them plenty of fluids – if your baby is breastfed, continue to breastfeed as normal"
+      ],
+      [
+       "p",
+       "look out for signs of dehydration"
+      ],
+      [
+       "p",
+       "give them food if they want it"
+      ],
+      [
+       "p",
+       "check on your child regularly, including during the night"
+      ],
+      [
+       "p",
+       "keep them at home"
+      ],
+      [
+       "p",
+       "give them either paracetamol or ibuprofen if they're distressed or uncomfortable – check the packaging or leaflet to make sure the medicine is suitable for your child, or speak to a pharmacist or GP if you're not sure"
+      ],
+      [
+       "p",
+       "get medical advice if you're worried about your child, or if the paracetamol or ibuprofen is not helping"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not undress your child or sponge them down to cool them – a high temperature is a natural and healthy response to infection"
+      ],
+      [
+       "p",
+       "do not cover them up in too many clothes or bedclothes"
+      ],
+      [
+       "p",
+       "do not give aspirin to children under 16 years of age"
+      ],
+      [
+       "p",
+       "do not alternate ibuprofen and paracetamol, unless a health professional such as a doctor or nurse tells you to"
+      ],
+      [
+       "p",
+       "do not give paracetamol to a child under 2 months"
+      ],
+      [
+       "p",
+       "do not give ibuprofen to a child who is under 3 months, weighs under 5kg, has chickenpox, or is dehydrated"
+      ],
+      [
+       "p",
+       "do not give ibuprofen to children with asthma unless it's been recommended by a doctor"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if your child:",
+     [
+      [
+       "li",
+       "has a stiff neck"
+      ],
+      [
+       "li",
+       "has a rash that does not fade when you press a glass against it"
+      ],
+      [
+       "li",
+       "is bothered by light"
+      ],
+      [
+       "li",
+       "has a fit (febrile seizure) for the first time (they cannot stop shaking)"
+      ],
+      [
+       "li",
+       "has unusually cold hands and feet"
+      ],
+      [
+       "li",
+       "has changes to their skin colour such as blue, grey, paler than usual or blotchy skin (this may be harder to see on brown or black skin), or blue, grey or paler than usual lips or tongue"
+      ],
+      [
+       "li",
+       "is drowsy and hard to wake"
+      ],
+      [
+       "li",
+       "is extremely agitated (does not stop crying) or is confused"
+      ],
+      [
+       "li",
+       "has difficulty breathing (you may notice grunting noises or their stomach sucking under their ribcage), breathlessness or breathing very fast"
+      ],
+      [
+       "li",
+       "is not responding like they normally do, or is not interested in feeding or normal activities"
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Call 111 if your child:",
+     [
+      [
+       "li",
+       "is under 3 months old and has a temperature of 38C or higher, or you think they have a high temperature"
+      ],
+      [
+       "li",
+       "is 3 to 6 months old and has a temperature of 39C or higher, or you think they have a high temperature"
+      ],
+      [
+       "li",
+       "has other signs of illness, such as a rash, as well as a high temperature"
+      ],
+      [
+       "li",
+       "has a high temperature that's lasted for 5 days or more"
+      ],
+      [
+       "li",
+       "does not want to eat, or is not their usual self and you're worried"
+      ],
+      [
+       "li",
+       "is dehydrated – such as nappies that are not very wet, sunken eyes, and no tears when they're crying"
+      ]
+     ]
+    ]
+   ],
+   "gp": []
+  },
+  "common-cold": {
+   "url": "https://www.nhs.uk/conditions/common-cold/",
+   "title": "Common cold",
+   "about": "You can often treat a cold without seeing a GP. You should begin to feel better in about 1 to 2 weeks.",
+   "reviewed": "22 March 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "get plenty of rest"
+      ],
+      [
+       "p",
+       "drink lots of fluid, such as water, to avoid dehydration"
+      ],
+      [
+       "p",
+       "eat healthy food (it's common for small children to lose their appetite for a few days)"
+      ],
+      [
+       "p",
+       "gargle salt water to soothe a sore throat (not suitable for children)"
+      ],
+      [
+       "p",
+       "drink a hot lemon and honey drink to soothe a sore throat"
+      ],
+      [
+       "p",
+       "breathe in steam to ease a blocked nose – try sitting in the bathroom with a hot shower running"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not let children breathe in steam from a bowl of hot water because of the risk of scalding"
+      ],
+      [
+       "p",
+       "do not give aspirin to children under the age of 16"
+      ],
+      [
+       "p",
+       "do not smoke as it can make your symptoms worse"
+      ],
+      [
+       "p",
+       "If you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you have a high temperature for more than 3 days"
+      ],
+      [
+       "li",
+       "your cold symptoms get worse"
+      ],
+      [
+       "li",
+       "your temperature is very high, or you feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "you feel short of breath or have chest pain"
+      ],
+      [
+       "li",
+       "you're worried about your child's cold symptoms"
+      ],
+      [
+       "li",
+       "your cold symptoms do not get better after 10 days"
+      ],
+      [
+       "li",
+       "you have a cough for more than 3 weeks"
+      ],
+      [
+       "li",
+       "you get cold symptoms and you have a long-term medical condition (for example, diabetes, or a heart, lung or kidney condition)"
+      ],
+      [
+       "li",
+       "you get cold symptoms and you have a weakened immune system (for example, because you're having chemotherapy)"
+      ],
+      [
+       "p",
+       "GPs do not recommend antibiotics for colds because they will not relieve your symptoms or speed up your recovery."
+      ],
+      [
+       "p",
+       "Antibiotics only work if you have a bacterial infection, but colds are caused by viruses."
+      ]
+     ]
+    ]
+   ]
+  },
+  "cough": {
+   "url": "https://www.nhs.uk/symptoms/cough/",
+   "title": "Cough",
+   "about": "A cough will usually clear up on its own within 3 to 4 weeks.",
+   "reviewed": "08 December 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How you can treat a cough yourself",
+     [
+      [
+       "p",
+       "There's usually no need to see a GP if you have a cough."
+      ],
+      [
+       "p",
+       "You should:"
+      ],
+      [
+       "li",
+       "rest"
+      ],
+      [
+       "li",
+       "drink plenty of fluids"
+      ],
+      [
+       "li",
+       "try to stay at home and avoid contact with other people if you have a high temperature or you do not feel well enough to do your normal activities"
+      ],
+      [
+       "p",
+       "You could also try:"
+      ],
+      [
+       "li",
+       "paracetamol or ibuprofen to treat any pain"
+      ],
+      [
+       "li",
+       "hot lemon and honey, which can have a similar effect to cough syrup (not suitable for babies under 1 year old)"
+      ],
+      [
+       "li",
+       "a herbal medicine called pelargonium (suitable for people aged 12 or over)"
+      ],
+      [
+       "p",
+       "But there's limited evidence to show that hot lemon and honey and herbal medicines help ease a cough."
+      ],
+      [
+       "p",
+       "Some medicines and herbal treatments are not safe for everyone (for example, if you're pregnant). Always check the leaflet or speak to a pharmacist before taking them."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "your cough is very bad or quickly gets worse – for example, you have a hacking cough or cannot stop coughing"
+      ],
+      [
+       "li",
+       "you feel very unwell"
+      ],
+      [
+       "li",
+       "you have chest pain"
+      ],
+      [
+       "li",
+       "the side of your neck feels swollen and painful (swollen glands)"
+      ],
+      [
+       "li",
+       "you find it hard to breathe"
+      ],
+      [
+       "li",
+       "you're coughing up blood"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you've had a cough for more than 3 weeks (persistent cough)"
+      ],
+      [
+       "li",
+       "you're losing weight for no reason"
+      ],
+      [
+       "li",
+       "you have a weakened immune system – for example, because of chemotherapy or diabetes"
+      ]
+     ]
+    ]
+   ]
+  },
+  "sore-throat": {
+   "url": "https://www.nhs.uk/symptoms/sore-throat/",
+   "title": "Sore throat",
+   "about": "Sore throats are very common and usually nothing to worry about. They normally get better by themselves within a week.",
+   "reviewed": "08 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How to treat a sore throat yourself",
+     [
+      [
+       "p",
+       "To help soothe a sore throat and shorten how long it lasts, you can:"
+      ],
+      [
+       "li",
+       "gargle with warm, salty water (children should not try this)"
+      ],
+      [
+       "li",
+       "drink plenty of water"
+      ],
+      [
+       "li",
+       "eat cool or soft foods"
+      ],
+      [
+       "li",
+       "avoid smoking or smoky places"
+      ],
+      [
+       "li",
+       "suck ice cubes, ice lollies or hard sweets – but do not give young children anything small and hard to suck because of the risk of choking"
+      ],
+      [
+       "li",
+       "rest"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E now if:",
+     [
+      [
+       "p",
+       "You or your child:"
+      ],
+      [
+       "li",
+       "have difficulty breathing or are unable to swallow"
+      ],
+      [
+       "li",
+       "are drooling – this can be a sign of not being able to swallow"
+      ],
+      [
+       "li",
+       "are making a high-pitched sound as you breathe (called stridor)"
+      ],
+      [
+       "li",
+       "have severe symptoms and are getting worse quickly"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get advice from 111 now if:",
+     [
+      [
+       "p",
+       "You or your child have a sore throat and:"
+      ],
+      [
+       "li",
+       "you're worried about your symptoms"
+      ],
+      [
+       "li",
+       "you have a very high temperature, or you feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "you have signs of dehydration, such as peeing less than usual or dark, strong-smelling pee"
+      ],
+      [
+       "li",
+       "you have a weakened immune system – for example, because of diabetes or chemotherapy"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a pharmacist if:",
+     [
+      [
+       "li",
+       "you need help for a sore throat"
+      ],
+      [
+       "li",
+       "your child is aged 5 years or over and needs help for a sore throat"
+      ],
+      [
+       "p",
+       "A pharmacist can give the same antibiotic treatment as a GP for a sore throat, if you need it. They can also give advice or direct you to other medical help."
+      ]
+     ]
+    ],
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "your child aged under 5 years needs help for a sore throat"
+      ],
+      [
+       "li",
+       "you or your child's sore throat does not improve after a week"
+      ],
+      [
+       "li",
+       "you often get a sore throat"
+      ],
+      [
+       "li",
+       "you have a sore throat and symptoms like a lump in your mouth or neck, or a mouth ulcer that lasts for more than 3 weeks"
+      ]
+     ]
+    ]
+   ]
+  },
+  "headaches": {
+   "url": "https://www.nhs.uk/symptoms/headaches/",
+   "title": "Headaches",
+   "about": "Most headaches go away on their own and are not a sign of something more serious.",
+   "reviewed": "17 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "drink plenty of water"
+      ],
+      [
+       "p",
+       "get plenty of rest if you also have a cold or the flu"
+      ],
+      [
+       "p",
+       "try to relax – stress can make headaches worse"
+      ],
+      [
+       "p",
+       "take paracetamol or ibuprofen"
+      ],
+      [
+       "p",
+       "try to stay at home and avoid contact with other people if you also have a high temperature or you do not feel well enough to do your normal activities"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not skip meals (even if you might not feel like eating anything)"
+      ],
+      [
+       "p",
+       "do not sleep more than you usually would – it can make the headache worse"
+      ],
+      [
+       "p",
+       "do not strain your eyes for a long time – for example, by looking at a screen"
+      ],
+      [
+       "p",
+       "do not drink alcohol"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "p",
+       "You or a child has a headache and:"
+      ],
+      [
+       "li",
+       "has had a seizure (fit)"
+      ],
+      [
+       "li",
+       "has numbness or weakness in the body or face"
+      ],
+      [
+       "li",
+       "it started suddenly and is extremely painful"
+      ],
+      [
+       "li",
+       "has had a head injury within the last 3 months – for example, from a fall or accident"
+      ],
+      [
+       "li",
+       "are finding it difficult to speak, balance, walk or remember things"
+      ],
+      [
+       "li",
+       "are drowsy or confused"
+      ],
+      [
+       "li",
+       "has loss of vision"
+      ],
+      [
+       "li",
+       "has a rash that does not fade when a glass is rolled over it"
+      ],
+      [
+       "li",
+       "has a very high temperature, a stiff neck, or bright lights are bothering you"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you or a child has a headache and vision or eye problems"
+      ],
+      [
+       "li",
+       "you or a child has a headache triggered or made worse by coughing, sneezing, bending down or exercising"
+      ],
+      [
+       "li",
+       "you or a child has a headache and is being sick (vomiting)"
+      ],
+      [
+       "li",
+       "a child has a headache that's getting worse or wakes them at night"
+      ],
+      [
+       "li",
+       "you have a headache and jaw pain when eating or a sore or tender scalp"
+      ],
+      [
+       "li",
+       "you or a child has any other symptoms you're worried about"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you've tried treating a headache yourself and it's not getting better or is getting worse"
+      ],
+      [
+       "li",
+       "you regularly get headaches"
+      ]
+     ]
+    ]
+   ]
+  },
+  "earache": {
+   "url": "https://www.nhs.uk/symptoms/earache/",
+   "title": "Earache",
+   "about": "Earache and ear pain is common, particularly in young children. It can be painful but is not usually a sign of anything serious.",
+   "reviewed": "27 October 2025",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "use painkillers, such as paracetamol or ibuprofen (children under 16 should not take aspirin)"
+      ],
+      [
+       "p",
+       "place a warm flannel on the ear"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not put anything inside your ear, such as cotton buds"
+      ],
+      [
+       "p",
+       "do not try to remove earwax"
+      ],
+      [
+       "p",
+       "do not let water get inside your ear"
+      ],
+      [
+       "p",
+       "Some painkillers are not safe for everyone (for example, if you're pregnant). Always check the leaflet or get medical advice before taking them."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "p",
+       "You or your child have earache and:"
+      ],
+      [
+       "li",
+       "have had it for more than 2 to 3 days"
+      ],
+      [
+       "li",
+       "become generally unwell"
+      ],
+      [
+       "li",
+       "have a very high temperature, or feel hot, cold or shivery"
+      ],
+      [
+       "li",
+       "have swelling around the ear"
+      ],
+      [
+       "li",
+       "have fluid coming from the ear"
+      ],
+      [
+       "li",
+       "have hearing loss or a change in hearing"
+      ],
+      [
+       "li",
+       "have something stuck in the ear"
+      ],
+      [
+       "li",
+       "your child is under 2 and has earache in both ears"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need advice for a child under 5 years old."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "A pharmacist can help with earaches",
+     [
+      [
+       "p",
+       "A pharmacist can tell you:"
+      ],
+      [
+       "li",
+       "what you can do to treat earache yourself"
+      ],
+      [
+       "li",
+       "if you can buy anything to help (for example, eardrops)"
+      ],
+      [
+       "li",
+       "if you need to see a GP"
+      ],
+      [
+       "li",
+       "if they can treat an infection of the middle ear in children aged 1 to 17"
+      ],
+      [
+       "p",
+       "They can provide some treatments if you need it without you seeing a GP."
+      ]
+     ]
+    ],
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "you or your child keep getting earache"
+      ]
+     ]
+    ]
+   ]
+  },
+  "toothache": {
+   "url": "https://www.nhs.uk/symptoms/toothache/",
+   "title": "Toothache",
+   "about": "See a dentist if you have toothache that lasts more than 2 days. They can treat the cause of the pain and stop any problems getting worse. There are also things you can do to ease toothache while you wait for an appointment.",
+   "reviewed": "01 July 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "take painkillers, like ibuprofen or paracetamol (children under 16 should not take aspirin) – a pharmacist can advise you"
+      ],
+      [
+       "p",
+       "use a pain-relieving gel for your mouth – this can be bought from pharmacies or supermarkets"
+      ],
+      [
+       "p",
+       "try rinsing your mouth with salt water (children should not try this)"
+      ],
+      [
+       "p",
+       "eat soft foods, like yoghurt or scrambled eggs, and try to avoid chewing with the sore tooth"
+      ],
+      [
+       "p",
+       "use a soft toothbrush and avoid flossing around the sore tooth"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not eat foods that are sweet, very hot or very cold"
+      ],
+      [
+       "p",
+       "do not smoke – it can make some dental problems worse"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Go to A&E if you have toothache and:",
+     [
+      [
+       "li",
+       "the area around your eye or your neck is swollen"
+      ],
+      [
+       "li",
+       "swelling in your mouth or neck is making it difficult for you to breathe, swallow or speak"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": [
+    [
+     "See a dentist if you have toothache:",
+     [
+      [
+       "li",
+       "that lasts more than 2 days"
+      ],
+      [
+       "li",
+       "that does not go away when you take painkillers"
+      ],
+      [
+       "li",
+       "with a high temperature, pain when you bite, red gums, or a bad taste in your mouth"
+      ],
+      [
+       "li",
+       "and your cheek or jaw is swollen"
+      ],
+      [
+       "p",
+       "Do not go to your GP as they will not be able to give you dental treatment."
+      ]
+     ]
+    ]
+   ]
+  },
+  "back-pain": {
+   "url": "https://www.nhs.uk/conditions/back-pain/",
+   "title": "Back pain",
+   "about": "Back pain, particularly lower back pain, is very common. It usually improves within a few weeks but can sometimes last longer or keep coming back. There are things you can do to help ease the pain.",
+   "reviewed": "05 March 2026",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "stay active and try to continue with your daily activities"
+      ],
+      [
+       "p",
+       "take anti-inflammatory medicine like ibuprofen (these may not be suitable for everyone) – paracetamol on its own is not recommended for back pain but it may be used with another painkiller"
+      ],
+      [
+       "p",
+       "check with a pharmacist or GP if you're unsure about which painkiller is suitable for you"
+      ],
+      [
+       "p",
+       "use an ice pack (or bag of frozen peas) wrapped in a tea towel to reduce pain and swelling"
+      ],
+      [
+       "p",
+       "use a heat pack (or hot water bottle) wrapped in a tea towel to relieve joint stiffness or muscle spasms"
+      ],
+      [
+       "p",
+       "try doing some exercises and stretches for back pain"
+      ]
+     ]
+    ],
+    [
+     "Don't",
+     [
+      [
+       "p",
+       "do not stay in bed for long periods of time"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 or go to A&E if:",
+     [
+      [
+       "p",
+       "You have back pain and:"
+      ],
+      [
+       "li",
+       "pain, tingling, weakness or numbness in both legs"
+      ],
+      [
+       "li",
+       "a loss of feeling around your genitals or anus"
+      ],
+      [
+       "li",
+       "changes in your bladder or bowels, such as difficulty peeing, or peeing or pooing yourself"
+      ],
+      [
+       "li",
+       "changes in how your penis or vagina feels during sex, not being able to get or keep an erection, or not being able to orgasm"
+      ],
+      [
+       "li",
+       "chest pain"
+      ],
+      [
+       "li",
+       "it started after a serious accident, such as a car accident"
+      ],
+      [
+       "p",
+       "Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance."
+      ],
+      [
+       "p",
+       "Bring any medicines you take with you."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from 111 if:",
+     [
+      [
+       "p",
+       "You have back pain and:"
+      ],
+      [
+       "li",
+       "you feel hot, cold, shivery or generally unwell"
+      ],
+      [
+       "li",
+       "it's severe pain that starts suddenly, or it's getting worse quickly"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "p",
+       "You have back pain and:"
+      ],
+      [
+       "li",
+       "it does not improve after treating it at home for a few weeks"
+      ],
+      [
+       "li",
+       "it's stopping you doing your day-to-day activities"
+      ],
+      [
+       "li",
+       "you're worried about the pain or you're struggling to cope"
+      ],
+      [
+       "li",
+       "you've lost weight without trying to"
+      ],
+      [
+       "li",
+       "there's a lump or swelling in your back, or your back has changed shape"
+      ],
+      [
+       "li",
+       "it does not improve after resting or is worse at night"
+      ],
+      [
+       "li",
+       "it's worse when sneezing, coughing or pooing"
+      ],
+      [
+       "li",
+       "it's coming from the top of your back (between your shoulders), rather than your lower back"
+      ]
+     ]
+    ]
+   ]
+  },
+  "neck-pain-and-stiff-neck": {
+   "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+   "title": "Neck pain",
+   "about": "Most neck pain only lasts a few weeks. There are things you can do yourself to ease it, but see a GP if it does not go away.",
+   "reviewed": "27 April 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "take paracetamol or ibuprofen – or use ibuprofen gel on your neck"
+      ],
+      [
+       "p",
+       "use a low, firm pillow"
+      ],
+      [
+       "p",
+       "put heat or cold packs on your neck"
+      ],
+      [
+       "p",
+       "try neck flexibility exercises"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not wear a neck collar – it's better to keep your neck moving (unless a doctor tells you not to)"
+      ],
+      [
+       "p",
+       "do not do anything that could be dangerous because you cannot move your neck – for example, driving or cycling"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "neck pain or stiffness does not go away after a few weeks"
+      ],
+      [
+       "li",
+       "painkillers like paracetamol or ibuprofen have not worked"
+      ],
+      [
+       "li",
+       "you're worried about the pain"
+      ],
+      [
+       "li",
+       "you have other symptoms, like pins and needles or a cold arm – this could be something more serious"
+      ]
+     ]
+    ]
+   ]
+  },
+  "shoulder-pain": {
+   "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
+   "title": "Shoulder pain",
+   "about": "You can usually do things to ease shoulder pain yourself. Get medical help if it does not start feeling better after 2 weeks.",
+   "reviewed": "22 May 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "stay active and gently move your shoulder"
+      ],
+      [
+       "p",
+       "try shoulder exercises for 6 to 8 weeks to stop pain returning"
+      ],
+      [
+       "p",
+       "stand up straight with your shoulders down and gently back"
+      ],
+      [
+       "p",
+       "sit with a cushion behind your lower back"
+      ],
+      [
+       "p",
+       "rest your arm on a cushion in your lap"
+      ],
+      [
+       "p",
+       "use pain relief so you can keep moving – try painkillers like paracetamol and ibuprofen, and heat or cold packs"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not completely stop using your shoulder – this can stop it getting better"
+      ],
+      [
+       "p",
+       "do not do things that seem to make it worse"
+      ],
+      [
+       "p",
+       "do not make up your own strenuous exercises or use heavy gym equipment"
+      ],
+      [
+       "p",
+       "do not slouch when sitting – do not roll your shoulders or bring your neck forward"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "you have sudden or very bad shoulder pain"
+      ],
+      [
+       "li",
+       "you cannot move your arm"
+      ],
+      [
+       "li",
+       "your arm or shoulder has changed shape or is badly swollen"
+      ],
+      [
+       "li",
+       "you have pins and needles that do not go away"
+      ],
+      [
+       "li",
+       "there's no feeling in your arm or shoulder"
+      ],
+      [
+       "li",
+       "your arm or shoulder is hot or cold to touch"
+      ],
+      [
+       "li",
+       "the pain started after an injury or accident, like a fall"
+      ],
+      [
+       "li",
+       "you develop severe pain in both shoulders"
+      ],
+      [
+       "li",
+       "you feel feverish or unwell"
+      ],
+      [
+       "p",
+       "These can be signs of something serious, like a broken or dislocated bone, or a torn (ruptured) ligament or tendon."
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "shoulder pain is getting worse or does not improve after 2 weeks"
+      ],
+      [
+       "li",
+       "it's very difficult to move your arm or shoulder"
+      ]
+     ]
+    ]
+   ]
+  },
+  "knee-pain": {
+   "url": "https://www.nhs.uk/symptoms/knee-pain/",
+   "title": "Knee pain",
+   "about": "Knee pain can often be treated at home. You should start to feel better in a few days. Call 111 if the pain is very bad.",
+   "reviewed": "21 December 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How to ease knee pain and swelling",
+     [
+      [
+       "p",
+       "If you have knee pain, try these things at first:"
+      ],
+      [
+       "li",
+       "put as little weight as possible on your knee – for example, avoid standing for a long time"
+      ],
+      [
+       "li",
+       "use an ice pack or bag of frozen peas wrapped in a tea towel on your knee for up to 20 minutes every 2 to 3 hours"
+      ],
+      [
+       "li",
+       "use painkillers such as paracetamol or ibuprofen gel or tablets"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Get advice from 111 now if:",
+     [
+      [
+       "li",
+       "your knee is very painful"
+      ],
+      [
+       "li",
+       "you cannot move your knee or put any weight on it"
+      ],
+      [
+       "li",
+       "your knee is badly swollen or has changed shape"
+      ],
+      [
+       "li",
+       "your knee locks, gives way or painfully clicks – painless clicking is normal"
+      ],
+      [
+       "li",
+       "you have a very high temperature (or feel hot, cold or shivery) and have redness or heat around your knee – this can be a sign of infection"
+      ],
+      [
+       "p",
+       "111 will tell you what to do. They can tell you the right place to get help if you need to see someone."
+      ],
+      [
+       "p",
+       "Get help from NHS 111 online or call 111."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "knee pain does not improve within a few weeks"
+      ]
+     ]
+    ]
+   ]
+  },
+  "leg-cramps": {
+   "url": "https://www.nhs.uk/conditions/leg-cramps/",
+   "title": "Leg cramps",
+   "about": "Leg cramps are common, usually harmless, and only last a short time. They can happen at any time, but most people have them at night or when resting.",
+   "reviewed": "01 December 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "During a cramp",
+     [
+      [
+       "p",
+       "Stretching and massaging the muscle may ease the pain during a cramp, although most cramps go away without you doing anything."
+      ],
+      [
+       "p",
+       "Standing up and putting your weight on the leg with the cramp may also help."
+      ],
+      [
+       "p",
+       "Paracetamol or ibuprofen can help to ease muscle soreness after a cramp, but they will not help when it's happening as they take too long to work."
+      ]
+     ]
+    ],
+    [
+     "Preventing cramps",
+     [
+      [
+       "p",
+       "Regular calf-stretching exercises may help to reduce cramps but may not completely stop them from happening."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "leg cramps are disturbing your sleep"
+      ],
+      [
+       "li",
+       "you also have numbness or swelling in your legs"
+      ],
+      [
+       "li",
+       "cramps last longer than 10 minutes"
+      ]
+     ]
+    ]
+   ]
+  },
+  "constipation": {
+   "url": "https://www.nhs.uk/conditions/constipation/",
+   "title": "Constipation",
+   "about": "Constipation is where you have changes to how you poo, including not pooing as often or finding it hard to poo. It's common and it affects people of all ages. You can usually treat it with simple changes to your diet and lifestyle.",
+   "reviewed": "26 October 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Make changes to your diet",
+     [
+      [
+       "p",
+       "To make your poo softer and easier to pass:"
+      ],
+      [
+       "li",
+       "eat a healthy balanced diet and include fruits that contain sorbitol such as apples, apricots, grapes (and raisins), raspberries and strawberries"
+      ],
+      [
+       "li",
+       "drink plenty of water and other fluids and avoid alcohol"
+      ],
+      [
+       "li",
+       "gradually increase the fibre in your diet"
+      ],
+      [
+       "li",
+       "add some wheat bran, oats or linseed to your diet"
+      ]
+     ]
+    ],
+    [
+     "Improve your toilet routine",
+     [
+      [
+       "p",
+       "Keep to a regular time and place and give yourself plenty of time to use the toilet."
+      ],
+      [
+       "p",
+       "Do not delay if you feel the urge to poo."
+      ],
+      [
+       "p",
+       "To make it easier to poo, try resting your feet on a low stool while going to the toilet. If possible, raise your knees above your hips."
+      ]
+     ]
+    ],
+    [
+     "Consider increasing your activity",
+     [
+      [
+       "p",
+       "A daily walk or run can help you poo more regularly."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if you:",
+     [
+      [
+       "li",
+       "are constipated and it's not getting better with treatment"
+      ],
+      [
+       "li",
+       "are regularly constipated"
+      ],
+      [
+       "li",
+       "are regularly bloated"
+      ],
+      [
+       "li",
+       "have blood in your poo"
+      ],
+      [
+       "li",
+       "have lost weight without trying"
+      ],
+      [
+       "li",
+       "are constipated and feel tired all the time"
+      ],
+      [
+       "li",
+       "are taking medicine that's causing constipation – such as opioid painkillers"
+      ],
+      [
+       "li",
+       "notice sudden changes in the how you poo (your bowel habits)"
+      ],
+      [
+       "li",
+       "have tummy pain"
+      ],
+      [
+       "p",
+       "Speak to the GP before you stop taking any prescribed medicine."
+      ]
+     ]
+    ]
+   ]
+  },
+  "indigestion": {
+   "url": "https://www.nhs.uk/conditions/indigestion/",
+   "title": "Indigestion",
+   "about": "Most people have indigestion (dyspepsia) at some point. Usually, it's not a sign of anything more serious and you can treat it yourself.",
+   "reviewed": "05 May 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "cut down on tea, coffee, cola or alcohol"
+      ],
+      [
+       "p",
+       "raise your head and shoulders up when in bed – this can stop stomach acid coming up while you sleep"
+      ],
+      [
+       "p",
+       "lose weight if you're overweight"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not eat 3 to 4 hours before going to bed"
+      ],
+      [
+       "p",
+       "do not have rich, spicy or fatty foods"
+      ],
+      [
+       "p",
+       "do not take ibuprofen or aspirin unless it has been prescribed for you (speak to a pharmacist or GP if you take these medicines, as they can make indigestion worse)"
+      ],
+      [
+       "p",
+       "do not smoke"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if you:",
+     [
+      [
+       "li",
+       "keep getting indigestion"
+      ],
+      [
+       "li",
+       "are in severe pain"
+      ],
+      [
+       "li",
+       "have lost a lot of weight without meaning to"
+      ],
+      [
+       "li",
+       "have difficulty swallowing (dysphagia)"
+      ],
+      [
+       "li",
+       "keep being sick"
+      ],
+      [
+       "li",
+       "have iron deficiency anaemia"
+      ],
+      [
+       "li",
+       "feel like you have a lump in your stomach"
+      ],
+      [
+       "li",
+       "have bloody vomit or poo"
+      ],
+      [
+       "p",
+       "These symptoms can be a sign of something more serious."
+      ]
+     ]
+    ]
+   ]
+  },
+  "heartburn-and-acid-reflux": {
+   "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+   "title": "Heartburn and acid reflux",
+   "about": "Heartburn is a burning feeling in the chest caused by stomach acid travelling up towards the throat (acid reflux). If it keeps happening, it may be called gastro-oesophageal reflux disease (GORD).",
+   "reviewed": "20 November 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "eat smaller, more frequent meals"
+      ],
+      [
+       "p",
+       "try to lose weight if you're overweight"
+      ],
+      [
+       "p",
+       "try to find ways to relax"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not have food or drink that triggers your symptoms"
+      ],
+      [
+       "p",
+       "do not eat within 3 or 4 hours before bed"
+      ],
+      [
+       "p",
+       "do not wear clothes that are tight around your waist"
+      ],
+      [
+       "p",
+       "do not smoke"
+      ],
+      [
+       "p",
+       "do not drink too much alcohol"
+      ],
+      [
+       "p",
+       "do not stop taking any prescribed medicine without speaking to a doctor first"
+      ],
+      [
+       "p",
+       "You may find that using wood, bricks or books to raise the head of your bed by around 10 to 20cm, so your chest and head are above your waist, helps relieve symptoms. This can help stop stomach acid travelling up towards your throat."
+      ],
+      [
+       "p",
+       "But do not try to achieve the same effect by using additional pillows, as this can increase pressure on your belly and make your symptoms worse."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "lifestyle changes and pharmacy medicines are not helping your heartburn"
+      ],
+      [
+       "li",
+       "you have heartburn most days"
+      ],
+      [
+       "li",
+       "you also have other symptoms, like food getting stuck in your throat, frequently being sick, or losing weight for no reason"
+      ],
+      [
+       "p",
+       "A GP can provide alternative or stronger treatments and help rule out any more serious causes of your symptoms."
+      ],
+      [
+       "p",
+       "If at any time you feel your symptoms are getting worse, contact a GP, go to 111.nhs.uk or call 111."
+      ]
+     ]
+    ]
+   ]
+  },
+  "hives": {
+   "url": "https://www.nhs.uk/conditions/hives/",
+   "title": "Hives",
+   "about": "Hives rashes usually get better within a few days. You can often treat hives yourself.",
+   "reviewed": "26 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "A pharmacist can help with hives",
+     [
+      [
+       "p",
+       "A pharmacist can give you advice about antihistamine treatment to help a hives rash."
+      ],
+      [
+       "p",
+       "Tell the pharmacist if you have a long-term condition, because you might not be able to take antihistamines."
+      ],
+      [
+       "p",
+       "This treatment might not be suitable for young children."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [
+    [
+     "Call 999 if:",
+     [
+      [
+       "li",
+       "your lips, mouth, throat or tongue suddenly become swollen"
+      ],
+      [
+       "li",
+       "you're breathing very fast or struggling to breathe (you may become very wheezy or feel like you're choking or gasping for air)"
+      ],
+      [
+       "li",
+       "your throat feels tight or you're struggling to swallow"
+      ],
+      [
+       "li",
+       "your skin, tongue or lips turn blue, grey or pale (if you have black or brown skin, this may be easier to see on the palms of your hands or soles of your feet)"
+      ],
+      [
+       "li",
+       "you suddenly become very confused, drowsy or dizzy"
+      ],
+      [
+       "li",
+       "someone faints and cannot be woken up"
+      ],
+      [
+       "li",
+       "a child is limp, floppy or not responding like they normally do (their head may fall to the side, backwards or forwards, or they may find it difficult to lift their head or focus on your face)"
+      ],
+      [
+       "p",
+       "You or the person who's unwell may also have a rash that's swollen, raised or itchy."
+      ],
+      [
+       "p",
+       "These can be signs of a serious allergic reaction and may need immediate treatment in hospital."
+      ]
+     ]
+    ]
+   ],
+   "urgent": [],
+   "gp": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "symptoms of hives do not improve after 2 days"
+      ],
+      [
+       "li",
+       "you're worried about your child's hives"
+      ],
+      [
+       "li",
+       "the rash is spreading"
+      ],
+      [
+       "li",
+       "hives keeps coming back (you may be allergic to something)"
+      ],
+      [
+       "li",
+       "you also have a high temperature and feel unwell"
+      ],
+      [
+       "li",
+       "you also have swelling under your skin (this might be angioedema)"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ]
+  },
+  "hay-fever": {
+   "url": "https://www.nhs.uk/conditions/hay-fever/",
+   "title": "Hay fever",
+   "about": "Hay fever is a common allergy that causes sneezing, coughing and itchy eyes. You cannot cure it, but there are things you can do to help your symptoms, or medicines you can take to help.",
+   "reviewed": "21 March 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "put petroleum jelly (such as Vaseline) around your nostrils to trap pollen"
+      ],
+      [
+       "p",
+       "wear wraparound sunglasses, a mask or a wide-brimmed hat to stop pollen getting into your nose and eyes"
+      ],
+      [
+       "p",
+       "shower and change your clothes after you have been outside to wash pollen off"
+      ],
+      [
+       "p",
+       "keep windows and doors shut as much as possible"
+      ],
+      [
+       "p",
+       "vacuum regularly and dust with a damp cloth"
+      ],
+      [
+       "p",
+       "try to use a pollen filter in the air vents of your car, if you have one, and a HEPA filter in your vacuum cleaner"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not cut grass or walk on grass"
+      ],
+      [
+       "p",
+       "do not spend too much time outside"
+      ],
+      [
+       "p",
+       "do not keep fresh flowers in the house"
+      ],
+      [
+       "p",
+       "do not smoke or be around smoke – it makes your symptoms worse"
+      ],
+      [
+       "p",
+       "do not dry clothes outside – they can catch pollen"
+      ],
+      [
+       "p",
+       "do not let pets into the house if possible – they can carry pollen indoors"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "your symptoms are getting worse"
+      ],
+      [
+       "li",
+       "your symptoms do not improve after taking medicines from the pharmacy"
+      ]
+     ]
+    ]
+   ]
+  },
+  "conjunctivitis": {
+   "url": "https://www.nhs.uk/conditions/conjunctivitis/",
+   "title": "Conjunctivitis",
+   "about": "Conjunctivitis is an eye condition caused by infection or allergies. It usually gets better in a couple of weeks without treatment.",
+   "reviewed": "23 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How to treat conjunctivitis yourself",
+     [
+      [
+       "p",
+       "There are things you can do to help ease the symptoms of conjunctivitis."
+      ],
+      [
+       "li",
+       "Wash your eyelids with clean water. Boil the water and let it cool down, then gently wipe your eyelashes with a clean cotton wool pad to clean off crusts (1 piece for each eye)."
+      ],
+      [
+       "li",
+       "Hold a cold flannel on your eyes for a few minutes to cool them down."
+      ],
+      [
+       "p",
+       "Do not wear contact lenses until your eyes are better."
+      ]
+     ]
+    ],
+    [
+     "Do",
+     [
+      [
+       "p",
+       "wash your hands regularly with warm soapy water"
+      ],
+      [
+       "p",
+       "wash your pillow cases and face cloths in hot water and detergent"
+      ],
+      [
+       "p",
+       "cover your mouth and nose when sneezing and put used tissues in the bin"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not share towels and pillows"
+      ],
+      [
+       "p",
+       "do not rub your eyes"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if you have:",
+     [
+      [
+       "li",
+       "pain in your eyes"
+      ],
+      [
+       "li",
+       "sensitivity to light"
+      ],
+      [
+       "li",
+       "changes in your vision, like wavy lines or flashing"
+      ],
+      [
+       "li",
+       "very red eyes (1 eye or both eyes)"
+      ],
+      [
+       "li",
+       "a baby less than 30 days old with red, sticky eyes"
+      ],
+      [
+       "p",
+       "These can be signs of a more serious eye problem."
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online. Call 111 if you need help for a child under 5."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "your baby has red, sticky eyes – get an urgent appointment if your baby is less than 30 days old"
+      ],
+      [
+       "li",
+       "you wear contact lenses and have conjunctivitis symptoms as well as spots on your eyelids – you might be allergic to the lenses"
+      ],
+      [
+       "li",
+       "you have conjunctivitis and your symptoms have not cleared up within 7 days"
+      ]
+     ]
+    ]
+   ]
+  },
+  "stye": {
+   "url": "https://www.nhs.uk/conditions/stye/",
+   "title": "Stye",
+   "about": "A stye is a small, painful lump on the eyelid. They're common and should go away within a week. Styes are rarely a sign of anything serious, but may be painful until they heal.",
+   "reviewed": "18 April 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "How you can treat a stye yourself",
+     [
+      [
+       "p",
+       "To reduce swelling and help the stye heal:"
+      ],
+      [
+       "li",
+       "Soak a clean flannel in warm water."
+      ],
+      [
+       "li",
+       "Hold it against your eye for 5 to 10 minutes."
+      ],
+      [
+       "li",
+       "Repeat this 2 to 4 times a day."
+      ],
+      [
+       "p",
+       "To relieve the pain, take painkillers such as paracetamol or ibuprofen. Do not give aspirin to children under 16."
+      ],
+      [
+       "p",
+       "Avoid wearing contact lenses and eye make-up until the stye has burst and healed."
+      ]
+     ]
+    ],
+    [
+     "Important: Do not burst a stye",
+     [
+      [
+       "p",
+       "Do not try to burst a stye or remove an eyelash yourself. This can spread the infection."
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [
+    [
+     "Ask for an urgent GP appointment or get help from NHS 111 if:",
+     [
+      [
+       "li",
+       "a stye is very painful or swollen"
+      ],
+      [
+       "li",
+       "it affects your vision"
+      ],
+      [
+       "li",
+       "your eye is producing pus"
+      ],
+      [
+       "li",
+       "the infection has spread to your eye or eyelid"
+      ],
+      [
+       "p",
+       "You can call 111 or get help from 111 online."
+      ]
+     ]
+    ]
+   ],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "a stye does not get better within a few weeks"
+      ]
+     ]
+    ]
+   ]
+  },
+  "cold-sores": {
+   "url": "https://www.nhs.uk/conditions/cold-sores/",
+   "title": "Cold sores",
+   "about": "Cold sores are common and usually clear up on their own within 10 days. There are things you can do to help ease the pain.",
+   "reviewed": "19 February 2024",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "avoid anything that triggers your cold sores, such as sunbeds"
+      ],
+      [
+       "p",
+       "use sunblock lip balm (SPF 15 or above) if you're outside in the sun"
+      ],
+      [
+       "p",
+       "take paracetamol or ibuprofen to ease pain and swelling (liquid paracetamol is available for children) – do not give aspirin to children under 16"
+      ],
+      [
+       "p",
+       "drink plenty of fluids to avoid dehydration"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not touch your cold sore (apart from applying antiviral cream) – and if you do wash your hands before and after"
+      ],
+      [
+       "p",
+       "do not rub cream into the cold sore – dab it on instead"
+      ],
+      [
+       "p",
+       "do not eat acidic or salty food if it makes your cold sore feel worse"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "a cold sore has not started to heal within 10 days"
+      ],
+      [
+       "li",
+       "you're worried about a cold sore or think it's something else"
+      ],
+      [
+       "li",
+       "the cold sore is very large or painful"
+      ],
+      [
+       "li",
+       "you or your child also have swollen, painful gums and sores in the mouth (gingivostomatitis)"
+      ],
+      [
+       "li",
+       "you have a weakened immune system – for example, because of chemotherapy or diabetes"
+      ]
+     ]
+    ]
+   ]
+  },
+  "hiccups": {
+   "url": "https://www.nhs.uk/symptoms/hiccups/",
+   "title": "Hiccups",
+   "about": "Most people get hiccups sometimes. They should only last a few minutes. You can usually wait for them to go away or treat them yourself without seeing a GP.",
+   "reviewed": "23 June 2023",
+   "copied": "2026-12-13",
+   "steps": [
+    [
+     "Do",
+     [
+      [
+       "p",
+       "breathe into a paper bag (do not put it over your head)"
+      ],
+      [
+       "p",
+       "pull your knees up to your chest and lean forward"
+      ],
+      [
+       "p",
+       "sip ice-cold water"
+      ],
+      [
+       "p",
+       "swallow some granulated sugar"
+      ],
+      [
+       "p",
+       "bite on a lemon or taste vinegar"
+      ],
+      [
+       "p",
+       "hold your breath for a short time"
+      ]
+     ]
+    ],
+    [
+     "Don’t",
+     [
+      [
+       "p",
+       "do not drink alcoholic, fizzy or hot drinks"
+      ],
+      [
+       "p",
+       "do not chew gum or smoke – these can cause you to swallow air"
+      ],
+      [
+       "p",
+       "do not eat spicy food"
+      ],
+      [
+       "p",
+       "do not eat food very quickly"
+      ],
+      [
+       "p",
+       "do not eat or drink something very cold immediately after something hot"
+      ]
+     ]
+    ]
+   ],
+   "emergency": [],
+   "urgent": [],
+   "gp": [
+    [
+     "See a GP if:",
+     [
+      [
+       "li",
+       "hiccups last longer than 48 hours"
+      ],
+      [
+       "li",
+       "hiccups come back very often and are affecting your life"
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+}

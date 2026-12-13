@@ -6,23 +6,25 @@ where the corpus is searched and the answers are checked.
 ```
 index.html  the page: loads Python, passes it app/, draws the question field and windows
   app/      pages, emergency rules, search, checks        (Python, in the browser)
-  corpus/   18,357 passages and their search index        (files)
+  corpus/   18,449 passages and their search index        (files)
   a model   Bonsai in the browser, or the one you choose  (optional)
 ```
 
 ## How an answer is made
 1. **Emergency check.** Fixed rules read your words. If you write about a person, the model also says whether it could be an emergency. Either one
    stops the answer and shows emergency guidance.
-2. **Search.** RAGE, the Retrieval Augmented Generative Engine, searches the corpus by several methods and fuses them by rank.
-3. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
+2. **First aid.** A short, practical message about one of 46 everyday problems gets its first aid card at once: no model and no search. A longer one goes through the
+   model's emergency check first. A detail such as breathlessness, pregnancy or diabetes skips the card and goes on to the search.
+3. **Search.** RAGE, the Retrieval Augmented Generative Engine, searches the corpus by several methods and fuses them by rank.
+4. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
    report are searched for in the next corpus build.
-4. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
+5. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
    citations, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
 
 **"Cure"** appears only when a cited source describes one. **Open medicine**, a separate page, shows which medicines have approved US generics and which
 US patents are listed.
 
-Nothing a model writes is shown before step 4's checks.
+Nothing a model writes is shown before step 5's checks.
 
 ## Possible causes
 [`council.py`](../app/draiml/council.py) runs the steps and [`panel.py`](../app/draiml/panel.py) judges the results.
@@ -40,6 +42,7 @@ Nothing a model writes is shown before step 4's checks.
 | `rag.py`, `ragesearch.py` | search, and whether the corpus covers a question |
 | `consult.py` | builds what a model is given, and decides what may be shown |
 | `verify.py` | removes claims the sources do not support; picks quotations for small models |
+| `firstaid.py` | chooses the first aid card and the question to ask; the cards are in `app/data/firstaid.json` |
 | `council.py`, `panel.py` | several models, and possible causes |
 | `engines.py` | every way to reach a model, its price, and where the question goes |
 | `local.py` | finds models on the person's computer, says what is missing, and gives Ollama room for the sources |
@@ -92,6 +95,8 @@ Search is `ragesearch/1`: BM25 and title matches, joined by rank. There are no e
 pip install numpy pytest streamlit pyyaml huggingface_hub
 python scripts/corpus.py build            # rebuild the corpus; --topics 25 for a quick trial
 python scripts/corpus.py gaps --issues    # collect gaps reported on GitHub, for the next build
+python scripts/firstaid.py                # copy the first aid pages again; it stops if one has changed its layout
+python scripts/corpus.py firstaid         # then put those cards in the corpus
 python scripts/corpus.py verify           # check the files against their hashes
 python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
 python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist

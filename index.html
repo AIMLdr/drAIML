@@ -306,6 +306,11 @@ mount({
 // Streamlit stays at the bottom of a new answer, which is its last source. Start at the question instead.
 const root = document.getElementById("root");
 let shown = "", settle = 0, hold = 0;
+// Its scroll to the bottom is the only thing that sets this from a script, so only our own setting counts. People scroll without it.
+const place = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
+function keepPlace(main) {
+  if (!Object.hasOwn(main, "scrollTop")) Object.defineProperty(main, "scrollTop", { configurable: true, get() { return place.get.call(this); }, set() {} });
+}
 for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, () => clearInterval(hold), { passive: true, capture: true });
 function startAtQuestion() {
   const q = root.querySelectorAll(".asked"), a = root.querySelectorAll('[data-testid="stChatMessage"]');
@@ -315,9 +320,11 @@ function startAtQuestion() {
   if (now && now !== shown) {                                        // scrollIntoView would move the outer frame as well
     const go = () => {
       const main = root.querySelector(".stMain"), last = [...root.querySelectorAll(".asked")].at(-1);
-      if (main && last) main.scrollTop += last.getBoundingClientRect().top - main.getBoundingClientRect().top - 64;
+      if (!main || !last) return;
+      keepPlace(main);
+      place.set.call(main, main.scrollTop + last.getBoundingClientRect().top - main.getBoundingClientRect().top - 64);
     };
-    go(); clearInterval(hold);                                       // its own scroll can finish later, so stay here until it has
+    go(); clearInterval(hold);                                       // the page can still grow above the question for a moment
     let n = 0; hold = setInterval(() => { go(); if (++n > 9) clearInterval(hold); }, 150);
   }
   shown = now;
@@ -328,7 +335,7 @@ root.addEventListener("click", (e) => {
     setTimeout(() => root.querySelector('[data-testid="stSidebarCollapseButton"] button')?.click(), 250);
   }
 });
-new MutationObserver(() => { clearTimeout(settle); settle = setTimeout(startAtQuestion, 400); })
+new MutationObserver(() => { const page = root.querySelector(".stMain"); if (page) keepPlace(page); clearTimeout(settle); settle = setTimeout(startAtQuestion, 400); })
   .observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-test-script-state"] });
 </script>
 </body>

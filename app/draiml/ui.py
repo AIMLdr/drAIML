@@ -6,7 +6,7 @@ import re
 
 import streamlit as st
 
-LICENCE = {"us-public-domain": "public domain (US)", "cc0": "CC0", "cc-by": "CC BY", "cc-by-sa": "CC BY-SA"}
+LICENCE = {"us-public-domain": "public domain (US)", "cc0": "CC0", "cc-by": "CC BY", "cc-by-sa": "CC BY-SA", "ogl-uk-3.0": "Open Government Licence v3.0"}
 
 
 def passage(h: dict, n: int | None = None, limit: int = 1200, legs: bool = True) -> None:
@@ -60,7 +60,7 @@ def leaflet(content: str, hits: list[dict]) -> str:
     return f'<div class="leaflet">{"".join(out)}</div>'
 
 
-TITLES = {"answer": "Answer", "evidence": "From the sources", "gap": "No good evidence", "causes": "Possible causes", "emergency": "Emergency"}
+TITLES = {"answer": "Answer", "evidence": "From the sources", "gap": "No good evidence", "causes": "Possible causes", "emergency": "Emergency", "firstaid": "What to do now"}
 
 
 def window_head(kind: str, who: str) -> str:
@@ -76,7 +76,7 @@ def action_bar(text: str, name: str) -> str:
 
 
 def _strong(grade: str) -> str:
-    return "a" if grade in ("reference", "guideline", "label") else "b" if grade in ("review", "rct") else "c"
+    return "a" if grade in ("reference", "guideline", "label", "selfcare") else "b" if grade in ("review", "rct") else "c"
 
 
 def source_bar(hits: list[dict], used: set[int]) -> str:
@@ -86,7 +86,7 @@ def source_bar(hits: list[dict], used: set[int]) -> str:
     from .rag import GRADES
     segs = "".join(f'<i class="{_strong(h["grade"])}{" used" if h["rank"] in used else ""}" title="{h["rank"]}. {esc(h["title"])}: {esc(GRADES.get(h["grade"], (9, h["grade"]))[1])}"></i>'
                    for h in hits)
-    kinds = [("a", "patient references, guidelines and drug labels"), ("b", "reviews and randomised trials"), ("c", "other studies")]
+    kinds = [("a", "patient references, first aid advice, guidelines and drug labels"), ("b", "reviews and randomised trials"), ("c", "other studies")]
     have = {_strong(h["grade"]) for h in hits}
     key = "".join(f'<span><i class="{k} used"></i>{t}</span>' for k, t in kinds if k in have)
     n = len({h["rank"] for h in hits} & used)

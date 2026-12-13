@@ -228,7 +228,7 @@ def test_shipped_files_agree():
 @pytest.mark.skipif(not (ROOT / "corpus" / "passages.json.gz").exists(), reason="no corpus built")
 def test_shipped_corpus():
     d = json.loads(gzip.decompress((ROOT / "corpus" / "passages.json.gz").read_bytes()))
-    assert {s["licence"] for s in d["sources"]} <= {"us-public-domain", "cc0", "cc-by", "cc-by-sa"}
+    assert {s["licence"] for s in d["sources"]} <= {"us-public-domain", "cc0", "cc-by", "cc-by-sa", "ogl-uk-3.0"}
     assert {p[5] for p in d["passages"]} <= set(rag.GRADES)
     assert all(p[0] and p[2] and p[3].startswith("https://") for p in d["passages"])
 

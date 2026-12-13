@@ -15,7 +15,7 @@ function listen(button, win) {
   // only voices that work on this device: others send the text to a speech service
   const voice = speechSynthesis.getVoices().filter((v) => v.localService).sort((a, b) => b.lang.startsWith("en") - a.lang.startsWith("en"))[0];
   if (!voice) return say(button, "No voice on this device");
-  const parts = [...win.querySelectorAll(".leaflet .says, .leaflet h3, .leaflet .flag, .leaflet mark")];
+  const parts = [...win.querySelectorAll(".conclusion, .leaflet .care h4, .leaflet .care li, .leaflet .care p:not(.from), .leaflet .says, .leaflet h3, .leaflet .flag, .leaflet mark")];
   const words = (parts.length ? parts : [...win.querySelectorAll('[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li')]).map((x) => x.textContent);
   words.forEach((w, i) => {                                    // sentence by sentence: long ones stop early in some browsers
     const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.rate = 0.95;

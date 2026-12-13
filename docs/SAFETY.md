@@ -44,6 +44,13 @@ the first set's everyday messages raised a false alarm.
 
 For comparison, v2 missed 29 of 36 phrasings in an earlier test.
 
+## First aid
+- The steps and warning signs are the NHS website's own words, copied on 13 December 2026. The developer wrote the one or two sentences at the top and the rules that
+  choose a card. **No clinician has reviewed either**, and the NHS has not reviewed drAIML.
+- The fixed emergency rules always run first. For a message of 14 words or fewer, **the model's emergency check does not run**: the card shows its warning signs instead.
+- None of the emergency messages in the two saved sets gets a card in place of emergency guidance. The rules were adjusted while looking at those sets, so new wording
+  can do worse.
+
 ## Possible causes
 
 This is not a diagnosis, and the page says so above every list.

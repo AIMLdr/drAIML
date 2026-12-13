@@ -15,6 +15,13 @@ move it too, Escape docks it). Enter asks, Shift+Enter starts a new line, and th
 Each answer has its own window. **Fold** closes it to its title, **Full screen** opens it for reading, and Escape returns. **Copy**, **Save as text** and
 **Listen** are under it. The bar shows how many passages were found and which were used. Without a model you still get the evidence.
 
+## First aid
+For an everyday problem, such as "swollen ankle, what should I do?", **What to do now** opens with the advice in one or two sentences, then the steps and when to get
+help. It needs no model.
+- If the advice depends on what happened, drAIML asks. Press the answer that fits, or write more under **Tell me more**.
+- **A warning sign applies** shows emergency guidance. **Look further in the sources** runs the full search.
+- The steps come from the NHS website, so they name UK services. Elsewhere, use your own emergency number or a doctor.
+
 ## Bonsai on your computer
 After you agree, a strip under the header shows Bonsai arriving. Carry on reading: what the search found is already on the page.
 
