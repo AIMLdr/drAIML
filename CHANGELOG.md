@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.2.4 (2026-12-13)
 - **Mistral AI** can answer, with your own key.
 - **Together AI** works again: the models drAIML suggested are no longer offered there. Models that Together passes to another company are marked.
 - **A model that gives no answer to the emergency check no longer counts as "not an emergency".** The page says the check was not made, and larger models get more room to think first.

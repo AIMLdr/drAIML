@@ -1,2 +1,2 @@
-"""drAIML 3.2.3 — open medicine from an open corpus."""
-__version__ = "3.2.3"
+"""drAIML 3.2.4 — open medicine from an open corpus."""
+__version__ = "3.2.4"
