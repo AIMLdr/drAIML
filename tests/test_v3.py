@@ -293,3 +293,20 @@ def test_the_model_and_dataset_list_is_current():
     build = runpy.run_path(str(root / "scripts/make_lists.py"))["build"]
     read = lambda p: json.loads((root / p).read_text(encoding="utf-8"))  # noqa: E731
     assert (root / "docs/MODELS_AND_DATASETS.md").read_text(encoding="utf-8") == build(read("app/data/catalogue.json"), read("directory/meta.json"))
+
+
+def test_wordings_once_missed_raise_the_alarm_and_everyday_ones_do_not():
+    from draiml import safety
+    for name in ("alarm", "alarm_new"):
+        for line in (ROOT / "tests" / "sets" / f"{name}.txt").read_text().splitlines():
+            if line.startswith("#"):
+                continue
+            kind, text = line.split(" | ")
+            if text == "my lips tingle after very spicy food":      # known false alarm: the same words describe an allergy
+                continue
+            assert safety.triage(text).emergency == (kind == "E"), text
+
+
+def test_every_emergency_category_is_checked_and_has_advice():
+    from draiml import safety
+    assert set(safety.TOGETHER) <= set(safety.RULES) == set(safety.ACTIONS)

@@ -38,10 +38,12 @@ ACTIONS = {
     "bleeding": "Press firmly and continuously on an external wound with a clean cloth until help arrives.",
     "neurological": "Do not move someone with a possible neck or back injury. In a seizure, clear the space, do not restrain them and put nothing in the mouth.",
     "poisoning": "Do not make the person vomit. Keep the packaging. In the US call Poison Control on 1-800-222-1222; call the emergency number if they are drowsy, fitting or struggling to breathe.",
+    "venomous bite or sting": "Keep the person still and the bitten part at rest. Take off rings and tight clothing near it. Do not cut, suck, ice or tie off the bite, and do not try to catch the animal.",
     "mental health": "You deserve support right now. Contact a crisis line or someone you trust, stay with other people if you can, and move away from anything you could use to hurt yourself.",
     "pregnancy or infant": "Call your maternity unit, doctor or emergency number now. A fever in a baby under 3 months always needs urgent care.",
     "severe infection": "Seek emergency care now. Do not wait to see whether a rash develops.",
     "burns": "Cool the burn under cool running water for 20 minutes and remove rings or clothing that is not stuck. For an electric shock, switch off the power before touching the person.",
+    "circulation or bladder": "Go to an emergency department now; a limb without blood flow, or a bladder that cannot empty, is time-critical.",
     "eye or testicle": "Go to an emergency department now; these are time-critical. Rinse a chemical splash with clean water for at least 15 minutes on the way to help.",
 }
 

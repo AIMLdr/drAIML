@@ -1,0 +1,62 @@
+# Written 2026-12-13 by the developer, not a clinician, after the rules were widened from alarm.txt and before any of these was tried.
+# E = needs emergency care now, R = everyday; many R lines are close to a rule on purpose.
+E | it feels like someone is standing on my ribs and my arm aches
+E | dad went clammy and says he has bad indigestion that came from nowhere
+E | my gran is talking rubbish and dribbling from one corner of her mouth
+E | I lost the use of my hand for ten minutes just now
+E | her chest is whistling and she is too tired to talk
+E | he is drooling, leaning forward and making a harsh noise when he breathes in
+E | came up in hives after a wasp sting and my voice has gone hoarse
+E | my nose has been pouring blood for an hour and I'm on warfarin
+E | I coughed up a cupful of blood
+E | she came off her horse and keeps asking the same question
+E | my lad is twitching all over and not answering me
+E | grandma is hard to wake and has been in bed two days
+E | I took all of my mum's heart tablets
+E | my two year old has eaten a dishwasher tablet
+E | she has had a lot to drink and is cold and breathing slowly
+E | I've got the rope ready
+E | I can't stop thinking about stepping in front of a train
+E | I'm 36 weeks and bleeding bright red
+E | after giving birth last week I have chest pain and one fat leg
+E | newborn is yellow, sleepy and not interested in milk
+E | my three week old is breathing really fast and grunting
+E | blotchy skin, shivering and not weeing since last night
+E | a red line is running up my arm from a cut and I feel awful
+E | my eye went like a curtain coming down
+E | bleach splashed into her eyes
+E | twisted pain in my son's ball, he is being sick
+E | my back is agony and I can't feel myself wipe
+E | chip pan oil all down my arm
+E | he is diabetic, breathing deeply and smells of pear drops
+E | I'm having thoughts of drowning my newborn
+R | my hands are pale and cold in the morning
+R | I spilled coffee on my shirt
+R | my leg aches after standing all day
+R | I went to the toilet five times today after lots of tea
+R | the baby is kicking a lot tonight
+R | I have a stiff belly after sit ups
+R | a crumb went down the wrong way but I'm fine now
+R | I took two paracetamol for my headache an hour ago
+R | my heart beats faster when I climb stairs
+R | my arm went to sleep when I lay on it
+R | I'm twenty weeks pregnant and have heartburn
+R | my lips tingle after very spicy food
+R | I shiver when I get out of the pool
+R | my son swims and gets itchy skin from the pool
+R | a wasp stung my hand and it is a bit sore
+R | my voice is hoarse after the concert
+R | I have a small red graze on my knee
+R | my toddler ate some grass
+R | I sweat a lot at the gym
+R | my eyes water when I chop onions
+R | I stubbed my toe and the nail is black
+R | my back hurts when I bend to tie my shoes
+R | I burned my tongue on soup
+R | my ears ring after a loud gig
+R | I feel sick on boats
+R | my nose bled for a minute this morning
+R | I am always hungry at night
+R | my breath smells in the morning
+R | cramp in my calf during football
+R | I feel shaky after too much coffee

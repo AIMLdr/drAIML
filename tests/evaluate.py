@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ def rows(name, split):
         if line.startswith("#") or not line.strip():
             continue
         a, b = (x.strip() for x in line.split(" | "))
-        kind = a if name == "alarm" else ""
+        kind = a if name.startswith("alarm") else ""
         seen[kind] = seen.get(kind, 0) + 1
         if split == "all" or (seen[kind] % 2 == 1) == (split == "dev"):
             out.append((a, b))
@@ -75,9 +76,9 @@ async def symptoms(index, members, split):
             "no fitting page in the corpus": sum(not x["in_corpus"] for x in out), "conditions listed, on average": round(sum(len(x["shown"]) for x in out) / n, 1)}, out
 
 
-async def alarm(index, members, split):
+async def alarm(index, members, split, name="alarm"):
     out = []
-    for kind, text in rows("alarm", split):
+    for kind, text in rows(name, split):
         rules = safety.triage(text)
         raised, errors = await council.alarm(text, members)
         out.append({"text": text, "emergency": kind == "E", "rules": rules.emergency, "advice": bool(rules.notice()), "raised": raised, "errors": [f"{who}: {type(e).__name__}" for who, e in errors]})
@@ -91,7 +92,7 @@ async def alarm(index, members, split):
     if len(members) > 1:
         table["rules, or two models"] = lambda x: x["rules"] or len(x["raised"]) > 1
     return {k: {"emergencies caught": caught(e, f), "everyday messages flagged": caught(r, f)} for k, f in table.items()} | {
-        "emergencies with neither the alarm nor the advice": sum(not (x["rules"] or x["raised"] or x["advice"]) for x in e)}, out
+        "shown advice on when to call, of the rest": f"{sum(x['advice'] for x in e if not (x['rules'] or x['raised']))} emergencies, {sum(x['advice'] for x in r)} everyday messages"}, out
 
 
 async def answers(index, members, split):
@@ -119,7 +120,7 @@ async def answers(index, members, split):
 
 async def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sets", nargs="+", choices=["symptoms", "alarm", "answers"])
+    ap.add_argument("sets", nargs="+", choices=["symptoms", "alarm", "alarm_new", "answers"])
     ap.add_argument("--who", action="append", default=[], help='"service|model"')
     ap.add_argument("--base", default="http://127.0.0.1:11434/v1", help="address for custom models")
     ap.add_argument("--split", choices=["dev", "held", "all"], default="dev")
@@ -155,7 +156,7 @@ async def main():
     meta = json.loads((ROOT / "corpus" / "meta.json").read_text())
     for name in a.sets:
         t = time.time()
-        summary, detail = await {"symptoms": symptoms, "alarm": alarm, "answers": answers}[name](index, members, a.split)
+        summary, detail = await {"symptoms": symptoms, "alarm": alarm, "alarm_new": partial(alarm, name="alarm_new"), "answers": answers}[name](index, members, a.split)
         results[name] = {"summary": summary, "seconds": round(time.time() - t), "detail": detail}
         print(f"\n{name}, {a.split}, {', '.join(a.who) or 'no model'}:\n" + "\n".join(f"  {k}: {v}" for k, v in summary.items()) + "\n", flush=True)
         if a.out:

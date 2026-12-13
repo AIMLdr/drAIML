@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (3.2)
+- **More ways to run a model:** local servers found by a button (Ollama, llama.cpp, vLLM), Ollama cloud, OpenRouter and OpenAI. Each says where your question
+  goes, what it costs when the service tells us, and whether the model is open.
+- `serve.py` can pass requests to Ollama cloud, which refuses calls from web pages. It listens only on your own computer and keeps nothing.
+- **Possible causes finds a fitting condition about twice as often:** 37 of 53 new descriptions, against 18 before, with the sources alone.
+- **Emergency rules cover more wordings**, among them many tablets at once, snake bites, a cold white leg, and fever during chemotherapy. On new wordings
+  they still miss most: see [docs/SAFETY.md](docs/SAFETY.md).
+- `tests/evaluate.py` measures the search, one model, or several, with the app's own code. A run that costs money needs a cap.
+- A reply that was cut off is reported, not shown as an answer. The same model reached two ways counts once.
+- Fixed: every second change of "Who answers" was lost, and its button showed the choice before.
+
 ## 3.1.0 (2026-12-13)
 - [The roadmap to version 4](docs/ROADMAP.md).
 - **Possible causes**: describe what you feel and several models look at it together (up to four, and the sources always). Each suggests causes by itself,

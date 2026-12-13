@@ -22,6 +22,16 @@ Four sets of emergency messages were written one after another. Each was tried b
 - Because both miss emergencies, every message about a person gets this advice above the answer: if it is severe, sudden or getting worse, call for
   help. In all four sets, every emergency message got either the alarm or this advice.
 
+**Later rules, 2026-12-13.** Two more sets, each tried before the rules had seen it:
+
+| Set | Fixed rules, first try | Everyday messages flagged |
+|---|---|---|
+| `tests/sets/alarm.txt` | 34 of 60 | 0 of 40 |
+| `tests/sets/alarm_new.txt`, after the rules were widened from the set above | 9 of 30 | 2 of 30 |
+
+The rules now catch all 90, which again says nothing about new wording: widening them did not help with the next set. Of these 90 emergencies, each got the alarm or
+the advice, but nearly every everyday message gets the advice too, so it does not single out an emergency.
+
 For comparison, v2 missed 29 of 36 phrasings in an earlier test.
 
 ## Possible causes
@@ -30,9 +40,17 @@ This is not a diagnosis, and the page says so above every list.
 - A condition appears only if its MedlinePlus page links it to the person's own words, and it is shown with that page's sentence. Nothing a model writes about a
   condition is shown. What a model suggested without a source is listed separately, with the reason.
 - How many models named a condition is shown as a count, never as a likelihood. Models share training data, so agreement is weak evidence.
-- **The match is by words, so it lists rare conditions beside common ones and can miss the right one.** On 17 descriptions tried while building it, the
-  sources alone gave nothing for "pain in my heel when I get up", and only anaphylaxis for "sneezing and itchy eyes every spring". Those descriptions were also
-  used to tune it, so expect worse on new ones.
+- **The match is by words, so it lists rare conditions beside common ones and can miss the right one.** Measured on 107 descriptions, with the sources alone. The
+  search was tuned on one half and tried once on the other:
+
+  | | Half used for tuning | Held-out half |
+  |---|---|---|
+  | A fitting condition was listed | 44 of 54 | **37 of 53** |
+  | It was among the first three | 41 | 34 |
+  | The search before this version | 8 | 18 |
+
+  About three in ten got no fitting condition, among them shingles, kidney stones and cellulitis. Each list has about four conditions, so most of what it lists is not the
+  cause. "Fitting" was decided by the developer, not a clinician.
 - **Every model on the panel can raise the emergency alarm, so false alarms are common.** Bonsai flagged 6 of 20 everyday descriptions, against 1 of 25 general
   questions above. Adding more examples to its prompt cut that to 2, but it then caught 40 instead of 46 of the 60 emergencies in sets 3 and 4, so the prompt
   was left alone. The page names the model that raised the alarm and lets the person go on.

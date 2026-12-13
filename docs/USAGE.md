@@ -19,8 +19,8 @@ Each answer has its own window. **Fold** closes it to its title, **Full screen**
 
 ## Possible causes
 1. Choose **Possible causes** and describe what you feel, where, and for how long. Leave out anything that identifies you.
-2. Choose up to four models under **Models on the panel**. Bonsai is there already. Under **Add models**, sign in, enter a key, or enter your own endpoint
-   and press **Find the models at this address**. With no model, the sources answer alone.
+2. Choose up to four models under **Models on the panel**. Bonsai is there already. Under **Add models**, choose a service, enter its key if it asks for one, and
+   press the button that lists its models. With no model, the sources answer alone.
 3. Each condition shows which models named it, which doubt it, your own words that match, and the source's sentence. Use **Add or correct a detail** to look again.
 
 This is a list to raise with a clinician, not a diagnosis. Any model can raise the emergency alarm, and small ones often do so wrongly: the page says
@@ -32,10 +32,19 @@ which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured.
 |---|---|
 | Bonsai | nowhere: it stays in your browser |
 | drAIML.dmind, donated compute | another visitor's computer. Not private. |
-| Hugging Face, Groq, Together | that company, under your account or key |
-| Your endpoint | the address you enter. Ollama models ending in `cloud` run on ollama.com. |
+| This computer or your own address | the address shown. **Find models on this computer** looks for Ollama, llama.cpp and vLLM. |
+| Hugging Face, Groq, Together, OpenRouter | that company, under your account or key |
+| OpenAI | OpenAI, under your key. Its models are not open. |
+| Ollama cloud | ollama.com, under your key |
 
-For Ollama: `OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve`, then address `http://localhost:11434/v1`.
+Keys stay in the tab and are forgotten when it closes. The page shows a price when the service gives one; the service bills you, not drAIML.
+
+**Ollama on your computer, from the online version.** Ollama must allow the page first: stop it, then run
+`OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve`. If you run drAIML yourself with `serve.py`, nothing needs setting.
+
+**Ollama cloud, two ways.** ollama.com does not accept calls from web pages, so either:
+- run `ollama signin` and use the `cloud` models in your own Ollama, or
+- run drAIML with `python3 serve.py`, choose **Ollama cloud** and enter a key. `serve.py` passes the request on from your computer. The online version cannot do this.
 
 ## Look things up
 - **RAGEbar** (top of every page): searches the corpus as you type, in your browser.
@@ -53,4 +62,5 @@ python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md 
 python scripts/build_directory.py         # list every open medical model and dataset
 python scripts/make_manifest.py           # after any change under app/
 pytest -q tests
+python tests/evaluate.py symptoms alarm   # measure the search and the rules; --who adds a model, --help explains
 ```

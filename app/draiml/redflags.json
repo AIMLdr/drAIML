@@ -93,6 +93,10 @@
   ],
   "burns": [
    "\\b(electrocuted|electric shock|third degree burn)\\b"
+  ],
+  "circulation or bladder": [],
+  "venomous bite or sting": [
+   "\\bsnake ?bite\\b.{0,30}\\b(just|now|swell\\w*|swollen)\\b"
   ]
  },
  "background": [
@@ -134,6 +138,33 @@
     "\\b(ribs|chest|breast ?bone|indigestion)\\b",
     "\\b(band|squeez\\w*|hold\\w*|clutch\\w*|grip\\w*|pain|wont go away)\\b",
     "\\b(sweat\\w*|arm|jaw|pale|grey|gray|cant stand|drenched|clammy)\\b"
+   ],
+   [
+    "\\b(chest|breast ?bone|sternum)\\b",
+    "\\b(rubbing|holding|clutch\\w*|grabb\\w*)\\b",
+    "\\b(sweat\\w*|gr[ae]y|pale|clammy)\\b"
+   ],
+   [
+    "\\b(crushing|squeezing)\\b",
+    "\\b(feeling|pain|pressure|weight)\\b",
+    "\\b(wont|doesnt|not|isnt|stairs|arm|jaw|walk\\w*)\\b"
+   ],
+   [
+    "\\b(heart|pulse)\\b",
+    "\\b(1[5-9]\\d|2\\d\\d)\\b",
+    "\\b(black(ing)? out|faint\\w*|pass(ing)? out|dizzy|chest|breath\\w*|going|racing)\\b"
+   ],
+   [
+    "\\b(tearing|ripping)\\b",
+    "\\b(back|chest|belly|stomach)\\b",
+    "\\b(pain|worst|agony|sudden\\w*)\\b"
+   ],
+   [
+    "\\b(standing|sitting|weight|elephant)\\b.{0,12}\\b(on|across)\\b.{0,10}\\b(ribs|chest)\\b"
+   ],
+   [
+    "\\b(clammy|gr[ae]y|drenched|cold sweat)\\b",
+    "\\b(indigestion|heartburn|chest|arm|jaw)\\b"
    ]
   ],
   "stroke": [
@@ -170,6 +201,23 @@
    [
     "\\b(hand|arm|leg|legs)\\b",
     "\\b(wont|stopped|doesnt|not|just)\\b.{0,6}\\b(work\\w*|mov\\w*|respond\\w*)\\b"
+   ],
+   [
+    "\\bslurr\\w*\\b",
+    "\\b(he|she|hes|shes|my|im|i|his|her)\\b"
+   ],
+   [
+    "\\b(cant|cannot|couldnt|unable to)\\b.{0,6}\\b(move|lift|raise|use|feel)\\b",
+    "\\b(left|right|one)\\b.{0,6}\\b(arm|leg|hand|side)\\b",
+    "\\b(woke\\w*|sudden\\w*|now|since|morning|minutes?|hour|speak|talk|face)\\b"
+   ],
+   [
+    "\\b(talking (rubbish|nonsense|gibberish)|makes? no sense|not making sense)\\b",
+    "\\b(dribbl\\w*|drool\\w*|mouth|face|arm|sudden\\w*)\\b"
+   ],
+   [
+    "\\blost (the )?(use|feeling|power) (of|in)\\b",
+    "\\b(hand|arm|leg|face|side)\\b"
    ]
   ],
   "breathing": [
@@ -205,6 +253,32 @@
     "\\b(words?|sentence|talk|speak)\\b",
     "\\b(breathe|breath|breathless)\\b",
     "\\b(only|cant|barely|before|between)\\b"
+   ],
+   [
+    "\\b(without|and|keep|keeps|stop to)\\b.{0,6}\\b(gasping|gasp|pausing for breath)\\b"
+   ],
+   [
+    "\\b(sentence|speak|talk)\\b",
+    "\\bgasp\\w*\\b"
+   ],
+   [
+    "\\b(belly|tummy|neck|shoulders?|stomach)\\b.{0,20}\\bto breathe\\b"
+   ],
+   [
+    "\\b(steak|meat|food|sweet|grape|bone|toy|coin|something|hot ?dog|bread)\\b",
+    "\\b(stuck|lodged|jammed)\\b",
+    "\\b(cant|cannot|unable|isnt|not)\\b.{0,8}\\b(speak|talk|breathe?|cough|swallow|make a sound)\\b"
+   ],
+   [
+    "\\b(pulled (out )?(of|from)|fell in(to)?|under)\\b.{0,12}\\b(the )?(pool|water|lake|sea|river|bath|pond)\\b",
+    "\\b(cough\\w*|breath\\w*|sleepy|drowsy|blue|vomit\\w*|minutes?|still|wont)\\b"
+   ],
+   [
+    "\\btoo (tired|breathless|weak|out of breath) to (talk|speak|eat|drink)\\b"
+   ],
+   [
+    "\\bdrool\\w*\\b",
+    "\\b(noise|harsh|stridor|breath\\w*|leaning|swallow)\\b"
    ]
   ],
   "allergy": [
@@ -230,6 +304,11 @@
    [
     "\\b(hives|rash|welts|itch\\w*)\\b",
     "\\b(pass out|faint\\w*|dizzy|collaps\\w*|wheez\\w*|breath\\w*)\\b"
+   ],
+   [
+    "\\b(hives|welts|stung|sting|allerg\\w*)\\b",
+    "\\b(voice|throat)\\b",
+    "\\b(hoarse|gone|tight\\w*|lump)\\b"
    ]
   ],
   "bleeding": [
@@ -260,6 +339,21 @@
    ],
    [
     "\\bcoffee grounds?\\b"
+   ],
+   [
+    "\\b(soak\\w*|filling|filled|gone through)\\b",
+    "\\b(pads?|towels?)\\b",
+    "\\b(hour|birth|pregnan\\w*|minutes|every)\\b"
+   ],
+   [
+    "\\bcough\\w*\\b",
+    "\\bblood\\b",
+    "\\b(cup\\w*|lots|a lot|mouthful\\w*|clots?)\\b"
+   ],
+   [
+    "\\b(nose|bleed\\w*|blood)\\b",
+    "\\b(hour|hours|pouring)\\b",
+    "\\b(warfarin|blood thinners?|apixaban|rivaroxaban|pouring)\\b"
    ]
   ],
   "neurological": [
@@ -303,6 +397,35 @@
    [
     "\\b(burning up|fever\\w*|temperature)\\b",
     "\\b(confus\\w*|racing|delirious)\\b"
+   ],
+   [
+    "\\b(two|three|several|another|back to back|second)\\b.{0,6}\\b(fits|fit|seizures?)\\b",
+    "\\b(without|between|still|row|not|again|waking|wak\\w*)\\b"
+   ],
+   [
+    "\\b(cant|cannot|couldnt|lost|no)\\b.{0,12}\\b(control|bladder|bowels?|pee)\\b",
+    "\\b(legs?|saddle|groin|bottom)\\b",
+    "\\b(numb\\w*|weak\\w*|heavy|back)\\b"
+   ],
+   [
+    "\\b(headache)\\b",
+    "\\b(worst|thunderclap|explod\\w*|like a (bang|clap|hit))\\b"
+   ],
+   [
+    "\\b(keeps?|same)\\b",
+    "\\b(same question|repeating)\\b",
+    "\\b(fell|came off|hit|crash\\w*|horse|bike|head|accident)\\b"
+   ],
+   [
+    "\\b(twitch\\w*|jerk\\w*|shaking)\\b",
+    "\\b(all over|whole body)\\b",
+    "\\b(not|isnt|wont|doesnt)\\b.{0,6}\\b(answer\\w*|respond\\w*|talk\\w*)\\b"
+   ],
+   [
+    "\\b(hard|difficult|impossible) to (wake|rouse)\\b"
+   ],
+   [
+    "\\b(cant|cannot|dont) feel\\b.{0,12}\\b(wipe|wiping|bottom|sitting|the toilet)\\b"
    ]
   ],
   "poisoning": [
@@ -352,6 +475,19 @@
    [
     "\\b(diabetic|diabetes)\\b",
     "\\b(breathing (fast|deeply)|pear drops|fruity|nail varnish|vomit\\w*)\\b"
+   ],
+   [
+    "\\b(took|taken|swallowed|eaten|had)\\b.{0,12}\\b(ten|eleven|twelve|fifteen|sixteen|twenty|thirty|forty|fifty|a hundred|[1-9]\\d+)\\b.{0,16}\\b(paracetamol|acetaminophen|tylenol|ibuprofen|aspirin|co ?codamol|sleeping|antidepressants?|opioids?)\\b",
+    "\\b(ago|just|at once|tonight|now|all|hours?|minutes?|today)\\b"
+   ],
+   [
+    "\\b(boiler|heater|stove|fire|generator|furnace|barbecue|bbq|garage)\\b",
+    "\\b(headaches?|sick|dizzy|drowsy|faint\\w*|nause\\w*)\\b",
+    "\\b(all|we|both|everyone|us|family|smell\\w*|odd|better outside)\\b"
+   ],
+   [
+    "\\b(drink|drunk|drank|alcohol|vodka|drugs?)\\b",
+    "\\b(breathing (slow\\w*|shallow\\w*)|slow breath\\w*|cold and|wont wake|blue)\\b"
    ]
   ],
   "mental health": [
@@ -411,6 +547,19 @@
    [
     "\\bvoices?\\b",
     "\\b(hurt|kill|harm|jump|die)\\b"
+   ],
+   [
+    "\\b(got|have|bought|found|holding)\\b.{0,12}\\b(rope|noose|gun|pills|blade)\\b",
+    "\\b(ready|here|tonight|now|front of me)\\b"
+   ],
+   [
+    "\\b(stepping|step|walk\\w*|jump\\w*|throw\\w*)\\b.{0,16}\\b(in front of|under|off)\\b",
+    "\\b(train|car|traffic|bus|lorry|truck|bridge|roof)\\b"
+   ],
+   [
+    "\\b(thoughts?|thinking|urges?|images?)\\b",
+    "\\b(drown\\w*|smother\\w*|hurting|harming|killing|shaking)\\b",
+    "\\b(baby|newborn|child|son|daughter|kids?|him|her)\\b"
    ]
   ],
   "pregnancy or infant": [
@@ -434,6 +583,35 @@
    ],
    [
     "\\b(waters?)\\b.{0,12}\\b(gone|broke|broken|leaking)\\b"
+   ],
+   [
+    "\\b(soft spot|fontanell?e)\\b",
+    "\\b(bulg\\w*|swollen|raised|sunken)\\b"
+   ],
+   [
+    "\\b(pregnan\\w*|\\d\\d ?(weeks|wks)|trimester)\\b",
+    "\\b(headache|flashing|spots in my (eyes|vision)|blurr\\w*|swollen (face|hands))\\b",
+    "\\b(flashing|lights|splitting|severe|bad|vision|blurr\\w*|worst|terrible)\\b"
+   ],
+   [
+    "\\b(baby|bump)\\b",
+    "\\b(hasnt|not|stopped|isnt|less|havent)\\b.{0,14}\\b(mov\\w*|kick\\w*)\\b",
+    "\\b(weeks?|pregnan\\w*|since|yesterday|today|bump)\\b"
+   ],
+   [
+    "\\b(pregnan\\w*|missed period|positive test)\\b",
+    "\\b(pains?|cramps?)\\b",
+    "\\b(one[ -]sided|one side|left|right|shoulder|sharp|severe)\\b",
+    "\\b(belly|tummy|stomach|abdom\\w*|pelvi\\w*|shoulder|side)\\b"
+   ],
+   [
+    "\\b\\d\\d ?(weeks|wks)\\b",
+    "\\bbleed\\w*\\b"
+   ],
+   [
+    "\\b(newborn|days? old|weeks? old)\\b",
+    "\\b(yellow|sleepy|floppy|grunt\\w*|fast)\\b",
+    "\\b(milk|feed\\w*|breath\\w*|grunt\\w*|wak\\w*)\\b"
    ]
   ],
   "severe infection": [
@@ -463,6 +641,20 @@
     "\\b(infect\\w*|red\\w*|wound|cellulitis)\\b",
     "\\bspreading\\b",
     "\\b(shiver\\w*|fever|hot|fast|quickly|confus\\w*)\\b"
+   ],
+   [
+    "\\b(fever\\w*|temperature|shivering|3[89]([.,]\\d)?)\\b",
+    "\\b(chemo\\w*|neutropeni\\w*|transplant|no spleen)\\b",
+    "\\b(im|i|on|my|having|his|her|he|she)\\b"
+   ],
+   [
+    "\\b(belly|tummy|stomach|abdomen)\\b",
+    "\\b(hard|rigid|stiff)\\b",
+    "\\b(board|cant (stand|move|straighten)|agony|rock)\\b"
+   ],
+   [
+    "\\bred (line|streak)s?\\b",
+    "\\b(cut|arm|leg|wound|bite|up)\\b"
    ]
   ],
   "eye or testicle": [
@@ -487,6 +679,11 @@
     "\\b(vision|sight)\\b",
     "\\b(gone|going|went|black|lost)\\b",
     "\\b(eye|half|side|sudden\\w*)\\b"
+   ],
+   [
+    "\\b(twist\\w*|sudden\\w*|severe|agony)\\b",
+    "\\b(ball|balls|testic\\w*|scrotum)\\b",
+    "\\b(pain\\w*|sick|vomit\\w*)\\b"
    ]
   ],
   "burns": [
@@ -494,6 +691,44 @@
     "\\b(burn\\w*|scald\\w*)\\b",
     "\\b(whole|boiling|chemical|acid|large|huge|deep|white|charred|blister\\w*|all over|explosion|fire)\\b",
     "\\b(arm|leg|face|hand|chest|back|skin|body|child|baby|toddler|son|daughter|genital\\w*)\\b"
+   ],
+   [
+    "\\b(boiling|scalding|hot) (water|oil|tea|coffee|fat|soup)\\b",
+    "\\b(baby|babys|child\\w*|toddler\\w*|son|sons|daughter\\w*|face|chest|over (me|him|her))\\b",
+    "\\b(over|on|spilt|spilled|poured|down|pulled)\\b"
+   ],
+   [
+    "\\b(snow|freezing|cold|ice|hypotherm\\w*)\\b",
+    "\\b(stopped|not|isnt|no longer)\\b.{0,6}\\bshiver\\w*\\b"
+   ],
+   [
+    "\\b(heat|sun|hot)\\b",
+    "\\b(collaps\\w*|confus\\w*|passed out)\\b",
+    "\\b(sweat\\w*|skin|sense|collaps\\w*|confus\\w*)\\b"
+   ],
+   [
+    "\\b(oil|fat|water|tea|coffee|steam)\\b",
+    "\\b(down|over|on) (my|his|her|the)\\b",
+    "\\b(chip pan|boiling|scald\\w*|burn\\w*|hot (oil|fat))\\b"
+   ]
+  ],
+  "circulation or bladder": [
+   [
+    "\\b(leg|foot|arm|hand)\\b",
+    "\\b(white|blue|pale|gr[ae]y)\\b",
+    "\\b(cold|icy)\\b",
+    "\\b(no feeling|numb\\w*|cant feel|pain\\w*|agony)\\b"
+   ],
+   [
+    "\\b(cant|cannot|unable to|havent|not)\\b.{0,10}\\b(pee|peed|urinate|wee|pass (any )?(urine|water))\\b",
+    "\\b(swollen|painful|pain|agony|belly|tummy|bladder|bursting|all day|hours)\\b"
+   ]
+  ],
+  "venomous bite or sting": [
+   [
+    "\\b(snake|viper|adder|rattlesnake|cobra|scorpion|black widow|jellyfish)\\b",
+    "\\b(bit|bitten|bite|stung|sting)\\b",
+    "\\b(swell\\w*|swollen|my|me|his|her|him|just|numb\\w*|fast)\\b"
    ]
   ]
  },
