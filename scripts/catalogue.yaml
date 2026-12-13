@@ -1,0 +1,83 @@
+# drAIML 2.0 curated catalogue — candidates. scripts/build_catalogue.py checks every entry against the
+# live Hub (own licence AND every base_model's licence) and writes app/data/catalogue.json.
+# Anything failing the gate is dropped, never shown.
+
+models:
+  # ── hosted generalist engines (served by HF Inference Providers; availability checked live) ──
+  - {id: openai/gpt-oss-120b, role: engine, note: "Strong open reasoning model; good default for consultation."}
+  - {id: openai/gpt-oss-20b, role: engine, note: "Fast, inexpensive open reasoning model."}
+  - {id: Qwen/Qwen3-235B-A22B-Instruct-2507, role: engine, note: "Large open MoE, excellent medical knowledge."}
+  - {id: Qwen/Qwen3-235B-A22B-Thinking-2507, role: engine, note: "Thinking variant — shows its reasoning."}
+  - {id: Qwen/Qwen3-Next-80B-A3B-Instruct, role: engine, note: "Efficient long-context MoE."}
+  - {id: Qwen/Qwen3-32B, role: engine, note: "Dense 32B; solid all-rounder."}
+  - {id: deepseek-ai/DeepSeek-V3.1, role: engine, note: "MIT-licensed frontier MoE."}
+  - {id: deepseek-ai/DeepSeek-R1-0528, role: engine, note: "MIT reasoning model; careful differentials."}
+  - {id: zai-org/GLM-4.6, role: engine, note: "MIT-licensed MoE."}
+  - {id: Qwen/Qwen3-VL-235B-A22B-Instruct, role: vision-engine, note: "Hosted vision-language model for images (open)."}
+
+  # ── medical specialists (run via your endpoint / Ollama; provider status checked live) ──
+  - {id: Intelligent-Internet/II-Medical-8B, role: specialist, specialty: "clinical reasoning", note: "Qwen3-8B medical reasoning fine-tune."}
+  - {id: Intelligent-Internet/II-Medical-8B-1706, role: specialist, specialty: "clinical reasoning", note: "Later II-Medical revision."}
+  - {id: Intelligent-Internet/II-Medical-32B-Preview, role: specialist, specialty: "clinical reasoning"}
+  - {id: FreedomIntelligence/HuatuoGPT-o1-7B, role: specialist, specialty: "medical o1-style reasoning", note: "Think-then-answer, EN/ZH."}
+  - {id: FreedomIntelligence/HuatuoGPT-o1-8B, role: specialist, specialty: "medical o1-style reasoning"}
+  - {id: FreedomIntelligence/HuatuoGPT-o1-72B, role: specialist, specialty: "medical o1-style reasoning"}
+  - {id: FreedomIntelligence/HuatuoGPT-o1-70B, role: specialist, specialty: "medical o1-style reasoning"}
+  - {id: FreedomIntelligence/HuatuoGPT-3-8B, role: specialist, specialty: "medical dialogue"}
+  - {id: baichuan-inc/Baichuan-M2-32B, role: specialist, specialty: "clinical reasoning", note: "Verifier-trained medical model on Qwen2.5-32B."}
+  - {id: BioMistral/BioMistral-7B, role: specialist, specialty: "biomedical QA", note: "Mistral further pre-trained on PubMed Central."}
+  - {id: microsoft/MediPhi-Instruct, role: specialist, specialty: "clinical NLP", note: "Phi-3.5-mini medical instruct (MIT)."}
+  - {id: microsoft/MediPhi-Clinical, role: specialist, specialty: "clinical notes"}
+  - {id: microsoft/MediPhi-Guidelines, role: specialist, specialty: "clinical guidelines"}
+  - {id: tokyotech-llm/Medical-Qwen3-Swallow-8B, role: specialist, specialty: "medical (JA/EN)"}
+  - {id: EPFLiGHT/Apertus-8B-MeditronFO, role: specialist, specialty: "guideline-grounded medicine"}
+  - {id: EPFLiGHT/OLMo-2-32B-MeditronFO, role: specialist, specialty: "guideline-grounded medicine", note: "Fully open base (OLMo)."}
+  - {id: EPFLiGHT/EuroLLM-9B-MeditronFO, role: specialist, specialty: "multilingual EU medicine"}
+  - {id: Writer/palmyra-med-20b, role: specialist, specialty: "medical text"}
+  - {id: qvac/MedPsy-4B, role: specialist, specialty: "mental health"}
+  - {id: microsoft/BioGPT-Large, role: specialist, specialty: "biomedical text generation"}
+  - {id: winninghealth/WiNGPT2-Llama-3-8B-Chat, role: specialist, specialty: "medical (ZH)"}
+
+  # ── medical vision-language ──
+  - {id: lingshu-medical-mllm/Lingshu-7B, role: vision, specialty: "radiology · pathology · dermatology", note: "Medical multimodal (MIT)."}
+  - {id: lingshu-medical-mllm/Lingshu-32B, role: vision, specialty: "radiology · pathology · dermatology"}
+  - {id: UCSC-VLAA/MedVLThinker-7B-RL_m23k, role: vision, specialty: "medical visual reasoning"}
+  - {id: microsoft/llava-med-v1.5-mistral-7b, role: vision, specialty: "biomedical image QA"}
+
+  # ── embeddings · NER · speech (tools) ──
+  - {id: NeuML/pubmedbert-base-embeddings, role: embedding, note: "Powers drAIML's evidence search."}
+  - {id: abhinand/MedEmbed-base-v0.1, role: embedding, note: "Medical retrieval embeddings."}
+  - {id: BAAI/bge-small-en-v1.5, role: embedding, note: "Small general embeddings."}
+  - {id: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext, role: encoder, note: "PubMedBERT base encoder."}
+  - {id: emilyalsentzer/Bio_ClinicalBERT, role: encoder, note: "Clinical-notes BERT (MIMIC)."}
+  - {id: d4data/biomedical-ner-all, role: ner, note: "107 biomedical entity types."}
+  - {id: Clinical-AI-Apollo/Medical-NER, role: ner, note: "Clinical entity recognition."}
+  - {id: openai/whisper-large-v3-turbo, role: speech, note: "Dictate symptoms (speech-to-text)."}
+
+datasets:
+  - {id: qiaojin/PubMedQA, role: "research QA", note: "Yes/no/maybe questions answered from PubMed abstracts."}
+  - {id: openlifescienceai/medmcqa, role: "exam QA", note: "194k medical entrance-exam MCQs with explanations."}
+  - {id: GBaker/MedQA-USMLE-4-options, role: "exam QA", note: "USMLE-style clinical vignettes."}
+  - {id: FreedomIntelligence/medical-o1-reasoning-SFT, role: "reasoning", note: "Verifiable medical problems with reasoning chains."}
+  - {id: FreedomIntelligence/medical-o1-verifiable-problem, role: "reasoning"}
+  - {id: UCSC-VLAA/MedReason, role: "reasoning", note: "Knowledge-graph-grounded medical reasoning."}
+  - {id: FreedomIntelligence/ApolloCorpus, role: "corpus", note: "Multilingual medical corpus."}
+  - {id: FreedomIntelligence/HuatuoGPT-sft-data-v1, role: "dialogue"}
+  - {id: BI55/MedText, role: "clinical cases", note: "Patient presentations with assessments."}
+  - {id: openai/healthbench, role: "safety eval", note: "Physician-written rubric conversations."}
+  - {id: cais/mmlu, role: "exam QA", note: "Includes clinical knowledge, anatomy, medical genetics, professional medicine."}
+  - {id: flaviagiammarino/vqa-rad, role: "radiology VQA"}
+  - {id: flaviagiammarino/path-vqa, role: "pathology VQA"}
+  - {id: gamino/wiki_medical_terms, role: "glossary", note: "Wikipedia medical terms (GPL-3.0)."}
+  - {id: Malikeh1375/medical-question-answering-datasets, role: "QA collection"}
+  - {id: bigbio/pubmed_qa, role: "research QA"}
+  # physiotherapy · sports therapy · rehabilitation
+  - {id: serhanayberkkilic/physiotherapy-evidence-qa, role: "physiotherapy", note: "Physiotherapy questions answered from systematic reviews and meta-analyses (EN/TR)."}
+  - {id: Atereoyin/MSK-Medical-Rehabilitation-Dialogue-Assessment, role: "rehabilitation", note: "Musculoskeletal and neuro rehabilitation assessments with consultation dialogues."}
+  - {id: hammamwahab/fitness-qa, role: "sports & fitness", note: "Fitness, training and exercise-physiology Q&A."}
+  - {id: Martjn/calisthenics_exercises, role: "exercise library", note: "Bodyweight exercises with muscles worked and step-by-step progressions."}
+  - {id: RafaelJaime/calisthenics_exercises, role: "exercise library", note: "Calisthenics movements by muscle group and equipment."}
+  - {id: Eathan/Orthopedic_QA, role: "orthopaedics", note: "Orthopaedic patient questions and answers."}
+  - {id: maazsajid/sports-disc-injury-prediction, role: "sports injury", note: "Sports spinal-disc injury risk data (tabular)."}
+  - {id: sarveshchhetri/athlete-recovery-and-biometric-performance-dataset, role: "sports recovery", note: "Athlete recovery and biometric performance (tabular)."}
+  - {id: Zenodo-ML/TeleRehaB-DSS-Vestibular-Rehabilitation-Wearable-Sensor-Recordings, role: "rehabilitation sensors", note: "Vestibular rehabilitation wearable recordings."}

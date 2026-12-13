@@ -1,0 +1,6 @@
+{
+  "label": "drAIML.dmind",
+  "url": "https://deltaverse.pythai.net/draiml-dmind",
+  "token_key": "",
+  "note": "drAIML.dmind router (router/draiml_router.py): delegation and maintenance only, no inference on the host. Workers: /sharedcpu/*; clients: /v1/chat/completions."
+}

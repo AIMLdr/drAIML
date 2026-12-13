@@ -1,0 +1,1516 @@
+{
+ "version": "2.0.0",
+ "built": "2026-11-26T00:09:01Z",
+ "models": [
+  {
+   "id": "openai/gpt-oss-120b",
+   "role": "engine",
+   "note": "Strong open reasoning model; good default for consultation.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 2275800,
+   "likes": 5567,
+   "params_b": 116.8,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "openai/gpt-oss-20b",
+   "role": "engine",
+   "note": "Fast, inexpensive open reasoning model.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 5357474,
+   "likes": 5351,
+   "params_b": 20.9,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "role": "engine",
+   "note": "Large open MoE, excellent medical knowledge.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 48661,
+   "likes": 814,
+   "params_b": 235.1,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+   "role": "engine",
+   "note": "Thinking variant \u2014 shows its reasoning.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 7080,
+   "likes": 421,
+   "params_b": 235.1,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "role": "engine",
+   "note": "Efficient long-context MoE.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 125799,
+   "likes": 1076,
+   "params_b": 81.3,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Qwen/Qwen3-32B",
+   "role": "engine",
+   "note": "Dense 32B; solid all-rounder.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 3707487,
+   "likes": 800,
+   "params_b": 32.8,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "deepseek-ai/DeepSeek-V3.1",
+   "role": "engine",
+   "note": "MIT-licensed frontier MoE.",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 336777,
+   "likes": 869,
+   "params_b": 684.5,
+   "bases": [
+    "deepseek-ai/DeepSeek-V3.1-Base"
+   ],
+   "providers": []
+  },
+  {
+   "id": "deepseek-ai/DeepSeek-R1-0528",
+   "role": "engine",
+   "note": "MIT reasoning model; careful differentials.",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 155691,
+   "likes": 2503,
+   "params_b": 684.5,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "zai-org/GLM-4.6",
+   "role": "engine",
+   "note": "MIT-licensed MoE.",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 22988,
+   "likes": 1246,
+   "params_b": 356.8,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+   "role": "vision-engine",
+   "note": "Hosted vision-language model for images (open).",
+   "licence": "apache-2.0",
+   "pipeline": "image-text-to-text",
+   "downloads": 318217,
+   "likes": 431,
+   "params_b": 235.7,
+   "bases": [],
+   "providers": []
+  },
+  {
+   "id": "Intelligent-Internet/II-Medical-8B",
+   "role": "specialist",
+   "specialty": "clinical reasoning",
+   "note": "Qwen3-8B medical reasoning fine-tune.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 1174,
+   "likes": 217,
+   "params_b": 8.2,
+   "bases": [],
+   "providers": [],
+   "gguf": "mradermacher/II-Medical-8B-i1-GGUF"
+  },
+  {
+   "id": "Intelligent-Internet/II-Medical-8B-1706",
+   "role": "specialist",
+   "specialty": "clinical reasoning",
+   "note": "Later II-Medical revision.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 806,
+   "likes": 142,
+   "params_b": 8.2,
+   "bases": [],
+   "providers": [],
+   "gguf": "mradermacher/II-Medical-8B-1706-i1-GGUF"
+  },
+  {
+   "id": "Intelligent-Internet/II-Medical-32B-Preview",
+   "role": "specialist",
+   "specialty": "clinical reasoning",
+   "licence": "apache-2.0",
+   "pipeline": null,
+   "downloads": 755,
+   "likes": 53,
+   "params_b": 32.8,
+   "bases": [],
+   "providers": [],
+   "gguf": "mradermacher/II-Medical-32B-Preview-GGUF"
+  },
+  {
+   "id": "FreedomIntelligence/HuatuoGPT-o1-7B",
+   "role": "specialist",
+   "specialty": "medical o1-style reasoning",
+   "note": "Think-then-answer, EN/ZH.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 331,
+   "likes": 69,
+   "params_b": 7.6,
+   "bases": [
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   "providers": [],
+   "gguf": "bartowski/HuatuoGPT-o1-7B-GGUF"
+  },
+  {
+   "id": "FreedomIntelligence/HuatuoGPT-3-8B",
+   "role": "specialist",
+   "specialty": "medical dialogue",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 2311,
+   "likes": 10,
+   "params_b": 8.2,
+   "bases": [
+    "Qwen/Qwen3-8B-Base"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/HuatuoGPT-3-8B-i1-GGUF"
+  },
+  {
+   "id": "baichuan-inc/Baichuan-M2-32B",
+   "role": "specialist",
+   "specialty": "clinical reasoning",
+   "note": "Verifier-trained medical model on Qwen2.5-32B.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 3791,
+   "likes": 127,
+   "params_b": 32.8,
+   "bases": [
+    "Qwen/Qwen2.5-32B"
+   ],
+   "providers": [],
+   "gguf": "baichuan-inc/Baichuan-M2-32B-Q4_K_M-GGUF"
+  },
+  {
+   "id": "BioMistral/BioMistral-7B",
+   "role": "specialist",
+   "specialty": "biomedical QA",
+   "note": "Mistral further pre-trained on PubMed Central.",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 7466,
+   "likes": 524,
+   "params_b": null,
+   "bases": [],
+   "providers": [],
+   "gguf": "MaziyarPanahi/BioMistral-7B-GGUF"
+  },
+  {
+   "id": "microsoft/MediPhi-Instruct",
+   "role": "specialist",
+   "specialty": "clinical NLP",
+   "note": "Phi-3.5-mini medical instruct (MIT).",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 2880,
+   "likes": 78,
+   "params_b": 3.8,
+   "bases": [
+    "microsoft/Phi-3.5-mini-instruct"
+   ],
+   "providers": [],
+   "gguf": "gabriellarson/MediPhi-Instruct-GGUF"
+  },
+  {
+   "id": "microsoft/MediPhi-Clinical",
+   "role": "specialist",
+   "specialty": "clinical notes",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 1036,
+   "likes": 24,
+   "params_b": 3.8,
+   "bases": [
+    "microsoft/Phi-3.5-mini-instruct"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/MediPhi-Clinical-i1-GGUF"
+  },
+  {
+   "id": "microsoft/MediPhi-Guidelines",
+   "role": "specialist",
+   "specialty": "clinical guidelines",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 641,
+   "likes": 16,
+   "params_b": 3.8,
+   "bases": [
+    "microsoft/Phi-3.5-mini-instruct"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/MediPhi-Guidelines-i1-GGUF"
+  },
+  {
+   "id": "tokyotech-llm/Medical-Qwen3-Swallow-8B",
+   "role": "specialist",
+   "specialty": "medical (JA/EN)",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 1641,
+   "likes": 4,
+   "params_b": 8.2,
+   "bases": [
+    "tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2"
+   ],
+   "providers": [],
+   "gguf": null
+  },
+  {
+   "id": "EPFLiGHT/Apertus-8B-MeditronFO",
+   "role": "specialist",
+   "specialty": "guideline-grounded medicine",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 580,
+   "likes": 9,
+   "params_b": 8.1,
+   "bases": [
+    "swiss-ai/Apertus-8B-Instruct-2509"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/Apertus-8B-MeditronFO-i1-GGUF"
+  },
+  {
+   "id": "EPFLiGHT/OLMo-2-32B-MeditronFO",
+   "role": "specialist",
+   "specialty": "guideline-grounded medicine",
+   "note": "Fully open base (OLMo).",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 826,
+   "likes": 1,
+   "params_b": 32.2,
+   "bases": [
+    "allenai/OLMo-2-0325-32B-SFT"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/OLMo-2-32B-MeditronFO-i1-GGUF"
+  },
+  {
+   "id": "EPFLiGHT/EuroLLM-9B-MeditronFO",
+   "role": "specialist",
+   "specialty": "multilingual EU medicine",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 801,
+   "likes": 1,
+   "params_b": 9.2,
+   "bases": [
+    "utter-project/EuroLLM-9B-Instruct"
+   ],
+   "providers": [],
+   "gguf": "mradermacher/EuroLLM-9B-MeditronFO-i1-GGUF"
+  },
+  {
+   "id": "Writer/palmyra-med-20b",
+   "role": "specialist",
+   "specialty": "medical text",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 679,
+   "likes": 37,
+   "params_b": null,
+   "bases": [],
+   "providers": [],
+   "gguf": null
+  },
+  {
+   "id": "qvac/MedPsy-4B",
+   "role": "specialist",
+   "specialty": "mental health",
+   "licence": "apache-2.0",
+   "pipeline": "text-generation",
+   "downloads": 1473,
+   "likes": 17,
+   "params_b": 4.4,
+   "bases": [
+    "Qwen/Qwen3-4B-Thinking-2507"
+   ],
+   "providers": [],
+   "gguf": "qvac/MedPsy-4B-GGUF"
+  },
+  {
+   "id": "microsoft/BioGPT-Large",
+   "role": "specialist",
+   "specialty": "biomedical text generation",
+   "licence": "mit",
+   "pipeline": "text-generation",
+   "downloads": 1627,
+   "likes": 244,
+   "params_b": null,
+   "bases": [],
+   "providers": [],
+   "gguf": null
+  },
+  {
+   "id": "lingshu-medical-mllm/Lingshu-7B",
+   "role": "vision",
+   "specialty": "radiology \u00b7 pathology \u00b7 dermatology",
+   "note": "Medical multimodal (MIT).",
+   "licence": "mit",
+   "pipeline": "image-text-to-text",
+   "downloads": 7822,
+   "likes": 86,
+   "params_b": 8.3,
+   "bases": [],
+   "providers": [],
+   "gguf": "mradermacher/Lingshu-7B-GGUF"
+  },
+  {
+   "id": "lingshu-medical-mllm/Lingshu-32B",
+   "role": "vision",
+   "specialty": "radiology \u00b7 pathology \u00b7 dermatology",
+   "licence": "mit",
+   "pipeline": "image-text-to-text",
+   "downloads": 1682,
+   "likes": 84,
+   "params_b": 33.5,
+   "bases": [],
+   "providers": [],
+   "gguf": "mradermacher/Lingshu-32B-GGUF"
+  },
+  {
+   "id": "UCSC-VLAA/MedVLThinker-7B-RL_m23k",
+   "role": "vision",
+   "specialty": "medical visual reasoning",
+   "licence": "apache-2.0",
+   "pipeline": "image-text-to-text",
+   "downloads": 120,
+   "likes": 1,
+   "params_b": 8.3,
+   "bases": [
+    "Qwen/Qwen2.5-VL-7B-Instruct"
+   ],
+   "providers": [],
+   "gguf": null
+  },
+  {
+   "id": "microsoft/llava-med-v1.5-mistral-7b",
+   "role": "vision",
+   "specialty": "biomedical image QA",
+   "licence": "apache-2.0",
+   "pipeline": "image-text-to-text",
+   "downloads": 4180,
+   "likes": 140,
+   "params_b": 7.6,
+   "bases": [],
+   "providers": [],
+   "gguf": null
+  },
+  {
+   "id": "NeuML/pubmedbert-base-embeddings",
+   "role": "embedding",
+   "note": "Powers drAIML's evidence search.",
+   "licence": "apache-2.0",
+   "pipeline": "sentence-similarity",
+   "downloads": 661694,
+   "likes": 207,
+   "params_b": 0.1,
+   "bases": [
+    "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext"
+   ],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "abhinand/MedEmbed-base-v0.1",
+   "role": "embedding",
+   "note": "Medical retrieval embeddings.",
+   "licence": "apache-2.0",
+   "pipeline": null,
+   "downloads": 19210,
+   "likes": 22,
+   "params_b": 0.1,
+   "bases": [
+    "BAAI/bge-base-en-v1.5"
+   ],
+   "providers": []
+  },
+  {
+   "id": "BAAI/bge-small-en-v1.5",
+   "role": "embedding",
+   "note": "Small general embeddings.",
+   "licence": "mit",
+   "pipeline": "feature-extraction",
+   "downloads": 42857435,
+   "likes": 685,
+   "params_b": 0.0,
+   "bases": [],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+   "role": "encoder",
+   "note": "PubMedBERT base encoder.",
+   "licence": "mit",
+   "pipeline": "fill-mask",
+   "downloads": 3360654,
+   "likes": 350,
+   "params_b": null,
+   "bases": [],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "emilyalsentzer/Bio_ClinicalBERT",
+   "role": "encoder",
+   "note": "Clinical-notes BERT (MIMIC).",
+   "licence": "mit",
+   "pipeline": "fill-mask",
+   "downloads": 2662307,
+   "likes": 455,
+   "params_b": null,
+   "bases": [],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "d4data/biomedical-ner-all",
+   "role": "ner",
+   "note": "107 biomedical entity types.",
+   "licence": "apache-2.0",
+   "pipeline": "token-classification",
+   "downloads": 74374,
+   "likes": 198,
+   "params_b": 0.1,
+   "bases": [],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "Clinical-AI-Apollo/Medical-NER",
+   "role": "ner",
+   "note": "Clinical entity recognition.",
+   "licence": "mit",
+   "pipeline": "token-classification",
+   "downloads": 8469,
+   "likes": 231,
+   "params_b": 0.2,
+   "bases": [
+    "microsoft/deberta-v3-base"
+   ],
+   "providers": [
+    "hf-inference"
+   ]
+  },
+  {
+   "id": "openai/whisper-large-v3-turbo",
+   "role": "speech",
+   "note": "Dictate symptoms (speech-to-text).",
+   "licence": "mit",
+   "pipeline": "automatic-speech-recognition",
+   "downloads": 4524410,
+   "likes": 3574,
+   "params_b": 0.8,
+   "bases": [
+    "openai/whisper-large-v3"
+   ],
+   "providers": [
+    "deepinfra",
+    "hf-inference"
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "id": "qiaojin/PubMedQA",
+   "role": "research QA",
+   "note": "Yes/no/maybe questions answered from PubMed abstracts.",
+   "licence": "mit",
+   "downloads": 39949,
+   "likes": 360,
+   "size": "100K<n<1M",
+   "pretty": "PubMedQA"
+  },
+  {
+   "id": "openlifescienceai/medmcqa",
+   "role": "exam QA",
+   "note": "194k medical entrance-exam MCQs with explanations.",
+   "licence": "apache-2.0",
+   "downloads": 58975,
+   "likes": 253,
+   "size": "100K<n<1M",
+   "pretty": "MedMCQA"
+  },
+  {
+   "id": "GBaker/MedQA-USMLE-4-options",
+   "role": "exam QA",
+   "note": "USMLE-style clinical vignettes.",
+   "licence": "cc-by-4.0",
+   "downloads": 34789,
+   "likes": 106,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "FreedomIntelligence/medical-o1-reasoning-SFT",
+   "role": "reasoning",
+   "note": "Verifiable medical problems with reasoning chains.",
+   "licence": "apache-2.0",
+   "downloads": 22148,
+   "likes": 1244,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "FreedomIntelligence/medical-o1-verifiable-problem",
+   "role": "reasoning",
+   "licence": "apache-2.0",
+   "downloads": 2662,
+   "likes": 125,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "UCSC-VLAA/MedReason",
+   "role": "reasoning",
+   "note": "Knowledge-graph-grounded medical reasoning.",
+   "licence": "apache-2.0",
+   "downloads": 5176,
+   "likes": 90,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "FreedomIntelligence/ApolloCorpus",
+   "role": "corpus",
+   "note": "Multilingual medical corpus.",
+   "licence": "apache-2.0",
+   "downloads": 2505,
+   "likes": 41,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "FreedomIntelligence/HuatuoGPT-sft-data-v1",
+   "role": "dialogue",
+   "licence": "apache-2.0",
+   "downloads": 517,
+   "likes": 84,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "BI55/MedText",
+   "role": "clinical cases",
+   "note": "Patient presentations with assessments.",
+   "licence": "cc-by-4.0",
+   "downloads": 358,
+   "likes": 93,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "openai/healthbench",
+   "role": "safety eval",
+   "note": "Physician-written rubric conversations.",
+   "licence": "mit",
+   "downloads": 8603,
+   "likes": 193,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "cais/mmlu",
+   "role": "exam QA",
+   "note": "Includes clinical knowledge, anatomy, medical genetics, professional medicine.",
+   "licence": "mit",
+   "downloads": 655863,
+   "likes": 900,
+   "size": "10K<n<100K",
+   "pretty": "Measuring Massive Multitask Language Understanding"
+  },
+  {
+   "id": "flaviagiammarino/vqa-rad",
+   "role": "radiology VQA",
+   "licence": "cc0-1.0",
+   "downloads": 5385,
+   "likes": 105,
+   "size": "1K<n<10K",
+   "pretty": "VQA-RAD"
+  },
+  {
+   "id": "flaviagiammarino/path-vqa",
+   "role": "pathology VQA",
+   "licence": "mit",
+   "downloads": 23575,
+   "likes": 77,
+   "size": "10K<n<100K",
+   "pretty": "PathVQA"
+  },
+  {
+   "id": "gamino/wiki_medical_terms",
+   "role": "glossary",
+   "note": "Wikipedia medical terms (GPL-3.0).",
+   "licence": "gpl-3.0",
+   "downloads": 391,
+   "likes": 109,
+   "size": "1K<n<10K",
+   "pretty": "Medical terms and their wikipedia text"
+  },
+  {
+   "id": "Malikeh1375/medical-question-answering-datasets",
+   "role": "QA collection",
+   "licence": "mit",
+   "downloads": 1230,
+   "likes": 91,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "bigbio/pubmed_qa",
+   "role": "research QA",
+   "licence": "mit",
+   "downloads": 3491,
+   "likes": 60,
+   "size": null,
+   "pretty": "PubMedQA"
+  },
+  {
+   "id": "serhanayberkkilic/physiotherapy-evidence-qa",
+   "role": "physiotherapy",
+   "note": "Physiotherapy questions answered from systematic reviews and meta-analyses (EN/TR).",
+   "licence": "cc-by-4.0",
+   "downloads": 89,
+   "likes": 4,
+   "size": "100K<n<1M",
+   "pretty": "Physiotherapy Evidence QA"
+  },
+  {
+   "id": "Atereoyin/MSK-Medical-Rehabilitation-Dialogue-Assessment",
+   "role": "rehabilitation",
+   "note": "Musculoskeletal and neuro rehabilitation assessments with consultation dialogues.",
+   "licence": "mit",
+   "downloads": 61,
+   "likes": 0,
+   "size": "1K<n<10K",
+   "pretty": null
+  },
+  {
+   "id": "hammamwahab/fitness-qa",
+   "role": "sports & fitness",
+   "note": "Fitness, training and exercise-physiology Q&A.",
+   "licence": "apache-2.0",
+   "downloads": 55,
+   "likes": 4,
+   "size": "100K<n<1M",
+   "pretty": null
+  },
+  {
+   "id": "Martjn/calisthenics_exercises",
+   "role": "exercise library",
+   "note": "Bodyweight exercises with muscles worked and step-by-step progressions.",
+   "licence": "apache-2.0",
+   "downloads": 230,
+   "likes": 1,
+   "size": "n<1K",
+   "pretty": null
+  },
+  {
+   "id": "RafaelJaime/calisthenics_exercises",
+   "role": "exercise library",
+   "note": "Calisthenics movements by muscle group and equipment.",
+   "licence": "cc0-1.0",
+   "downloads": 105,
+   "likes": 4,
+   "size": "10K<n<100K",
+   "pretty": null
+  },
+  {
+   "id": "Eathan/Orthopedic_QA",
+   "role": "orthopaedics",
+   "note": "Orthopaedic patient questions and answers.",
+   "licence": "apache-2.0",
+   "downloads": 18,
+   "likes": 0,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "maazsajid/sports-disc-injury-prediction",
+   "role": "sports injury",
+   "note": "Sports spinal-disc injury risk data (tabular).",
+   "licence": "cc0-1.0",
+   "downloads": 19,
+   "likes": 0,
+   "size": null,
+   "pretty": null
+  },
+  {
+   "id": "sarveshchhetri/athlete-recovery-and-biometric-performance-dataset",
+   "role": "sports recovery",
+   "note": "Athlete recovery and biometric performance (tabular).",
+   "licence": "apache-2.0",
+   "downloads": 24,
+   "likes": 0,
+   "size": "n<1K",
+   "pretty": null
+  },
+  {
+   "id": "Zenodo-ML/TeleRehaB-DSS-Vestibular-Rehabilitation-Wearable-Sensor-Recordings",
+   "role": "rehabilitation sensors",
+   "note": "Vestibular rehabilitation wearable recordings.",
+   "licence": "cc-by-4.0",
+   "downloads": 18,
+   "likes": 0,
+   "size": null,
+   "pretty": "TeleRehaB DSS home-based vestibular rehabilitation: wearable sensor recordings."
+  }
+ ],
+ "router_open": {
+  "thinkingmachines/Inkling-2-Mini": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "io-net",
+    "primeintellect",
+    "relace"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen3.8-27B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "akashml",
+    "cerebras",
+    "cloudflare",
+    "coreweave",
+    "deepinfra",
+    "ionstream",
+    "mancer",
+    "modal",
+    "modelrun",
+    "near-ai",
+    "nebius",
+    "parasail",
+    "pearl-research",
+    "primeintellect",
+    "reka",
+    "tenstorrent",
+    "wafer"
+   ],
+   "vision": true
+  },
+  "RadixArk/DaisyRose-27B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "thinkingmachines/Inkling-2-Small": {
+   "licence": "apache-2.0",
+   "providers": [
+    "cloudflare",
+    "deepinfra",
+    "modal",
+    "nebius",
+    "primeintellect",
+    "together"
+   ],
+   "vision": true
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "cloudflare",
+    "cohere",
+    "coreweave",
+    "crusoe",
+    "deepinfra",
+    "digitalocean",
+    "featherless-ai",
+    "fireworks-ai",
+    "inceptron",
+    "inference-net",
+    "ionstream",
+    "krea",
+    "makora",
+    "mistral",
+    "modal",
+    "modelrun",
+    "morph",
+    "near-ai",
+    "nebius",
+    "open-inference",
+    "parasail",
+    "particle-ai",
+    "pearl-research",
+    "primalabs",
+    "primeintellect",
+    "reka",
+    "relace",
+    "river",
+    "tenstorrent",
+    "together",
+    "venice",
+    "wafer"
+   ],
+   "vision": true
+  },
+  "thinkingmachines/Inkling": {
+   "licence": "apache-2.0",
+   "providers": [
+    "modal",
+    "together"
+   ],
+   "vision": true
+  },
+  "zai-org/GLM-5.3-Flash": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "coreweave",
+    "crusoe",
+    "deepinfra",
+    "digitalocean",
+    "fireworks-ai",
+    "inceptron",
+    "inference-net",
+    "makora",
+    "mistral",
+    "modal",
+    "morph",
+    "near-ai",
+    "nebius",
+    "open-inference",
+    "parasail",
+    "particle-ai",
+    "reka",
+    "relace",
+    "river",
+    "sail-research",
+    "tenstorrent",
+    "together",
+    "venice",
+    "wafer"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen3.6-35B-A3B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "akashml",
+    "coreweave",
+    "deepinfra",
+    "primeintellect",
+    "venice"
+   ],
+   "vision": true
+  },
+  "google/gemma-4-26B-A4B-it": {
+   "licence": "apache-2.0",
+   "providers": [
+    "akashml",
+    "cloudflare",
+    "coreweave",
+    "deepinfra",
+    "google-vertex",
+    "io-net",
+    "makora",
+    "nextbit",
+    "parasail",
+    "primeintellect",
+    "venice"
+   ],
+   "vision": true
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "cloudflare",
+    "cohere",
+    "coreweave",
+    "crusoe",
+    "deepinfra",
+    "digitalocean",
+    "featherless-ai",
+    "fireworks-ai",
+    "inference-net",
+    "ionstream",
+    "makora",
+    "mancer",
+    "modal",
+    "nebius",
+    "open-inference",
+    "parasail",
+    "reka",
+    "relace",
+    "river",
+    "together",
+    "venice",
+    "wafer"
+   ],
+   "vision": true
+  },
+  "openai/gpt-oss-120b": {
+   "licence": "apache-2.0",
+   "providers": [
+    "akashml",
+    "amazon-bedrock",
+    "baseten",
+    "cerebras",
+    "coreweave",
+    "crusoe",
+    "deepinfra",
+    "digitalocean",
+    "fireworks-ai",
+    "google-vertex",
+    "groq",
+    "mancer",
+    "near-ai",
+    "nebius",
+    "parasail",
+    "primeintellect",
+    "sambanova",
+    "together",
+    "venice"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V4-Pro": {
+   "licence": "mit",
+   "providers": [
+    "azure",
+    "deepinfra",
+    "relace",
+    "venice"
+   ],
+   "vision": false
+  },
+  "google/gemma-4-31B-it": {
+   "licence": "apache-2.0",
+   "providers": [
+    "coreweave",
+    "crusoe",
+    "deepinfra",
+    "modal",
+    "modelrun",
+    "nextbit",
+    "parasail",
+    "sambanova",
+    "venice"
+   ],
+   "vision": true
+  },
+  "meta-models/Muse-Glimmer-30B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "modelrun",
+    "together"
+   ],
+   "vision": true
+  },
+  "openai/gpt-oss-20b": {
+   "licence": "apache-2.0",
+   "providers": [
+    "akashml",
+    "amazon-bedrock",
+    "coreweave",
+    "deepinfra",
+    "groq",
+    "parasail",
+    "primeintellect"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3.5-9B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail",
+    "primeintellect",
+    "together"
+   ],
+   "vision": true
+  },
+  "zai-org/GLM-5.2": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "coreweave",
+    "deepinfra",
+    "digitalocean",
+    "featherless-ai",
+    "mistral",
+    "morph",
+    "nebius",
+    "parasail",
+    "relace",
+    "together",
+    "venice",
+    "wafer"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V3.2": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra",
+    "featherless-ai"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-Coder-Next": {
+   "licence": "apache-2.0",
+   "providers": [
+    "parasail"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V4-Flash-0731": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "cohere",
+    "coreweave",
+    "deepinfra",
+    "digitalocean",
+    "inceptron",
+    "mancer",
+    "nebius",
+    "parasail",
+    "relace",
+    "sail-research",
+    "venice",
+    "wafer"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "amazon-bedrock"
+   ],
+   "vision": false
+  },
+  "zai-org/GLM-4.7-Flash": {
+   "licence": "mit",
+   "providers": [
+    "cloudflare"
+   ],
+   "vision": false
+  },
+  "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra",
+    "primalabs"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3.6-27B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "reka",
+    "venice"
+   ],
+   "vision": true
+  },
+  "deepseek-ai/DeepSeek-V4-Flash": {
+   "licence": "mit",
+   "providers": [
+    "azure",
+    "deepinfra",
+    "featherless-ai",
+    "fireworks-ai",
+    "mancer",
+    "parasail",
+    "relace",
+    "venice",
+    "wafer"
+   ],
+   "vision": false
+  },
+  "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": {
+   "licence": "mit",
+   "providers": [
+    "featherless-ai"
+   ],
+   "vision": false
+  },
+  "thinkingmachines/Inkling-Small": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen2.5-Coder-32B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "cloudflare"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-R1-0528": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "dphn/Dolphin-Mistral-24B-Venice-Edition": {
+   "licence": "apache-2.0",
+   "providers": [
+    "venice"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-VL-8B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "parasail"
+   ],
+   "vision": true
+  },
+  "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
+   "licence": "mit",
+   "providers": [
+    "cohere",
+    "deepinfra",
+    "featherless-ai",
+    "makora",
+    "tenstorrent",
+    "venice"
+   ],
+   "vision": false
+  },
+  "reflection/Beam-1.0-501B-A23B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "baseten",
+    "coreweave",
+    "digitalocean",
+    "nebius",
+    "together"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-Coder-480B-A35B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "venice"
+   ],
+   "vision": false
+  },
+  "inclusionAI/Ling-3.0-flash-VL": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "zai-org/GLM-5": {
+   "licence": "mit",
+   "providers": [
+    "amazon-bedrock"
+   ],
+   "vision": false
+  },
+  "ibm-granite/granite-4.2-8b": {
+   "licence": "apache-2.0",
+   "providers": [
+    "coreweave",
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+   "licence": "mit",
+   "providers": [
+    "baseten",
+    "coreweave",
+    "deepinfra",
+    "digitalocean",
+    "nebius",
+    "parasail",
+    "pearl-research",
+    "relace",
+    "together",
+    "venice",
+    "wafer"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-14B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "nextbit"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-32B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "tenstorrent"
+   ],
+   "vision": false
+  },
+  "tngtech/DeepSeek-TNG-R1T2-Chimera": {
+   "licence": "mit",
+   "providers": [
+    "featherless-ai"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-Next-80B-A3B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3.5-35B-A3B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail",
+    "venice"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen3.5-27B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen3.5-397B-A17B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail"
+   ],
+   "vision": true
+  },
+  "ByteDance-Seed/UI-TARS-1.5-7B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "parasail"
+   ],
+   "vision": true
+  },
+  "Qwen/Qwen3-30B-A3B": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-235B-A22B-Instruct-2507": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail",
+    "venice"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-235B-A22B-Thinking-2507": {
+   "licence": "apache-2.0",
+   "providers": [
+    "venice"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+   "licence": "apache-2.0",
+   "providers": [
+    "nebius"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V3.1": {
+   "licence": "mit",
+   "providers": [
+    "coreweave",
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "openai/gpt-oss-safeguard-20b": {
+   "licence": "apache-2.0",
+   "providers": [
+    "amazon-bedrock"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-VL-30B-A3B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": true
+  },
+  "CohereLabs/command-a-plus-05-2026-bf16": {
+   "licence": "apache-2.0",
+   "providers": [
+    "cohere"
+   ],
+   "vision": true
+  },
+  "inclusionAI/Ling-3.0-flash": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "anthracite-org/magnum-v4-72b": {
+   "licence": "apache-2.0",
+   "providers": [
+    "mancer"
+   ],
+   "vision": false
+  },
+  "microsoft/phi-4": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra"
+   ],
+   "vision": false
+  },
+  "deepseek-ai/DeepSeek-V3-0324": {
+   "licence": "mit",
+   "providers": [
+    "featherless-ai"
+   ],
+   "vision": false
+  },
+  "Qwen/Qwen3-VL-235B-A22B-Instruct": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "parasail",
+    "venice"
+   ],
+   "vision": true
+  },
+  "zai-org/GLM-4.6": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra",
+    "venice"
+   ],
+   "vision": false
+  },
+  "zai-org/GLM-4.7": {
+   "licence": "mit",
+   "providers": [
+    "deepinfra",
+    "mancer",
+    "venice"
+   ],
+   "vision": false
+  },
+  "tencent/Hy4-preview": {
+   "licence": "apache-2.0",
+   "providers": [
+    "deepinfra",
+    "venice"
+   ],
+   "vision": false
+  }
+ },
+ "router_closed": {
+  "tencent/Hy4-flash": "tencent/Hy4-flash is 'other'",
+  "tencent/Hy4": "tencent/Hy4 is 'other'",
+  "moonshotai/Kimi-K3.1-Pro": "moonshotai/Kimi-K3.1-Pro is 'other'",
+  "Qwen/Qwen3.8-Flash-Next": "Qwen/Qwen3.8-Flash-Next is 'other'",
+  "zai-org/GLM-5.3": "zai-org/GLM-5.3 is 'other'",
+  "meta-llama/Llama-3.1-8B-Instruct": "meta-llama/Llama-3.1-8B-Instruct is 'llama3.1'",
+  "LiquidAI/LFM3-1.7B": "LiquidAI/LFM3-1.7B is 'other'",
+  "meta-llama/Llama-3.2-3B-Instruct": "meta-llama/Llama-3.2-3B-Instruct is 'llama3.2'",
+  "moonshotai/Kimi-K3": "moonshotai/Kimi-K3 is 'other'",
+  "google/gemma-3-4b-it": "google/gemma-3-4b-it is 'gemma'",
+  "mistralai/Mistral-Large-4-1T-A52B": "mistralai/Mistral-Large-4-1T-A52B is 'other'",
+  "Qwen/Qwen3.8-2.4T-A95B": "Qwen/Qwen3.8-2.4T-A95B is 'other'",
+  "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 is 'other'",
+  "LiquidAI/LFM2.5-24B-A2B": "LiquidAI/LFM2.5-24B-A2B is 'other'",
+  "Gryphe/MythoMax-L2-13b": "Gryphe/MythoMax-L2-13b is 'other'",
+  "meta-llama/Llama-3.3-70B-Instruct": "meta-llama/Llama-3.3-70B-Instruct is 'llama3.3'",
+  "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 is 'other'",
+  "MiniMaxAI/MiniMax-M3.1-Flash": "MiniMaxAI/MiniMax-M3.1-Flash is 'other'",
+  "google/gemma-3-27b-it": "google/gemma-3-27b-it is 'gemma'",
+  "meta-llama/Llama-4-Maverick-17B-128E-Instruct": "meta-llama/Llama-4-Maverick-17B-128E-Instruct is 'other'",
+  "moondream/moondream3-preview": "moondream/moondream3-preview is 'other'",
+  "MiniMaxAI/MiniMax-M2.5": "MiniMaxAI/MiniMax-M2.5 is 'other'",
+  "Sao10K/L3-8B-Lunaris-v1": "Sao10K/L3-8B-Lunaris-v1 is 'llama3'",
+  "Qwen/Qwen2.5-72B-Instruct": "Qwen/Qwen2.5-72B-Instruct is 'other'",
+  "google/gemma-3-12b-it": "google/gemma-3-12b-it is 'gemma'",
+  "moonshotai/Kimi-K2.6": "moonshotai/Kimi-K2.6 is 'other'",
+  "MiniMaxAI/MiniMax-M3": "MiniMaxAI/MiniMax-M3 is 'other'",
+  "meta-models/Muse-Spark-Open-816B-A42B": "meta-models/Muse-Spark-Open-816B-A42B is 'other'",
+  "deepseek-ai/DeepSeek-V3": "deepseek-ai/DeepSeek-V3 is None",
+  "meta-llama/Llama-4-Scout-17B-16E-Instruct": "meta-llama/Llama-4-Scout-17B-16E-Instruct is 'other'",
+  "moondream/moondream3.1-9B-A2B": "moondream/moondream3.1-9B-A2B is 'other'",
+  "meta-llama/Llama-3.1-70B-Instruct": "meta-llama/Llama-3.1-70B-Instruct is 'llama3.1'",
+  "moonshotai/Kimi-K2.5": "moonshotai/Kimi-K2.5 is 'other'",
+  "moonshotai/Kimi-K2.7-Code": "moonshotai/Kimi-K2.7-Code is 'other'",
+  "MiniMaxAI/MiniMax-M2.7": "MiniMaxAI/MiniMax-M2.7 is 'other'",
+  "Undi95/ReMM-SLERP-L2-13B": "Undi95/ReMM-SLERP-L2-13B is 'cc-by-nc-4.0'",
+  "google/gemma-2-27b-it": "google/gemma-2-27b-it is 'gemma'",
+  "Qwen/Qwen2.5-VL-72B-Instruct": "Qwen/Qwen2.5-VL-72B-Instruct is 'other'",
+  "meta-llama/Llama-Guard-4-12B": "meta-llama/Llama-Guard-4-12B is 'other'",
+  "NousResearch/Hermes-4-405B": "NousResearch/Hermes-4-405B is 'llama3'",
+  "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 is 'other'",
+  "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8 is 'other'",
+  "RekaAI/reka-edge-2603": "RekaAI/reka-edge-2603 is 'other'",
+  "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 is 'other'"
+ }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WebGPU helper</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --mut:#66645e; --line:#e3e0d8; --card:#fff; --ok:#1f7a4d; --warn:#a15c00; --bad:#a32222; --acc:#7a3fd0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16161a; --fg:#ecebe6; --mut:#a3a19a; --line:#2c2c33; --card:#1e1e24; --ok:#4cc38a; --warn:#e6a23c; --bad:#ef6b6b; --acc:#b38cff; } }
+  :root[data-theme="dark"] { --bg:#16161a; --fg:#ecebe6; --mut:#a3a19a; --line:#2c2c33; --card:#1e1e24; --ok:#4cc38a; --warn:#e6a23c; --bad:#ef6b6b; --acc:#b38cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; min-width: 360px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  header img { width: 28px; height: 28px; }
+  header h1 { font-size: 15px; margin: 0; }
+  header small { color: var(--mut); display: block; font-weight: 400; }
+  .verdict { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 12px 14px; border-left: 5px solid var(--mut); }
+  .verdict[data-v="ready"] { border-left-color: var(--ok); }
+  .verdict[data-v="software"], .verdict[data-v="no-adapter"] { border-left-color: var(--warn); }
+  .verdict[data-v="missing"], .verdict[data-v="broken"] { border-left-color: var(--bad); }
+  .verdict h2 { font-size: 15px; margin: 0 0 4px; }
+  .verdict p { margin: 0; color: var(--mut); }
+  ol { padding-left: 20px; margin: 12px 0; }
+  li { margin: 0 0 8px; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+  button.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+  code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; word-break: break-all; }
+  .step-actions { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--mut); }
+  pre { font: 11px ui-monospace, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: auto; max-height: 260px; }
+  .mut { color: var(--mut); font-size: 12px; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon48.png" alt="" />
+    <h1>WebGPU helper <small>for drAIML · checks this browser's graphics card</small></h1>
+  </header>
+  <div class="verdict" id="verdict" data-v="checking"><h2 id="title">Checking WebGPU…</h2><p id="summary">Asking the browser for a graphics adapter.</p></div>
+  <ol id="steps"></ol>
+  <div class="row">
+    <button class="primary" id="again">Check again</button>
+    <button id="copy">Copy report</button>
+    <a class="btn" id="draiml" href="https://huggingface.co/spaces/PYTHAI/drAIML" target="_blank" rel="noopener">Open drAIML</a>
+  </div>
+  <details><summary>Details</summary><pre id="report">…</pre></details>
+  <p class="mut">Runs only in this browser. Nothing is sent anywhere. The test runs one small shader over 65,536 numbers and checks every result.</p>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

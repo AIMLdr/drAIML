@@ -1,0 +1,10 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env
+memory/
+gaps.jsonl
+.claude/settings.local.json

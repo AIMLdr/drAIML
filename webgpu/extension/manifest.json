@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "drAIML WebGPU helper",
+  "short_name": "WebGPU helper",
+  "version": "0.1.0",
+  "description": "Checks whether this browser can use your graphics card through WebGPU, and shows exactly how to switch it on.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "WebGPU helper", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "background": { "service_worker": "bg.js", "scripts": ["bg.js"] },
+  "content_scripts": [{
+    "matches": ["https://pythai-draiml.static.hf.space/*", "http://127.0.0.1:8766/*", "http://localhost:8766/*"],
+    "js": ["content.js"], "all_frames": true, "run_at": "document_start"
+  }],
+  "homepage_url": "https://huggingface.co/spaces/PYTHAI/drAIML",
+  "browser_specific_settings": { "gecko": { "id": "webgpu-helper@draiml.pythai.net", "strict_min_version": "121.0" } }
+}

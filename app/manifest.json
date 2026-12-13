@@ -1,0 +1,33 @@
+{
+ "build": "ac88610f1d8a",
+ "requirements": [],
+ "files": [
+  "app.py",
+  "data/catalogue.json",
+  "draiml/__init__.py",
+  "draiml/bonsai.py",
+  "draiml/catalogue.py",
+  "draiml/consult.py",
+  "draiml/engines.py",
+  "draiml/licences.py",
+  "draiml/net.py",
+  "draiml/ported/__init__.py",
+  "draiml/ported/hippocratic.py",
+  "draiml/ported/logger.py",
+  "draiml/ported/logic.py",
+  "draiml/ported/medical_patterns.py",
+  "draiml/ported/memory.py",
+  "draiml/ported/oath.txt",
+  "draiml/ported/prompt.txt",
+  "draiml/prompt_v2.txt",
+  "draiml/rag.py",
+  "draiml/safety.py",
+  "draiml/share.py",
+  "draiml/state.py",
+  "views/about.py",
+  "views/consult.py",
+  "views/datasets.py",
+  "views/evidence.py",
+  "views/models.py"
+ ]
+}
