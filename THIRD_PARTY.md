@@ -6,6 +6,7 @@
 | RAGEbar 1.1.0, modified (changes are listed at the top of the file) | `rage/ragebar.js`, `rage/ragebar.css` | Apache-2.0, `rage/LICENSE-APACHE` |
 | browseML / bankML engine | `browseml/` | MIT or Apache-2.0 |
 | Bonsai-1.7B, downloaded by the visitor | [prism-ml](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf) | Apache-2.0, see `browseml/BONSAI-NOTICE.txt` |
+| Atkinson Hyperlegible Next typeface | `fonts/` | SIL Open Font License 1.1, `fonts/OFL.txt` |
 | stlite, loaded from a CDN | `index.html` | Apache-2.0 |
 
 ## The corpus

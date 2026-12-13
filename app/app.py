@@ -15,14 +15,12 @@ if "hf_token" not in st.session_state:  # handed over by the page's "Sign in wit
 state.start_loading()  # fetch the corpus while the visitor reads or types
 
 nav = st.navigation([
-    st.Page("views/consult.py", title="Consultation", icon="🩺", default=True),
-    st.Page("views/medicine.py", title="Open medicine", icon="💊"),
-    st.Page("views/corpus.py", title="Corpus", icon="📚"),
-    st.Page("views/models.py", title="Models · Datasets", icon="🧠"),
-    st.Page("views/about.py", title="About · Oath", icon="⚕️"),
-])
-with st.sidebar:
-    st.markdown(f"### ⚕️ drAIML `{__version__}`")
+    st.Page("views/consult.py", title="Consultation", default=True),
+    st.Page("views/medicine.py", title="Open medicine"),
+    st.Page("views/corpus.py", title="Corpus"),
+    st.Page("views/models.py", title="Models and datasets"),
+    st.Page("views/about.py", title="About"),
+], position="top")
 nav.run()
-st.markdown("---\n**Information, not a diagnosis.** drAIML does not replace a clinician. In an emergency call your local "
-            "emergency number. · MIT · [source](https://github.com/AIMLdr/drAIML)")
+st.html(f'<p class="foot">drAIML gives information, not a diagnosis, and does not replace a clinician. Version {__version__}, MIT licence, '
+        '<a href="https://github.com/AIMLdr/drAIML" target="_blank" rel="noopener">source code</a>.</p>')

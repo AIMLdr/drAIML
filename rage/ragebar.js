@@ -4,7 +4,7 @@
  *
  * Adapted for drAIML (changes from 1.1.0, marked "drAIML:"): `source`, a function that answers a
  * query in the page instead of over HTTP; results open in a new tab; a line of detail under a title;
- * a notice callback. Everything else is ragebar as published.
+ * a notice callback; colours from the page; an empty field resets the meter. Everything else is ragebar as published.
  *
  * Zero dependencies, no build step, no framework. Attach it to any <input> and
  * it turns that input into a live retrieval surface: results as you type, and a
@@ -86,6 +86,8 @@
         vx: (Math.random() - 0.5) * 2.4, vy: -(0.5 + Math.random() * 2), l: 1, hot: hot
       });
     }
+    var tint = global.getComputedStyle ? getComputedStyle(input) : null;  // drAIML
+    var hotInk = (tint && tint.getPropertyValue('--rb-hot').trim()) || '#ff3b30', calmInk = (tint && tint.getPropertyValue('--rb-green').trim()) || '#3ddc84';
     var raf = 0;
     function wake() { if (!raf && !reduce) raf = requestAnimationFrame(draw); }
     function draw(now) {
@@ -103,7 +105,7 @@
         var s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.02; s.l -= 0.022;
         if (s.l <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, s.l) * 0.85;
-        ctx.fillStyle = s.hot ? '#ff3b30' : '#3ddc84';
+        ctx.fillStyle = s.hot ? hotInk : calmInk;
         ctx.fillRect(s.x, s.y, 2, 2);
       }
       ctx.globalAlpha = 1;
@@ -113,7 +115,7 @@
     function setRage(v, hot) {
       target = Math.max(target, Math.min(1, v));
       fill.style.width = Math.round(Math.min(1, target) * 100) + '%';
-      fill.style.background = hot ? '#ff3b30' : '#3ddc84';
+      fill.style.background = hot ? 'var(--rb-hot)' : 'var(--rb-green)';  // drAIML: the page's own colours
       if (!reduce) { spark(hot ? 18 : 8, !!hot); wake(); }
     }
     function say(msg, hot) {
@@ -172,7 +174,9 @@
       if (o.onquery) o.onquery(q);                        // drAIML: triage reads the words as they are typed
       if (q.length < o.minChars) {
         while (list.firstChild) list.removeChild(list.firstChild);
-        say(q ? o.texts.more : ''); return;
+        say(q ? o.texts.more : '');
+        if (!q) { target = 0; fill.style.width = '0'; }    // drAIML: an empty field is calm
+        return;
       }
       timer = setTimeout(function () { search(q); }, o.debounce);
     });
@@ -193,7 +197,7 @@
     return { input: input, search: search, el: wrap };
   }
 
-  var Ragebar = { attach: attach, defaults: DEFAULTS, version: '1.1.0+draiml.1' };
+  var Ragebar = { attach: attach, defaults: DEFAULTS, version: '1.1.0+draiml.2' };
   if (typeof module !== 'undefined' && module.exports) module.exports = Ragebar;
   global.Ragebar = Ragebar;
 })(typeof window !== 'undefined' ? window : this);

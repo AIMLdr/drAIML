@@ -5,7 +5,7 @@ from draiml import catalogue, state
 
 state.init()
 ss = st.session_state
-st.title("🧠 Models and datasets")
+st.title("Models and datasets")
 st.caption("Every model on this shortlist is open source — an OSI licence on the model **and** on every base model it was built "
            "from. MedGemma, Llama- and Gemma-3-based medical models are left out for that reason. Hosted availability "
            "is read live from Hugging Face Inference Providers.")

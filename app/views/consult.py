@@ -11,11 +11,18 @@ ss.setdefault("audience", "patient")
 ss.setdefault("gap", None)      # {"question", "terms"}: a question waiting for a decision about searching
 ss.setdefault("queue", None)    # work a button asked for: {"question", "not_now"?, "terms"?}
 
-st.title("🩺 drAIML")
-st.markdown("Ask a health question. drAIML answers from openly licensed medicine, and shows its sources.")
+if not ss.history and not ss.queue:
+    st.title("What do you want to know about your health?")
+    st.markdown("drAIML looks it up in openly licensed medicine and shows you where every sentence comes from.")
+first = st.container()      # the question box, until there is a conversation; then it moves to the bottom of the page
+controls = st.container()
 
 
-# ── engine (sidebar) ──
+# ── who answers ──
+ANSWERS = {"bonsai": "Bonsai, on this device", "dmind": "donated computers (not private)", "hf": "Hugging Face", "groq": "Groq",
+           "together": "Together AI", "custom": "your own endpoint"}
+
+
 def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
     if ss.engine == "bonsai":
         st.markdown(f"[{bonsai.TITLE}]({bonsai.MODEL_URL}) · Apache-2.0")
@@ -32,7 +39,11 @@ def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
     return st.text_input("Model id", value="" if current in opts else current, key=key + "_txt", placeholder="e.g. qwen3:8b").strip()
 
 
-with st.sidebar:
+with controls:
+    m1, m2 = st.columns([3, 2], vertical_alignment="center")
+    who = st.popover(f"Answered by {ANSWERS[ss.engine]}")
+
+with who:
     labels = {k: v.label for k, v in engines.ENDPOINTS.items()}
     before = ss.engine
     ss.engine = st.selectbox("Who answers", list(labels), index=list(labels).index(ss.engine), format_func=labels.get)
@@ -75,10 +86,16 @@ with st.sidebar:
         b.download_button("Save", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown", use_container_width=True)
 
 # ── mode and reader: visible on a phone too ──
-m1, m2 = st.columns([3, 2])
-ss.mode = m1.radio("Mode", list(consult.MODES), index=list(consult.MODES).index(ss.mode), horizontal=True,
-                   format_func=lambda k: consult.MODES[k]["label"], label_visibility="collapsed")
-ss.audience = m2.radio("I am a", ["patient", "clinician"], index=["patient", "clinician"].index(ss.audience), horizontal=True, label_visibility="collapsed")
+def choose(name: str) -> None:
+    if ss[f"{name}_pick"] is None:  # a second tap clears the choice; keep it instead
+        ss[f"{name}_pick"] = ss[name]
+    ss[name] = ss[f"{name}_pick"]
+
+
+for col, name, text, options, show in ((m1, "mode", "Kind of question", list(consult.MODES), lambda k: consult.MODES[k]["label"]),
+                                       (m2, "audience", "Written for", ["patient", "clinician"], str.capitalize)):
+    ss.setdefault(f"{name}_pick", ss[name])
+    col.segmented_control(text, options, format_func=show, key=f"{name}_pick", on_change=choose, args=(name,), label_visibility="collapsed")
 
 
 def ask(question: str, **kw) -> None:
@@ -89,41 +106,53 @@ def ask(question: str, **kw) -> None:
 def draw(m: dict, i: int, question: str) -> None:
     kind = m.get("kind", "answer")
     if kind == "emergency":
-        st.error(m["content"], icon="🚨")
+        st.error(m["content"])
         st.button("This is not happening now. Answer my question.", key=f"notnow_{i}", on_click=ask, args=(question,),
                   kwargs={"not_now": True}, disabled=i != len(ss.history) - 1)
         return
     if m.get("notice"):
-        st.warning(m["notice"], icon="⚠️")
-    if kind == "answer":
-        share.actions_row(m, question, str(i))
-    st.markdown(m["content"])
+        st.warning(m["notice"])
+    page = ui.leaflet(m["content"], m.get("hits") or [])
+    if page:
+        st.html(page)
+    else:
+        st.markdown(m["content"])
     if kind == "answer":
         if m.get("quoted"):
-            st.caption("These are the sources' own words. The small model only helped choose them. Doses are left out: read them in the sources below, "
+            st.caption("The highlighted sentences are the sources' own words. Doses are left out: read them in the sources below, "
                        "or ask a pharmacist.")
-        bits = [f"Strongest source cited: **{m['grade']}**"] if m.get("grade") else ["No source cited"]
-        bits.append(f"{m['supported']} of {m['claims']} sentences cite a source")
-        st.caption(" · ".join(bits) + " · Checked against its sources, not by a clinician")
+        grade = f"The strongest source here is: {m['grade'].lower() if m['grade'][1:2].islower() else m['grade']}." if m.get("grade") else "No source is cited."
+        count = "" if m.get("quoted") else f" {m['supported']} of {m['claims']} sentences cite a source."
+        st.caption(f"{grade}{count} {'Chosen' if m.get('quoted') else 'Written'} with {m.get('model', '')}. Checked against its sources, not by a clinician.")
         if m["removed"]:
             with st.expander(f"Removed before you saw it: {len(m['removed'])}"):
                 for r in m["removed"]:
                     st.markdown(f"- ~~{ui.esc(r['text'])}~~  \n  {r['why']}")
+    if kind == "answer":
+        share.actions_row(m, question, str(i))
     if m.get("hits"):
-        with st.expander(f"Sources ({len(m['hits'])})", expanded=kind == "evidence"):
+        with st.expander(f"Sources ({len(m['hits'])})", expanded=kind == "evidence" and not page):
             for h in m["hits"]:
-                ui.passage(h, h["rank"])
-            st.caption(f"RAGE: {m.get('legs', '')}")
+                ui.passage(h, h["rank"], legs=ss.audience == "clinician")
+            if ss.audience == "clinician":
+                st.caption(f"RAGE: {m.get('legs', '')}")
     if m.get("receipt"):
         st.caption(f"🌱 {m['receipt']}")
+
+
+def asked(question: str) -> None:
+    st.html(f'<h2 class="asked">{ui.esc(question)}</h2>')
 
 
 last_q = ""
 for i, m in enumerate(ss.history):
     if m["role"] == "user":
         last_q = m["content"]
-    with st.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "⚕️"):
-        st.markdown(m["content"]) if m["role"] == "user" else draw(m, i, last_q)
+    if m["role"] == "user":
+        asked(m["content"])
+    else:
+        with st.chat_message("assistant"):
+            draw(m, i, last_q)
 
 
 # ── the turn ──
@@ -186,10 +215,9 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
     if new:
         ss.history.append({"role": "user", "content": question})
         past = ss.history[:-1]
-        with st.chat_message("user", avatar="🧑"):
-            st.markdown(question)
+        asked(question)
     small = ss.engine in ("bonsai", "dmind")
-    with st.chat_message("assistant", avatar="⚕️"):
+    with st.chat_message("assistant"):
         # triage needs nothing downloaded, so it comes before the corpus
         t = consult.triage(question)
         if t.emergency and not not_now:
@@ -239,6 +267,15 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         if not ready:
             ss.history.append({**base, "kind": "evidence", "content": "**No model is set up. This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
+        early = st.empty()
+        if small:  # the search already has good sentences; the model can take minutes on a slow device
+            page = ui.leaflet(consult.review("", p.hits, question, True).text, base["hits"])
+            if page:
+                with early.container():
+                    if base["notice"]:
+                        st.warning(base["notice"])
+                    st.caption("What the search found first. Bonsai is still reading, and may change the choice.")
+                    st.html(page)
         try:
             text, receipt = await write(p, key)
         except asyncio.CancelledError:
@@ -272,11 +309,15 @@ if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
         c1.button("Search", type="primary", use_container_width=True, disabled=not words, on_click=ask, args=(ss.gap["question"],), kwargs={"terms": words})
         c2.link_button("Report this gap (public)", gaps.report_url(words), use_container_width=True, help="Opens a GitHub issue holding only these words.")
 
-if not ss.history:
-    st.caption("For example")
-    for col, ex in zip(st.columns(3), consult.MODES[ss.mode]["examples"]):
-        col.button(ex, use_container_width=True, on_click=ask, args=(ex,))
+if ss.history:
+    prompt = st.chat_input("Ask another question")
+else:
+    prompt = first.chat_input("Type your question", key="first_question")
+    with st.container(key="examples", gap=None):
+        st.caption("Or start with one of these")
+        for ex in consult.MODES[ss.mode]["examples"]:
+            st.button(ex, use_container_width=True, on_click=ask, args=(ex,))
 
-if prompt := st.chat_input("Describe a problem or ask a health question"):
-    await turn(prompt)  # noqa: F704
+if prompt:
+    ask(prompt)
     st.rerun()

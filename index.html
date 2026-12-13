@@ -9,45 +9,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.css" />
 <link rel="stylesheet" href="rage/ragebar.css" />
 <link rel="stylesheet" href="rage/draiml.css" />
+<link rel="stylesheet" href="ui.css" />
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-  :root {
-    --bg: #f6f8f8; --surface: #ffffff; --ink: #12302f; --muted: #557170; --accent: #0e7c7b; --accent-ink: #ffffff;
-    --line: #d9e4e3; --warn: #b4232c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0d1716; --surface: #13201f; --ink: #e3efee; --muted: #93aeac; --accent: #3fb5b2; --accent-ink: #062120;
-      --line: #22403e; --warn: #f07178;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0d1716; --surface: #13201f; --ink: #e3efee; --muted: #93aeac; --accent: #3fb5b2; --accent-ink: #062120;
-    --line: #22403e; --warn: #f07178;
-  }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
-    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  body { display: flex; flex-direction: column; }
-  header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--surface);
-    border-bottom: 1px solid var(--line); min-height: 48px; box-sizing: border-box; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
-  .brand svg { width: 28px; height: 28px; flex: none; }
-  .brand small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
-  .spacer { flex: 1; }
   .who { color: var(--muted); font-size: 0.9rem; }
   [hidden] { display: none !important; }
   button.hf { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
-    color: var(--ink); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+    color: var(--ink); border-radius: 8px; padding: 6px 12px; min-height: 40px; font: inherit; font-size: 0.95rem; cursor: pointer; }
   button.hf.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   button.hf:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sos { background: var(--warn); color: #fff; font-size: 0.9rem; font-weight: 600; text-align: center; padding: 5px 12px; }
-  @media (prefers-color-scheme: dark) { .sos { color: #1b0709; } }
-  #root { flex: 1; min-height: 0; position: relative; }
   #boot { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--muted); }
   #boot .bar { width: min(320px, 80vw); height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 14px auto 0; }
   #boot .bar i { display: block; height: 100%; width: 40%; background: var(--accent); animation: slide 1.4s ease-in-out infinite; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
   @media (prefers-reduced-motion: reduce) { #boot .bar i { animation: none; width: 100%; } }
-  @media (max-width: 560px) { .brand small { display: none; } }
   .chip { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
   .chip[data-state="ready"] { color: var(--accent); border-color: var(--accent); }
   dialog#bonsai-agreement { max-width: min(560px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line);
@@ -56,25 +31,24 @@
   .agree { padding: 20px 22px 18px; max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box; }
   .agree h2 { margin: 0 0 4px; font-size: 1.2rem; }
   .agree .lede { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
-  .agree h3 { margin: 14px 0 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .agree h3 { margin: 14px 0 4px; font-size: 1rem; font-weight: 700; color: var(--ink); }
   .agree p, .agree li { font-size: 0.93rem; line-height: 1.45; margin: 0 0 6px; }
   .agree ul { margin: 0; padding-left: 18px; }
   .agree a { color: var(--accent); }
   .agree .warn { color: var(--warn); font-weight: 600; }
-  .agree .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+  .agree .row { position: sticky; bottom: -18px; background: var(--surface); padding: 10px 0 18px; margin-bottom: -18px; display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
   .agree .prog { margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
   .agree .prog b { display: block; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
   .agree .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
   button.hf:disabled { opacity: .55; cursor: default; }
   #dmind-chip { cursor: pointer; }
-  button.heart { border-color: var(--warn); color: var(--warn); }
   dialog.panel { max-width: min(620px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line); border-radius: 14px;
     padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   dialog.panel::backdrop { background: rgba(6, 20, 19, .55); }
   .dn { padding: 18px 22px 20px; max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box; }
   .dn header.top { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; min-height: 0; background: none; }
   .dn h2 { margin: 0; font-size: 1.2rem; flex: 1; }
-  .dn h3 { margin: 18px 0 6px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .dn h3 { margin: 18px 0 6px; font-size: 1rem; font-weight: 700; color: var(--ink); }
   .dn p, .dn li, .dn label, .dn dd, .dn dt { font-size: 0.93rem; line-height: 1.45; }
   .dn .lede { margin: 4px 0 0; color: var(--muted); }
   .dn .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 6px; }
@@ -102,29 +76,30 @@
 </style>
 </head>
 <body>
-<div class="sos">Emergency? Call your local emergency number.</div>
+<div class="sos">Emergency? Call <a href="tel:112">112</a>, <a href="tel:911">911</a>, <a href="tel:999">999</a> or <a href="tel:000">000</a> now.</div>
 <header>
   <a class="brand" href="https://huggingface.co/spaces/PYTHAI/drAIML" target="_top" aria-label="drAIML home">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e7c7b"/><path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z" fill="#fff"/></svg>
-    <span>drAIML <small>3 · open medicine</small></span>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z"/></svg>
+    <span>drAIML</span>
   </a>
-  <span class="spacer"></span>
+  <search id="ragebar" aria-label="Search the corpus">
+    <input id="rage-q" class="ragebar-input" type="search" autocomplete="off" placeholder="Search the sources" aria-label="Search the open medicine corpus" />
+    <p id="rage-sos" role="alert" hidden></p>
+  </search>
+  <div class="account">
   <span class="chip" id="bonsai-chip" hidden role="status"></span>
-  <button class="hf heart" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">Donate compute</button>
+  <button class="hf" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">Donate compute</button>
   <span class="chip" id="dmind-chip" hidden role="status" title="Your donation to drAIML.dmind: 1 LUV per token you generated"></span>
   <span class="who" id="who"></span>
   <button class="hf primary" id="signin" hidden>Sign in with Hugging Face</button>
   <button class="hf" id="signout" hidden>Sign out</button>
+  </div>
 </header>
-<search id="ragebar" aria-label="Search the corpus">
-  <input id="rage-q" class="ragebar-input" type="search" autocomplete="off" placeholder="Search the open corpus" aria-label="Search the open medicine corpus" />
-  <p id="rage-sos" role="alert" hidden></p>
-</search>
-<div id="root"><div id="boot"><div><strong>Starting drAIML…</strong><br />Loading Python and Streamlit in your browser (first visit ≈ 20–40 s).<div class="bar"><i></i></div></div></div></div>
+<div id="root"><div id="boot"><div><strong>Starting drAIML</strong><br />It runs on your own device, so the first visit takes 20 to 40 seconds.<div class="bar"><i></i></div></div></div></div>
 
 <dialog id="donate" class="panel" aria-labelledby="dn-title">
   <div class="dn">
-    <header class="top"><h2 id="dn-title">❤️ Help save lives · drAIML.dmind</h2><button class="hf" id="dn-close" aria-label="Close">✕</button></header>
+    <header class="top"><h2 id="dn-title">Donate compute to drAIML.dmind</h2><button class="hf" id="dn-close" aria-label="Close">✕</button></header>
     <p class="lede">Lend part of this computer to drAIML's distributed mind: it answers other people's health questions with
       Bonsai, in this browser, and you earn SHAMBA LUV for every token it writes.</p>
 
@@ -183,7 +158,7 @@
   <div class="dn">
     <h2 id="dn-confirm-title">Confirm what this computer shares</h2>
     <ul id="dn-confirm-list"></ul>
-    <p class="hint">You can change or stop this at any time from ❤️ Donate. Nothing runs when this tab is closed.</p>
+    <p class="hint">You can change or stop this at any time from Donate compute. Nothing runs when this tab is closed.</p>
     <div class="row"><button class="hf" id="dn-confirm-no">Cancel</button><button class="hf primary" id="dn-confirm-yes">Confirm and donate</button></div>
   </div>
 </dialog>
@@ -211,11 +186,11 @@
     <h3>Licences</h3>
     <p>Bonsai-1.7B © Prism ML, Apache-2.0, built from Qwen3-1.7B (Apache-2.0). Created using Bonsai by Prism ML.
       browseML: MIT or Apache-2.0. drAIML: MIT.</p>
-    <p>You can remove the model at any time with <em>Remove</em> under Engine in the sidebar.</p>
+    <p>You can remove the model at any time under <em>Answered by</em> on the Consultation page.</p>
     <div class="prog" data-progress hidden role="status" aria-live="polite"><span></span><b><i></i></b></div>
     <div class="row">
       <button class="hf" data-decline>Not now</button>
-      <button class="hf primary" data-agree>I agree — download 248 MB and start</button>
+      <button class="hf primary" data-agree>Agree and download 248 MB</button>
     </div>
   </div>
 </dialog>
@@ -295,11 +270,40 @@ mount({
   requirements: manifest.requirements || [],
   env,
   streamlitConfig: {
-    "client.toolbarMode": "viewer",
+    "client.toolbarMode": "minimal",
     "theme.base": dark ? "dark" : "light",
-    "theme.primaryColor": dark ? "#3fb5b2" : "#0e7c7b",
+    "theme.font": "'Atkinson Hyperlegible Next', system-ui, sans-serif",
+    "theme.primaryColor": dark ? "#56c4c0" : "#0b6b6a",
+    "theme.backgroundColor": dark ? "#132220" : "#ffffff",
+    "theme.secondaryBackgroundColor": dark ? "#0d1716" : "#f3f7f7",
+    "theme.textColor": dark ? "#e3efee" : "#12302f",
+    "theme.linkColor": dark ? "#56c4c0" : "#0b6b6a",
+    "theme.borderColor": dark ? "#2c4a48" : "#cfdcdb",
   },
 }, document.getElementById("root"));
+
+// Streamlit stays at the bottom of a new answer, which is its last source. Start at the question instead.
+const root = document.getElementById("root");
+let shown = "", settle = 0;
+function startAtQuestion() {
+  const q = root.querySelectorAll(".asked"), a = root.querySelectorAll('[data-testid="stChatMessage"]');
+  const app = root.querySelector('[data-testid="stApp"]');
+  if (app && app.dataset.testScriptState === "running") return;        // another change follows when it stops
+  const now = q.length && a.length ? `${q.length}|${[...a].at(-1).textContent.slice(0, 200)}` : "";
+  if (now && now !== shown) {                                        // scrollIntoView would move the outer frame as well
+    const main = root.querySelector(".stMain");
+    main.scrollTop += [...q].at(-1).getBoundingClientRect().top - main.getBoundingClientRect().top - 64;
+  }
+  shown = now;
+}
+// on a phone the menu covers the page, so it closes once a page is chosen
+root.addEventListener("click", (e) => {
+  if (innerWidth <= 768 && e.target.closest('[data-testid="stSidebarNavLink"]')) {
+    setTimeout(() => root.querySelector('[data-testid="stSidebarCollapseButton"] button')?.click(), 250);
+  }
+});
+new MutationObserver(() => { clearTimeout(settle); settle = setTimeout(startAtQuestion, 400); })
+  .observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-test-script-state"] });
 </script>
 </body>
 </html>

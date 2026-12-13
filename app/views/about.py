@@ -5,7 +5,7 @@ import streamlit as st
 from draiml import __version__
 from draiml.safety import CRISIS_LINES
 
-st.title("⚕️ About drAIML")
+st.title("About drAIML")
 st.markdown(f"""
 **drAIML {__version__}** finds what openly licensed medicine says about a question, shows where it says it, and says so when it
 finds nothing.

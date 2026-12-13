@@ -5,7 +5,7 @@
 - **On your computer:** `python3 serve.py`, then open http://127.0.0.1:8501. It needs no packages. The browser downloads Streamlit's parts on the first visit.
 
 ## Ask
-1. Pick who answers in the sidebar. **Bonsai** runs in your browser: 248 MB, downloaded once after you accept the agreement.
+1. Pick who answers under **Answered by**. **Bonsai** runs in your browser: 248 MB, downloaded once after you accept the agreement.
 2. Ask. The answer appears after it has been checked, with its sources below it.
 3. If the corpus has no answer, drAIML shows the words it would search for. Change them if you like, then press **Search**.
 

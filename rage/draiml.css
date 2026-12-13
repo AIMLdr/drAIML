@@ -1,9 +1,9 @@
 /* RAGEbar in drAIML's colours. The meter and the red "nothing found" state stay as RAGE has them. */
-:root { --rb-green: #0e7c7b; --rb-hot: #b4232c; --rb-ink: #12302f; --rb-dim: #4a6463; --rb-bg: #ffffff; --rb-edge: #b9cccb; }
-#ragebar { position: relative; display: block; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 20; }
-#ragebar .ragebar-input { height: 42px; max-width: 760px; box-sizing: border-box; font-family: inherit; }
+:root { --rb-green: var(--accent); --rb-hot: var(--warn); --rb-ink: var(--ink); --rb-dim: var(--muted); --rb-bg: var(--surface); --rb-edge: var(--line); }
+#ragebar { position: relative; display: block; min-width: 0; }
+#ragebar .ragebar-input { height: 42px; max-width: none; box-sizing: border-box; font-family: inherit; }
 #ragebar .ragebar-input::placeholder { color: var(--rb-dim); }
-#ragebar .rb-wrap { max-width: 760px; font-family: inherit; }
+#ragebar .rb-wrap { max-width: none; font-family: inherit; }
 #ragebar .rb-canvas { top: -42px; height: 42px; opacity: .55; }
 #ragebar .rb-meter { margin: 4px 0 0; background: var(--line); }
 #ragebar .rb-stat { font-size: 12px; margin: 4px 2px 0; }
@@ -13,9 +13,5 @@
 #ragebar .rb-list a { background: var(--surface); border-color: var(--line); color: var(--ink); }
 #ragebar .rb-list a:hover, #ragebar .rb-list a:focus { background: var(--bg); border-color: var(--accent); }
 #ragebar .rb-detail { display: block; color: var(--muted); margin-top: 2px; }
-#rage-sos { max-width: 760px; margin: 6px auto 0; padding: 8px 12px; border-radius: 8px; background: var(--warn); color: #fff; font-weight: 600; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --rb-green: #3fb5b2; --rb-hot: #f07178; --rb-ink: #e3efee; --rb-dim: #93aeac; --rb-bg: #0d1716; --rb-edge: #2f5552; }
-  #rage-sos { color: #1b0709; }
-}
+#rage-sos { margin: 6px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--warn); color: var(--warn-ink); font-weight: 600; }
 #ragebar.closed .rb-list { display: none; }

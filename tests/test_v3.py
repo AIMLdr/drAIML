@@ -265,3 +265,21 @@ def test_animal_studies_are_never_quoted(index):
     assert verify.source_sentences(h)
     h.grade = "preclinical"
     assert verify.source_sentences(h) == []
+
+
+def test_only_follow_ups_borrow_the_previous_question():
+    past = [{"role": "user", "content": "my gran has gone floppy on one side"}]
+    for q in ("what is zorblax syndrome", "What cures scabies?", "metformin side effects"):
+        assert consult.topic(q, past) == q
+    for q in ("and for children?", "is it curable?", "what about pregnancy"):
+        assert "floppy" in consult.topic(q, past)
+
+
+def test_a_leaflet_names_each_source_once_and_escapes_everything():
+    from draiml import ui
+    hits = [{"rank": 1, "title": "Scabies <b>", "url": "javascript:alert(1)", "grade": "reference", "date": "2026-01"},
+            {"rank": 2, "title": "Label", "url": "https://x.example/?a=1&b=2", "grade": "label", "date": ""}]
+    page = ui.leaflet("None says.\n\n- “One <i>x</i>.” [1]\n- “Two.” [2]\n- “Three.” [1]", hits)
+    assert page.count("<section>") == 2 and page.count("<mark>") == 3 and "None says." in page
+    assert "<i>" not in page and "<b>" not in page and "javascript:" not in page and "a=1&amp;b=2" in page
+    assert ui.leaflet("A model wrote this [1].", hits) == ""

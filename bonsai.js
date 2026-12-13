@@ -31,7 +31,7 @@ function agreement(cachedAlready) {
     const dlg = document.getElementById("bonsai-agreement");
     const go = dlg.querySelector("[data-agree]");
     const no = dlg.querySelector("[data-decline]");
-    go.textContent = cachedAlready ? "I agree — start Bonsai" : "I agree — download 248 MB and start";
+    go.textContent = cachedAlready ? "Agree and start Bonsai" : "Agree and download 248 MB";
     dlg.querySelector("[data-progress]").hidden = true;
     go.disabled = false; no.disabled = false;
     const done = (yes) => { go.onclick = no.onclick = dlg.oncancel = null; resolve(yes); };

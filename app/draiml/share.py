@@ -2,7 +2,6 @@
 (social, email) can be added beside them later."""
 from __future__ import annotations
 
-import html
 import json
 import time
 
@@ -38,35 +37,28 @@ def script_literal(text: str) -> str:
             .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
-def _copy_button(text: str, dark: bool) -> None:
-    fg, bd, bg = ("#e3efee", "#2c4a48", "#13201f") if dark else ("#12302f", "#cfdcdb", "#ffffff")
+def actions_row(m: dict, question: str, key: str) -> None:
+    """Under an answer: copy it, or save it as a text file. Both happen in this page."""
+    dark = (st.context.theme.type == "dark") if hasattr(st.context, "theme") and st.context.theme else False
+    fg, bd, bg = ("#e3efee", "#2c4a48", "#132220") if dark else ("#12302f", "#cfdcdb", "#ffffff")
     components.html(f"""
-<style>html,body{{margin:0;padding:0;overflow:hidden}}</style>
-<button id="b" title="Copy this response" aria-label="Copy this response"
-  style="font:14px 'Source Sans 3',system-ui,sans-serif;color:{fg};background:{bg};border:1px solid {bd};
-         border-radius:8px;padding:4px 10px;cursor:pointer;width:100%;height:40px;box-sizing:border-box">⧉ Copy</button>
+<style>html,body{{margin:0;padding:0;overflow:hidden}} div{{display:flex;gap:10px}}
+button{{font:600 15px system-ui,sans-serif;color:{fg};background:{bg};border:1px solid {bd};border-radius:8px;padding:0 14px;height:40px;cursor:pointer}}
+button:focus-visible{{outline:2px solid {fg};outline-offset:-4px}}</style>
+<div><button id="copy">Copy answer</button><button id="save">Save as text</button></div>
 <script>
-const t = {script_literal(text)};
-const b = document.getElementById('b');
-b.onclick = async () => {{
+const t = {script_literal(response_text(m, question))};
+const done = (b, now) => {{ const was = b.textContent; b.textContent = now; setTimeout(() => b.textContent = was, 1600); }};
+copy.onclick = async () => {{
   try {{ await navigator.clipboard.writeText(t); }}
   catch (e) {{
     const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a);
     a.select(); document.execCommand('copy'); a.remove();
   }}
-  b.textContent = '✓ Copied'; setTimeout(() => b.textContent = '⧉ Copy', 1600);
+  done(copy, 'Copied');
+}};
+save.onclick = () => {{
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], {{type: 'text/plain'}}));
+  a.download = {script_literal(f"draiml-answer-{key}.txt")}; a.click(); done(save, 'Saved');
 }};
 </script>""", height=42)
-
-
-def actions_row(m: dict, question: str, key: str) -> None:
-    """Top-right actions for an answer: model label on the left, Copy and .txt on the right."""
-    dark = (st.context.theme.type == "dark") if hasattr(st.context, "theme") and st.context.theme else False
-    left, c_copy, c_txt = st.columns([6, 1.1, 1.1], vertical_alignment="center")
-    left.caption(html.escape(m.get("model", "")))
-    text = response_text(m, question)
-    with c_copy:
-        _copy_button(text, dark)
-    c_txt.download_button("⬇ .txt", text, file_name=f"draiml-response-{key}.txt", mime="text/plain",
-                          key=f"txt_{key}", on_click="ignore", use_container_width=True,
-                          help="Export this response as a text file")

@@ -4,7 +4,7 @@ import streamlit as st
 from draiml import gaps, rag, safety, state, ui
 
 state.init()
-st.title("📚 Corpus")
+st.title("Corpus")
 st.caption("Everything drAIML answers from. Search it here, or with the RAGEbar at the top of the page.")
 index = await state.evidence_index()  # noqa: F704
 if index is None:
@@ -21,7 +21,7 @@ q = st.text_input("Search the corpus", placeholder="nitrofurantoin pregnancy")
 if q:
     t = safety.triage(q)
     if t.emergency:
-        st.error(t.banner(), icon="🚨")
+        st.error(t.banner())
     hits, env = rag.search(index, q, 12)
     cov = rag.coverage(index, q, hits)
     st.caption(f"RAGE ({env['standard']}, fused by rank): {ui.legs_line(env)}")

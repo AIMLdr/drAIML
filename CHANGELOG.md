@@ -12,6 +12,13 @@ Built on v2.0.0 (Space `PYTHAI/drAIML`, commit `308911d`).
   medicine changes before an answer is shown.
 - Small models no longer write medical text: drAIML shows the sources' own sentences and leaves out doses.
 
+**Interface**
+- The question box comes first. Pages are in one top bar, and engine settings are behind "Answered by".
+- Quoted answers look like a marked-up leaflet: each source is named above its own sentences, which are highlighted.
+- Quotations from the search appear while Bonsai is still reading.
+- Set in Atkinson Hyperlegible Next, a typeface for readers with low vision. Emergency numbers can be tapped on a phone.
+- A question that names its own subject no longer borrows words from the question before it.
+
 **Corpus**
 - Exam questions, AI-written cases and text of unclear origin are gone. Answers come from MedlinePlus, FDA labels and openly licensed research.
 - `scripts/corpus.py` builds it. Gaps reported from consultations become searches in the next build.

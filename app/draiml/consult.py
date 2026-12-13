@@ -16,17 +16,17 @@ from .verify import CITE, CURE, STUDY, Verdict, check, quote, source_sentences
 SYSTEM_PROMPT = (Path(__file__).parent / "prompt.txt").read_text(encoding="utf-8")
 
 MODES: dict[str, dict] = {
-    "general": {"label": "🩺 General", "focus": "", "role": "health information assistant", "brief": "",
+    "general": {"label": "General", "focus": "", "role": "health information assistant", "brief": "",
                 "examples": ["What cures scabies?", "Is there a cure for hepatitis C?", "How is strep throat treated?"]},
     "physiotherapy": {
-        "label": "🦴 Physiotherapy", "focus": "exercise rehabilitation physiotherapy", "role": "physiotherapy information assistant",
+        "label": "Physiotherapy", "focus": "exercise rehabilitation physiotherapy", "role": "physiotherapy information assistant",
         "examples": ["Exercises for knee osteoarthritis", "What helps plantar fasciitis?", "Rotator cuff pain: what does the evidence say?"],
         "brief": """MODE: PHYSIOTHERAPY. Musculoskeletal pain, injury and rehabilitation.
 Screen first for signs that need urgent care: numbness around the groin, new bladder or bowel trouble, leg weakness that is
 getting worse, injury with deformity or no weight-bearing, fever with back pain, calf swelling. If any is present, no exercises.
 Otherwise offer graded, low-risk exercise and self-care that the passages support, and say when to see a physiotherapist."""},
     "psychotherapy": {
-        "label": "🧠 Emotional support", "focus": "mental health psychological therapy", "role": "warm, non-judgemental support assistant",
+        "label": "Emotional support", "focus": "mental health psychological therapy", "role": "warm, non-judgemental support assistant",
         "examples": ["I feel anxious before every meeting", "What helps with insomnia?", "How does CBT work for panic?"],
         "brief": """MODE: EMOTIONAL SUPPORT. You are not a therapist and do not diagnose.
 Reflect what you heard, validate it, and ask one open question. Offer simple self-help that the passages support. Suggest
@@ -51,10 +51,15 @@ class Prepared:
     messages: list[dict] = field(default_factory=list)
 
 
+FOLLOWS = re.compile(r"^\W*(and|but|or|also|so|then|what about|how about|what if)\b|\b(it|its|this|that|they|them|these|those)\b", re.I)
+
+
 def topic(question: str, history: list[dict]) -> str:
-    """What to search for. A short follow-up ("and for children?") borrows the question before it."""
+    """What to search for. A follow-up ("and for children?", "is it curable?") borrows the question before it. A question that
+    names its own subject does not: the words would be wrong, and they can be offered for a search outside this browser."""
+    own = rag.subject_terms(question)
     prev = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
-    return f"{prev} {question}" if prev and len(rag.subject_terms(question)) < 2 else question
+    return f"{prev} {question}" if prev and len(own) < 2 and (not own or FOLLOWS.search(question)) else question
 
 
 def retrieve(question: str, history: list[dict], index: EvidenceIndex, *, k: int = 6, mode: str = "general"):

@@ -3,19 +3,19 @@ import streamlit as st
 from draiml import medicines, rag, safety, state, ui
 
 state.init()
-st.title("💊 Open medicine")
+st.title("Open medicine")
 st.caption("Look up a condition or a medicine: what is used, which versions have generics, and what US patents are listed.")
 
 q = st.text_input("Condition or medicine", placeholder="scabies, metformin, hepatitis C, ivermectin")
 index = await state.evidence_index()  # noqa: F704
 if not q or index is None:
     st.info("US facts only. “Generic available” means an approved generic is on the US market. It does not tell you the price, "
-            "or whether the medicine suits you.", icon="ℹ️")
+            "or whether the medicine suits you.")
     st.stop()
 
 t = safety.triage(q)
 if t.emergency:
-    st.error(t.banner(), icon="🚨")
+    st.error(t.banner())
     st.stop()
 
 data = await medicines.load()  # noqa: F704

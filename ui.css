@@ -1,0 +1,89 @@
+/* drAIML's look. Type: Atkinson Hyperlegible Next, made by the Braille Institute for readers with low vision (fonts/OFL.txt).
+   The one loud thing is --marker: an answer looks like a leaflet somebody went through with a highlighter.
+   Selectors start at #root so they win over Streamlit's own classes. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 200 800; font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 200 800; font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --bg: #f3f7f7; --surface: #ffffff; --ink: #12302f; --muted: #4a6463; --accent: #0b6b6a; --accent-ink: #ffffff;
+  --line: #cfdcdb; --warn: #b4232c; --warn-ink: #ffffff; --marker: #ffe680; --marker-ink: #12302f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1716; --surface: #132220; --ink: #e3efee; --muted: #a3bbb9; --accent: #56c4c0;
+    --accent-ink: #062120; --line: #2c4a48; --warn: #f58a90; --warn-ink: #1b0709; --marker: #5c5010; --marker-ink: #fff7d6; }
+}
+:root[data-theme="dark"] { --bg: #0d1716; --surface: #132220; --ink: #e3efee; --muted: #a3bbb9; --accent: #56c4c0;
+  --accent-ink: #062120; --line: #2c4a48; --warn: #f58a90; --warn-ink: #1b0709; --marker: #5c5010; --marker-ink: #fff7d6; }
+
+/* ── the frame ── */
+html, body { margin: 0; height: 100%; background: var(--surface); color: var(--ink);
+  font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.sos { background: var(--warn); color: var(--warn-ink); font-size: 1rem; font-weight: 600; text-align: center; padding: 5px 12px; }
+.sos a { color: inherit; text-underline-offset: 3px; padding: 4px 2px; }
+body > header { position: relative; z-index: 20; display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; align-items: start; gap: 8px 20px;
+  padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; height: 42px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--ink); }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand rect { fill: var(--accent); } .brand path { fill: var(--accent-ink); }
+.account { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 42px; flex-wrap: wrap; }
+.sos a:focus-visible, .brand:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+/* Streamlit stacks its parts up to a million high; isolating it keeps the search results above it */
+#root { flex: 1; min-height: 0; position: relative; isolation: isolate; z-index: 0; }
+@media (max-width: 760px) {
+  body > header { grid-template-columns: auto 1fr; padding: 6px 16px 8px; gap: 4px 12px; }
+  #bonsai-chip { display: none; }   /* the page says the same in words */
+  #ragebar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ── Streamlit inside the frame ── */
+/* it sizes its page to the whole window (100vh), which pushed the question box below the screen */
+#root .stMain, #root [data-testid="stAppViewContainer"] > div { height: 100%; min-height: 0; }
+#root [data-testid="stHeader"] { height: 3.25rem; min-height: 0; background: var(--surface); border: 0; }
+#root [data-testid="stMainBlockContainer"] { max-width: 760px; padding: 4.75rem 1.25rem 2rem; }
+#root [data-testid="stBottomBlockContainer"] { max-width: 760px; padding: .5rem 1.25rem 1rem; }
+#root h1 { font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; padding: 0 0 .25rem; }
+#root h2, #root h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0; padding: 1rem 0 .25rem; }
+#root [data-testid="stCaptionContainer"], #root [data-testid="stCaptionContainer"] * { color: var(--muted); opacity: 1; font-size: .95rem; }
+#root [data-testid="stChatInput"] { border: 2px solid var(--accent); border-radius: 12px; }
+#root [data-testid="stChatInput"] textarea { font-size: 1.1rem; }
+#root [data-testid="stChatInput"] textarea::placeholder { color: var(--muted); opacity: 1; }
+#root :is(input, textarea, [data-testid="stSelectbox"] *) { font-family: inherit; }
+/* a question is the heading of its answer, so it needs no face beside it */
+#root [data-testid="stChatMessage"] { background: none; padding: 0; gap: 0; }
+#root [data-testid^="stChatMessageAvatar"] { display: none; }
+#root .asked { font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin: 1.5rem 0 0; text-wrap: balance; overflow-wrap: anywhere; }
+#root .foot { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+#root .foot a { color: var(--accent); }
+/* examples read as questions, not as a row of cards */
+#root .st-key-examples button { justify-content: flex-start; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: none; min-height: 48px; padding: 8px 2px; }
+#root .st-key-examples button > div { justify-content: flex-start; width: 100%; }
+#root .st-key-examples button p { font-size: 1.1rem; text-align: left; }
+#root .st-key-examples button:hover, #root .st-key-examples button:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+/* ── the marked-up leaflet ── */
+#root .leaflet { margin: .25rem 0 0; }
+#root .leaflet section { margin: 0 0 1.5rem; }
+#root .leaflet .from { margin: 0 0 .4rem; font-size: .95rem; line-height: 1.4; color: var(--muted); }
+#root .leaflet .from a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+#root .leaflet blockquote { margin: 0 0 .6rem; padding: 0; border: 0; font-size: 1.18rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+#root .leaflet mark { background: var(--marker); color: var(--marker-ink); padding: .12em .2em; border-radius: 2px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#root .leaflet .says { margin: 0 0 1rem; font-size: 1.05rem; }
+
+#root [data-testid="stExpandSidebarButton"] { width: auto; padding: 0 10px; gap: 6px; }
+#root [data-testid="stExpandSidebarButton"]::after { content: "Menu"; font-size: 1rem; font-weight: 600; color: var(--ink); }
+@media (max-width: 760px) {
+  #root h1 { font-size: 1.7rem; }
+  #root [data-testid="stMainBlockContainer"] { padding: 3.75rem 1rem 1.5rem; }
+  #root [data-testid="stBottomBlockContainer"] { padding: .4rem 1rem .6rem; }
+}
+@media (forced-colors: active) { #root .leaflet mark { forced-color-adjust: none; } }
+
+#root [data-testid^="stAlertContent"] * { color: var(--ink); }
+#root [data-testid="stMetricValue"] { font-size: 1.5rem; }
+#root [data-testid="stMainBlockContainer"]:has([data-testid="stTabs"]) { max-width: 1120px; }  /* wide tables */
+#root [data-testid="stSidebarNavLink"] { min-height: 44px; font-size: 1.05rem; }
