@@ -271,6 +271,7 @@ for (const p of manifest.files) files[p] = { url: "app/" + p + "?v=" + manifest.
 
 const env = { DRAIML_PAGE_ID: PAGE_ID, DRAIML_ORIGIN: location.origin, DRAIML_EVIDENCE_BASE: new URL("corpus", document.baseURI).href };
 if (canOAuth && !session) env.DRAIML_OAUTH = "1";
+if (window.top !== window) env.DRAIML_FRAMED = "1";              // inside huggingface.co, where browsers keep a page from the person's own computer
 if (["127.0.0.1", "localhost"].includes(location.hostname)) {       // serve.py can pass questions on to Ollama cloud, which refuses web pages
   try { const r = await fetch("relay/ollama/health"); if (r.ok && (await r.json()).relay === "ollama") env.DRAIML_RELAY = new URL("relay/ollama", location.href).href; } catch (_) {}
 }

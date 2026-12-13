@@ -82,7 +82,7 @@ def allow(origin: str, on: str) -> str:
             "2. Run `sudo systemctl restart ollama`.\n")
 
 
-def advice(servers: list[Server], origin: str = "", on: str = "") -> str:
+def advice(servers: list[Server], origin: str = "", on: str = "", framed: bool = False) -> str:
     """What to do next when no model was found. Names the one thing that is missing."""
     origin = origin or ONLINE
     state = {s.state: s for s in reversed(servers)}
@@ -101,9 +101,13 @@ def advice(servers: list[Server], origin: str = "", on: str = "") -> str:
         return f"**No model server on this phone.** To use one on your computer, open drAIML there. [How]({GUIDE})"
     if on == "safari" and origin.startswith("https"):
         return f"**Safari does not let a web page reach your own computer.** Use another browser, or run drAIML on your computer. [How]({GUIDE})"
-    return ("**No model server is running on this computer.**\n\n"
+    if framed:      # an ordinary failure here too, so the page cannot tell whether anything is running
+        return (f"**Browsers do not let drAIML reach your computer from inside another site.** [Open drAIML in its own tab]({origin}/), choose **This computer** there, "
+                f"and allow it if your browser asks. [Full guide]({GUIDE})")
+    return ("**No model server answered on this computer.**\n\n"
+            "If Ollama is already running, your browser may be blocking this page: allow it to reach devices on your network. Otherwise:\n\n"
             "1. Install [Ollama](https://ollama.com/download) and open it.\n2. In a terminal, run this (a 5.2 GB download):\n```\nollama pull qwen3:8b\n```\n"
-            f"{again} If your browser asks whether this page may reach devices on your network, allow it. [Full guide]({GUIDE})")
+            f"{again} [Full guide]({GUIDE})")
 
 
 def hint(e: net.HTTPError) -> str:

@@ -62,7 +62,8 @@ launchctl setenv OLLAMA_ORIGINS "https://pythai-draiml.static.hf.space"
 
 This lets that one page use your Ollama. To undo it, remove the setting and restart Ollama. If `OLLAMA_ORIGINS` is already set, put a comma between the addresses.
 
-**4. Choose it in drAIML.** Open **Answered by** and choose **This computer, or your own address**. drAIML looks for your models, picks one that should fit, and
+**4. Choose it in drAIML.** Online, use [drAIML in its own tab](https://pythai-draiml.static.hf.space/): inside the huggingface.co page, browsers do not let it reach
+your computer. Open **Answered by** and choose **This computer, or your own address**. drAIML looks for your models, picks one that should fit, and
 shows its size. If something is missing, it says what, with the steps for your system. After a change, press **Find models on this computer**.
 
 If your browser asks whether the page may reach devices on your network, allow it. Safari does not allow this from the online version, so run `serve.py` there.
@@ -96,7 +97,8 @@ Leave out anything that identifies a person.
 
 | You see | Do this |
 |---|---|
-| "No model server is running", but Ollama is | Open http://localhost:11434. If it says "Ollama is running", your browser may be blocking the page: allow it to reach your network. |
+| "No model server answered", but Ollama is running | Open http://localhost:11434. If it says "Ollama is running", your browser may be blocking the page: allow it to reach your network. |
+| "Browsers do not let drAIML reach your computer from inside another site" | Open [drAIML in its own tab](https://pythai-draiml.static.hf.space/). |
 | "does not allow this page yet" | Do step 3, then press **Find models on this computer**. |
 | "is not on this computer yet" | Run the `ollama pull` line it shows. |
 | "it used its whole length thinking" | Raise **Longest answer** under **Settings**, or choose another model. |

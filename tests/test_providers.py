@@ -260,13 +260,15 @@ def test_each_local_problem_gets_its_own_advice(monkeypatch):
         found(monkeypatch, **kw)
         return local.advice(asyncio.run(local.find()), origin, on)
     ollama = "http://localhost:11434"
-    assert "No model server is running" in told() and "ollama.com/download" in told()
+    assert "No model server answered" in told() and "ollama.com/download" in told()
     assert "has no model" in told(models={ollama + "/v1": []}) and "ollama pull" in told(models={ollama + "/v1": []})
     for on, word in (("linux", "systemctl edit"), ("mac", "launchctl"), ("windows", "environment variables")):
         said = told(on=on, up=(ollama + "/",))
         assert "does not allow this page" in said and word in said and "https://me.example" in said
     assert "CORS" in told(up=("http://localhost:1234/",))
-    assert "No model server is running" in told(up=("http://localhost:8080/", "http://localhost:8000/"))    # some other program
+    assert "No model server answered" in told(up=("http://localhost:8080/", "http://localhost:8000/"))    # some other program
+    inside = local.advice(asyncio.run(local.find()), "https://me.example", "linux", framed=True)
+    assert "own tab" in inside and "(https://me.example/)" in inside
     assert "phone" in told(on="phone") and "Safari" in told(on="safari")
 
 

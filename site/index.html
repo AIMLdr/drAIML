@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drAIML: medical answers you can check</title>
+<meta name="description" content="Ask a health question and read what open medical sources say, sentence by sentence, with a link to each. Free, open source, and able to run entirely in your browser.">
+<link rel="canonical" href="https://draiml.pythai.net/">
+<meta property="og:title" content="drAIML: medical answers you can check">
+<meta property="og:description" content="Read what open medical sources say, sentence by sentence, with a link to each.">
+<meta property="og:url" content="https://draiml.pythai.net/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%230b3f3f'/%3E%3Cpath d='M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z' fill='%23eefaf8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 200 800; font-display: swap; src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
+:root { color-scheme: light dark; --bg: #dfecea; --surface: #fff; --ink: #0d2b2a; --muted: #43605e; --accent: #0a6261; --accent-ink: #fff; --line: #9fbfbc; --edge: #2b7573; --foot: #8fb5b2;
+  --frame: #0b3f3f; --frame-ink: #eefaf8; --glass: #edf6f5; --warn: #b4232c; --warn-ink: #fff; --marker: #ffe680; --marker-ink: #12302f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #081a1a; --surface: #12302f; --ink: #e6f3f1; --muted: #a9c6c3; --accent: #5fd0cb; --accent-ink: #04201f; --line: #2f5b58; --edge: #4d9a96; --foot: #041010;
+  --frame: #041414; --frame-ink: #e6f3f1; --glass: #0d2625; --warn: #f58a90; --warn-ink: #1b0709; --marker: #5f5311; --marker-ink: #fff7d6; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; } a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.sos { background: var(--warn); color: var(--warn-ink); text-align: center; font-weight: 600; font-size: 1rem; padding: 6px 16px; } .sos a { color: inherit; padding: 4px 2px; }
+header { background: var(--frame); color: var(--frame-ink); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; } .brand svg { width: 30px; }
+header a { color: inherit; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 20px; text-wrap: balance; }
+h2 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 14px; } h3 { font-size: 1.125rem; margin: 0 0 4px; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding-block: 64px 72px; }
+.hero p { margin: 0 0 26px; max-width: 34em; }
+.go { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 10px; } .go:hover { text-decoration: underline; }
+.hero small { display: block; margin-top: 14px; color: var(--muted); font-size: 1rem; }
+.leaf { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-bottom: 6px solid var(--foot); border-radius: 14px; padding: 22px 26px 12px; }
+.leaf .q { font-size: 1.35rem; font-weight: 700; margin: 0 0 16px; } .leaf .src { font-weight: 600; line-height: 1.35; } .leaf .kind { color: var(--muted); font-size: 1rem; margin: 2px 0 6px; }
+.leaf blockquote { margin: 0 0 20px; line-height: 1.75; }
+mark { background: var(--marker); color: var(--marker-ink); padding: 3px 5px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.leaf figcaption { border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); font-size: 1rem; }
+.band { background: var(--glass); border-block: 1px solid var(--line); padding-block: 56px; } section.wrap { padding-block: 56px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 28px 36px; } .cols p { margin: 0; color: var(--muted); }
+.trust { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; } .trust ul { padding-left: 20px; margin: 0; } .trust li { margin-bottom: 12px; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); } th { font-weight: 600; }
+footer { background: var(--frame); color: var(--frame-ink); padding-block: 32px; font-size: 1rem; } footer a { color: inherit; } footer p { margin: 0 0 8px; max-width: 70ch; }
+@media (max-width: 820px) { .hero, .trust { grid-template-columns: minmax(0, 1fr); gap: 36px; } .hero { padding-block: 40px 48px; } section.wrap, .band { padding-block: 40px; } .leaf { padding: 18px 18px 10px; } }
+</style>
+</head>
+<body>
+<div class="sos">Emergency? Call <a href="tel:112">112</a>, <a href="tel:911">911</a>, <a href="tel:999">999</a> or <a href="tel:000">000</a> now.</div>
+<header><div class="wrap">
+  <span class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#eefaf8"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#0b3f3f"/></svg>drAIML</span>
+  <a href="https://github.com/AIMLdr/drAIML">Source code</a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Medical answers you can check</h1>
+    <p>Ask a health question. drAIML searches openly licensed medicine and shows you the sentences that answer it, each under a link to where it came from.</p>
+    <a class="go" href="https://pythai-draiml.static.hf.space/">Ask a question</a>
+    <small>Free, with no account. Information, not a diagnosis.</small>
+  </div>
+  <figure class="leaf">
+    <p class="q">Is there a cure for hepatitis C?</p>
+    <a class="src" href="https://europepmc.org/article/PMC/PMC11440749">Efficacy and safety of direct-acting antiviral regimen for patients with hepatitis C virus genotype 2</a>
+    <div class="kind">Systematic review or meta-analysis, 2024</div>
+    <blockquote><mark>Direct-acting antivirals (DAAs) show high cure rates in treating chronic hepatitis C virus (HCV).</mark></blockquote>
+    <a class="src" href="https://medlineplus.gov/hepatitisc.html">Hepatitis C</a>
+    <div class="kind">Patient reference, US National Library of Medicine, 2026</div>
+    <blockquote><mark>Early diagnosis and treatment of hepatitis C can prevent these complications.</mark></blockquote>
+    <figcaption>Part of a real answer. The highlighted words are the sources' own.</figcaption>
+  </figure>
+</div>
+<div class="band"><div class="wrap">
+  <h2>What you can do with it</h2>
+  <div class="cols">
+    <div><h3>Ask about a condition or medicine</h3><p>If the sources do not cover it well, drAIML says so and offers to search Europe PMC and openFDA.</p></div>
+    <div><h3>Describe what you feel</h3><p>See possible causes, each with the sentence that links it to your words, and questions a clinician may ask.</p></div>
+    <div><h3>Look up a medicine</h3><p>Generics, listed US patents, label text and studies on one page.</p></div>
+    <div><h3>Read about exercises or coping</h3><p>Physiotherapy and emotional support have their own sources and their own cautions.</p></div>
+  </div>
+</div></div>
+<section class="wrap trust">
+  <div>
+    <h2>How far to trust it</h2>
+    <ul>
+      <li><strong>No clinician has reviewed drAIML.</strong> Check anything important with one.</li>
+      <li><strong>It can miss an emergency.</strong> Its fixed rules caught 9 of 30 emergencies worded in new ways. If something is severe, sudden or getting worse, call for help first.</li>
+      <li><strong>Possible causes can leave out the right one.</strong> On 53 descriptions it had not been tuned on, it listed a fitting condition for 37.</li>
+      <li><strong>A quotation can be accurate and still miss the point.</strong> Open the source and read around it.</li>
+    </ul>
+    <p><a href="https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md">Every test and its result, failures included</a></p>
+  </div>
+  <div>
+    <h2>Where your question goes</h2>
+    <table>
+      <tr><th scope="row">Bonsai, in your browser</th><td>Nowhere. The model downloads once, 248 MB, after you agree.</td></tr>
+      <tr><th scope="row">A model on your computer</th><td>Nowhere else. <a href="https://github.com/AIMLdr/drAIML/blob/main/docs/OLLAMA.md">Set up Ollama</a></td></tr>
+      <tr><th scope="row">A hosted model</th><td>To that company, under your own account. <a href="https://github.com/AIMLdr/drAIML/blob/main/docs/HUGGINGFACE.md">Use Hugging Face</a></td></tr>
+      <tr><th scope="row">Donated compute</th><td>To another visitor's computer. Not private.</td></tr>
+    </table>
+  </div>
+</section>
+<div class="band"><div class="wrap">
+  <h2>Help make it better</h2>
+  <div class="cols">
+    <div><h3>Clinicians</h3><p><a href="https://github.com/AIMLdr/drAIML/blob/main/app/draiml/redflags.json">Review the emergency rules</a> and the <a href="https://github.com/AIMLdr/drAIML/blob/main/docs/answer-set-bonsai.json">answers</a>. This is what drAIML needs most.</p></div>
+    <div><h3>Everyone</h3><p><a href="https://github.com/AIMLdr/drAIML/issues">Report a wrong or unsafe answer</a>. Reports are public, so leave out health details.</p></div>
+    <div><h3>Developers</h3><p><a href="https://github.com/AIMLdr/drAIML/blob/main/docs/INSTALLATION.md">Run it yourself</a> or read <a href="https://github.com/AIMLdr/drAIML/blob/main/docs/TECHNICAL.md">how it works</a>.</p></div>
+  </div>
+</div></div>
+</main>
+<footer><div class="wrap">
+  <p>drAIML gives information. It does not diagnose, and does not replace a doctor, physiotherapist or therapist.</p>
+  <p>Open source under the MIT licence, by <a href="https://pythai.net">PYTHAI</a>. This page sets no cookies and loads nothing from other sites.</p>
+</div></footer>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.3 (2026-12-13)
+- Fixed: inside the huggingface.co page, drAIML said no model server was running even when one was. Browsers block that page from reaching your computer, so it now
+  says so and links to drAIML in its own tab.
+
 ## 3.2.2 (2026-12-13)
 - **Larger models on your own Ollama now read all the sources.** On most computers Ollama reads 4,096 tokens and drops the rest without saying so; drAIML's sources and
   answer can need twice that. It now asks for enough room.

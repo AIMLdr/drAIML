@@ -124,7 +124,7 @@ async def find() -> None:
             ready = [x for x in servers if x.models]
             on, memory = local.system()
             if not ready:
-                ss.found["custom"], ss.model, ss.note = [], "", local.advice(servers, os.environ.get("DRAIML_ORIGIN", ""), on)
+                ss.found["custom"], ss.model, ss.note = [], "", local.advice(servers, os.environ.get("DRAIML_ORIGIN", ""), on, bool(os.environ.get("DRAIML_FRAMED")))
                 return
             mine = next((x for x in ready if x.url == ss.custom_url.replace("127.0.0.1", "localhost").rstrip("/")), ready[0])
             ss.custom_url, ss.found["custom"] = mine.url, mine.models
