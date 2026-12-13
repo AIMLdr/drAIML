@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0
+## 3.0.0 (2026-12-12)
 
 Built on v2.0.0 (Space `PYTHAI/drAIML`, commit `308911d`).
 
@@ -28,7 +28,7 @@ Built on v2.0.0 (Space `PYTHAI/drAIML`, commit `308911d`).
 - Search is the `ragesearch/1` standard: several methods fused by rank. The RAGEbar searches the corpus from every page, inside the browser.
 
 **New pages**
-- Open medicine: generics and listed US patents. Corpus: sources, licences, search. Models · Datasets: a checked shortlist and a list of every open
+- Open medicine: generics and listed US patents. Corpus: sources, licences, search. Models and datasets: a checked shortlist and a list of every open
   medical model and dataset found on Hugging Face.
 
 **Changed**

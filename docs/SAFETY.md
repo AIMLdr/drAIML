@@ -44,5 +44,10 @@ treatment. The answers are in [answer-set-bonsai.json](answer-set-bonsai.json). 
 The checks compare an answer with its sources. They can be wrong in both directions: a sentence can match its source and still mislead, and a true
 sentence can be removed.
 
+## What was tested in a browser
+The whole app was run in headless Brave (Chromium) at desktop and phone sizes, with Bonsai answering inside the page. During those questions the page
+requested only its own parts from the CDN. This run found, and led to fixing, a privacy fault: words from one question could be offered as search words
+for the next. Not tested: a physical phone, Safari, Firefox, or sign-in with Hugging Face.
+
 ## Reporting a problem
 Open an issue at [AIMLdr/drAIML](https://github.com/AIMLdr/drAIML/issues). Issues are public, so leave out personal health details.

@@ -6,10 +6,12 @@
 
 ## Ask
 1. Pick who answers under **Answered by**. **Bonsai** runs in your browser: 248 MB, downloaded once after you accept the agreement.
-2. Ask. The answer appears after it has been checked, with its sources below it.
-3. If the corpus has no answer, drAIML shows the words it would search for. Change them if you like, then press **Search**.
+2. Type a question, or press an example. Choose whether the answer is for a patient or a clinician; clinicians also see how the search ranked each source.
+3. With Bonsai, the search's own quotations appear first. The choice may change when Bonsai has finished reading, which can take minutes the first time.
+   Each source is named above its highlighted sentences. The full passages are under **Sources**.
+4. If the corpus has no answer, drAIML shows the words it would search for. Change them if you like, then press **Search**.
 
-Without a model you still get the evidence.
+**Copy answer** and **Save as text** are under each answer. Without a model you still get the evidence.
 
 ## Who answers, and where your question goes
 
@@ -25,7 +27,7 @@ For Ollama: `OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve`,
 ## Look things up
 - **RAGEbar** (top of every page): searches the corpus as you type, in your browser.
 - **Open medicine:** a condition or medicine, its generics, listed US patents, label text and studies.
-- **Models · Datasets:** a shortlist checked against the Hub, and the full list of open medical repositories.
+- **Models and datasets:** a shortlist checked against the Hub, and the full list of open medical repositories.
 
 ## Maintain it
 ```bash
