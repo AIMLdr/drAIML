@@ -34,6 +34,8 @@ nothing, it says so. With its default model, your question stays in your browser
 
 ### [Open drAIML](https://huggingface.co/spaces/PYTHAI/drAIML)
 
+Website: [draiml.pythai.net](https://draiml.pythai.net)
+
 > **Information, not a diagnosis.** No clinician has reviewed drAIML, and its emergency check misses cases. In an emergency, call your local emergency
 > number.
 
