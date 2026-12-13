@@ -63,6 +63,7 @@ To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 |---|---|
 | use drAIML, or choose another model | [Usage](docs/USAGE.md) |
 | run it on your computer | [Installation](docs/INSTALLATION.md) |
+| use larger or medical models | [Ollama](docs/OLLAMA.md), [Hugging Face](docs/HUGGINGFACE.md) |
 | know how far to trust it | [Safety results](docs/SAFETY.md) |
 | know how it works, or change it | [Technical](docs/TECHNICAL.md) |
 | use it from a program or an AI agent | [llms.txt](llms.txt) |

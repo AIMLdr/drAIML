@@ -163,4 +163,4 @@ async def dataset_preview(repo: str, n: int = 5) -> dict:
 
 
 def ollama_command(gguf: str | None) -> str | None:
-    return f"ollama run hf.co/{gguf}" if gguf else None
+    return f"ollama pull hf.co/{gguf}" if gguf else None

@@ -21,25 +21,20 @@ agree to it.
 `index.html` as a file does not work.
 
 ## Use a model on your computer
-1. Start a server with at least one model, for example [Ollama](https://ollama.com/download) with `ollama pull qwen3:8b`. llama.cpp (port 8080),
-   vLLM (port 8000) and LM Studio (port 1234) are found too.
-2. In drAIML, open **Answered by**, choose **This computer, or your own address**, and press **Find models on this computer**.
+1. Start a server with at least one model: [Ollama](OLLAMA.md), llama.cpp (port 8080), vLLM (port 8000) or LM Studio (port 1234).
+2. In drAIML, open **Answered by** and choose **This computer, or your own address**. It looks for models, and says what is missing if there are none.
+3. For another address or a key, open **Address and key** there.
 
-With `serve.py` on its usual port, Ollama needs no settings. With the online version, Ollama must allow the page first. Stop it, then start it like this:
-
-```bash
-OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve
-```
-
-This lets that page use your Ollama while it runs. Models of up to 4 billion parameters choose the sources' sentences; larger ones write, and are checked.
+With `serve.py` on its usual port, Ollama needs no settings. The online version needs [permission from Ollama](OLLAMA.md#on-your-computer) first. Models of up to
+4 billion parameters choose the sources' sentences; larger ones write, and are checked.
 
 ## Use Ollama cloud
-ollama.com does not accept calls from web pages, so there are two ways:
-- **Through your own Ollama:** run `ollama signin`, then choose a model whose name ends in `cloud`. Your question goes to ollama.com.
-- **Through `serve.py`:** choose **Ollama cloud** and enter a key. `serve.py` passes the question on from your computer, and stores nothing.
+Larger models on ollama.com, through your own Ollama or with a key. It needs an account with credit: see [Ollama cloud](OLLAMA.md#ollama-cloud).
 
 ## Use a hosted service
-Choose Hugging Face, Groq, Together, OpenRouter or OpenAI under **Answered by** and enter your key. Hugging Face also has a sign-in on the online version.
+- **Hugging Face:** sign in on the online version, or use a token: see [Hugging Face](HUGGINGFACE.md).
+- **Others:** choose Groq, Together, OpenRouter or OpenAI under **Answered by** and enter your key.
+
 [Usage](USAGE.md#who-answers-and-where-your-question-goes) shows where each choice sends your question.
 
 ## Put it on your own site

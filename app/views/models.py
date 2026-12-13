@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from draiml import catalogue, state
+from draiml import catalogue, local, state
 
 state.init()
 ss = st.session_state
@@ -39,9 +39,9 @@ with tabs[0]:
 
 with tabs[1]:
     st.markdown("Medical fine-tunes with open weights. None is currently served by HF Inference Providers, so run "
-                "them yourself — one line with [Ollama](https://ollama.com) — and point drAIML at it. drAIML talks to "
-                "your machine straight from your browser; nothing passes through a server.")
-    st.code("OLLAMA_ORIGINS=https://pythai-draiml.static.hf.space ollama serve", language="bash")
+                "them on your own computer with [Ollama](https://ollama.com/download). Your question then stays there.\n\n"
+                "Run the line under a model in a terminal, then press **Use via Ollama**. drAIML tells you if Ollama needs anything else. "
+                f"[Full guide]({local.GUIDE})")
     for m in catalogue.curated_models("specialist"):
         with st.container(border=True):
             c1, c2 = st.columns([3, 1])
@@ -58,7 +58,7 @@ with tabs[1]:
                 if c2.button("Use via Ollama", key="sp_" + m["id"]):
                     use("custom", "hf.co/" + m["gguf"], ss.custom_url or "http://localhost:11434/v1")
             else:
-                c1.caption("No open GGUF build found — serve the safetensors with vLLM or TGI, then use “Your endpoint”.")
+                c1.caption("No open GGUF build found — serve the safetensors with vLLM or TGI, then choose “This computer”.")
 
 with tabs[2]:
     st.markdown("Open medical vision-language models (radiology, pathology, dermatology). Image upload in the "

@@ -45,15 +45,15 @@ which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured.
 |---|---|
 | Bonsai | nowhere: it stays in your browser |
 | drAIML.dmind, donated compute | another visitor's computer. Not private. |
-| This computer, or your own address | the address shown. **Find models on this computer** looks for Ollama, llama.cpp and vLLM. |
+| This computer, or your own address | the address shown. drAIML looks for Ollama, llama.cpp, vLLM and LM Studio. |
 | Hugging Face, Groq, Together, OpenRouter | that company, under your account or key |
 | OpenAI | OpenAI, under your key. Its models are not open. |
 | Ollama cloud | ollama.com, under your key |
 
-Keys stay in the tab and are forgotten when it closes. The page shows a price when the service gives one; the service bills you, not drAIML.
+Keys stay in the tab and are forgotten when it closes. A Hugging Face sign-in stays until you sign out or it expires. The page shows a price when the service gives one; the service bills you, not drAIML.
 Leave out names, dates of birth and anything else that identifies a person, whichever model you use.
 
-Local models and Ollama cloud need a little setup: see [Installation](INSTALLATION.md#use-a-model-on-your-computer).
+To set one up, see [Ollama](OLLAMA.md) (local and cloud), [Hugging Face](HUGGINGFACE.md), or [other local servers](INSTALLATION.md#use-a-model-on-your-computer).
 
 ## Look things up
 - **RAGEbar** (top of every page): searches the corpus as you type, in your browser.
@@ -68,5 +68,5 @@ Local models and Ollama cloud need a little setup: see [Installation](INSTALLATI
 | An emergency warning you did not expect | If it is not happening now, press the button under it to go on. |
 | "did not answer" after a model's name | The others continue. The reason follows: often a wrong key, or no credit left. |
 | Bonsai is slow | It can take minutes on an older computer. [WebGPU](../webgpu/README.md) can make it faster. |
-| No Ollama models found | Ollama must allow the page: see [Installation](INSTALLATION.md#use-a-model-on-your-computer). |
+| No models found on your computer | Follow the steps shown. More help: [Ollama](OLLAMA.md#when-something-goes-wrong). |
 | A wrong or unsafe answer | [Report it](https://github.com/AIMLdr/drAIML/issues). Issues are public, so leave out health details. |

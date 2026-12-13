@@ -80,9 +80,11 @@ class Model:
     open: bool | None = None      # open weights; None when the service does not say
     billions: float | None = None
     price: float | None = None    # US dollars per million tokens, in and out together
+    gigabytes: float | None = None   # what it takes on the person's own disk, and at least that in memory
 
     def note(self) -> str:
         return ", ".join(x for x in ("runs on ollama.com" if self.cloud else "", "not open" if self.open is False else "",
+                                     f"{self.gigabytes:.1f} GB" if self.gigabytes and not self.cloud else "",
                                      f"${self.price:.2f} per million tokens" if self.price else "free" if self.price == 0 else "") if x)
 
 
@@ -149,7 +151,13 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
     url = (base_url or endpoint.base_url).rstrip("/") + "/chat/completions"
     payload = {"model": model, "messages": messages, "stream": True}
     payload |= {"max_completion_tokens": max_tokens} if endpoint.new_params else {"max_tokens": max_tokens, "temperature": temperature}
-    events, whole = net.post_sse(url, payload, _headers(key)), False
+    from . import local
+    native = endpoint.place == LOCAL and await local.is_ollama(base_url or endpoint.base_url, key)
+    if native:
+        size = billions(model)
+        url = url.removesuffix("/v1/chat/completions") + "/api/chat"
+        payload = local.payload(model, messages, max_tokens, temperature, small=size is not None and size <= SMALL_BILLIONS, cloud=_cloud(model))
+    events, whole, wrote = (net.post_lines if native else net.post_sse)(url, payload, _headers(key)), False, False
     while True:
         try:    # the first word can take minutes on a person's own computer; a hosted model that is silent this long has stalled
             data = await asyncio.wait_for(anext(events), PATIENCE[endpoint.place])
@@ -166,6 +174,17 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
             continue
         if ev.get("error"):
             raise net.HTTPError(500, json.dumps(ev["error"]), url)
+        if native:
+            d = ev.get("message") or {}
+            if d.get("thinking"):
+                yield "reasoning", d["thinking"]
+            if d.get("content"):
+                wrote = True
+                yield "content", d["content"]
+            whole = whole or bool(ev.get("done"))
+            if ev.get("done_reason") == "length" and not wrote:
+                raise Stalled("it used its whole length thinking, before it wrote anything. Allow a longer answer under Settings")
+            continue
         for ch in ev.get("choices") or []:
             d = ch.get("delta") or {}
             r = d.get("reasoning_content") or d.get("reasoning")
@@ -208,8 +227,9 @@ async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str 
     if endpoint.place == LOCAL:
         try:    # Ollama says which of its models really run on ollama.com; the OpenAI list does not
             tags = (await net.get_json(base.removesuffix("/v1") + "/api/tags", _headers(key)))["models"]
-            return sorted((Model(m["name"], bool(m.get("remote_host")) or _cloud(m["name"]), None, billions((m.get("details") or {}).get("parameter_size") or ""))
-                           for m in tags if "bert" not in (m.get("details") or {}).get("family", "")), key=lambda m: (m.cloud, m.id))
+            return sorted((Model(m["name"], bool(m.get("remote_host")) or _cloud(m["name"]), None, billions((m.get("details") or {}).get("parameter_size") or ""),
+                                 gigabytes=(m.get("size") or 0) / 1e9 or None)
+                           for m in tags if "bert" not in (m.get("details") or {}).get("family", "") and not NOT_CHAT.search(m["name"])), key=lambda m: (m.cloud, m.id))
         except (net.HTTPError, KeyError, TypeError, ValueError):
             pass        # another server: it has the OpenAI list
     j = await net.get_json(base + "/models", _headers(key))
@@ -228,16 +248,6 @@ async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str 
 
 NOT_CHAT = re.compile(r"embed|whisper|tts|speech|audio|image|dall-e|moderation|rerank|guard|realtime|transcribe|davinci|babbage|sora|minilm|bge-", re.I)
 LOCAL_SERVERS = (("Ollama", "http://localhost:11434/v1"), ("llama.cpp", "http://localhost:8080/v1"), ("vLLM", "http://localhost:8000/v1"), ("LM Studio", "http://localhost:1234/v1"))
-
-
-async def find_local(key: str | None = None) -> list[tuple[str, str, list[Model]]]:
-    """Model servers running on this computer: (name, address, models)."""
-    async def look(name, url):
-        try:
-            return name, url, await asyncio.wait_for(find_models(ENDPOINTS["custom"], key, url), 6)
-        except Exception:  # noqa: BLE001: nothing there, or it does not allow this page; the caller explains both
-            return name, url, []
-    return [x for x in await asyncio.gather(*(look(*s) for s in LOCAL_SERVERS)) if x[2]]
 
 
 def where(engine: str, model: str = "", base_url: str = "", known: Model | None = None) -> tuple[str, str]:

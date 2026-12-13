@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.2 (2026-12-13)
+- **Larger models on your own Ollama now read all the sources.** On most computers Ollama reads 4,096 tokens and drops the rest without saying so; drAIML's sources and
+  answer can need twice that. It now asks for enough room.
+- **Choosing "This computer" looks for models by itself**, picks one likely to fit, and shows each one's size. If there are none, it says which one thing is missing
+  (not running, not allowed, no model) with the steps for Linux, macOS or Windows.
+- Errors from a model on your computer say what to do: not enough memory, not downloaded, or no Ollama cloud credit.
+- The search's quotations show while your own model works. Leaving a question ends the model's work too.
+- Fixed: a letter such as "é" could be damaged while an answer arrived.
+- Docs: step-by-step guides for [Ollama](docs/OLLAMA.md) and [Hugging Face](docs/HUGGINGFACE.md). Fixed: the advice for Ollama on Linux did not work when it already runs in the background.
+
 ## 3.2.1 (2026-12-13)
 - **Fixed: agreeing to run Bonsai looked as if nothing had happened.** The agreement stayed over the page for the whole download, and on a phone its progress was
   below the edge of the screen. It now closes at once, is shorter, and fits a phone.

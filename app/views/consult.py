@@ -4,7 +4,7 @@ import re
 
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, council, engines, gaps, ingest, net, panel, rag, safety, share, state, ui
+from draiml import bonsai, catalogue, consult, council, engines, gaps, ingest, local, net, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -108,38 +108,41 @@ def failure(e: Exception) -> str:
     if isinstance(e, net.HTTPError):
         hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
                 429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now."}.get(e.status, "")
-        return f"The model did not answer ({e.message()}). {hint}"
+        return f"The model did not answer ({e.message()}). {local.is_local(e.url) and local.hint(e) or hint}"
     if isinstance(e, bonsai.BonsaiError):
         return "You stopped Bonsai. It starts again with your next question." if str(e) == "stopped" else f"Bonsai stopped: {e}. Reload the page and try again."
     if isinstance(e, engines.Stalled):
         return f"The model stopped: {e}. Nothing it wrote is shown. Try again, or choose another model."
-    return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
+    return f"The model could not be reached ({type(e).__name__}). If it runs on your computer, check that it is running, then press “Find models on this computer” under “Answered by”."
 
 
 async def find() -> None:
     """Ask the chosen service, or this computer, which models it has."""
     try:
-        if ss.engine == "custom" and engines.urlsplit(ss.custom_url).hostname in ("localhost", "127.0.0.1"):
-            servers = await engines.find_local(state.key_for("custom"))
-            mine = next((x for x in servers if x[1] == ss.custom_url.replace("127.0.0.1", "localhost").rstrip("/")), servers[0] if servers else None)
-            if mine:
-                ss.custom_url, ss.found["custom"] = mine[1], mine[2]
-                if ss.model not in [m.id for m in mine[2]]:
-                    ss.model = mine[2][0].id
-                ss.note = f"{mine[0]} at {mine[1]}: {len(mine[2])} models." + (f" Also running: {', '.join(f'{n} at {u}' for n, u, _ in servers if u != mine[1])}." if len(servers) > 1 else "")
+        if ss.engine == "custom" and local.is_local(ss.custom_url):
+            servers = await local.find(ss.custom_url, state.key_for("custom"))
+            ready = [x for x in servers if x.models]
+            on, memory = local.system()
+            if not ready:
+                ss.found["custom"], ss.model, ss.note = [], "", local.advice(servers, os.environ.get("DRAIML_ORIGIN", ""), on)
                 return
+            mine = next((x for x in ready if x.url == ss.custom_url.replace("127.0.0.1", "localhost").rstrip("/")), ready[0])
+            ss.custom_url, ss.found["custom"] = mine.url, mine.models
+            ids, wanted = [m.id for m in mine.models], ss.model
+            if wanted not in ids:
+                ss.model = f"{wanted}:latest" if f"{wanted}:latest" in ids else local.best(mine.models, memory)
+            here = sum(not m.cloud for m in mine.models)
+            others = ", ".join(f"{x.name or 'another'} at {x.url}" for x in ready if x is not mine)
+            ss.note = (f"{mine.name or 'Your server'} at {mine.url}: {here} on this computer" + (f", {len(mine.models) - here} on ollama.com" if here < len(mine.models) else "") + "."
+                       + ("" if here else " None of these runs on this computer.") + (f" Also running: {others}." if others else ""))
+            if wanted and wanted != ss.model and f"{wanted}:latest" != ss.model:
+                ss.note = (f"**{wanted} is not on this computer yet.** " + (f"In a terminal, run:\n```\nollama pull {wanted}\n```\nThen press **Find models on this computer** and choose it." if mine.name == "Ollama" else "")
+                           + (f" Until then, {ss.model} answers." if ss.model else ""))
+            return
         ss.found[ss.engine] = await engines.find_models(ep, state.key_for(ss.engine), ss.custom_url if ss.engine == "custom" else None)
         ss.note = f"{len(ss.found[ss.engine])} models."
     except Exception as e:  # noqa: BLE001
-        ss.note = setup_help(e)
-
-
-def setup_help(e: Exception) -> str:
-    if ss.engine == "custom":
-        return ("No model server answered. If Ollama is running, it may not allow this page yet. Stop it, then start it with:\n\n"
-                f"`OLLAMA_ORIGINS={os.environ.get('DRAIML_ORIGIN') or 'https://pythai-draiml.static.hf.space'} ollama serve`\n\n"
-                "Your browser may also ask whether this page may reach devices on your network: allow it. Safari does not allow this at all.")
-    return failure(e)
+        ss.note = failure(e)
 
 
 with controls:
@@ -155,17 +158,28 @@ with who:
         ss.model, ss.note = first, ""
     kept(st.selectbox, "Who answers", "engine", list(labels), changed=new_engine, format_func=labels.get)
     ep = engines.ENDPOINTS[ss.engine]
-    if ep.needs_key or ss.engine == "custom":
+    def note() -> None:
+        if ss.get("note"):
+            (st.info if "**" in ss.note else st.caption)(ss.note)      # steps to follow, or a plain count
+
+    def key_field() -> None:
+        ss.api_keys.setdefault(ss.engine, "")
+        kept(st.text_input, ep.key_label, ss.engine, store=ss.api_keys, type="password", help=ep.key_help)
+        ss.api_keys[ss.engine] = ss.api_keys[ss.engine].strip()
+        st.caption("The key stays in this tab and is sent only to " + ("the address above." if ss.engine == "custom" else f"{ep.short}."))
+    if ep.needs_key:
         if ss.engine == "hf" and ss.get("hf_oauth"):
             st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
         elif ep.base_url:
-            ss.api_keys.setdefault(ss.engine, "")
-            kept(st.text_input, ep.key_label, ss.engine, store=ss.api_keys, type="password", help=ep.key_help)
-            ss.api_keys[ss.engine] = ss.api_keys[ss.engine].strip()
-            st.caption("The key stays in this tab and is sent only to " + ("the address below." if ss.engine == "custom" else f"{ep.short}."))
+            key_field()
     hosted = await catalogue.hosted_engines() if ss.engine == "hf" or (ss.mode == "causes" and state.key_for("hf")) else []  # noqa: F704
     if ss.engine == "custom":
-        kept(st.text_input, "Address (OpenAI-compatible /v1)", "custom_url")
+        if not ss.get("looked") and local.is_local(ss.custom_url):      # choosing "this computer" is the request to look on it
+            ss.looked = True
+            with st.spinner("Looking for models on this computer…"):
+                await find()  # noqa: F704
+            st.rerun()
+        note()
     ss.model = pick_model("Model", ss.model, "pick", hosted)
     if ss.engine == "ollama" and not ep.base_url:
         st.info("Ollama cloud does not accept questions from a web page. Two ways to use it: run drAIML on your computer (`python3 serve.py`), or sign in with "
@@ -179,8 +193,12 @@ with who:
     if ep.lists and ep.base_url and st.button("Find models on this computer" if ss.engine == "custom" else f"List {ep.short}'s models", disabled=ep.needs_key and not state.key_for(ss.engine)):
         await find()  # noqa: F704
         st.rerun()
-    if ss.get("note"):
-        st.caption(ss.note)
+    if ss.engine == "custom":
+        with st.expander("Address and key", expanded=not local.is_local(ss.custom_url)):
+            kept(st.text_input, "Address (OpenAI-compatible, ends in /v1)", "custom_url")
+            key_field()
+    else:
+        note()
     if ss.engine == "bonsai" and bonsai.available():
         bs = await bonsai.status()  # noqa: F704
         st.caption("Ready." if bs.get("loaded") else "Saved in this browser; starts with your first question." if bs.get("cached")
@@ -344,13 +362,19 @@ async def start_bonsai() -> bool:
 async def write(p: consult.Prepared, key) -> tuple[str, str]:
     """The model's text, read to the end before anything is shown. Returns (text, receipt)."""
     text, receipt, note = "", "", st.empty()
-    note.caption("Writing… the answer appears once it has been checked.")
+    mine = ss.engine == "custom" and engines.where(ss.engine, ss.model, ss.custom_url, known(ss.engine, ss.model))[0] == engines.LOCAL
+    note.caption("Your computer is loading the model and reading the sources. The first answer takes longest." if mine else
+                 "Writing… the answer appears once it has been checked.")
+    thinking = False
     async for kind, d in engines.stream_chat(ep, ss.model, p.messages, key=key, base_url=ss.custom_url if ss.engine == "custom" else None,
                                              max_tokens=max_tokens, temperature=temperature):
         if kind == "content":
             text += d
             if len(text) % 5 == 0:
                 note.caption(f"Writing… {len(text.split())} words. The answer appears once it has been checked.")
+        elif kind == "reasoning" and not thinking:
+            thinking = True
+            note.caption("Thinking… the answer appears once it has been checked.")
         elif kind == "receipt":
             receipt = d
     note.empty()
@@ -479,8 +503,8 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         if not ready:
             ss.history.append({**base, "kind": "evidence", "content": ("**Bonsai is not running." if ss.engine == "bonsai" else "**No model is set up.") + " This is what the sources say:**\n\n" + (consult.review("", p.hits, question, True).text or "Read the passages below.")})
             return
-        if quotes:  # the search already has good sentences; the model can take minutes on a slow device
-            show_early(p, "What the search found first. The model is still reading, and may change the choice.")
+        if quotes or ss.engine == "custom":  # the search already has good sentences; the model can take minutes on a slow device
+            show_early(p, "What the search found first. The model is still reading, and " + ("may change the choice." if quotes else "its answer will replace this."))
         try:
             text, receipt = await write(p, key)
         except asyncio.CancelledError:

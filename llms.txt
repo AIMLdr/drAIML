@@ -59,6 +59,8 @@ Grades: guideline, reference (patient information), label (drug label), review, 
 ## Docs
 - [README](https://github.com/AIMLdr/drAIML/blob/main/README.md): what drAIML is
 - [Installation](https://github.com/AIMLdr/drAIML/blob/main/docs/INSTALLATION.md): run it on a computer, with local or hosted models
+- [Ollama](https://github.com/AIMLdr/drAIML/blob/main/docs/OLLAMA.md): models on a computer or on Ollama cloud, step by step
+- [Hugging Face](https://github.com/AIMLdr/drAIML/blob/main/docs/HUGGINGFACE.md): hosted models, and medical models through Ollama
 - [Usage](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md): for people using the app
 - [Technical](https://github.com/AIMLdr/drAIML/blob/main/docs/TECHNICAL.md): how it works, the code, rebuilding the corpus
 - [Safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md): what was measured, and what was not

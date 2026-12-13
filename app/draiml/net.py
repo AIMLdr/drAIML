@@ -6,6 +6,8 @@ OpenAI-compatible chat completions.
 from __future__ import annotations
 
 import asyncio
+import codecs
+import contextlib
 import json
 import sys
 from typing import Any, AsyncIterator
@@ -51,24 +53,31 @@ if IN_BROWSER:
         h = {"Content-Type": "application/json", **(headers or {})}
         return json.loads(await (await _fetch(url, "POST", h, json.dumps(payload))).string())
 
-    async def post_sse(url: str, payload: dict, headers: dict | None = None) -> AsyncIterator[str]:
-        """Yield the `data:` payloads of an SSE response as they arrive."""
-        h = {"Content-Type": "application/json", "Accept": "text/event-stream", **(headers or {})}
+    async def answers(url: str) -> bool:
+        """Is anything there, even if it does not let this page read it?"""
+        try:
+            await asyncio.wait_for(pyfetch(url, mode="no-cors"), 6)
+            return True
+        except Exception:
+            return False
+
+    async def post_lines(url: str, payload: dict, headers: dict | None = None) -> AsyncIterator[str]:
+        """Yield the lines of a response as they arrive. Leaving early ends the request, so the model stops working."""
+        h = {"Content-Type": "application/json", **(headers or {})}
         resp = await _fetch(url, "POST", h, json.dumps(payload))
         reader = resp.js_response.body.getReader()
-        buf = ""
-        while True:
-            chunk = await reader.read()
-            if chunk.done:
-                break
-            buf += bytes(chunk.value.to_py()).decode("utf-8", "replace")
-            while "\n" in buf:
-                line, buf = buf.split("\n", 1)
-                line = line.strip()
-                if line.startswith("data:"):
-                    yield line[5:].strip()
-        if buf.strip().startswith("data:"):
-            yield buf.strip()[5:].strip()
+        text, buf = codecs.getincrementaldecoder("utf-8")("replace"), ""     # a chunk can end in the middle of a letter
+        try:
+            while not (chunk := await reader.read()).done:
+                buf += text.decode(bytes(chunk.value.to_py()))
+                while "\n" in buf:
+                    line, buf = buf.split("\n", 1)
+                    if line.strip():
+                        yield line.strip()
+            if buf.strip():
+                yield buf.strip()
+        finally:
+            reader.cancel()
 
 else:
     import urllib.error
@@ -93,14 +102,28 @@ else:
         raw = await asyncio.to_thread(lambda: _open(url, "POST", h, json.dumps(payload).encode()).read())
         return json.loads(raw)
 
-    async def post_sse(url: str, payload: dict, headers: dict | None = None) -> AsyncIterator[str]:
-        h = {"Content-Type": "application/json", "Accept": "text/event-stream", **(headers or {})}
-        resp = await asyncio.to_thread(lambda: _open(url, "POST", h, json.dumps(payload).encode()))
-        while True:
-            line = await asyncio.to_thread(resp.readline)
-            if not line:
-                break
-            line = line.decode("utf-8", "replace").strip()
+    async def answers(url: str) -> bool:
+        try:
+            await asyncio.to_thread(lambda: _open(url, timeout=6).close())
+            return True
+        except HTTPError:
+            return True
+        except Exception:
+            return False
+
+    async def post_lines(url: str, payload: dict, headers: dict | None = None) -> AsyncIterator[str]:
+        h = {"Content-Type": "application/json", **(headers or {})}
+        resp = await asyncio.to_thread(lambda: _open(url, "POST", h, json.dumps(payload).encode(), timeout=600))
+        with resp:
+            while line := await asyncio.to_thread(resp.readline):
+                if line.strip():
+                    yield line.decode("utf-8", "replace").strip()
+
+
+async def post_sse(url: str, payload: dict, headers: dict | None = None) -> AsyncIterator[str]:
+    """Yield the `data:` payloads of an SSE response as they arrive."""
+    async with contextlib.aclosing(post_lines(url, payload, {"Accept": "text/event-stream", **(headers or {})})) as lines:
+        async for line in lines:
             if line.startswith("data:"):
                 yield line[5:].strip()
 

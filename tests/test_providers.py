@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from draiml import engines, net
+from draiml import engines, local, net
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import serve  # noqa: E402
@@ -190,3 +190,120 @@ def test_the_relay_passes_on_nothing_else(relay):
 
 def test_the_relay_says_it_is_there(relay):
     assert json.loads(relay[0]("/relay/ollama/health", "GET")[1]) == {"relay": "ollama"}
+
+
+# ── models on the person's own computer ──
+def lines(*events, seen):
+    async def post(url, payload, headers=None):
+        seen.update(url=url, payload=payload)
+        for e in events:
+            yield json.dumps(e)
+    return post
+
+
+def own_ollama(monkeypatch, *events, model="qwen3:8b", text="q", **kw):
+    seen = {}
+    monkeypatch.setattr(local, "_ollama", {"http://localhost:11434": True})
+    monkeypatch.setattr(net, "post_lines", lines(*events, seen=seen))
+    said = asyncio.run(engines.complete(engines.ENDPOINTS["custom"], model, [{"role": "user", "content": text}], base_url="http://localhost:11434/v1", **kw))
+    return said, seen
+
+
+def test_ollama_is_given_room_for_all_the_sources(monkeypatch):
+    done = {"message": {"content": "lo"}, "done": True, "done_reason": "stop"}
+    said, seen = own_ollama(monkeypatch, {"message": {"thinking": "hm"}}, {"message": {"content": "Hel"}}, done, text="x" * 24000, max_tokens=1500)
+    assert said == ("hm", "Hello") and seen["url"] == "http://localhost:11434/api/chat"
+    assert seen["payload"]["options"]["num_ctx"] == 16384 and seen["payload"]["options"]["num_predict"] == 1500
+    assert own_ollama(monkeypatch, done)[1]["payload"]["options"]["num_ctx"] == 8192                       # the same for short texts, so it is not loaded twice
+    assert own_ollama(monkeypatch, done, model="qwen3:0.6b")[1]["payload"]["options"]["num_ctx"] == 4096
+    assert "num_ctx" not in own_ollama(monkeypatch, done, model="gpt-oss:120b-cloud")[1]["payload"]["options"]
+
+
+def test_ollama_replies_that_are_cut_off_or_fail(monkeypatch):
+    with pytest.raises(engines.Stalled, match="cut off"):
+        own_ollama(monkeypatch, {"message": {"content": "Take this"}})
+    with pytest.raises(engines.Stalled, match="thinking"):
+        own_ollama(monkeypatch, {"message": {"thinking": "hm"}}, {"message": {"content": ""}, "done": True, "done_reason": "length"})
+    with pytest.raises(net.HTTPError) as e:
+        own_ollama(monkeypatch, {"error": "model requires more system memory (9.1 GiB) than is available (2.0 GiB)"})
+    assert "smaller model" in local.hint(e.value)
+    assert "ollama pull qwen3:8b" in local.hint(net.HTTPError(404, '{"error":"model \'qwen3:8b\' not found"}', "http://localhost:11434/api/chat"))
+
+
+def test_only_ollama_gets_its_own_interface(monkeypatch):
+    async def get(url, headers=None):
+        raise net.HTTPError(404, "", url)
+    monkeypatch.setattr(net, "get_json", get)
+    monkeypatch.setattr(local, "_ollama", {})
+    assert asyncio.run(local.is_ollama("http://localhost:8080/v1")) is False
+
+
+def found(monkeypatch, models=None, up=()):
+    """Every server fails for this page, except those in models. Those in up still answer."""
+    asked = []
+
+    async def find_models(ep, key=None, url=None):
+        asked.append((url, key))
+        if url in (models or {}):
+            return models[url]
+        raise OSError("Failed to fetch")
+
+    async def answers(url):
+        return url in up
+    monkeypatch.setattr(engines, "find_models", find_models)
+    monkeypatch.setattr(net, "answers", answers)
+    return asked
+
+
+def test_each_local_problem_gets_its_own_advice(monkeypatch):
+    def told(on="linux", origin="https://me.example", **kw):
+        found(monkeypatch, **kw)
+        return local.advice(asyncio.run(local.find()), origin, on)
+    ollama = "http://localhost:11434"
+    assert "No model server is running" in told() and "ollama.com/download" in told()
+    assert "has no model" in told(models={ollama + "/v1": []}) and "ollama pull" in told(models={ollama + "/v1": []})
+    for on, word in (("linux", "systemctl edit"), ("mac", "launchctl"), ("windows", "environment variables")):
+        said = told(on=on, up=(ollama + "/",))
+        assert "does not allow this page" in said and word in said and "https://me.example" in said
+    assert "CORS" in told(up=("http://localhost:1234/",))
+    assert "No model server is running" in told(up=("http://localhost:8080/", "http://localhost:8000/"))    # some other program
+    assert "phone" in told(on="phone") and "Safari" in told(on="safari")
+
+
+def test_the_key_goes_only_to_the_persons_own_address(monkeypatch):
+    asked = found(monkeypatch)
+    asyncio.run(local.find("http://127.0.0.1:9000/v1", "secret"))
+    assert [u for u, k in asked if k] == ["http://127.0.0.1:9000/v1"] and len(asked) == 5
+
+
+def test_the_first_choice_fits_and_stays_on_the_computer():
+    M = engines.Model
+    a, b, c = M("a:4b", billions=4, gigabytes=2.5), M("b:8b", billions=8, gigabytes=5.2), M("c:70b", billions=70, gigabytes=43)
+    cloud = M("z-cloud", cloud=True, billions=120)
+    assert local.best([cloud, a, b, c]) == "b:8b" and local.best([a, b], memory=4) == "a:4b" and local.best([cloud]) == "" and local.best([c]) == "c:70b"
+
+
+def test_the_kind_of_computer_is_recognised():
+    chrome = "Mozilla/5.0 ({}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 {}Safari/537.36"
+    assert [local._system(chrome.format(p, m)) for p, m in (("X11; Linux x86_64", ""), ("Windows NT 10.0", ""), ("Macintosh; Intel Mac OS X 10_15", ""), ("Linux; Android 15", "Mobile "))] == ["linux", "windows", "mac", "phone"]
+    assert local._system("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1 (KHTML, like Gecko) Version/19.0 Safari/605.1") == "safari"
+
+
+def test_reading_a_real_stream_by_line():
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write('{"a":"é"}\n\ndata: x\nlast'.encode())
+
+        def log_message(self, *a):
+            pass
+    s = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{s.server_address[1]}/"
+
+    async def read(post):
+        return [x async for x in post(url, {})]
+    assert asyncio.run(read(net.post_lines)) == ['{"a":"é"}', "data: x", "last"] and asyncio.run(read(net.post_sse)) == ["x"]
+    assert asyncio.run(net.answers(url)) and not asyncio.run(net.answers("http://127.0.0.1:9/"))
+    s.shutdown()
