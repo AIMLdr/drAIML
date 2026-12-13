@@ -1,340 +1,279 @@
+import asyncio
+
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, engines, net, share, state
+from draiml import bonsai, catalogue, consult, engines, gaps, ingest, net, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
+ss.setdefault("mode", "general")
+ss.setdefault("audience", "patient")
+ss.setdefault("gap", None)      # {"question", "terms"}: a question waiting for a decision about searching
+ss.setdefault("queue", None)    # work a button asked for: {"question", "not_now"?, "terms"?}
 
-st.title({"general": "🩺 drAIML consultation", "physiotherapy": "🦴 drAIML · physiotherapy",
-          "psychotherapy": "🧠 drAIML · psychotherapy support"}.get(ss.get("mode", "general"), "🩺 drAIML consultation"))
-st.caption("Describe symptoms or ask a health question. drAIML checks for emergencies first, retrieves openly "
-           "licensed medical evidence, then answers with citations and a Hippocratic review. Information only — "
-           "not a diagnosis.")
-
-hosted = await catalogue.hosted_engines()  # noqa: F704  (stlite supports top-level await)
-hosted_ids = [e["id"] for e in hosted]
+st.title("🩺 drAIML")
+st.markdown("Ask a health question. drAIML answers from openly licensed medicine, and shows its sources.")
 
 
-def model_picker(label: str, engine_key: str, current: str, key: str) -> str:
-    if engine_key == "bonsai":
-        st.markdown(f"**Model** · [{bonsai.TITLE}]({bonsai.MODEL_URL}) · apache-2.0")
+# ── engine (sidebar) ──
+def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
+    if ss.engine == "bonsai":
+        st.markdown(f"[{bonsai.TITLE}]({bonsai.MODEL_URL}) · Apache-2.0")
         return bonsai.MODEL_ID
-    if engine_key == "hf":
-        ids = hosted_ids or [current]
-        idx = ids.index(current) if current in ids else 0
+    if ss.engine == "hf":
         info = {e["id"]: e for e in hosted}
-
-        def fmt(i):
-            e = info.get(i, {})
-            tag = "★ " if e.get("curated") else ""
-            vis = " 🖼" if e.get("vision") else ""
-            return f"{tag}{i}{vis} · {e.get('licence', '')}"
-        return st.selectbox(label, ids, index=idx, format_func=fmt, key=key)
-    ep = engines.ENDPOINTS[engine_key]
-    opts = list(ep.suggested) + ["(type a model id)"]
+        ids = list(info) or [current or "openai/gpt-oss-120b"]
+        return st.selectbox(label, ids, index=ids.index(current) if current in ids else 0, key=key,
+                            format_func=lambda i: ("★ " if info.get(i, {}).get("curated") else "") + i)
+    opts = [*engines.ENDPOINTS[ss.engine].suggested, "(type a model id)"]
     choice = st.selectbox(label, opts, index=opts.index(current) if current in opts else len(opts) - 1, key=key + "_sel")
-    if choice == "(type a model id)":
-        default = current if current not in ep.suggested else ""
-        return st.text_input("Model id", value=default, key=key + "_txt",
-                             placeholder="e.g. hf.co/mradermacher/II-Medical-8B-i1-GGUF or ii-medical:8b").strip()
-    return choice
+    if choice != "(type a model id)":
+        return choice
+    return st.text_input("Model id", value="" if current in opts else current, key=key + "_txt", placeholder="e.g. qwen3:8b").strip()
 
 
 with st.sidebar:
-    st.subheader("Engine")
     labels = {k: v.label for k, v in engines.ENDPOINTS.items()}
-    prev_engine = ss.engine
-    ss.engine = st.selectbox("Source", list(labels), index=list(labels).index(ss.engine), format_func=labels.get)
+    before = ss.engine
+    ss.engine = st.selectbox("Who answers", list(labels), index=list(labels).index(ss.engine), format_func=labels.get)
     ep = engines.ENDPOINTS[ss.engine]
-    if ss.engine != prev_engine:  # a model id from one provider means nothing to another
+    if ss.engine != before:  # a model id from one provider means nothing to another
         ss.model = ep.suggested[0] if ep.suggested else ("openai/gpt-oss-120b" if ss.engine == "hf" else "")
-        ss.model2 = ep.suggested[1] if len(ep.suggested) > 1 else ""
-        for w in ("model_pick", "model_pick_sel", "model_pick_txt", "model2_pick", "model2_pick_sel", "model2_pick_txt"):
+        for w in ("pick", "pick_sel", "pick_txt"):
             ss.pop(w, None)
+    hosted = await catalogue.hosted_engines() if ss.engine == "hf" else []  # noqa: F704
     if ss.engine == "custom":
-        ss.custom_url = st.text_input("Base URL (OpenAI-compatible /v1)", ss.custom_url)
-    ss.model = model_picker("Model", ss.engine, ss.model, "model_pick")
-    if ss.engine == "bonsai":
-        st.caption(ep.key_help)
-        if not bonsai.available():
-            st.warning("Bonsai runs in the browser version of drAIML (huggingface.co/spaces/PYTHAI/drAIML).")
-        else:
-            bs = await bonsai.status()  # noqa: F704
-            if bs.get("loaded"):
-                st.success("Ready in this browser.", icon="🌱")
-            elif bs.get("cached"):
-                st.info("Kept in this browser: it starts on your first question.", icon="🌱")
+        ss.custom_url = st.text_input("Address (OpenAI-compatible /v1)", ss.custom_url)
+    ss.model = pick_model("Model", ss.model, "pick", hosted)
+    place, sentence = engines.where(ss.engine, ss.model, ss.custom_url)
+    (st.success if place in ("this computer", "your endpoint") else st.warning)(sentence)
+    if ss.engine == "bonsai" and bonsai.available():
+        bs = await bonsai.status()  # noqa: F704
+        st.caption("Ready." if bs.get("loaded") else "Saved in this browser; starts with your first question." if bs.get("cached")
+                   else f"Downloads once ({bonsai.SIZE_MB} MB) after you accept the agreement.")
+        if (bs.get("cached") or bs.get("loaded")) and st.button("Remove Bonsai from this browser"):
+            await bonsai.forget()  # noqa: F704
+            st.rerun()
+    with st.expander("Keys and settings"):
+        if ep.needs_key or ss.engine == "custom":
+            if ss.engine == "hf" and ss.get("hf_oauth"):
+                st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
             else:
-                st.info(f"Not downloaded yet. the drAIML agreement opens on your first question ({bonsai.SIZE_MB} MB once).",
-                        icon="🌱")
-            b1, b2 = st.columns(2)
-            if not bs.get("loaded") and b1.button("Load now", use_container_width=True,
-                                                  help="Opens the drAIML agreement, then loads Bonsai into this browser"):
-                ss.bonsai_load = True
-            if (bs.get("cached") or bs.get("loaded")) and b2.button(
-                    "Remove", use_container_width=True, help="Remove Bonsai from this browser"):
-                await bonsai.forget()  # noqa: F704
-                st.rerun()
-    elif ss.engine == "dmind":
-        st.caption(ep.key_help)
-    elif not (ss.engine == "hf" and ss.get("hf_oauth")):
-        k = st.text_input(ep.key_label, value=ss.api_keys.get(ss.engine, ""), type="password", help=ep.key_help)
-        if k != ss.api_keys.get(ss.engine, ""):
-            ss.api_keys[ss.engine] = k.strip()
-        if ss.engine == "hf" and not k:
-            st.caption("…or use **Sign in with Hugging Face** in the top bar.")
-    if ss.engine == "custom":
-        st.caption(ep.key_help)
-
-    if bonsai.available():
-        st.subheader("❤️ Help save lives")
-        ds = await bonsai.donate_status()  # noqa: F704
-        if ds.get("on"):
-            st.caption(f"{'🟢' if ds.get('state') == 'sharing' else '⏸️'} {ds.get('note') or 'donating'} · "
-                       f"{ds.get('jobs', 0)} jobs · {ds.get('luv', '0')} LUV")
-        else:
-            st.caption("Lend part of this computer (CPU, RAM, GPU) to drAIML.dmind and earn SHAMBA LUV.")
-        if st.button("❤️ Open the donation panel", use_container_width=True,
-                     help="Sign in with login333 · drAIML, choose and confirm your CPU / RAM / GPU share, "
-                          "watch the measurements and your earnings, and request payouts."):
-            bonsai.open_donate()
-
-    ss.second_on = st.toggle("Second opinion (compare two models)", ss.second_on and ss.engine != "bonsai",
-                             disabled=ss.engine == "bonsai",
-                             help="Not with Bonsai: one model runs in this browser at a time." if ss.engine == "bonsai" else None)
-    if ss.second_on:
-        ss.model2 = model_picker("Second model (same source)", ss.engine, ss.model2, "model2_pick")
-
-    st.subheader("Consultation")
-    ss.setdefault("mode", "general")
-    ss.mode = st.radio("Mode", list(consult.MODES), index=list(consult.MODES).index(ss.mode),
-                       format_func=lambda k: consult.MODES[k]["label"],
-                       help="General medicine, physiotherapy (musculoskeletal pain, injury, rehab exercises) or "
-                            "psychotherapy support (feelings, stress, coping). Each mode changes how drAIML "
-                            "consults and what evidence it looks for.")
-    audience = st.radio("I am a…", ["patient", "clinician"], horizontal=True)
-    k_evidence = st.slider("Evidence passages", 0, 10, 6, help="0 disables retrieval")
-    temperature = st.slider("Temperature", 0.0, 1.0, 0.3, 0.05)
-    max_tokens = st.select_slider("Max answer tokens", [512, 1024, 1500, 2048, 4096], 1500)
-    c1, c2 = st.columns(2)
-    if c1.button("Clear", use_container_width=True):
-        ss.history = []
-        st.rerun()
+                k = st.text_input(ep.key_label, value=ss.api_keys.get(ss.engine, ""), type="password", help=ep.key_help)
+                ss.api_keys[ss.engine] = k.strip()
+                st.caption("Kept in this tab only.")
+        k_evidence = st.slider("Passages to read", 3, 10, 6)
+        temperature = st.slider("Temperature", 0.0, 1.0, 0.2, 0.05)
+        max_tokens = st.select_slider("Longest answer (tokens)", [512, 1024, 1500, 2048, 4096], 1500)
+        auto = st.toggle("Search open sources without asking", False,
+                         help="When the corpus has no good evidence, send the search words to Europe PMC and openFDA at once.")
     if ss.history:
-        c2.download_button("Transcript", consult.transcript_markdown(ss.history), "draiml-consultation.md",
-                           "text/markdown", use_container_width=True)
+        a, b = st.columns(2)
+        if a.button("Clear", use_container_width=True):
+            ss.history, ss.gap, ss.queue = [], None, None
+            st.rerun()
+        b.download_button("Save", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown", use_container_width=True)
+
+# ── mode and reader: visible on a phone too ──
+m1, m2 = st.columns([3, 2])
+ss.mode = m1.radio("Mode", list(consult.MODES), index=list(consult.MODES).index(ss.mode), horizontal=True,
+                   format_func=lambda k: consult.MODES[k]["label"], label_visibility="collapsed")
+ss.audience = m2.radio("I am a", ["patient", "clinician"], index=["patient", "clinician"].index(ss.audience), horizontal=True, label_visibility="collapsed")
 
 
-def render_extras(m: dict):
-    if m.get("triage"):
-        st.error(m["triage"], icon="🚨")
-    if m.get("receipt"):
-        st.caption(f"🌱 Answered on this computer by Bonsai (browseML) · {m['receipt']}")
-    if m.get("reasoning"):
-        with st.expander("Model reasoning"):
-            st.markdown(m["reasoning"])
+def ask(question: str, **kw) -> None:
+    ss.queue = {"question": question, **kw}
+
+
+# ── drawing one answer ──
+def draw(m: dict, i: int, question: str) -> None:
+    kind = m.get("kind", "answer")
+    if kind == "emergency":
+        st.error(m["content"], icon="🚨")
+        st.button("This is not happening now. Answer my question.", key=f"notnow_{i}", on_click=ask, args=(question,),
+                  kwargs={"not_now": True}, disabled=i != len(ss.history) - 1)
+        return
+    if m.get("notice"):
+        st.warning(m["notice"], icon="⚠️")
+    if kind == "answer":
+        share.actions_row(m, question, str(i))
+    st.markdown(m["content"])
+    if kind == "answer":
+        bits = [f"Strongest source cited: **{m['grade']}**"] if m.get("grade") else ["No source cited"]
+        bits.append(f"{m['supported']} of {m['claims']} sentences cite a source")
+        st.caption(" · ".join(bits) + " · Checked against its sources, not by a clinician")
+        if m["removed"]:
+            with st.expander(f"Removed before you saw it: {len(m['removed'])}"):
+                for r in m["removed"]:
+                    st.markdown(f"- ~~{ui.esc(r['text'])}~~  \n  {r['why']}")
     if m.get("hits"):
-        with st.expander(f"Evidence · {len(m['hits'])} passages ({m.get('method', 'bm25')})"):
+        with st.expander(f"Sources ({len(m['hits'])})", expanded=kind == "evidence"):
             for h in m["hits"]:
-                link = f" · [source]({h['url']})" if h.get("url") else ""
-                st.markdown(f"**[{h['rank']}]** `{h['source']}` · {h['licence']}{link}")
-                st.caption(h["text"][:700])
-    rv = m.get("review")
-    if rv:
-        risk = rv.get("risk", {}).get("level", "unknown")
-        icon = {"low": "🟢", "moderate": "🟡", "high": "🟠", "critical": "🔴"}.get(risk, "⚪")
-        verdict = "passes" if rv.get("is_valid") else "flags"
-        with st.expander(f"{icon} Hippocratic review {verdict} · risk {risk} · score {rv.get('overall_score', 0):.2f}"):
-            for r in rv.get("principle_results", []):
-                st.markdown(f"{'✅' if r.get('passed') else '⚠️'} **{r['principle'].replace('_', ' ')}** — {r.get('score', 0):.2f}")
-            recs = [x for x in rv.get("recommendations", []) if not x.startswith(("Document", "Keep medical"))]
-            if recs:
-                st.caption("Recommendations: " + "; ".join(recs))
+                ui.passage(h, h["rank"])
+            st.caption(f"RAGE: {m.get('legs', '')}")
+    if m.get("receipt"):
+        st.caption(f"🌱 {m['receipt']}")
 
-
-def _choose_bonsai(question: str) -> None:
-    """The notice's Bonsai button: switch the source and answer the waiting question with Bonsai."""
-    ss.engine, ss.model = "bonsai", bonsai.MODEL_ID
-    for w in ("model_pick", "model_pick_sel", "model_pick_txt", "model2_pick", "model2_pick_sel", "model2_pick_txt"):
-        ss.pop(w, None)
-    ss.pending_bonsai = question
-
-
-def _choose_signin() -> None:
-    ss.signin_request = True
-
-
-def consult_offer(question: str, key: str) -> None:
-    """Under an evidence-only answer: the two ways to a model, as buttons that act at once."""
-    st.markdown("**Allow drAIML to solve this for you:**")
-    c1, c2 = st.columns(2)
-    if bonsai.available():
-        c1.button("🌱 Run Bonsai in this browser", key=f"offer_bonsai_{key}", type="primary", use_container_width=True,
-                  on_click=_choose_bonsai, args=(question,),
-                  help="Free, private, no key. Opens the drAIML agreement; agree and Bonsai starts and answers.")
-    if state.oauth_available():
-        c2.button("🤗 Sign in with Hugging Face", key=f"offer_signin_{key}", use_container_width=True,
-                  on_click=_choose_signin, help="Use the hosted models with your own Hugging Face account.")
-    else:
-        c2.caption(f"…or enter a {engines.ENDPOINTS['hf'].key_label} in the sidebar.")
-
-
-# the notice's buttons act before the conversation is drawn
-if ss.pop("signin_request", False):
-    bonsai.request_signin()
-pending_q = ss.pop("pending_bonsai", None)
-if pending_q and ss.history and ss.history[-1].get("model") == "evidence":
-    ss.history.pop()  # Bonsai's answer takes the place of the evidence-only one (it shows the evidence too)
 
 last_q = ""
 for i, m in enumerate(ss.history):
     if m["role"] == "user":
         last_q = m["content"]
     with st.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "⚕️"):
-        if m["role"] == "assistant" and m.get("model") and m.get("model") != "evidence":
-            share.actions_row(m, last_q, str(i))
-        elif m["role"] == "assistant" and m.get("model"):
-            st.caption(m["model"])
-        st.markdown(m["content"])
-        if m["role"] == "assistant":
-            render_extras(m)
-            if m.get("model") == "evidence" and i == len(ss.history) - 1 and not pending_q:
-                consult_offer(last_q, str(i))
+        st.markdown(m["content"]) if m["role"] == "user" else draw(m, i, last_q)
 
 
-async def answer(model: str, prepared, key, base_url) -> dict:
-    holder = {"reasoning": ""}
-
-    async def deltas():
-        in_think = None  # None = undecided, True = inside <think>, False = answering
-        buf = ""
-        async for kind, d in engines.stream_chat(ep, model, prepared.messages, key=key, base_url=base_url,
-                                                 max_tokens=max_tokens, temperature=temperature):
-            if kind == "reasoning":
-                holder["reasoning"] += d
-                continue
-            if kind == "receipt":
-                holder["receipt"] = d
-                continue
-            if in_think is False:
-                yield d
-                continue
-            buf += d
-            if in_think is None:
-                if len(buf.lstrip()) < 7 and "<think>".startswith(buf.lstrip()):
-                    continue
-                in_think = buf.lstrip().startswith("<think>")
-                if not in_think:
-                    yield buf
-                    buf = ""
-                    in_think = False
-                    continue
-            if in_think and "</think>" in buf:
-                think, rest = buf.split("</think>", 1)
-                holder["reasoning"] += think.replace("<think>", "", 1)
-                in_think, buf = False, ""
-                if rest.strip():
-                    yield rest.lstrip()
-
-    bar = st.empty()  # actions row sits above the answer; filled once the answer is complete
-    bar.caption(model)
-    try:
-        text = st.write_stream(deltas())
-    except net.HTTPError as e:
-        msg = e.message()
-        hint = ""
-        if e.status == 401:
-            hint = " — check your key or sign in again."
-        elif e.status == 402:
-            hint = " — your Inference Providers credits are used up (huggingface.co/settings/billing)."
-        elif e.status == 503 and ss.engine == "dmind":
-            hint = " — no one is donating compute this minute. Try Bonsai in this browser, or turn on ❤️ Donate compute."
-        elif e.status in (400, 404) and ss.engine == "hf":
-            hint = " — this model may have just left the provider network; pick another."
-        st.error(f"{msg}{hint}")
-        return {}
-    except bonsai.BonsaiError as e:
-        st.error(f"Bonsai stopped: {e}. Reload the page and try again.")
-        return {}
-    except Exception as e:  # network/CORS: most often a local endpoint without OLLAMA_ORIGINS
-        st.error(f"Could not reach the model: {e}. For a local endpoint, check the URL and CORS (OLLAMA_ORIGINS).")
-        return {}
-    text = text if isinstance(text, str) else "".join(map(str, text))
-    review = consult.review(text, prepared.question)
-    out = {"role": "assistant", "content": text, "model": model, "reasoning": holder["reasoning"].strip(),
-           "hits": [h.__dict__ for h in prepared.hits], "method": prepared.method, "review": review}
-    if holder.get("receipt"):
-        out["receipt"] = holder["receipt"]
-    with bar.container():
-        share.actions_row(out, prepared.question, f"{len(ss.history)}_{model.replace('/', '_')[-24:]}")
-    render_extras({**out, "hits": out["hits"]})
-    return out
-
-
+# ── the turn ──
 async def start_bonsai() -> bool:
-    """Open the drAIML agreement in the page (when needed) and load Bonsai into this browser."""
-    with st.status("Bonsai · waiting for the drAIML agreement (in the page)…", expanded=False) as box:
-        def progress(text, frac):
-            box.update(label=f"Bonsai · {text}")
+    with st.status("Bonsai · waiting for the agreement…") as box:
         try:
-            info = await bonsai.ensure(progress)
+            await bonsai.ensure(lambda text, frac: box.update(label=f"Bonsai · {text}"))
         except bonsai.BonsaiError as e:
-            box.update(label="Bonsai not started" + ("" if str(e) == "declined" else f": {e}"), state="error")
+            box.update(label="Bonsai was not started" + ("" if str(e) == "declined" else f": {e}"), state="error")
             return False
-        box.update(label=f"Bonsai ready in this browser · {info.get('threads', 1)} thread(s)", state="complete")
+        box.update(label="Bonsai is ready in this browser", state="complete")
     return True
 
 
-if ss.pop("bonsai_load", False):
-    if await start_bonsai():  # noqa: F704
-        st.rerun()
+async def write(p: consult.Prepared, key) -> tuple[str, str]:
+    """The model's text, read to the end before anything is shown. Returns (text, receipt)."""
+    text, receipt, note = "", "", st.empty()
+    note.caption("Writing… the answer appears once it has been checked.")
+    async for kind, d in engines.stream_chat(ep, ss.model, p.messages, key=key, base_url=ss.custom_url if ss.engine == "custom" else None,
+                                             max_tokens=max_tokens, temperature=temperature):
+        if kind == "content":
+            text += d
+            if len(text) % 5 == 0:
+                note.caption(f"Writing… {len(text.split())} words. The answer appears once it has been checked.")
+        elif kind == "receipt":
+            receipt = d
+    note.empty()
+    return engines.split_think(text)[1], receipt
 
-async def run_turn(prompt: str, *, new: bool = True) -> None:
-    """One consultation turn. new=False answers the question already in the history (the Bonsai button)."""
-    key = state.key_for(ss.engine)
+
+async def second_reader(question: str, key) -> bool:
+    """The rules miss most emergencies worded in new ways, so the model is asked one question before it answers.
+    If it cannot say, the advice above the answer still stands."""
+    text = ""
+    with st.spinner("Checking whether this could be an emergency…"):
+        try:
+            async for kind, d in engines.stream_chat(ep, ss.model, safety.reader_messages(question, ss.engine in ("bonsai", "dmind")), key=key,
+                                                     base_url=ss.custom_url if ss.engine == "custom" else None,
+                                                     max_tokens=12 if ss.engine in ("bonsai", "dmind") else 600, temperature=0.0):
+                text += d if kind == "content" else ""
+        except asyncio.CancelledError:
+            raise
+        except Exception:  # noqa: BLE001 — the answer itself will report the same failure
+            return False
+    return safety.reader_alarm(engines.split_think(text)[1])
+
+
+def failure(e: Exception) -> str:
+    if isinstance(e, net.HTTPError):
+        hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
+                429: "The provider is busy. Wait a minute.", 503: "Nobody is donating compute right now."}.get(e.status, "")
+        return f"The model did not answer ({e.message()}). {hint}"
+    if isinstance(e, bonsai.BonsaiError):
+        return f"Bonsai stopped: {e}. Reload the page and try again."
+    return f"The model could not be reached ({type(e).__name__}). For your own endpoint, check the address and that it allows this page (OLLAMA_ORIGINS)."
+
+
+async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True) -> None:
+    past = ss.history if new else ss.history[:-1]
     if new:
+        ss.history.append({"role": "user", "content": question})
+        past = ss.history[:-1]
         with st.chat_message("user", avatar="🧑"):
-            st.markdown(prompt)
-    use_bonsai = ss.engine == "bonsai" and bonsai.available()
-    small = use_bonsai or ss.engine == "dmind"  # Bonsai-1.7B answers either way: the compact prompt
-    if ss.engine == "bonsai" and not use_bonsai:
-        key = None
-    history = ss.history if new else ss.history[:-1]  # the question itself is not context for itself
-    index = await state.evidence_index()
-    prepared = await consult.prepare(prompt, history, index, k=k_evidence, token=state.key_for("hf"),
-                                     audience=audience, mode=ss.mode, compact=small)
-    if new:
-        ss.history.append({"role": "user", "content": prompt})
-    triage_msg = prepared.triage.banner() if prepared.triage.emergency else ""
-    if triage_msg:
-        st.error(triage_msg, icon="🚨")
-    bonsai_off = use_bonsai and not await start_bonsai()
-    if (ep.needs_key and not key) or bonsai_off or (ss.engine == "bonsai" and not use_bonsai):
-        msg = {"role": "assistant", "content": "_No model answered yet — here is what the evidence says._",
-               "model": "evidence", "hits": [h.__dict__ for h in prepared.hits], "method": prepared.method,
-               "triage": triage_msg}
-        with st.chat_message("assistant", avatar="⚕️"):
-            st.caption("evidence")
-            st.markdown(msg["content"])
-            render_extras({**msg, "triage": ""})
-            consult_offer(prompt, str(len(ss.history)))
-        ss.history.append(msg)
-        return
-    base_url = ss.custom_url if ss.engine == "custom" else None
-    models = [ss.model] + ([ss.model2] if ss.second_on and ss.model2 and ss.model2 != ss.model else [])
+            st.markdown(question)
+    small = ss.engine in ("bonsai", "dmind")
     with st.chat_message("assistant", avatar="⚕️"):
-        cols = st.columns(len(models)) if len(models) > 1 else [st.container()]
-        for col, mdl in zip(cols, models):
-            with col:
-                out = await answer(mdl, prepared, key, base_url)
-                if out:
-                    out["triage"] = triage_msg if mdl == models[0] else ""
-                    ss.history.append(out)
+        # triage needs nothing downloaded, so it comes before the corpus
+        t = consult.triage(question)
+        if t.emergency and not not_now:
+            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
+            ss.gap = None
+            return
+        key = state.key_for(ss.engine)
+        ready = not (ep.needs_key and not key) and bool(ss.model)
+        if ss.engine == "bonsai":
+            ready = bonsai.available() and await start_bonsai()
+        if ready and t.personal and not not_now and await second_reader(question, key):
+            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
+            ss.gap = None
+            return
+        index = await state.evidence_index()
+        if index is None:
+            ss.history.append({"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."})
+            return
+        report = {}
+        args = dict(k=k_evidence, audience=ss.audience, mode=ss.mode, compact=small, not_now=not_now)
+        p = consult.prepare(question, past, index, **args)
+        if not p.coverage.ok and (terms or auto):
+            terms = terms or gaps.suggest(p.coverage)
+            with st.spinner(f"Searching Europe PMC and openFDA for “{terms}”…"):
+                found, report = await ingest.live(terms)
+            index.add_live(found)
+            p = consult.prepare(question, past, index, **args)
+            if not p.coverage.ok and found:  # the person's own words for it may differ from the question's
+                hits, env = rag.search(index, terms, k_evidence)
+                cov = rag.coverage(index, terms, hits)
+                if cov.ok:
+                    p.hits, p.envelope, p.coverage = hits, env, cov
+                    p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=small)
+        base = {"role": "assistant", "notice": t.notice(), "hits": [h.__dict__ for h in p.hits],
+                "legs": ui.legs_line(p.envelope)}
+        if not p.coverage.ok and ss.mode != "psychotherapy":
+            words = terms or gaps.suggest(p.coverage)
+            tried = " · ".join(f"{k}: {v}" for k, v in report.items())
+            if report:
+                text = f"**No good evidence found.** drAIML searched its corpus and open sources for “{words}” ({tried}), and will not guess."
+            else:
+                text = "**The corpus does not cover this well.** drAIML will not guess."
+            ss.gap = {"question": question, "terms": words, "tried": bool(report)}
+            ss.history.append({**base, "kind": "gap", "content": text, "hits": []})
+            return
+        ss.gap = None
+        if not ready:
+            ss.history.append({**base, "kind": "evidence", "content": "**No model is set up, so here is the evidence itself.** Choose who answers in the sidebar."})
+            return
+        try:
+            text, receipt = await write(p, key)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
+            ss.history.append({**base, "kind": "evidence", "content": f"{failure(e)}\n\nHere is the evidence itself."})
+            return
+        v = consult.review(text, p.hits)
+        if not v.text or (not v.answered and ss.mode != "psychotherapy"):
+            ss.history.append({**base, "kind": "evidence", "content": "**The model's answer did not rest on the evidence, so it is not shown.** Here is the evidence itself."})
+            return
+        ss.history.append({**base, "kind": "answer", "content": v.text, "model": ss.model, "receipt": receipt, "removed": v.removed,
+                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else ""})
 
 
-if pending_q:
-    await run_turn(pending_q, new=False)  # noqa: F704
+if ss.queue:
+    job, ss.queue = ss.queue, None
+    if ss.history and ss.history[-1]["role"] == "assistant" and (job.get("not_now") or job.get("terms")):
+        ss.history.pop()  # this turn answers the same question again
+        await turn(job["question"], not_now=True, terms=job.get("terms", ""), new=False)  # noqa: F704
+    else:
+        await turn(job["question"])  # noqa: F704
+    st.rerun()
 
-prompt = st.chat_input("Describe your symptoms or ask a health question…")
-if prompt:
-    await run_turn(prompt)  # noqa: F704
+if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
+    with st.container(border=True):
+        st.markdown("**Search open medical literature?**" if not ss.gap["tried"] else "**Try other words?**")
+        words = st.text_input("Only these words are sent, to Europe PMC and openFDA. Change them, and remove anything personal.", ss.gap["terms"])
+        words = ingest.safe_terms(words)
+        c1, c2 = st.columns(2)
+        c1.button("Search", type="primary", use_container_width=True, disabled=not words, on_click=ask, args=(ss.gap["question"],), kwargs={"terms": words})
+        c2.link_button("Report this gap (public)", gaps.report_url(words), use_container_width=True, help="Opens a GitHub issue holding only these words.")
+
+if not ss.history:
+    st.caption("For example")
+    for col, ex in zip(st.columns(3), consult.MODES[ss.mode]["examples"]):
+        col.button(ex, use_container_width=True, on_click=ask, args=(ex,))
+
+if prompt := st.chat_input("Describe a problem or ask a health question"):
+    await turn(prompt)  # noqa: F704
+    st.rerun()

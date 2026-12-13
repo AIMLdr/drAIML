@@ -3,11 +3,12 @@ Hugging Face Inference Providers, Groq, Together, and any OpenAI-compatible endp
 llama.cpp server, LM Studio, a dedicated HF Inference Endpoint).
 
 Keys and tokens live only in the visitor's browser session. Nothing is stored server-side: there is
-no server — drAIML 2.0 runs in the browser.
+no server — drAIML runs in the browser.
 """
 from __future__ import annotations
 
 import json
+from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
@@ -35,10 +36,10 @@ ENDPOINTS: dict[str, Endpoint] = {
         "Downloaded once (248 MB) after you accept the drAIML agreement.",
         ("Bonsai-1.7B-Q1_0",)),
     "dmind": Endpoint(
-        "dmind", "drAIML.dmind · donated compute (free, no key)", "https://deltaverse.pythai.net/draiml-dmind/v1",
+        "dmind", "drAIML.dmind · donated compute (free, not private)", "https://deltaverse.pythai.net/draiml-dmind/v1",
         False, "",
-        "Questions go to drAIML.dmind, which hands them to visitors who donate compute: Bonsai-1.7B in their "
-        "browsers, each answer with a bankML receipt the router checks. Needs at least one donor online.",
+        "⚠️ Not private: your question is sent to drAIML.dmind and then to another visitor's computer, which runs "
+        "Bonsai-1.7B on it. Leave out anything that identifies you. Needs at least one donor online.",
         ("Bonsai-1.7B-Q1_0",)),
     "hf": Endpoint(
         "hf", "Hugging Face · Inference Providers", HF_ROUTER, True, "HF token",
@@ -129,3 +130,17 @@ async def list_endpoint_models(endpoint: Endpoint, key: str | None = None,
     url = (base_url or endpoint.base_url).rstrip("/") + "/models"
     j = await net.get_json(url, _headers(key))
     return sorted(m.get("id") for m in (j.get("data") or j.get("models") or []) if m.get("id"))
+
+
+def where(engine: str, model: str = "", base_url: str = "") -> tuple[str, str]:
+    """(place, sentence): where a question goes when this engine answers it."""
+    if engine == "bonsai":
+        return "this computer", "Runs in this browser. Your question is not sent anywhere."
+    if engine == "dmind":
+        return "another visitor", "Your question is sent to another visitor's computer. Leave out anything that identifies you."
+    if engine == "custom":
+        local = urlsplit(base_url).hostname in ("localhost", "127.0.0.1", "::1")
+        if local and not model.split(":")[-1].endswith("cloud"):  # Ollama's ":cloud" models run on ollama.com
+            return "your endpoint", "Sent only to your own computer."
+        return "remote", "Sent over the network to ollama.com." if local else "Sent over the network to the address you entered."
+    return "remote", f"Your question is sent to {ENDPOINTS[engine].label}."

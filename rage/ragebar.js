@@ -2,6 +2,10 @@
  * ragebar — the search bar that rages while it retrieves.
  * GATERAGE · https://github.com/GATERAGE/ragebar · Apache-2.0
  *
+ * Adapted for drAIML (changes from 1.1.0, marked "drAIML:"): `source`, a function that answers a
+ * query in the page instead of over HTTP; results open in a new tab; a line of detail under a title;
+ * a notice callback. Everything else is ragebar as published.
+ *
  * Zero dependencies, no build step, no framework. Attach it to any <input> and
  * it turns that input into a live retrieval surface: results as you type, and a
  * meter driven by the search itself — how fast you are typing, how much came
@@ -116,8 +120,9 @@
       stat.textContent = msg;
       if (hot) stat.classList.add('rb-hot'); else stat.classList.remove('rb-hot');
     }
-    function row(title, url, q) {
+    function row(title, url, q, detail) {
       var li = el('li'), a = el('a'); a.href = url;
+      a.target = '_blank'; a.rel = 'noopener';            // drAIML: a consultation in this tab must survive a click
       var i = q ? title.toLowerCase().indexOf(q.toLowerCase()) : -1;
       if (i < 0) { a.textContent = title; }
       else {
@@ -125,6 +130,7 @@
         var m = el('span', 'rb-k'); m.textContent = title.slice(i, i + q.length);
         a.appendChild(m); a.appendChild(document.createTextNode(title.slice(i + q.length)));
       }
+      if (detail) { var d = el('small', 'rb-detail'); d.textContent = detail; a.appendChild(d); }  // drAIML
       li.appendChild(a); return li;
     }
 
@@ -134,17 +140,19 @@
       if (ctl) { try { ctl.abort(); } catch (e) {} }
       ctl = ('AbortController' in global) ? new AbortController() : null;
       say(o.texts.searching);
+      // drAIML: `source(q)` resolves to a ragesearch/1 envelope computed in this page; nothing is sent
+      (o.source ? o.source(q).then(function (env) { return { rows: o.parse(env), tot: null }; }) :
       fetch(o.endpoint + encodeURIComponent(q), ctl ? { signal: ctl.signal } : undefined)
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           var tot = o.total(r.headers);
           return r.json().then(function (j) { return { rows: o.parse(j, r.headers), tot: tot }; });
-        })
+        }))
         .then(function (res) {
           if (mine !== seq) return;
           while (list.firstChild) list.removeChild(list.firstChild);
           if (!res.rows.length) { say(o.texts.empty, true); setRage(1, true); return; }
-          for (var i = 0; i < res.rows.length; i++) list.appendChild(row(res.rows[i].title, res.rows[i].url, q));
+          for (var i = 0; i < res.rows.length; i++) list.appendChild(row(res.rows[i].title, res.rows[i].url, q, res.rows[i].detail));
           var n = res.tot || res.rows.length;
           say(n + ' result' + (String(n) === '1' ? '' : 's') + ' - showing ' + res.rows.length + '.');
           setRage(0.35 + Math.min(0.6, res.rows.length / o.perPage * 0.6));
@@ -161,6 +169,7 @@
       keys.push(now); keys = keys.filter(function (x) { return now - x < 1500; });
       setRage(Math.min(0.9, keys.length / 9));            // the asking itself rages
       clearTimeout(timer);
+      if (o.onquery) o.onquery(q);                        // drAIML: triage reads the words as they are typed
       if (q.length < o.minChars) {
         while (list.firstChild) list.removeChild(list.firstChild);
         say(q ? o.texts.more : ''); return;
@@ -184,7 +193,7 @@
     return { input: input, search: search, el: wrap };
   }
 
-  var Ragebar = { attach: attach, defaults: DEFAULTS, version: '1.1.0' };
+  var Ragebar = { attach: attach, defaults: DEFAULTS, version: '1.1.0+draiml.1' };
   if (typeof module !== 'undefined' && module.exports) module.exports = Ragebar;
   global.Ragebar = Ragebar;
 })(typeof window !== 'undefined' ? window : this);

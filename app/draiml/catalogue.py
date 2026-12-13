@@ -35,6 +35,23 @@ def _put(key, val):
     return val
 
 
+async def directory() -> dict:
+    """Every open medical repository found on the Hub (scripts/build_directory.py). About 0.5 MB, fetched on request."""
+    import gzip
+    from . import rag
+    d = _get("directory")
+    if d is None:
+        raw = await net.get_bytes(f"{rag.BASE.rsplit('/', 1)[0] if '/' in rag.BASE else '.'}/directory/directory.json.gz")
+        d = _put("directory", json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw))
+    return d
+
+
+def find(d: dict, kind: str, words: str = "", task: str = "", named: bool = True) -> list[dict]:
+    ask = words.lower().split()
+    rows = (dict(zip(d["fields"], r)) for r in d[kind])
+    return [r for r in rows if all(w in f"{r['id']} {r['task']}".lower() for w in ask) and (not task or r["task"] == task) and (r["named"] or not named)]
+
+
 def curated() -> dict:
     c = _get("curated")
     return c if c is not None else _put("curated", json.loads(DATA.read_text()))

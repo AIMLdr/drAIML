@@ -76,7 +76,7 @@ else:
 
     def _open(url, method="GET", headers=None, body=None, timeout=120):
         req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
-        req.add_header("User-Agent", "drAIML/2.0")
+        req.add_header("User-Agent", "drAIML/3.0")
         try:
             return urllib.request.urlopen(req, timeout=timeout)
         except urllib.error.HTTPError as e:

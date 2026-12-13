@@ -36,21 +36,21 @@ async def evidence_index() -> rag.EvidenceIndex | None:
     if _index is not None:
         return _index
     start_loading()
-    with st.spinner("Loading the evidence index (≈15 MB, once per visit)…"):
+    with st.spinner("Loading the open medicine corpus…"):
         try:
             return await asyncio.shield(_task)
         except asyncio.CancelledError:
             raise
-        except Exception as e:  # offline, Hub hiccup — consultation still works without evidence
-            st.warning(f"Evidence index unavailable ({type(e).__name__}: {e}); answering without citations.")
+        except Exception as e:  # offline: triage still works
+            st.warning(f"Evidence index unavailable ({type(e).__name__}: {e}); drAIML does not answer without evidence. Reload to try again.")
             return None
 
 
 def init():
     ss = st.session_state
     ss.setdefault("history", [])
-    ss.setdefault("engine", "hf")
-    ss.setdefault("model", "openai/gpt-oss-120b")
+    ss.setdefault("engine", "bonsai")
+    ss.setdefault("model", "Bonsai-1.7B-Q1_0")
     ss.setdefault("api_keys", {})
     ss.setdefault("custom_url", "http://localhost:11434/v1")
     ss.setdefault("second_on", False)

@@ -5,8 +5,8 @@ from draiml import catalogue, state
 
 state.init()
 ss = st.session_state
-st.title("🧠 Models")
-st.caption("Every model here is open source — an OSI licence on the model **and** on every base model it was built "
+st.title("🧠 Models and datasets")
+st.caption("Every model on this shortlist is open source — an OSI licence on the model **and** on every base model it was built "
            "from. MedGemma, Llama- and Gemma-3-based medical models are left out for that reason. Hosted availability "
            "is read live from Hugging Face Inference Providers.")
 
@@ -18,7 +18,7 @@ def use(engine: str, model: str, url: str | None = None):
     st.switch_page("views/consult.py")
 
 
-tabs = st.tabs(["Hosted engines", "Medical specialists", "Medical vision", "Tools", "Live Hub search"])
+tabs = st.tabs(["Hosted engines", "Medical specialists", "Medical vision", "Tools", "Datasets", "Everything open"])
 
 with tabs[0]:
     hosted = await catalogue.hosted_engines()  # noqa: F704
@@ -69,16 +69,33 @@ with tabs[2]:
                     + (f"  \n  `{cmd}`" if cmd else ""))
 
 with tabs[3]:
-    st.markdown("Embeddings, encoders, entity recognition and speech — the building blocks.")
-    tools = [m for m in catalogue.curated()["models"] if m["role"] in ("embedding", "encoder", "ner", "speech")]
+    st.markdown("Embeddings, encoders, entity recognition, removing personal details, and speech — the building blocks.")
+    tools = [m for m in catalogue.curated()["models"] if m["role"] in ("embedding", "encoder", "ner", "deidentify", "speech")]
     st.dataframe(pd.DataFrame([{"model": m["id"], "role": m["role"], "licence": m["licence"],
                                 "hosted": ", ".join(m.get("providers") or []), "note": m.get("note", "")}
                                for m in tools]), hide_index=True, use_container_width=True)
 
 with tabs[4]:
-    q = st.text_input("Search the Hub for open medical models", placeholder="radiology, oncology, clinical NER…")
-    res = await catalogue.hub_search("model", q)  # noqa: F704
-    st.caption(f"{len(res)} open, ungated results tagged `medical` (closed, gated and GGUF repos are hidden). "
-               "Card licences only — the curated tabs also check base models.")
-    st.dataframe(pd.DataFrame(res), hide_index=True, use_container_width=True,
-                 column_config={"id": st.column_config.TextColumn("model")})
+    st.markdown("Open medical datasets. drAIML does **not** answer from these: its own sources are on the Corpus page. Many hold exam "
+                "questions or AI-written text, and a dataset's licence does not always cover the text inside it.")
+    st.dataframe(pd.DataFrame([{"dataset": d["id"], "kind": d["role"], "licence": d["licence"], "note": d.get("note", ""), "downloads": d["downloads"],
+                                "link": f"https://huggingface.co/datasets/{d['id']}"} for d in catalogue.curated_datasets()]),
+                 hide_index=True, use_container_width=True, column_config={"link": st.column_config.LinkColumn(display_text="open")})
+
+with tabs[5]:
+    st.markdown("Every open medical model and dataset found on Hugging Face. Nobody has tested them for drAIML. Being listed means only that the "
+                "licence is open, for models including the base models they name.")
+    if st.toggle("Load the full list"):
+        d = await catalogue.directory()  # noqa: F704
+        c1, c2, c3 = st.columns([1, 2, 2])
+        kind = c1.radio("Show", ["models", "datasets"])
+        words = c2.text_input("Words in the name or task", placeholder="radiology, icd, whisper")
+        task = c3.selectbox("Task", ["", *sorted({r[4] for r in d[kind] if r[4]})], format_func=lambda t: t or "any")
+        wide = st.checkbox("Include general repositories that only carry a medical tag")
+        rows = catalogue.find(d, kind, words, task, named=not wide)
+        st.caption(f"{len(rows):,} of {len(d[kind]):,} {kind}, most liked first, showing up to 500. Read from the Hub on {d['built'][:10]}. Left out: "
+                   + ", ".join(f"{n:,} {why}" for why, n in d["left_out"][kind].items()) + ".")
+        pre = "https://huggingface.co/" + ("datasets/" if kind == "datasets" else "")
+        st.dataframe(pd.DataFrame([{"name": r["id"], "licence": r["licence"], "task": r["task"], "downloads (30 days)": r["downloads"], "likes": r["likes"],
+                                    "updated": r["updated"], "base licences": "checked" if r["bases_known"] else "could not check", "link": pre + r["id"]} for r in rows[:500]]),
+                     hide_index=True, use_container_width=True, column_config={"link": st.column_config.LinkColumn(display_text="open")})

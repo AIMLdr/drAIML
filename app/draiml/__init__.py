@@ -1,2 +1,2 @@
-"""drAIML 2.0.0 — open healthcare consultation on Hugging Face."""
-__version__ = "2.0.0"
+"""drAIML 3.0.0 — open medicine from an open corpus."""
+__version__ = "3.0.0"

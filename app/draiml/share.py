@@ -15,7 +15,7 @@ DISCLAIMER = ("drAIML provides information, not diagnosis, and does not replace 
 
 def response_text(m: dict, question: str = "") -> str:
     """Plain-text export of one answer, with its question, model and cited sources."""
-    lines = ["drAIML 2.0 — consultation response",
+    lines = ["drAIML 3 — consultation response",
              f"Date: {time.strftime('%Y-%m-%d %H:%M')}",
              f"Model: {m.get('model', '')}", ""]
     if question:
@@ -25,7 +25,7 @@ def response_text(m: dict, question: str = "") -> str:
         lines.append("Evidence:")
         for h in m["hits"]:
             url = f" {h['url']}" if h.get("url") else ""
-            lines.append(f"  [{h['rank']}] {h['source']} ({h['licence']}) {h['ref']}{url}")
+            lines.append(f"  [{h['rank']}] {h['title']}. {h['cite']}. {h['ref']} ({h['licence']}){url}")
         lines.append("")
     lines += ["—", DISCLAIMER, "https://huggingface.co/spaces/PYTHAI/drAIML"]
     return "\n".join(lines)

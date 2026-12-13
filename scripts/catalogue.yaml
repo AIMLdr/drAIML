@@ -1,4 +1,4 @@
-# drAIML 2.0 curated catalogue — candidates. scripts/build_catalogue.py checks every entry against the
+# drAIML 3 curated catalogue — candidates. scripts/build_catalogue.py checks every entry against the
 # live Hub (own licence AND every base_model's licence) and writes app/data/catalogue.json.
 # Anything failing the gate is dropped, never shown.
 
@@ -34,27 +34,99 @@ models:
   - {id: EPFLiGHT/OLMo-2-32B-MeditronFO, role: specialist, specialty: "guideline-grounded medicine", note: "Fully open base (OLMo)."}
   - {id: EPFLiGHT/EuroLLM-9B-MeditronFO, role: specialist, specialty: "multilingual EU medicine"}
   - {id: Writer/palmyra-med-20b, role: specialist, specialty: "medical text"}
-  - {id: qvac/MedPsy-4B, role: specialist, specialty: "mental health"}
+  - {id: qvac/MedPsy-4B, role: specialist, specialty: "medical Q&A", note: "Small enough for phones and laptops."}
   - {id: microsoft/BioGPT-Large, role: specialist, specialty: "biomedical text generation"}
   - {id: winninghealth/WiNGPT2-Llama-3-8B-Chat, role: specialist, specialty: "medical (ZH)"}
 
+  - {id: FreedomIntelligence/medical_o1_verifier_3B, role: specialist, specialty: "answer checking"}
+  - {id: OpenMedZoo/MedGo, role: specialist, specialty: "medical (ZH)"}
+  - {id: snuh/hari-q3, role: specialist, specialty: "medical (KO/EN)"}
+  - {id: dousery/medical-reasoning-gpt-oss-20b, role: specialist, specialty: "clinical reasoning", note: "gpt-oss-20b fine-tune."}
+  - {id: EpistemeAI2/Reasoning-Medical-27B, role: specialist, specialty: "clinical reasoning"}
+  - {id: fastino/Fastino-Nemotron-3.5-Lightning-Healthcare, role: specialist, specialty: "healthcare text"}
+  - {id: HiTZ/Medical-mT5-large, role: specialist, specialty: "multilingual medical text (EN/ES/FR/IT)"}
+
   # ── medical vision-language ──
+  - {id: ZJU-AI4H/Hulu-Med-4B, role: vision, specialty: "medical text · image · video"}
+  - {id: ZJU-AI4H/Hulu-Med-7B, role: vision, specialty: "medical text · image · video"}
+  - {id: ZJU-AI4H/Hulu-Med-14B, role: vision, specialty: "medical text · image · video"}
+  - {id: ZJU-AI4H/Hulu-Med-32B, role: vision, specialty: "medical text · image · video"}
+  - {id: ZJU-AI4H/Hulu-Med-Flash-Preview-27B, role: vision, specialty: "medical text · image · video"}
+  - {id: MBZUAI/MedMO-8B-Next, role: vision, specialty: "medical multimodal"}
+  - {id: OpenMed/Qwen3.5-2B-MedVL, role: vision, specialty: "medical visual QA", note: "Small."}
+  - {id: UII-AI/uAI-NEXUS-MedVLM-1.0a-7B-RL, role: vision, specialty: "medical video"}
+  - {id: General-Medical-AI/UniMedVL, role: vision, specialty: "medical image understanding and generation"}
   - {id: lingshu-medical-mllm/Lingshu-7B, role: vision, specialty: "radiology · pathology · dermatology", note: "Medical multimodal (MIT)."}
   - {id: lingshu-medical-mllm/Lingshu-32B, role: vision, specialty: "radiology · pathology · dermatology"}
   - {id: UCSC-VLAA/MedVLThinker-7B-RL_m23k, role: vision, specialty: "medical visual reasoning"}
   - {id: microsoft/llava-med-v1.5-mistral-7b, role: vision, specialty: "biomedical image QA"}
 
   # ── embeddings · NER · speech (tools) ──
-  - {id: NeuML/pubmedbert-base-embeddings, role: embedding, note: "Powers drAIML's evidence search."}
+  - {id: NeuML/pubmedbert-base-embeddings, role: embedding, note: "PubMed sentence embeddings."}
   - {id: abhinand/MedEmbed-base-v0.1, role: embedding, note: "Medical retrieval embeddings."}
   - {id: BAAI/bge-small-en-v1.5, role: embedding, note: "Small general embeddings."}
   - {id: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext, role: encoder, note: "PubMedBERT base encoder."}
   - {id: emilyalsentzer/Bio_ClinicalBERT, role: encoder, note: "Clinical-notes BERT (MIMIC)."}
   - {id: d4data/biomedical-ner-all, role: ner, note: "107 biomedical entity types."}
   - {id: Clinical-AI-Apollo/Medical-NER, role: ner, note: "Clinical entity recognition."}
+  - {id: NeuML/pubmedbert-base-embeddings-matryoshka, role: embedding, note: "PubMed embeddings that can be shortened."}
+  - {id: lokeshch19/ModernPubMedBERT, role: embedding, note: "PubMed sentence embeddings."}
+  - {id: cambridgeltl/SapBERT-from-PubMedBERT-fulltext, role: embedding, note: "Links names of the same medical concept."}
+  - {id: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224, role: embedding, note: "Biomedical images and text in one space."}
+  - {id: kaiko-ai/midnight, role: embedding, note: "Pathology image features."}
+  - {id: thomas-sounack/BioClinical-ModernBERT-base, role: encoder, note: "Biomedical and clinical text, long context."}
+  - {id: Simonlee711/Clinical_ModernBERT, role: encoder, note: "Clinical text, long context."}
+  - {id: PlanTL-GOB-ES/roberta-base-biomedical-clinical-es, role: encoder, note: "Spanish."}
+  - {id: almanach/camembert-bio-base, role: encoder, note: "French."}
+  - {id: blaze999/Medical-NER, role: ner, note: "Clinical entity recognition."}
+  - {id: Ihor/gliner-biomed-large-v1.0, role: ner, note: "Finds biomedical entity types you name."}
+  - {id: OpenMed/OpenMed-NER-PharmaDetect-SuperClinical-434M, role: ner, note: "Medicine names."}
+  - {id: StanfordAIMI/stanford-deidentifier-base, role: deidentify, note: "Finds personal details in radiology reports."}
+  - {id: obi/deid_roberta_i2b2, role: deidentify, note: "Finds personal details in clinical notes."}
+  - {id: OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1, role: deidentify, note: "Finds personal details in clinical text."}
+  - {id: Crystalcareai/Whisper-Medicalv1, role: speech, note: "Medical speech-to-text."}
   - {id: openai/whisper-large-v3-turbo, role: speech, note: "Dictate symptoms (speech-to-text)."}
 
 datasets:
+  # corpora: text to retrieve from or train on
+  - {id: HiTZ/Multilingual-Medical-Corpus, role: "corpus", note: "EN/ES/FR/IT medical text."}
+  - {id: Medilora/us_medical_license_exam_textbooks_en, role: "corpus", note: "Textbook text. The card says MIT; check who owns the books before you reuse it."}
+  - {id: openmed-community/TheBlueScrubs-v1-fixed, role: "corpus", note: "Medical text filtered from a web crawl."}
+  - {id: BAAI/IndustryCorpus_medicine, role: "corpus", note: "Medical text filtered from a web crawl (EN/ZH)."}
+  - {id: somewheresystems/dataclysm-pubmed, role: "corpus", note: "PubMed titles and abstracts. Publishers may hold rights in abstracts."}
+  - {id: slinusc/PubMedAbstractsSubset, role: "corpus", note: "PubMed abstracts. Publishers may hold rights in abstracts."}
+  - {id: ncbi/Open-Patients, role: "corpus", note: "Patient descriptions from public sources, by NCBI."}
+  - {id: awinml/pubmed_case_reports, role: "corpus", note: "Case reports."}
+  - {id: NLP-FBK/medical-wikipedia-english, role: "corpus", note: "Wikipedia's medical articles."}
+  - {id: AGBonnet/augmented-clinical-notes, role: "corpus", note: "Clinical notes extended with AI-written dialogue."}
+  - {id: NHSEDataScience/synthetic_clinical_notes, role: "corpus", note: "Synthetic notes; no real patients."}
+  - {id: FreedomIntelligence/huatuo_encyclopedia_qa, role: "corpus", note: "Medical encyclopaedia Q&A (ZH)."}
+  - {id: chisomrutherford/nigeria-clinical-guidelines-dataset, role: "guidelines", note: "Nigerian clinical guidelines."}
+  - {id: louisbrulenaudet/clinical-trials, role: "trials", note: "ClinicalTrials.gov records."}
+  - {id: Nason/clinicaltrials-database, role: "trials", note: "ClinicalTrials.gov records."}
+  - {id: TrialPanorama/TrialPanorama-database, role: "trials", note: "Trials linked to their publications."}
+  - {id: Oduwo/drug_label_approved_openfda, role: "medicines", note: "Instruction-style text generated from openFDA labels."}
+  - {id: everycure/drug-list, role: "medicines", note: "Medicines list for drug-repurposing work, by Every Cure."}
+  - {id: rag-datasets/rag-mini-bioasq, role: "retrieval test", note: "Biomedical questions with their source passages."}
+  - {id: R2MED/PMC-Clinical, role: "retrieval test", note: "Finding the right article for a clinical question."}
+  # questions, reasoning and tests
+  - {id: neginb/OpenMedReason, role: "image QA", note: "Biomedical images with step-by-step reasoning."}
+  - {id: lingshu-medical-mllm/ReasonMed, role: "reasoning", note: "370k examples written by AI models."}
+  - {id: OpenMed/Medical-Reasoning-SFT-Mega, role: "reasoning", note: "Written by AI models."}
+  - {id: BioMistral/BioInstructQA, role: "QA collection"}
+  - {id: gretelai/symptom_to_diagnosis, role: "symptoms", note: "Symptom descriptions with a diagnosis."}
+  - {id: openai/healthbench-professional, role: "safety eval"}
+  - {id: TsinghuaC3I/MedXpertQA, role: "exam QA", note: "Specialist-level questions, with images."}
+  - {id: HPAI-BSC/CareQA, role: "exam QA", note: "Spanish healthcare exams (EN/ES)."}
+  - {id: FreedomIntelligence/CMB, role: "exam QA", note: "Chinese medical exams."}
+  - {id: chenxz/RareBench, role: "rare diseases"}
+  - {id: super-dainiu/MedicalAgentsBench, role: "exam QA", note: "Hard questions gathered for testing agents."}
+  # images and speech
+  - {id: FreedomIntelligence/PubMedVision, role: "image QA"}
+  - {id: BoKelvin/SLAKE, role: "radiology VQA", note: "EN/ZH."}
+  - {id: eltorio/ROCO-radiology, role: "radiology captions"}
+  - {id: leduckhai/MultiMed, role: "speech", note: "Medical speech in five languages."}
+  - {id: ekacare/eka-medical-asr-evaluation-dataset, role: "speech", note: "Indian medical speech."}
   - {id: qiaojin/PubMedQA, role: "research QA", note: "Yes/no/maybe questions answered from PubMed abstracts."}
   - {id: openlifescienceai/medmcqa, role: "exam QA", note: "194k medical entrance-exam MCQs with explanations."}
   - {id: GBaker/MedQA-USMLE-4-options, role: "exam QA", note: "USMLE-style clinical vignettes."}

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>drAIML Consultation</title>
-<meta name="description" content="drAIML 2.0 — open-source healthcare consultation with open medical models and evidence from openly licensed datasets. Runs in your browser." />
+<title>drAIML · open medicine</title>
+<meta name="description" content="drAIML 3 — open medicine from an open corpus: answers with checked sources, in your browser." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e7c7b'/><path d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='white'/></svg>" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.css" />
+<link rel="stylesheet" href="rage/ragebar.css" />
+<link rel="stylesheet" href="rage/draiml.css" />
 <style>
   :root {
     --bg: #f6f8f8; --surface: #ffffff; --ink: #12302f; --muted: #557170; --accent: #0e7c7b; --accent-ink: #ffffff;
@@ -37,14 +39,15 @@
     color: var(--ink); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
   button.hf.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   button.hf:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sos { color: var(--warn); font-size: 0.85rem; font-weight: 600; }
+  .sos { background: var(--warn); color: #fff; font-size: 0.9rem; font-weight: 600; text-align: center; padding: 5px 12px; }
+  @media (prefers-color-scheme: dark) { .sos { color: #1b0709; } }
   #root { flex: 1; min-height: 0; position: relative; }
   #boot { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--muted); }
   #boot .bar { width: min(320px, 80vw); height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 14px auto 0; }
   #boot .bar i { display: block; height: 100%; width: 40%; background: var(--accent); animation: slide 1.4s ease-in-out infinite; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
   @media (prefers-reduced-motion: reduce) { #boot .bar i { animation: none; width: 100%; } }
-  @media (max-width: 560px) { .brand small, .sos { display: none; } }
+  @media (max-width: 560px) { .brand small { display: none; } }
   .chip { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
   .chip[data-state="ready"] { color: var(--accent); border-color: var(--accent); }
   dialog#bonsai-agreement { max-width: min(560px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line);
@@ -99,20 +102,24 @@
 </style>
 </head>
 <body>
+<div class="sos">Emergency? Call your local emergency number.</div>
 <header>
   <a class="brand" href="https://huggingface.co/spaces/PYTHAI/drAIML" target="_top" aria-label="drAIML home">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e7c7b"/><path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z" fill="#fff"/></svg>
-    <span>drAIML <small>2.0 · open healthcare consultation</small></span>
+    <span>drAIML <small>3 · open medicine</small></span>
   </a>
   <span class="spacer"></span>
-  <span class="sos">Emergency? Call your local emergency number.</span>
   <span class="chip" id="bonsai-chip" hidden role="status"></span>
-  <button class="hf heart" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">❤️ Donate</button>
+  <button class="hf heart" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">Donate compute</button>
   <span class="chip" id="dmind-chip" hidden role="status" title="Your donation to drAIML.dmind: 1 LUV per token you generated"></span>
   <span class="who" id="who"></span>
   <button class="hf primary" id="signin" hidden>Sign in with Hugging Face</button>
   <button class="hf" id="signout" hidden>Sign out</button>
 </header>
+<search id="ragebar" aria-label="Search the corpus">
+  <input id="rage-q" class="ragebar-input" type="search" autocomplete="off" placeholder="Search the open corpus" aria-label="Search the open medicine corpus" />
+  <p id="rage-sos" role="alert" hidden></p>
+</search>
 <div id="root"><div id="boot"><div><strong>Starting drAIML…</strong><br />Loading Python and Streamlit in your browser (first visit ≈ 20–40 s).<div class="bar"><i></i></div></div></div></div>
 
 <dialog id="donate" class="panel" aria-labelledby="dn-title">
@@ -218,12 +225,15 @@ import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build
 import { oauthLoginUrl, oauthHandleRedirectIfPresent } from "https://cdn.jsdelivr.net/npm/@huggingface/hub@2.17.10/+esm";
 import { startBridge, captureWorkers } from "./bonsai.js";
 import { init as initDonate } from "./donate.js";
+import "./rage/ragebar.js";
+import { attachRage } from "./rage/rage.js";
 
 // this tab's id: Python (in its Web Worker) and this page find each other by it over a BroadcastChannel
 const PAGE_ID = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2);
 captureWorkers(PAGE_ID);   // before mount: Python reaches this page through a port on its worker
 startBridge(PAGE_ID, { signin: () => document.getElementById("signin").click() });
 initDonate();
+attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"));
 
 const KEY = "draiml-oauth";
 const vars = (window.huggingface && window.huggingface.variables) || {};
@@ -267,11 +277,8 @@ const manifest = await (await fetch("app/manifest.json", { cache: "no-cache" }))
 const files = {};
 for (const p of manifest.files) files[p] = { url: "app/" + p + "?v=" + manifest.build };
 
-const env = { DRAIML_PAGE_ID: PAGE_ID };
+const env = { DRAIML_PAGE_ID: PAGE_ID, DRAIML_EVIDENCE_BASE: new URL("corpus", document.baseURI).href };
 if (canOAuth && !session) env.DRAIML_OAUTH = "1";
-if (["127.0.0.1", "localhost"].includes(location.hostname)) {
-  env.DRAIML_EVIDENCE_BASE = location.origin + "/build/evidence";  // local development: serve the index you built
-}
 if (session) {
   env.HF_TOKEN = session.accessToken;
   const u = session.userInfo || {};

@@ -72,7 +72,7 @@ def gguf_for(mid) -> str | None:
 
 def main():
     src = yaml.safe_load((ROOT / "scripts" / "catalogue.yaml").read_text())
-    out = {"version": "2.0.0", "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "models": [], "datasets": []}
+    out = {"version": "3.0.0", "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "models": [], "datasets": []}
     for e in src["models"]:
         m = info(e["id"])
         if isinstance(m, Exception):
