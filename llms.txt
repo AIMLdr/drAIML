@@ -68,6 +68,7 @@ Grades: guideline, reference (patient information), label (drug label), selfcare
 
 ## Optional
 - [Tests and measurements](https://github.com/AIMLdr/drAIML/blob/main/tests/README.md)
+- [Map of open medical datasets](https://github.com/AIMLdr/drAIML/blob/main/directory/README.md): every dataset counted by subject, with the most liked of each
 - [Open medical models and datasets](https://github.com/AIMLdr/drAIML/blob/main/docs/MODELS_AND_DATASETS.md)
 - [Roadmap](https://github.com/AIMLdr/drAIML/blob/main/docs/ROADMAP.md)
 - [Changes](https://github.com/AIMLdr/drAIML/blob/main/CHANGELOG.md)

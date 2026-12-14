@@ -100,3 +100,89 @@ def test_asking_by_name_also_finds_open_datasets_without_a_medical_tag():
     untagged, left = now.asked("diabetes", found)
     assert [r["id"] for r in untagged] == ["a/diabetes-cgm"] and "a/diabetes-cgm" not in now.rows and "a/diabetes-clinic" in now.rows
     assert left == {"not medical": 2}
+
+
+# ── the map, after cryptoAGI/repomapper ──
+@pytest.mark.parametrize("repo, topics, want", [
+    ("a/ChestXray14", "", "Scans and X-rays"), ("a/vqa-rad", "", "Scans and X-rays"), ("a/PTB-XL-ECG", "", "Heart, brain and body signals"),
+    ("a/behavioral-pack", "", "Not sorted"), ("a/environmental-health", "", "Not sorted"), ("a/orchestration", "", "Not sorted"), ("a/DeliverBench", "", "Exams, questions and tests of models"),
+    ("a/knee-rehab", "", "Physiotherapy, movement and sport"), ("a/PhysioNet-2021", "ecg", "Heart, brain and body signals"), ("a/notes", "mental-health", "Mental health and psychology"),
+    ("electricsheepafrica/africa-covid-19-infections", "", "Health statistics by country"), ("nameonly", "", "Not sorted")])
+def test_a_dataset_is_sorted_by_publisher_then_name_then_topics(repo, topics, want):
+    assert hub.category(repo, "", topics) == want
+
+
+def test_a_copy_is_known_by_its_first_commit():
+    assert hub.origin(["Update README.md", "Duplicate from qiaojin/PubMedQA"]) == "qiaojin/PubMedQA"
+    assert hub.origin(["Duplicate from a/b", "initial commit"]) == "" and hub.origin([]) == ""
+
+
+def test_copies_stay_out_of_the_way_until_asked_for():
+    now = listing()
+    now.copies = {"a/same": "a/clinic-notes", "a/will-close": "x/not-in-the-list"}
+    assert {r["id"] for r in now.find(wide=True, copies=False)} == {"a/clinic-notes", "a/will-close"} and now.copied() == ["a/same"]
+    assert len(now.find(wide=True)) == 3 and sum(now.counts().values()) == 3
+
+
+def test_the_saved_map_agrees_with_its_rules():
+    d = json.loads(gzip.decompress((ROOT / "directory" / "directory.json.gz").read_bytes()))
+    task, tags = hub.FIELDS.index("task"), hub.FIELDS.index("tags")
+    assert d["categories"] == hub.categories() and len(d["sorted"]) == len(d["datasets"])
+    wrong = [r[0] for r, c in zip(d["datasets"], d["sorted"]) if hub.category(r[0], r[task], r[tags]) != d["categories"][c]]
+    assert not wrong, "run scripts/build_directory.py map"
+    here = {r[0] for r in d["datasets"]}
+    assert set(d["copies"]) <= here and not any(c == up for c, up in d["copies"].items())
+    text = (ROOT / "directory" / "README.md").read_text()
+    assert f"{len(here):,} datasets, read from the Hub on {d['checked'][:10]}" in text
+
+
+class FakeHub:
+    """Answers as repomapper's client does."""
+    calls = 0
+
+    def __init__(self, lists, there):
+        self.lists, self.there = lists, there
+
+    def get(self, url, missing_ok=False):
+        return 200, json.dumps(self.lists), None
+
+    def json(self, path, missing_ok=False):
+        return self.there.get(path.split("/", 1)[1].split("/commits")[0])
+
+
+def test_what_is_gone_is_asked_for_by_name_first(monkeypatch):
+    import sys
+    monkeypatch.setattr(sys, "path", [str(ROOT / "scripts"), *sys.path])
+    import build_directory as b
+    rows = [hub.row(repo(i)) for i in ("a/here", "a/hidden-from-lists", "a/deleted", "a/old-name")]
+    monkeypatch.setattr(b, "_api", FakeHub([{"id": "a/here", "likes": 7, "downloads": 8}], {"a/hidden-from-lists": {"id": "a/hidden-from-lists"}, "a/old-name": {"id": "a/new-name"}}))
+    kept, gone = b.still_there("datasets", rows, {})
+    assert [r[0] for r in kept] == ["a/here", "a/hidden-from-lists"] and kept[0][2:4] == [8, 7]
+    assert gone == {"a/deleted": "gone or private", "a/old-name": "renamed to a/new-name"}
+    many = [hub.row(repo(f"b/{n}")) for n in range(400)]
+    with pytest.raises(SystemExit):         # a broken answer from the Hub must not empty the list
+        b.still_there("datasets", many, {})
+
+
+def test_only_names_that_repeat_are_traced(monkeypatch, tmp_path):
+    import sys
+    monkeypatch.setattr(sys, "path", [str(ROOT / "scripts"), *sys.path])
+    import build_directory as b
+    monkeypatch.setattr(b, "CACHE", tmp_path)
+    monkeypatch.setattr(b, "_api", FakeHub([], {"b/QA": [{"title": "Duplicate from a/qa"}], "a/qa": [{"title": "initial commit"}]}))
+    known = {}
+    assert b.copies([hub.row(repo(i)) for i in ("a/qa", "b/QA", "c/alone")], known) == {"b/QA": "a/qa"} and set(known) == {"a/qa", "b/QA"}
+
+
+def test_a_list_that_was_never_traced_is_not_taken_for_one_without_copies(monkeypatch, tmp_path):
+    import sys
+    monkeypatch.setattr(sys, "path", [str(ROOT / "scripts"), *sys.path])
+    import build_directory as b
+    monkeypatch.setattr(b, "CACHE", tmp_path)
+    monkeypatch.setattr(b, "OUT", tmp_path)
+    rows = [hub.row(repo(i)) for i in ("a/qa", "b/QA")]
+    out = {"built": "2026-12-14", "checked": "2026-12-14", "fields": hub.FIELDS, "left_out": {}, "models": [], "datasets": rows}
+    b.write(dict(out))
+    assert b.origins(b.saved()) == {}                                       # so the next update asks
+    b.write({**out, "copies": {"b/QA": "a/qa"}})
+    assert b.origins(b.saved()) == {"a/qa": "", "b/QA": "a/qa"}

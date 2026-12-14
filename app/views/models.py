@@ -99,12 +99,17 @@ with tabs[4]:
         except Exception as e:  # noqa: BLE001
             st.error(f"The list could not be opened ({type(e).__name__}). Check your connection, then reload the page.")
             st.stop()
-        c1, c2, c3 = st.columns([4, 2, 2])
+        c1, c2 = st.columns(2)
         words = c1.text_input("Words in the name, task or topic", placeholder="diabetes, radiology, nursing", key="ds_words")
+        per = now.counts()
+        about = c2.selectbox("Category", ["", *(c for c in hub.categories() if per[c])], format_func=lambda c: f"{c} ({per[c]:,})" if c else f"all ({len(now.rows):,})", key="ds_about",
+                             help="Guessed from the publisher, the name and the topics, so some are in the wrong place.")
+        c2, c3 = st.columns(2)
         order = c2.selectbox("Order", ["updated", "created", "likes", "downloads"], key="ds_order",
                              format_func={"updated": "Last changed", "created": "Newest", "likes": "Most liked", "downloads": "Most downloaded"}.get)
         task = c3.selectbox("Task", ["", *sorted({r["task"] for r in now.rows.values() if r["task"]})], format_func=lambda t: t or "any", key="ds_task")
         wide = st.checkbox("Include general datasets that only carry a medical tag", value=True, key="ds_wide")
+        again = st.checkbox(f"Show copies too ({len(now.copied()):,})", key="ds_copies", help="Datasets whose first change says they were duplicated from another one in this list.")
         asked = ss.setdefault("ds_asked", {})
         if words.strip() and st.button(f"Ask Hugging Face for “{words.strip()[:40]}”", help="Looks for these words in names and topics on the Hub now. Only these words are sent."):
             try:
@@ -116,8 +121,8 @@ with tabs[4]:
             n, untagged, left = asked[words]
             st.caption(f"Hugging Face found {n}{' or more' if n >= 100 else ''}. " + (f"Left out: {', '.join(f'{k} {why}' for why, k in left.most_common())}. " if left else "")
                        + f"[See them all there](https://huggingface.co/datasets?search={urllib.parse.quote(words)}).")
-        rows = now.find(words, task, wide, order)
-        more = [r for r in (asked[words][1] if words in asked else []) if r["id"] not in now.rows and not task]
+        rows = now.find(words, task, wide, order, about, again)
+        more = [r for r in (asked[words][1] if words in asked else []) if r["id"] not in now.rows and not task and not about]
         rows += [{**r, "untagged": True} for r in more]
         checked = (f"Up to date with Hugging Face: {now.added:,} added since the list was made on {now.built}." if not now.missed else
                    f"Hugging Face did not answer, so this is the list of {now.built}." if now.missed >= len(hub.QUERIES) else
@@ -128,11 +133,11 @@ with tabs[4]:
                 ss.ds_again = True
                 st.rerun()
         month = (date.today() - timedelta(days=30)).isoformat()
-        picked = st.dataframe(pd.DataFrame([{"": "untagged" if r.get("untagged") else "new" if r.get("created", "") >= month else "changed" if r["updated"] >= month else "", "dataset": r["id"], "last changed": r["updated"],
+        picked = st.dataframe(pd.DataFrame([{"": "untagged" if r.get("untagged") else "new" if r.get("created", "") >= month else "changed" if r["updated"] >= month else "", "dataset": r["id"], "category": now.category(r), "last changed": r["updated"],
                                              "licence": r["licence"], "task": r["task"], "downloads (30 days)": r["downloads"], "likes": r["likes"]} for r in rows[:500]],
-                                           columns=["", "dataset", "last changed", "licence", "task", "downloads (30 days)", "likes"]),
+                                           columns=["", "dataset", "category", "last changed", "licence", "task", "downloads (30 days)", "likes"]),
                               hide_index=True, use_container_width=True, on_select="rerun", selection_mode="single-row",
-                              key=f"ds_table_{words}_{order}_{task}_{wide}_{len(more)}")      # a new search starts with nothing chosen
+                              key=f"ds_table_{words}_{order}_{task}_{about}_{again}_{wide}_{len(more)}")      # a new search starts with nothing chosen
         sel = [n for n in (picked.selection.rows if picked else []) if n < len(rows)]
         if not sel:
             st.caption("“New” and “changed” mean within the last 30 days. Choose a row to see what changed and to search inside.")
@@ -142,6 +147,14 @@ with tabs[4]:
                 st.subheader(r["id"])
                 st.markdown(f"[Open on Hugging Face](https://huggingface.co/datasets/{r['id']}) · {r['licence']}" + (f" · made {r['created']}" if r.get("created") else "") + f" · changed {r['updated']}")
                 log, where = await net.gather_limited([hub.history(r["id"]), hub.parts(r["id"])])  # noqa: F704
+                if isinstance(log, net.HTTPError) and log.status in (401, 403, 404):
+                    st.warning("This dataset is gone, or its author made it private, since the list was made.")
+                up = now.copies.get(r["id"]) or (hub.origin([t for _, t in log]) if not isinstance(log, Exception) else "")
+                if up:
+                    st.markdown(f"**A copy of** [{up}](https://huggingface.co/datasets/{up}), or it began as one.")
+                n = sum(now.copies.get(c) == r["id"] for c in now.rows)
+                if n:
+                    st.caption(f"{n} other dataset{'s' if n > 1 else ''} in this list began as a copy of this one.")
                 if not isinstance(log, Exception) and log:
                     st.markdown("**Latest changes**")
                     st.dataframe(pd.DataFrame(log, columns=["day", "what its author wrote"]), hide_index=True, use_container_width=True)

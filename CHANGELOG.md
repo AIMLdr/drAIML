@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.3.2 (2026-12-14)
 - **Datasets: always the current list.** The page asks Hugging Face what was added, changed or closed since the saved list, and marks what is new. You can search the Hub for your words, see a dataset's latest changes, and search inside it.
+- **The datasets are mapped.** Each is in one of 23 categories, copies are traced to their original and set aside, and every update records what is new, changed or gone. The method and the Hub client come from [repomapper](https://github.com/cryptoAGI/repomapper).
 - **Physio and sport.** Physiotherapy now covers sports therapy, and shows whole exercises step by step, from the NHS website and a US Army manual. Fixed rules choose them; warning signs, operations and fresh injuries get none.
 - **The corpus has 27,407 passages** (26,603 before), with about 350 more studies on injuries, rehabilitation and training. Of 94 such questions, 5 are not covered; it was 27.
 - Runner's knee, jumper's knee, golfer's elbow and other everyday names now find their studies.

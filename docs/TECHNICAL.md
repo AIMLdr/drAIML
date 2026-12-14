@@ -97,6 +97,13 @@ methods. Everyday names such as "jumper's knee" are added as other names of an a
 **The list of datasets stays current in the browser.** The saved list carries the time it was checked. The page asks the Hub, newest change first, for each medical tag and word, and stops at that time: 34 requests, about 1.5 seconds.
 With the list set back to 30 November it recovered all 11,478 datasets. Datasets that closed or lost their open licence are dropped.
 
+**The list is a map, made the way [repomapper](https://github.com/cryptoAGI/repomapper) maps an account.** repomapper maps everything one account owns; this maps one subject across every account, so it keeps its own crawler and page.
+- `scripts/vendor/repomapper/` holds repomapper's Hub client and bottleneck, unchanged: one call at a time, spaced, with part of the rate limit left unspent. `--mode` is repomapper's.
+- `app/data/dataset_map.json` sorts each dataset into one category: publisher first, then name, then topics. The page uses the same rules for datasets that are new today. After changing it, run `build_directory.py map`.
+- A dataset missing from the Hub's lists is asked for by name before it is dropped, and recorded as gone or private, or renamed. If more than one in twenty is missing, the update stops and changes nothing.
+- A copy is known by its first commit, "Duplicate from owner/name", which the Hub's copy button writes. Only datasets that share a name are asked, so a copy under a new name is missed.
+- It writes [directory/README.md](../directory/README.md), the map to read, and `directory/changes.json`, what each update found.
+
 | File in `corpus/` | Content |
 |---|---|
 | `passages.json.gz` | `sources` (name and licence), and `passages`: lists of text, source number, reference, address, title, grade, date, section, citation, other names |
@@ -118,7 +125,7 @@ python scripts/corpus.py verify           # check the files against their hashes
 python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
 python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist
 python scripts/exercises.py fetch         # copy the exercise pages and the manual; then: corpus.py grow exercises sports
-python scripts/build_directory.py update  # bring the list of models and datasets up to date; --refresh reads everything again
+python scripts/build_directory.py update  # bring the list up to date; --refresh reads everything again, `map` only sorts it again
 python scripts/make_manifest.py           # after any change under app/
 pytest -q tests
 python tests/evaluate.py symptoms alarm   # measure the search and the rules

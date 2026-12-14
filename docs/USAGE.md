@@ -89,7 +89,7 @@ To set one up, see [Ollama](OLLAMA.md) (local and cloud), [Hugging Face](HUGGING
 ### Find a dataset
 Open **Models and datasets**, then **Datasets**, then **Open the list**.
 1. The list shows every open medical dataset drAIML knows. It then asks Hugging Face what was added, changed, closed or given another licence since the list was made, and marks those **new** or **changed**.
-2. Type words, choose an order, or press **Ask Hugging Face for “…”** to look for the same words on the Hub now. Matches without a medical tag are marked **untagged**.
+2. Type words, or choose a **category**, such as Scans and X-rays or Mental health. Categories are guessed from names and topics. Copies of other datasets are left out unless you tick **Show copies too**. Then choose an order, or press **Ask Hugging Face for “…”** to look for the same words on the Hub now. Matches without a medical tag are marked **untagged**.
 3. Choose a row to see its latest changes, read its first rows, and **find words inside it**. Hugging Face prepares a dataset the first time it is searched, which can take a minute.
 
 Your words go to Hugging Face only when you press **Ask** or search inside a dataset, so leave out anything that identifies a person. The answer to "what is new" is kept for six hours; **Check again** asks now.

@@ -1,0 +1,29 @@
+{
+  "about": "Sorts every medical dataset into one category, as repomapper does: publishers (\"owners\") first, then each pattern in order against the name, then each pattern in order against the task and topics. The order of the categories is the order of matching.",
+  "default_category": "Not sorted",
+  "categories": [
+    {"name": "Mental health and psychology", "group": "Conditions", "pattern": "(^|[-_ ])mental|psych|depress|anxiet|suicid|counsel|therapist|therapy[-_]?(chat|conv|dial|session)|emotion|autis|adhd|schizo|dementia|alzheimer"},
+    {"name": "Physiotherapy, movement and sport", "group": "Conditions", "pattern": "physio(?!-?net|-?log)|rehab|exercise|fitness(?![-_ ]pred)|gait|musculoskelet|orthop|posture|sports?[-_ ]?(med|injur|science)|kinesi|workout|(^|[-_ ])(knee|spine|osteoarth)"},
+    {"name": "Teeth, eyes and skin", "group": "Pictures and signals", "pattern": "dental|dentist|tooth|teeth|(^|[-_ ])oral[-_ ]|retin|fundus|ophthal|glaucoma|cataract|(^|[-_ ])eyes?([-_ ]|$)|derma|skin|melanoma|ham10000|isic([-_ ]|$)|acne|wound"},
+    {"name": "Cells and tissue", "group": "Pictures and signals", "pattern": "patholog|histo|whole[-_]?slide|(^|[-_ ])wsi|tcga|cytolog|microscop|blood[-_]?cell|cell[-_]?(seg|image)|camelyon|pcam|leukemi.*(image|cell)"},
+    {"name": "Scans and X-rays", "group": "Pictures and signals", "pattern": "radiolog|radiograph|x-?ray|(^|[-_ ])(ct|mri|pet|cxr|dicom|brats|vqa)([-_ ]|$)|mimic[-_]?cxr|ultrasound|mammo|(^|[-_ ])chest|tomograph|medical-imaging|medical[-_]?(image|seg|vqa|vision)|brain[-_]?tumou?r|medmnist"},
+    {"name": "Surgery and endoscopy", "group": "Pictures and signals", "pattern": "surg(?!e([-_ ]|$))|endoscop|colonoscop|polyp|laparosc|cholec|suture"},
+    {"name": "Heart, brain and body signals", "group": "Pictures and signals", "pattern": "(^|[-_ ])(ecg|ekg|eeg|emg|ppg|rppg|hrv|icu)([-_ ]|$)|arrhythm|physiolog|wearable|vital[-_]?sign|sleep|polysomn|seizure|epilep|heart[-_]?(rate|beat|sound)"},
+    {"name": "Speech and sound", "group": "Pictures and signals", "pattern": "speech|audio|(^|[-_ ])asr([-_ ]|$)|cough|dictation|auscult|stethosc|voice"},
+    {"name": "Cancer", "group": "Conditions", "pattern": "cancer|oncolog|tumou?r|carcinom|leukemi|lymphom|glioma"},
+    {"name": "Medicines and chemistry", "group": "Medicines and biology", "pattern": "drug|pharma|medicat|prescri|adverse|side[-_]?effect|fda([-_ ]|$)|dailymed|rxnorm|molecul|chemi|smiles|admet|ligand|binding|compound|toxic|tdc([-_ ]|$)|moleculenet"},
+    {"name": "Genes, proteins and biology", "group": "Medicines and biology", "pattern": "genom|genet|protein|(^|[-_ ])(dna|rna|gene|genes)([-_ ]|$)|rna-?seq|single-?cell|omics|antibod|crispr|bioinformat|microbio|peptide"},
+    {"name": "Infections and vaccines", "group": "Conditions", "pattern": "covid|sars-cov|malaria|tubercul|(^|[-_ ])(hiv|aids|tb|flu|mpox)([-_ ]|$)|influenza|vaccin|immuni[sz]ation|epidemi|outbreak|infecti|dengue|ebola|cholera|sepsis|antimicrob"},
+    {"name": "Diabetes, heart disease and long-term conditions", "group": "Conditions", "pattern": "diabet|glucose|insulin|(^|[-_ ])cgm([-_ ]|$)|obes|(^|[-_ ])bmi([-_ ]|$)|cardi|heart|stroke|hypertens|blood[-_]?pressure|kidney|renal|(^|[-_ ])ckd|(^|[-_ ])liver|hepat|asthma|copd|arthrit|thyroid|parkinson"},
+    {"name": "Women, birth and children", "group": "Conditions", "pattern": "matern|pregnan|obstet|gynec|gynaec|birth|neonat|infant|newborn|child|pediatr|paediatr|breastfe|contracep|fertility|menstr|reproductive"},
+    {"name": "Research papers and trials", "group": "Text", "pattern": "pubmed|(^|[-_ ])pmc|medline|clinical[-_]?trial|trialpanorama|bioasq|abstracts?([-_ ]|$)|literature|cochrane|systematic|mesh([-_ ]|$)|evidence|biorxiv|medrxiv|citation"},
+    {"name": "Patient notes and records", "group": "Text", "pattern": "(^|[-_ ])(ehr|emr|soap|icd|fhir|snomed|loinc)([-_ ]|$)|icd-?(9|10|11)|mimic|clinical[-_]?(note|text|record|nlp|case)|discharge|medical[-_]?(note|record|report|transcri|coding|case)|patient[-_]?(note|record|summar|case|data)|open-patients|de-?ident|anonymi|transcription"},
+    {"name": "Doctor and patient conversations", "group": "Text", "pattern": "dialog|convers|chat|doctor|consult|telemed|triage|symptom"},
+    {"name": "Exams, questions and tests of models", "group": "Text", "pattern": "qa([-_ ]|$)|question|(^|[-_ ])(mcq|mmlu|usmle|quiz)|medqa|medmcqa|(^|[-_ ])exams?([-_ ]|$)|benchmark|bench([-_ ]|$)|evaluat|(^|[-_ ])eval|leaderboard|healthbench|question-answering|multiple-choice"},
+    {"name": "Reasoning and training text", "group": "Text", "pattern": "reason|(^|[-_ ])(cot|sft|dpo|rlhf|o1|r1)([-_ ]|$)|instruct|alpaca|fine-?tun|pretrain|corpus|wiki|guideline|terminolog|knowledge|text-generation|translation"},
+    {"name": "Hospitals, staff and care", "group": "Public health", "pattern": "hospital|facilit|nurs|physician|workforce|health[-_]?(worker|insurance|expend|system|service|financ)|insurance|clinic([-_ ]|$)|(^|[-_ ])bed"},
+    {"name": "Food, farming and environment", "group": "Public health", "pattern": "nutrit|food|diet|agri|agml|crop|(^|[-_ ])plants?([-_ ]|$)|leaf|livestock|veterin|animal|air[-_]?(quality|pollut)|water|sanitation|climate", "owners": ["Project-AgML", "InriaXagriscienceFM"]},
+    {"name": "Health statistics by country", "group": "Public health", "pattern": "global[-_]?health|public[-_]?health|who-|(^|[-_ ])(who|gho|owid|hdx)([-_ ]|$)|world[-_]?(bank|health|in-data)|official-statistics|open-data|indicator|mortal|death|life[-_]?expect|population|prevalence|demograph|census|tobacco|alcohol|smok|suicide[-_]?rate", "owners": ["electricsheepafrica", "electricsheepasia", "electricsheepeurope"]},
+    {"name": "Predicting illness from tables", "group": "Other", "pattern": "tabular-classification|tabular-regression|predict|risk", "owners": ["ClarusC64"]}
+  ]
+}

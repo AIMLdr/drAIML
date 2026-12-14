@@ -107,7 +107,7 @@ drAIML lists these for people who build medical AI. **It does not answer from th
 | Medical text | [HiTZ/Multilingual-Medical-Corpus](https://huggingface.co/datasets/HiTZ/Multilingual-Medical-Corpus), [ncbi/Open-Patients](https://huggingface.co/datasets/ncbi/Open-Patients) |
 
 - **[The shortlist](docs/MODELS_AND_DATASETS.md):** 61 datasets and 70 models, each with its link and licence.
-- **The directory:** 11,478 datasets and 10,001 models on 14 December 2026, searchable in the app under **Models and datasets**. The app asks Hugging Face for datasets added or changed since, and searches inside most of them.
+- **The directory:** 11,478 datasets and 10,001 models on 14 December 2026, searchable in the app under **Models and datasets**. The app asks Hugging Face for datasets added or changed since, and searches inside most of them. [The map](directory/README.md) sorts the datasets by subject.
 - **[PYTHAI/drAIML-evidence](https://huggingface.co/datasets/PYTHAI/drAIML-evidence):** version 2's evidence, kept for reference. Version 3 does not use it.
 
 ## PYTHAI and the projects behind drAIML

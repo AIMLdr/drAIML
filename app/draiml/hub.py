@@ -6,10 +6,13 @@ up to date in the browser follow the same rules. Being listed is not an endorsem
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 import urllib.parse
 from collections import Counter
 from datetime import date, timedelta
+from functools import lru_cache
+from pathlib import Path
 
 from . import net
 from .licences import is_open, licence_of
@@ -63,6 +66,39 @@ def row(x: dict, bases_known: bool = True) -> list:
             (x.get("createdAt") or "")[:10], " ".join(topics)]
 
 
+
+# ── the map: every dataset in one category, the way cryptoAGI/repomapper sorts repositories ──
+@lru_cache(1)
+def _map() -> tuple[dict, dict, list]:
+    m = json.loads((Path(__file__).resolve().parents[1] / "data" / "dataset_map.json").read_text(encoding="utf-8"))
+    return m, {o: c["name"] for c in m["categories"] for o in c.get("owners", [])}, [(c["name"], re.compile(c["pattern"], re.I)) for c in m["categories"]]
+
+
+def categories() -> list[str]:
+    return [c["name"] for c in _map()[0]["categories"]] + [_map()[0]["default_category"]]
+
+
+def category(repo: str, task: str = "", topics: str = "") -> str:
+    m, owners, rules = _map()
+    owner, name = repo.split("/", 1) if "/" in repo else ("", repo)
+    if owner in owners:
+        return owners[owner]
+    for text in (f"{name} {re.sub(r'(?<=[a-z])(?=[A-Z])', '-', name)}", f"{task} {topics}"):       # ChestXray is also chest-xray
+        for c, pattern in rules:
+            if pattern.search(text):
+                return c
+    return m["default_category"]
+
+
+COPIED = re.compile(r"^Duplicate from (?:datasets/)?([\w.-]+/[\w.-]+)")
+
+
+def origin(titles: list[str]) -> str:
+    """The dataset this one was copied from, as the Hub's copy button wrote it in the first commit; titles are newest first."""
+    m = COPIED.match(titles[-1]) if titles else None
+    return m.group(1) if m else ""
+
+
 def list_url(kind: str, limit: int = 100, card: bool = False, **params) -> str:
     expand = ["tags", "downloads", "likes", "gated", "lastModified", "createdAt"] + (["cardData"] if card else []) + (["pipeline_tag"] if kind == "models" else [])
     return f"{HUB}{kind}?{urllib.parse.urlencode({**params, 'limit': limit})}" + "".join(f"&expand[]={e}" for e in expand)
@@ -107,6 +143,9 @@ class Listing:
 
     def __init__(self, directory: dict):
         self.rows = {r[0]: dict(zip(directory["fields"], r)) for r in directory["datasets"]}
+        for r, c in zip(directory["datasets"], directory.get("sorted", [])):
+            self.rows[r[0]]["category"] = directory["categories"][c]
+        self.copies: dict[str, str] = directory.get("copies", {})
         self.saved = set(self.rows)
         self.built = directory.get("checked", directory["built"])[:10]
         self.gone: dict[str, str] = {}
@@ -148,9 +187,22 @@ class Listing:
     def added(self) -> int:
         return len(set(self.rows) - self.saved)
 
-    def find(self, words: str = "", task: str = "", wide: bool = False, order: str = "updated") -> list[dict]:
+    def category(self, r: dict) -> str:
+        if "category" not in r:         # new since the list was made
+            r["category"] = category(r["id"], r["task"], r.get("tags", ""))
+        return r["category"]
+
+    def counts(self) -> Counter:
+        return Counter(self.category(r) for r in self.rows.values())
+
+    def copied(self) -> list[str]:
+        """Copies whose original is in the list too."""
+        return [c for c, up in self.copies.items() if c in self.rows and up in self.rows]
+
+    def find(self, words: str = "", task: str = "", wide: bool = False, order: str = "updated", about: str = "", copies: bool = True) -> list[dict]:
         ask = words.lower().split()
         rows = [r for r in self.rows.values() if (wide or r["named"]) and (not task or r["task"] == task)
+                and (copies or self.copies.get(r["id"]) not in self.rows) and (not about or self.category(r) == about)
                 and all(w in f"{r['id']} {r['task']} {r.get('tags', '')}".lower() for w in ask)]
         return sorted(rows, key=lambda r: (r.get(order) or "" if order in ("updated", "created") else r[order], r["likes"], r["downloads"]), reverse=True)
 
@@ -161,7 +213,6 @@ def _cell(v, most: int = 400):
     if isinstance(v, dict) and "src" in v or isinstance(v, list) and v and isinstance(v[0], dict) and "src" in v[0]:
         return "(picture or sound)"
     if isinstance(v, (dict, list)):
-        import json
         v = json.dumps(v, ensure_ascii=False)
     return v[:most] + "…" if isinstance(v, str) and len(v) > most else v
 
