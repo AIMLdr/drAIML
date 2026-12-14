@@ -1,5 +1,5 @@
 {
- "build": "ecc3557f2f6d",
+ "build": "10658f911898",
  "requirements": [],
  "files": [
   "app.py",
@@ -12,7 +12,9 @@
   "draiml/chooser.py",
   "draiml/claude.py",
   "draiml/consult.py",
+  "draiml/context.py",
   "draiml/council.py",
+  "draiml/crew.py",
   "draiml/engines.py",
   "draiml/exercises.py",
   "draiml/firstaid.py",

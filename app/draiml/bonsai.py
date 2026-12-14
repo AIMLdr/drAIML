@@ -9,7 +9,7 @@ Streamlit runs in a Web Worker on the same origin. Python asks the page for a Me
 (huggingface.co's frame partitions BroadcastChannel, so the channel is only the fallback).
 Every message carries the page's id (DRAIML_PAGE_ID), so two open tabs never answer each other.
 
-    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "engine" | "model" | "library", ...}
+    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "engine" | "model" | "library" | "fresh", ...}
     page -> Python: {to, id, type: "status" | "progress" | "ready" | "declined" | "piece" | "done" | "error", ...}
 """
 from __future__ import annotations
@@ -231,6 +231,11 @@ def tell(kind: str, **extra) -> None:
 def open_donate() -> None:
     """Open the page's donation panel."""
     tell("open_donate")
+
+
+def start_fresh() -> None:
+    """Ask the page to delete the library and load itself again: the only sure way to empty the memory of every worker."""
+    tell("fresh")
 
 
 def request_signin() -> None:

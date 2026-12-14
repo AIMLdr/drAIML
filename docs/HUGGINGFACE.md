@@ -41,7 +41,7 @@ yourself with [Ollama](OLLAMA.md), straight from Hugging Face:
 ollama pull hf.co/mradermacher/II-Medical-8B-GGUF:Q4_K_M
 ```
 
-That is [II-Medical-8B](https://huggingface.co/Intelligent-Internet/II-Medical-8B), a 5 GB download. Then press **Find models on this computer** in drAIML. For
+That is II-Medical-8B, our [featured medical model](FEATUREDMEDICALMODEL.md), a 5 GB download. [Its card](models/II-Medical-8B.md) has the details. Then press **Find models on this computer** in drAIML. For
 others, open **Models and datasets** in drAIML: under each is the line to run and a **Use via Ollama** button.
 
 "Medical" in a model's name does not make it safe. We have not tested these models, and drAIML checks their answers against the sources as it does for any other.

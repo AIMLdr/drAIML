@@ -15,6 +15,25 @@ move it too, Escape docks it). Enter asks, Shift+Enter starts a new line, and th
 Each answer has its own window. **Fold** closes it to its title, **Full screen** opens it for reading, and Escape returns. **Copy**, **Save as text** and
 **Listen** are under it. The bar shows how many passages were found and which were used. Without a model you still get the evidence.
 
+## Several questions at once
+You do not have to wait. While an answer is being written, type another question and press **Ask**. It opens its own window, with its own sources and its own emergency check. Up to four are answered at the same time; more wait their turn.
+
+- **Ask from here**, on any window, follows up on that window. The question field shows which one, and **Remove** lets go of it.
+- **Choose the model.** When more than one is set up in [Admin](#admin), a list beside **Ask** says which model answers this question. **Each of these** asks every model in the list, up to four, and opens a window for each. They read the same sources, so agreement between them is weak evidence. To have them check each other, use [Possible causes](#possible-causes).
+- **Where it goes.** Each model you choose receives your question. The list names the service.
+- Bonsai answers one question at a time, because it uses your own computer. Models elsewhere answer side by side, and your own Ollama does as your computer allows.
+- **Stop** ends every answer being written. The sources' own sentences stay.
+
+Only text can be sent. drAIML does not read pictures, scans or sound.
+
+## Save, finish, reopen
+**Save**, beside the question, opens the panel **Save, or finish and remove**:
+1. **Save clientside.context** puts the conversation in a file on your device. With a passphrase it is encrypted; nobody can recover a lost passphrase.
+2. **Finish and remove** takes the conversation and your library out of this browser. Bonsai itself stays, because it holds nothing of yours.
+3. To go on later, press **Reopen a conversation you saved** on the first page and choose the file.
+
+[Your health data](PRIVACY.md) says what else can stay behind, such as your downloads folder.
+
 ## Admin
 Press **Admin**, or the model's name beside it. The board at the top shows who answers, where your question goes, how many keys you hold and the data used. Open a drawer for the rest:
 

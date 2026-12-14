@@ -41,6 +41,7 @@ sys.path[:0] = [str(ROOT / "app"), str(ROOT / "scripts")]
 from draiml import firstaid, gaps as gapmod, ingest, net, rag  # noqa: E402
 import exercises  # noqa: E402
 import nhs  # noqa: E402
+import sanitation  # noqa: E402
 
 OUT, CACHE = ROOT / "corpus", ROOT / "build" / "cache"
 MEDLINE = "https://medlineplus.gov/xml.html"
@@ -234,8 +235,8 @@ async def guidelines(refresh: bool) -> list[dict]:
         cursor = after
 
 
-async def sports(refresh: bool) -> list[dict]:
-    """Studies on exercise, injury and rehabilitation whose title names what was asked for. Other designs only where there are few strong ones."""
+async def studies(label: str, terms: list[str], refresh: bool) -> list[dict]:
+    """Studies whose title names what was asked for. Other designs only where there are few strong ones."""
     async def ask(t: str) -> list[dict]:
         words, keep = ingest.safe_terms(t).lower().split(), []
         for strong in (True, False):
@@ -246,9 +247,9 @@ async def sports(refresh: bool) -> list[dict]:
                 break
         return keep
 
-    found, bad = await pool("sports and rehabilitation", [(t, lambda t=t: ask(t)) for t in exercises.STUDIES], 4)
-    print("nothing for: " + "; ".join(t for t in exercises.STUDIES if not found.get(t)) + f"\n{len(bad)} not answered", flush=True)
-    return list({(p["ref"], p["section"]): p for t in exercises.STUDIES for p in found.get(t, [])}.values())
+    found, bad = await pool(label, [(t, lambda t=t: ask(t)) for t in terms], 4)
+    print("nothing for: " + "; ".join(t for t in terms if not found.get(t)) + f"\n{len(bad)} not answered", flush=True)
+    return list({(p["ref"], p["section"]): p for t in terms for p in found.get(t, [])}.values())
 
 
 async def _now(rows: list[dict]) -> list[dict]:
@@ -259,7 +260,9 @@ SOURCES = {
     "medlineplus": Source("MedlinePlus health topics", medlineplus, lambda p: p["source"] == "MedlinePlus"),
     "nhs": Source("NHS website health topics (first run scripts/nhs.py fetch)", lambda refresh: _now(nhs.rows()), lambda p: p["source"] == "NHS website" and p["grade"] == "reference" and "/live-well/" not in p["url"]),
     "exercises": Source("exercise steps: NHS Live Well and the US Army manual (first run scripts/exercises.py fetch)", lambda refresh: _now(exercises.rows()), lambda p: p["grade"] == "exercise" or "/live-well/" in p["url"]),
-    "sports": Source("sports injury and rehabilitation studies in Europe PMC", sports, lambda p: False, whole=False),
+    "sports": Source("sports injury and rehabilitation studies in Europe PMC", lambda refresh: studies("sports and rehabilitation", exercises.STUDIES, refresh), lambda p: False, whole=False),
+    "sanitation": Source("safe water and field hygiene: US EPA and the US Army manual (first run scripts/sanitation.py fetch)", lambda refresh: _now(sanitation.rows()), lambda p: p["source"] in ("US EPA", "US Army field hygiene manual")),
+    "cleanstudies": Source("studies on sterilising, infection control, water and sanitation in Europe PMC", lambda refresh: studies("sanitation", sanitation.STUDIES, refresh), lambda p: False, whole=False),
     "firstaid": Source("first aid cards (first run scripts/firstaid.py)", lambda refresh: _now(firstaid.passages()), lambda p: p["grade"] == "selfcare"),
     "guidelines": Source("practice guidelines in Europe PMC", guidelines, lambda p: p["source"] == "Europe PMC" and p["grade"] == "guideline", whole=False),
 }
@@ -407,7 +410,7 @@ async def build(a) -> None:
         if got:
             rows = merge(rows, got, SOURCES[name].mine)
     rows = merge(rows, [p for k in labs for p in labs[k]], lambda p: p["grade"] == "label")      # a label's newer version has another number
-    rows = merge(rows, [p for k in arts for p in arts[k]] + ([] if a.topics else await guidelines(a.refresh) + await sports(a.refresh)))
+    rows = merge(rows, [p for k in arts for p in arts[k]] + ([] if a.topics else [p for name in ("guidelines", "sports", "cleanstudies") for p in await SOURCES[name].fetch(a.refresh)]))
     if not a.topics and (gone := await retracted(list(dict.fromkeys(p["ref"] for p in rows if p["source"] == "Europe PMC")))):
         print(f"retracted since: {len(gone)}")
         rows = [p for p in rows if p["ref"] not in gone]

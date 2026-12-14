@@ -5,7 +5,7 @@
 
 const CHANNEL = "draiml-bonsai";
 const AGREE_KEY = "draiml-bonsai-agreement";
-const AGREEMENT_VERSION = 1;
+const AGREEMENT_VERSION = 2;               // 2: your health data belongs to you. A new text is agreed to again
 
 import { Donor } from "./dmind.js";
 import * as desk from "./desk.js";
@@ -138,6 +138,8 @@ async function ensureOnce(onProgress) {
     clearInterval(beat); cancel = null; controls.resume();
   }
 }
+/** Stop pressed beside the question: every model stops, Bonsai with its engine. */
+export function stopAnswers() { if (visitorBusy) controls.stop(); return tellPython({ type: "halt" }); }
 /** Start the engine again with new options (the GPU share): waits for the answer being written, if any. */
 export async function reloadEngine(onProgress = () => {}) {
   const b = await mod();
@@ -234,6 +236,12 @@ export function startBridge(pageId, { signin } = {}) {
         reply(id, { type: "done" });
       } else if (type === "library") {
         reply(id, { type: "done", value: await library.answer(m, engine ? engine.data.received : 0) });
+      } else if (type === "fresh") {                 // someone has finished: nothing they asked about stays here
+        speechSynthesis.cancel();
+        await library.clear();
+        location.reload();
+      } else if (type === "crew" || type === "spawned") {      // questions are being answered, or one more was taken on
+        window.dispatchEvent(new CustomEvent("draiml:" + type, { detail: m }));
       } else if (type === "signin") {
         if (signin) signin();
       } else if (type === "model") {

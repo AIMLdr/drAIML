@@ -50,7 +50,7 @@ def test_retracted_articles_are_asked_for_by_number():
 
 
 @pytest.mark.parametrize("a,b", [("haemorrhoids", "hemorrhoids"), ("anaemia", "anemia"), ("coeliac", "celiac"), ("oedema", "edema"), ("diarrhoea", "diarrhea"), ("apnoea", "apnea"), ("oesophagus", "esophagus"),
-                                 ("tumours", "tumors"), ("leukaemia", "leukemia"), ("gynaecology", "gynecology")])
+                                 ("tumours", "tumors"), ("leukaemia", "leukemia"), ("gynaecology", "gynecology"), ("sterilise", "sterilize"), ("sanitiser", "sanitizer")])
 def test_british_and_american_spellings_meet(a, b):
     assert b in rag.variants(a) and a in rag.variants(b)
 
@@ -177,3 +177,26 @@ def test_marks_never_reach_a_title():
     import gzip
     rows = json.loads(gzip.decompress((ROOT / "corpus/passages.json.gz").read_bytes()))["passages"]
     assert not [r[4] for r in rows if re.search(r"</?(i|b|em|su[bp])>", r[4], re.I)]
+
+
+@pytest.mark.parametrize("path", sorted([*(ROOT / "scripts").glob("*.py"), *(ROOT / "app").rglob("*.py")]), ids=lambda p: p.name)
+def test_no_code_calls_a_name_that_does_not_exist(path):
+    """A renamed function once broke the rebuild of the whole corpus, and no test ran it."""
+    import ast
+    import builtins
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    known = set(dir(builtins)) | {"__file__"}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load):
+            known.add(n.id)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            known.add(n.name)
+        elif isinstance(n, ast.arg):
+            known.add(n.arg)
+        elif isinstance(n, ast.alias):
+            known.add((n.asname or n.name).split(".")[0])
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            known.add(n.name)
+        elif isinstance(n, (ast.MatchAs, ast.MatchStar)) and n.name:
+            known.add(n.name)
+    assert not {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} - known

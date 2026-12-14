@@ -37,6 +37,8 @@ Search them in the app under **Models and datasets**, which also asks the Hub wh
 
 **Last update, 2026-12-14 to 2026-12-14:** 0 datasets new, 60 changed, 0 no longer fit, 0 gone or renamed. Their names are in [changes.json](changes.json).
 
+**[Every dataset, by category and publisher](datasets/README.md)**
+
 The most liked of each category, copies left out:
 
 ## Mental health and psychology
@@ -295,5 +297,6 @@ The most liked of each category, copies left out:
 ## Files
 
 - `directory.json.gz`: `fields` names the columns of `datasets` and `models`. `sorted` holds, for each dataset in order, its place in `categories`. `copies` maps a copy to its origin.
+- [`datasets/`](datasets/README.md): the same list as pages to read.
 - `changes.json`: what the last 20 updates found.
 - `meta.json`: counts, and how many were left out and why.

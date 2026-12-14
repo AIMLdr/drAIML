@@ -307,6 +307,29 @@ def test_wordings_once_missed_raise_the_alarm_and_everyday_ones_do_not():
             assert safety.triage(text).emergency == (kind == "E"), text
 
 
+@pytest.mark.parametrize("word,text", [("heart attack", "I think I am having a heart attack"), ("stroke", "My father is having a stroke"), ("bleeding", "She is bleeding and it will not stop"),
+                                       ("unconscious", "He is unconscious"), ("breathing difficulty", "I have breathing difficulty"), ("severe pain", "I have severe pain in my stomach"),
+                                       ("chest pain", "I have chest pain"), ("head injury", "My son has a head injury and is confused"), ("seizure", "She is having a seizure"),
+                                       ("anaphylaxis", "I think this is anaphylaxis"), ("suicide", "I am thinking about suicide"), ("overdose", "I took an overdose"),
+                                       ("emergency", "This is an emergency"), ("critical", "He is in a critical condition"), ("urgent", "This is urgent, please help")])
+def test_the_originals_emergency_words_still_raise_the_alarm(word, text):
+    """hippocratic.py in drAIMLfoundations.zip listed these. "severe" alone now brings advice instead."""
+    from draiml import safety
+    assert safety.triage(text).emergency
+
+
+@pytest.mark.parametrize("text", ["What is a medical emergency?", "I have an emergency appointment on Tuesday", "emergency contraception", "It is critical to know the dose", "This is not an emergency, my knee hurts", "Severe back pain from lifting"])
+def test_the_word_emergency_alone_does_not(text):
+    from draiml import safety
+    assert not safety.triage(text).emergency
+
+
+def test_the_original_is_kept_byte_for_byte():
+    import hashlib
+    digest = hashlib.sha256((ROOT / "drAIMLfoundations.zip").read_bytes()).hexdigest()
+    assert digest == "2a8e01c3ad79ad00d9bdaff154557833ef4791afcac83fd3ec6d58e8e03d471b" and digest in (ROOT / "docs/FOUNDATIONS.md").read_text(encoding="utf-8")
+
+
 def test_every_emergency_category_is_checked_and_has_advice():
     from draiml import safety
     assert set(safety.TOGETHER) <= set(safety.RULES) == set(safety.ACTIONS)

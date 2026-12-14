@@ -97,6 +97,19 @@
   "circulation or bladder": [],
   "venomous bite or sting": [
    "\\bsnake ?bite\\b.{0,30}\\b(just|now|swell\\w*|swollen)\\b"
+  ],
+  "named as an emergency": [
+   "\\b(this is|its|it is|theres|there is|having|i have|we have|got) an? (real |medical |life.threatening )?emergency\\b(?! (appointment|contact|contraception|contraceptive|fund|kit|plan|number|button|light|exit|surgery|operation|bag|pack|passport|pill|room|department))",
+   "\\bis (this|it|that) an? (real |medical )?emergency\\b",
+   "\\bin (a )?critical condition\\b",
+   "\\b(this is|its|it is) (very |really |so )?(urgent|critical)\\b(?! (that|to know|for))",
+   "\\bneed urgent (medical )?(help|care|attention)\\b",
+   "\\b(send|get|calling|(i|we|he|she|they) needs?) (me |us |him |her |them )?(an |the )?(ambulance|paramedics?)\\b"
+  ],
+  "severe pain": [
+   "\\b(severe|unbearable|excruciating|agoni[sz]ing|intolerable)\\b.{0,12}\\b(stomach|tummy|belly|abdom\\w*)\\b",
+   "\\b(severe|unbearable|excruciating|agoni[sz]ing|intolerable) pain (in|across|on) (my |his |her |their |the )?(lower |upper |right |left )*(side of (my |his |her |their |the ))?(stomach|tummy|belly|abdomen)\\b",
+   "\\b(unbearable|excruciating|agoni[sz]ing|intolerable) pain\\b"
   ]
  },
  "background": [

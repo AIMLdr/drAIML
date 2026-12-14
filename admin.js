@@ -34,7 +34,7 @@ function draw() {
   chip.setAttribute("aria-label", chip.title);
 }
 /** Python says which model is in use. */
-export function showModel(m) { model = { ...model, ...m }; draw(); }
+export function showModel(m) { model = { ...model, ...m }; draw(); window.dispatchEvent(new CustomEvent("draiml:voices", { detail: m.voices || [] })); }
 /** desk.js says what Bonsai is doing: off, busy or on. */
 export function engineIs(state) { if (state !== pulse) { pulse = state; draw(); } }
 

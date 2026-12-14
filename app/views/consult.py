@@ -1,9 +1,10 @@
 import asyncio
+import os
 import re
 
 import streamlit as st
 
-from draiml import bonsai, chooser, consult, council, engines, exercises, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
+from draiml import __version__, bonsai, chooser, consult, context, council, crew, engines, exercises, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -39,11 +40,26 @@ with controls:
     if ss.mode != "causes" and at in (engines.REMOTE, engines.VISITOR):
         st.caption(sentence)
 if ss.history:
-    with controls.container(horizontal=True):
-        if st.button("Clear the conversation"):
-            ss.history, ss.gap, ss.queue = [], None, None
+    with controls.container(key="keep", width="content").popover("Save, or finish and remove"):
+        st.markdown("**1. Save it on this device, if you want to come back to it**")
+        lockable = context.can_lock()
+        phrase = st.text_input("Passphrase (optional)", type="password", key="ctx_phrase", autocomplete="new-password",
+                               help="The file is then encrypted before it is saved. Nobody can open it without the passphrase, and nobody can reset it.") if lockable else ""
+        file = context.pack(ss.history, ss.mode, ss.audience, __version__)
+        if phrase:
+            file = await context.lock(file, phrase)  # noqa: F704
+        st.download_button(f"Save {context.NAME}", file, context.NAME, "application/json", key="ctx_save", on_click="ignore")
+        st.caption("Encrypted. Keep the passphrase: it cannot be recovered." if phrase else "Not encrypted: anyone who opens the file can read your questions.")
+        st.download_button("Save as text, to read or print", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown", on_click="ignore")
+        st.markdown("**2. Remove everything from this browser**")
+        st.caption("This removes the conversation, your keys and your library, and starts drAIML again. It does not remove files you saved, Bonsai, your settings or a sign-in. "
+                   "Nor can it recall what you sent to a hosted model.")
+        sure = st.checkbox("I have saved what I want to keep", key="ctx_sure")
+        if st.button("Finish and remove", type="primary", disabled=not sure, key="ctx_finish"):
+            bonsai.start_fresh()
+            for k in list(ss):
+                del ss[k]
             st.rerun()
-        st.download_button("Save the conversation", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown")
 
 # ── mode and reader: visible on a phone too ──
 def choose(name: str) -> None:
@@ -83,16 +99,17 @@ if ss.mode == "causes":
 
 
 def ask(question: str, **kw) -> None:
+    """kw: not_now, terms, warning, deeper, chosen; or who and about, from the question field."""
     ss.offer = False
     ss.queue = {"question": question, **kw}
 
 
 # ── drawing one answer ──
-def draw(m: dict, i: int, question: str) -> None:
+def draw(m: dict, i: int | str, question: str, last: bool) -> None:
+    """last: what is pressed here starts the next turn, so only the last window has those buttons, and none while others are being written."""
     kind = m.get("kind", "answer")
-    last = i == len(ss.history) - 1
-    who = {"causes": f"{len(m['voices'])} voices: the sources and {len(m['voices']) - 1} models" if len(m.get("voices", [])) > 2 else "from " + " and ".join(x for x in (", ".join(m.get("voices", [])[:-1]), (m.get("voices") or [""])[-1]) if x), "answer": ("chosen with " if m.get("quoted") else "written by ") + (m.get("model") or "a model").split("/")[-1]}.get(kind, "")
-    st.html(ui.window_head(kind, who))
+    who = {"causes": f"{len(m['voices'])} voices: the sources and {len(m['voices']) - 1} models" if len(m.get("voices", [])) > 2 else "from " + " and ".join(x for x in (", ".join(m.get("voices", [])[:-1]), (m.get("voices") or [""])[-1]) if x), "answer": ("chosen with " if m.get("quoted") else "written by ") + (m.get("model") or "a model").split("/")[-1]}.get(kind, f"asked of {m['model'].split('/')[-1]}" if m.get("model") else "")
+    st.html(ui.window_head(kind, who, m.get("id", "")))
     if kind == "emergency":
         st.error(m["content"])
         if m.get("raised"):
@@ -218,6 +235,8 @@ def asked(question: str) -> None:
 
 NOTICE = safety.triage("I feel unwell today and my body aches").notice()  # the standing advice above anything about a person
 last_q = ""
+if any(m.get("reopened") for m in ss.history):
+    st.info(f"Reopened from a file saved {ss.get('ctx_saved') or 'earlier'}. drAIML has not checked these answers again, and cannot tell whether the file was changed. Ask again for today's sources.")
 for i, m in enumerate(ss.history):
     if m["role"] == "user":
         last_q = m["content"]
@@ -225,7 +244,7 @@ for i, m in enumerate(ss.history):
         asked(m["content"])
     else:
         with st.chat_message("assistant"):
-            draw(m, i, last_q)
+            draw(m, i, last_q, i == len(ss.history) - 1)
 
 
 # ── the turn ──
@@ -242,14 +261,14 @@ def no_answer(why: str, hits: list, question: str) -> str:
                         "**The sources found do not answer this clearly.** Tell me more below, or ask a pharmacist, a nurse advice line or a clinician. What was found is under Sources.")
 
 
-async def write(p: consult.Prepared, key) -> tuple[str, str]:
+async def write(p: consult.Prepared, key, ep: engines.Endpoint, model: str) -> tuple[str, str]:
     """The model's text, read to the end before anything is shown. Returns (text, receipt)."""
     text, receipt, note = "", "", st.empty()
-    mine = ss.engine == "custom" and engines.where(ss.engine, ss.model, ss.custom_url, known(ss.engine, ss.model))[0] == engines.LOCAL
-    note.caption("Your computer is loading the model and reading the sources. The first answer takes longest." if mine else
+    mine = ep.key == "custom" and engines.where(ep.key, model, ss.custom_url, known(ep.key, model))[0] == engines.LOCAL
+    note.caption("Bonsai reads one question at a time. This one is next." if engines.waiting(ep) else "Your computer is loading the model and reading the sources. The first answer takes longest." if mine else
                  "Writing… the answer appears once it has been checked.")
     thinking = False
-    async for kind, d in engines.stream_chat(ep, ss.model, p.messages, key=key, base_url=ss.custom_url if ss.engine == "custom" else None,
+    async for kind, d in engines.stream_chat(ep, model, p.messages, key=key, base_url=ss.custom_url if ep.key == "custom" else None,
                                              max_tokens=ss.longest, temperature=ss.temperature):
         if kind == "content":
             text += d
@@ -267,14 +286,14 @@ async def write(p: consult.Prepared, key) -> tuple[str, str]:
 UNCHECKED = "The model could not check whether this is an emergency."
 
 
-async def second_reader(question: str, key) -> bool | None:
+async def second_reader(question: str, key, ep: engines.Endpoint, model: str) -> bool | None:
     """The rules miss most emergencies worded in new ways, so the model is asked one question before it answers.
     None if it could not say: the page then says so, and the advice above the answer still stands."""
     text = ""
     with st.spinner("Checking whether this could be an emergency…"):
         try:
-            async for kind, d in engines.stream_chat(ep, ss.model, safety.reader_messages(question, ep.terse), key=key,
-                                                     base_url=ss.custom_url if ss.engine == "custom" else None,
+            async for kind, d in engines.stream_chat(ep, model, safety.reader_messages(question, ep.terse), key=key,
+                                                     base_url=ss.custom_url if ep.key == "custom" else None,
                                                      max_tokens=safety.reader_room(ep.terse), temperature=0.0):
                 text += d if kind == "content" else ""
         except asyncio.CancelledError:
@@ -313,133 +332,174 @@ async def causes(question: str, who: list[council.Member], not_now: bool) -> dic
                         "urgent": c.urgent, "danger": c.danger} for c in r.causes]}
 
 
-async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bool = True, deeper: bool = False, chosen: bool = False) -> None:
-    """deeper: the first aid card has been read, and the person wants the search and the model as well.
+async def turn(job: crew.Job, past: list[dict], *, not_now: bool = False, terms: str = "", deeper: bool = False, chosen: bool = False) -> dict:
+    """One answer, for its window. deeper: the first aid card has been read, and the person wants the search and the model as well.
     chosen: a button said which first aid card it is."""
-    past = ss.history if new else ss.history[:-2] if deeper else ss.history[:-1]
-    if new:
-        ss.history.append({"role": "user", "content": question})
-        past = ss.history[:-1]
-        asked(question)
-    quotes = engines.is_small(ss.engine, ss.model, known(ss.engine, ss.model))
-    with st.chat_message("assistant"):
-        # triage needs nothing downloaded, so it comes before the corpus
-        t = consult.triage(question)
-        if t.emergency and not not_now:
-            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner(), "cards": firstaid.match(question, emergency=True)})
-            ss.gap = None
-            return
-        aid = firstaid.match(question) if ss.mode in ("general", "physiotherapy") and not deeper else []
-        card = {"role": "assistant", "kind": "firstaid", "cards": aid, "content": firstaid.text(aid), "notice": t.notice() or NOTICE}
-        if aid and (chosen or not_now or not firstaid.long(question)):
-            ss.history.append(card)
-            ss.gap = None
-            return
-        if ss.mode == "causes":
-            who = list(members)
-            if any(v.startswith("bonsai|") for v in who) and not await chooser.start_bonsai():
-                who = [v for v in who if not v.startswith("bonsai|")]
-            ss.gap = None
-            ss.history.append(await causes(question, [member(v) for v in who], not_now))
-            return
-        key = state.key_for(ss.engine)
-        ready = not (ep.needs_key and not key) and bool(ss.model)
-        early = st.empty()
+    question = job.question
+    engine, _, model = (job.who or f"{ss.engine}|{ss.model}").partition("|")
+    ep = engines.ENDPOINTS[engine]
+    quotes = engines.is_small(engine, model, known(engine, model))
+    # triage needs nothing downloaded, so it comes before the corpus
+    t = consult.triage(question)
+    if t.emergency and not not_now:
+        return {"role": "assistant", "kind": "emergency", "content": t.banner(), "cards": firstaid.match(question, emergency=True)}
+    aid = firstaid.match(question) if ss.mode in ("general", "physiotherapy") and not deeper else []
+    card = {"role": "assistant", "kind": "firstaid", "cards": aid, "content": firstaid.text(aid), "notice": t.notice() or NOTICE}
+    if aid and (chosen or not_now or not firstaid.long(question)):
+        return card
+    if ss.mode == "causes":
+        who = [job.who] if job.who else list(members)
+        if any(v.startswith("bonsai|") for v in who) and not await bonsai_starts():
+            who = [v for v in who if not v.startswith("bonsai|")]
+        return await causes(question, [member(v) for v in who], not_now)
+    key = state.key_for(engine)
+    ready = not (ep.needs_key and not key) and bool(model)
+    early = st.empty()
 
-        def show_early(p: consult.Prepared, note: str) -> None:
-            page = ui.leaflet(consult.review("", p.hits, question, True).text, [h.__dict__ for h in p.hits]) if p.coverage and p.coverage.ok else ""
-            if page:
-                with early.container():
-                    if t.notice():
-                        st.warning(t.notice())
-                    st.caption(note)
-                    st.html(page)
-        if aid and ss.engine == "bonsai":      # first aid does not wait for a download: without the model's check, the page says so
-            ready = bonsai.available() and bool((await bonsai.status()).get("loaded"))
-        elif ss.engine == "bonsai":
-            if bonsai.available() and not (await bonsai.status()).get("loaded") and (index := await state.evidence_index()):
-                # nobody should wait for a download to read what the search already has
-                show_early(consult.prepare(question, past, index, k=ss.passages, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
-                           "What the search found first. Bonsai is getting ready, and may change the choice.")
-            ready = bonsai.available() and await chooser.start_bonsai()
-        checked = await second_reader(question, key) if ready and t.personal and not not_now else False
-        if checked:
-            ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
-            ss.gap = None
-            return
-        if aid:
-            ss.history.append({**card, "notice": f"{UNCHECKED} {card['notice']}" if checked is None or not ready else card["notice"]})
-            ss.gap = None
-            return
-        index = await state.evidence_index()
-        if index is None:
-            ss.history.append({"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."})
-            return
-        report = {}
+    def show_early(p: consult.Prepared, note: str) -> None:
+        page = ui.leaflet(consult.review("", p.hits, question, True).text, [h.__dict__ for h in p.hits]) if p.coverage and p.coverage.ok else ""
+        if page:
+            with early.container():
+                if t.notice():
+                    st.warning(t.notice())
+                st.caption(note)
+                st.html(page)
+    if aid and engine == "bonsai":      # first aid does not wait for a download: without the model's check, the page says so
+        ready = bonsai.available() and bool((await bonsai.status()).get("loaded"))
+    elif engine == "bonsai":
+        if bonsai.available() and not (await bonsai.status()).get("loaded") and (index := await state.evidence_index()):
+            # nobody should wait for a download to read what the search already has
+            show_early(consult.prepare(question, past, index, k=ss.passages, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
+                       "What the search found first. Bonsai is getting ready, and may change the choice.")
+        ready = bonsai.available() and await bonsai_starts()
+    checked = await second_reader(question, key, ep, model) if ready and t.personal and not not_now else False
+    if checked:
+        return {"role": "assistant", "kind": "emergency", "content": t.banner()}
+    if aid:
+        return {**card, "notice": f"{UNCHECKED} {card['notice']}" if checked is None or not ready else card["notice"]}
+    index = await state.evidence_index()
+    if index is None:
+        return {"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."}
+    report = {}
+    if library.available():
+        await library.bring(index, consult.topic(question, past))
+        library.follow(consult.topic(question, past), index, going_on=deeper or goes_on(question, past, index))
+    args = dict(k=ss.passages, audience=ss.audience, mode=ss.mode, compact=quotes, not_now=not_now)
+    p = consult.prepare(question, past, index, **args)
+    if not p.coverage.ok and (terms or ss.auto):
+        terms = terms or gaps.suggest(p.coverage)
+        with st.spinner(f"Searching Europe PMC and openFDA for “{terms}”…"):
+            found, report = await ingest.live(terms)
+        index.add_live(found)
         if library.available():
-            await library.bring(index, consult.topic(question, past))
-            library.follow(consult.topic(question, past), index, going_on=deeper or goes_on(question, past, index))
-        args = dict(k=ss.passages, audience=ss.audience, mode=ss.mode, compact=quotes, not_now=not_now)
+            await library.keep(terms, found)
         p = consult.prepare(question, past, index, **args)
-        if not p.coverage.ok and (terms or ss.auto):
-            terms = terms or gaps.suggest(p.coverage)
-            with st.spinner(f"Searching Europe PMC and openFDA for “{terms}”…"):
-                found, report = await ingest.live(terms)
-            index.add_live(found)
-            if library.available():
-                await library.keep(terms, found)
-            p = consult.prepare(question, past, index, **args)
-            if not p.coverage.ok and found:  # the person's own words for it may differ from the question's
-                hits, env = rag.search(index, terms, ss.passages)
-                cov = rag.coverage(index, terms, hits)
-                if cov.ok:
-                    p.hits, p.envelope, p.coverage = hits, env, cov
-                    p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=quotes)
-        base = {"role": "assistant", "notice": f"{UNCHECKED} {t.notice()}" if checked is None else t.notice(), "hits": [h.__dict__ for h in p.hits],
-                "legs": ui.legs_line(p.envelope), "moves": exercises.match(question, index, ss.mode == "physiotherapy") if ss.mode != "psychotherapy" else None}
-        if not p.coverage.ok and ss.mode != "psychotherapy":
-            words = terms or gaps.suggest(p.coverage)
-            tried = " · ".join(f"{k}: {v}" for k, v in report.items())
-            if report:
-                text = f"**No good evidence found.** drAIML searched its corpus and open sources for “{words}” ({tried}), and will not guess."
-            else:
-                text = "**The corpus does not cover this well.** drAIML will not guess."
-            ss.gap = {"question": question, "terms": words, "tried": bool(report)}
-            ss.history.append({**base, "kind": "gap", "content": text, "hits": []})
-            return
-        ss.gap = None
-        if not ready:
-            ss.history.append({**base, "kind": "evidence", "content": ("**Bonsai is not running." if ss.engine == "bonsai" else "**No model is set up.") + "** " + no_answer("", p.hits, question).strip()})
-            return
-        if quotes or ss.engine == "custom":  # the search already has good sentences; the model can take minutes on a slow device
-            show_early(p, "What the search found first. The model is still reading, and " + ("may change the choice." if quotes else "its answer will replace this."))
-        try:
-            text, receipt = await write(p, key)
-        except asyncio.CancelledError:
-            raise
-        except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
-            ss.history.append({**base, "kind": "evidence", "content": no_answer(failure(e), p.hits, question)})
-            return
-        v = consult.review(text, p.hits, question, quotes)
-        if not v.text or (not v.answered and ss.mode != "psychotherapy"):
-            ss.history.append({**base, "kind": "evidence", "content": no_answer("The model's answer did not rest on the sources, so it is not shown.", p.hits, question)})
-            return
-        ss.history.append({**base, "kind": "answer", "content": v.text, "model": ss.model, "receipt": receipt, "removed": v.removed,
-                           "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": quotes})
+        if not p.coverage.ok and found:  # the person's own words for it may differ from the question's
+            hits, env = rag.search(index, terms, ss.passages)
+            cov = rag.coverage(index, terms, hits)
+            if cov.ok:
+                p.hits, p.envelope, p.coverage = hits, env, cov
+                p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=quotes)
+    base = {"role": "assistant", "model": model if ready else "", "notice": f"{UNCHECKED} {t.notice()}" if checked is None else t.notice(), "hits": [h.__dict__ for h in p.hits],
+            "legs": ui.legs_line(p.envelope), "moves": exercises.match(question, index, ss.mode == "physiotherapy") if ss.mode != "psychotherapy" else None}
+    if not p.coverage.ok and ss.mode != "psychotherapy":
+        words = terms or gaps.suggest(p.coverage)
+        tried = " · ".join(f"{k}: {v}" for k, v in report.items())
+        if report:
+            text = f"**No good evidence found.** drAIML searched its corpus and open sources for “{words}” ({tried}), and will not guess."
+        else:
+            text = "**The corpus does not cover this well.** drAIML will not guess."
+        job.gap = {"question": question, "terms": words, "tried": bool(report)}
+        return {**base, "kind": "gap", "content": text, "hits": []}
+    if not ready:
+        return {**base, "kind": "evidence", "content": ("**Bonsai is not running." if engine == "bonsai" else "**No model is set up.") + "** " + no_answer("", p.hits, question).strip()}
+    if quotes or engine == "custom":  # the search already has good sentences; the model can take minutes on a slow device
+        show_early(p, "What the search found first. The model is still reading, and " + ("may change the choice." if quotes else "its answer will replace this."))
+    try:
+        text, receipt = await write(p, key, ep, model)
+    except asyncio.CancelledError:
+        raise
+    except Exception as e:  # noqa: BLE001 — shown to the person, never stored as an answer
+        return {**base, "kind": "evidence", "content": no_answer(failure(e), p.hits, question)}
+    v = consult.review(text, p.hits, question, quotes)
+    if not v.text or (not v.answered and ss.mode != "psychotherapy"):
+        return {**base, "kind": "evidence", "content": no_answer("The model's answer did not rest on the sources, so it is not shown.", p.hits, question)}
+    return {**base, "kind": "answer", "content": v.text, "receipt": receipt, "removed": v.removed,
+                       "claims": v.claims, "supported": v.supported, "grade": rag.GRADES[v.grade][1] if v.grade else "", "quoted": quotes}
+
+
+declined = False
+
+
+async def bonsai_starts() -> bool:
+    """Ready to answer. Someone who said no is not asked again for the other questions of the same turn."""
+    global declined
+    if declined:
+        return False
+    try:
+        declined = not await engines.or_stop(chooser.start_bonsai())
+    except engines.Stopped:
+        declined = True
+    return not declined
+
+
+def past_of(job: crew.Job, before: list[crew.Job], base: int) -> list[dict]:
+    """What this question may lean on: the window it was asked from and what led to it, or everything asked before it."""
+    if job.about:
+        all_ = ss.history
+        at = next((n for n, m in enumerate(all_) if m.get("id") == job.about), None)
+        if at is not None:
+            return all_[:at + 1]
+    told = ss.history[:base] + crew.settled(before)
+    if job.new:
+        return told
+    return told[:-2] if job.how.get("deeper") else told[:-1]
+
+
+def next_question() -> str | None:
+    return st.chat_input("Describe something else" if ss.mode == "causes" else "Ask another question", key="next_question")
+
+
+async def work(first: list[crew.Job]) -> None:
+    base = len(ss.history)
+    next_question()          # there while the answers are written: the field beside it takes further questions, and Stop
+
+    def changed(jobs: list[crew.Job]) -> None:
+        ss.history[base:] = crew.settled(jobs)
+
+    async def do(job: crew.Job, before: list[crew.Job]) -> None:
+        past = list(past_of(job, before, base))
+        with rooms[id(job)] if id(job) in rooms else windows.container():
+            if job.new:
+                asked(job.question)
+            with st.chat_message("assistant"):
+                slot = st.empty()
+                with slot.container():
+                    answer = await turn(job, past, **job.how)
+                job.answer = {**answer, "id": os.urandom(4).hex()}
+                with slot.container():
+                    draw(job.answer, f"new{job.answer['id']}", job.question, False)
+    windows, rooms = st.container(), {}
+    with windows:
+        for job in first:
+            rooms[id(job)] = st.container()          # in the order they were asked, whichever is finished first
+    done = await crew.run(first, do, changed, chooser.voices())
+    ss.gap = done[-1].gap
 
 
 if ss.queue:
     job, ss.queue = ss.queue, None
-    if ss.history and ss.history[-1]["role"] == "assistant" and (job.get("not_now") or job.get("terms")):
+    question, how = job.pop("question"), job
+    if ss.history and ss.history[-1]["role"] == "assistant" and (how.get("not_now") or how.get("terms")):
         ss.history.pop()  # this turn answers the same question again
-        await turn(job["question"], not_now=True, terms=job.get("terms", ""), new=False)  # noqa: F704
-    elif job.get("warning"):
+        await work([crew.Job(question, new=False, how={"not_now": True, "terms": how.get("terms", "")})])  # noqa: F704
+    elif how.get("warning"):
         t = safety.Triage(True)
-        ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
-    elif job.get("deeper"):
-        await turn(job["question"], new=False, deeper=True)  # noqa: F704
+        ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner(), "id": os.urandom(4).hex()})
+    elif how.get("deeper"):
+        await work([crew.Job(question, new=False, how={"deeper": True})])  # noqa: F704
     else:
-        await turn(job["question"], chosen=job.get("chosen", False))  # noqa: F704
+        await work(crew.jobs(question, how.get("who", ""), how.get("about", ""), chooser.voices()) if not how.get("chosen") else [crew.Job(question, how={"chosen": True})])  # noqa: F704
     st.rerun()
 
 if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
@@ -461,11 +521,29 @@ def offer(title: str) -> None:
 if ss.history:
     if ss.get("offer"):
         offer("Questions a clinician might ask next" if ss.audience == "clinician" else "Or ask one of these")
-    prompt = st.chat_input("Describe something else" if ss.mode == "causes" else "Ask another question")
+    prompt = next_question()
 else:
     prompt = first.chat_input("Describe what you feel, where, and for how long" if ss.mode == "causes" else "Type your question", key="first_question")
     offer("Questions clinicians ask" if ss.audience == "clinician" else "Or start with one of these")
+    with st.expander("Reopen a conversation you saved"):
+        st.caption(f"Choose the file {context.NAME} from this device. It is read in this browser and sent nowhere.")
+        up = st.file_uploader(f"Your {context.NAME} file", key="ctx_file", label_visibility="collapsed")
+        if up is not None:
+            try:
+                data = up.getvalue()
+                if context.locked(data):
+                    phrase = st.text_input("Its passphrase", type="password", key="ctx_open", autocomplete="off")
+                    data = await context.unlock(data, phrase) if phrase and context.can_lock() else None  # noqa: F704
+                if data:
+                    back = context.unpack(data, firstaid.TOPICS)
+                    ss.history, ss.ctx_saved, ss.mode, ss.audience = back["history"], back["saved"], back["mode"], back["audience"]
+                    for k in ("mode_pick", "audience_pick", "ctx_open"):
+                        ss.pop(k, None)
+                    st.rerun()
+            except context.BadFile as e:
+                st.error(str(e))
 
 if prompt:
-    ask(prompt)
+    question, who, about = crew.read(prompt)
+    ask(question, who=who, about=about)
     st.rerun()

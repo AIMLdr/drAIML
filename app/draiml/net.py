@@ -38,6 +38,8 @@ if IN_BROWSER:
         kw: dict[str, Any] = {"method": method, "headers": headers or {}}
         if body is not None:
             kw["body"] = body
+        if "?" in url:          # the address holds the words someone searched for: the browser is told not to keep it
+            kw["cache"] = "no-store"
         resp = await pyfetch(url, **kw)
         if not resp.ok:
             raise HTTPError(resp.status, await resp.string(), url)

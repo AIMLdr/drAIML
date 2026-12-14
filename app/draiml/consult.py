@@ -153,7 +153,7 @@ def review(answer: str, hits: list[Hit], question: str = "", compact: bool = Fal
 
 
 def transcript_markdown(history: list[dict]) -> str:
-    out = ["# drAIML consultation", "", "_From drAIML 3 (huggingface.co/spaces/PYTHAI/drAIML). Information, not medical advice._", ""]
+    out = ["# drAIML consultation", "", "_From drAIML (huggingface.co/spaces/PYTHAI/drAIML). Information, not medical advice._", ""]
     for m in history:
         out += [f"## {'You' if m['role'] == 'user' else 'drAIML'}", "", m["content"], ""]
         for h in m.get("hits") or []:

@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -11,7 +12,7 @@ from draiml import rag
 ROOT = Path(__file__).resolve().parents[1]
 SITE = (ROOT / "site/index.html").read_text(encoding="utf-8")
 SAFETY = (ROOT / "docs/SAFETY.md").read_text(encoding="utf-8")
-DOCS = [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "tests/README.md", *sorted((ROOT / "docs").glob("*.md"))]
+DOCS = [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "tests/README.md", *sorted((ROOT / "docs").rglob("*.md")), ROOT / "directory/README.md", ROOT / "directory/datasets/README.md"]
 BLOB = "https://github.com/AIMLdr/drAIML/blob/main/"
 
 
@@ -85,3 +86,20 @@ def test_one_version_everywhere():
     version = (ROOT / "VERSION").read_text().strip()
     assert version in (ROOT / "app/draiml/__init__.py").read_text()
     assert re.search(r"^## (\d\S*)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)[1] == version
+
+
+def test_the_menu_matches_the_files_it_describes():
+    """Its counts come from corpus/meta.json and directory/. After either changes: python scripts/site_menu.py"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import site_menu
+    page = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    assert site_menu.written(page) == page
+    corpus = json.loads((ROOT / "corpus/meta.json").read_text())
+    assert f"{corpus['count']:,} passages" in page and page.count("<details") == 7 + 6
+    assert "Your health data belongs to you." in page
+
+
+def test_the_corpus_size_is_the_same_everywhere():
+    n = f"{json.loads((ROOT / 'corpus/meta.json').read_text())['count']:,}"
+    for name in ("README.md", "llms.txt", "CHANGELOG.md"):
+        assert n in (ROOT / name).read_text(encoding="utf-8"), name

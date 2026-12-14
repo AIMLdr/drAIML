@@ -8,6 +8,7 @@ no server — drAIML runs in the browser.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import os
 import re
@@ -165,9 +166,60 @@ def split_think(text: str) -> tuple[str, str]:
     return "", text
 
 
-async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, key: str | None = None,
-                      base_url: str | None = None, max_tokens: int = 1500,
-                      temperature: float = 0.3) -> AsyncIterator[tuple[str, str]]:
+_stop: asyncio.Event | None = None
+_bonsai: asyncio.Lock | None = None
+
+
+def fresh() -> None:
+    """New questions begin: an earlier Stop no longer counts."""
+    global _stop, _bonsai
+    _stop, _bonsai = asyncio.Event(), asyncio.Lock()
+
+
+def halt() -> None:
+    """The person pressed Stop: no model says another word, or is asked anything more, until the next question."""
+    if _stop:
+        _stop.set()
+
+
+def waiting(endpoint: Endpoint) -> bool:
+    """Bonsai reads one question at a time, and is reading another."""
+    return endpoint.key == "bonsai" and _bonsai is not None and _bonsai.locked()
+
+
+async def or_stop(work):
+    """The result of this work, unless the person stops it."""
+    if _stop is None:
+        return await work
+    a, b = asyncio.ensure_future(work), asyncio.ensure_future(_stop.wait())
+    try:
+        if not _stop.is_set():
+            await asyncio.wait({a, b}, return_when=asyncio.FIRST_COMPLETED)
+        if a.done():
+            return a.result()
+        raise Stopped("you stopped it")
+    finally:
+        b.cancel()
+        if not a.done():
+            a.cancel()
+            await asyncio.wait({a})
+
+
+async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], **kw) -> AsyncIterator[tuple[str, str]]:
+    """What the model says, as it says it, until it has finished or the person stops it."""
+    async with _bonsai if endpoint.key == "bonsai" and _bonsai else contextlib.nullcontext():
+        async with contextlib.aclosing(_stream(endpoint, model, messages, **kw)) as said:
+            while True:
+                try:
+                    piece = await or_stop(anext(said))
+                except StopAsyncIteration:
+                    return
+                yield piece
+
+
+async def _stream(endpoint: Endpoint, model: str, messages: list[dict], *, key: str | None = None,
+                  base_url: str | None = None, max_tokens: int = 1500,
+                  temperature: float = 0.3) -> AsyncIterator[tuple[str, str]]:
     """Yield ("reasoning" | "content", delta) pairs as the model streams (and ("receipt", verdict) from Bonsai)."""
     if endpoint.key == "bonsai":
         from . import bonsai
@@ -259,6 +311,10 @@ PATIENCE = {LOCAL: 600, VISITOR: 300, REMOTE: 120, BROWSER: 600}
 
 class Stalled(Exception):
     """The model stopped before it had finished."""
+
+
+class Stopped(Stalled):
+    """The person stopped it."""
 
 
 async def complete(endpoint: Endpoint, model: str, messages: list[dict], **kw) -> tuple[str, str]:

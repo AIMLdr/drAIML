@@ -44,6 +44,8 @@ ACTIONS = {
     "severe infection": "Seek emergency care now. Do not wait to see whether a rash develops.",
     "burns": "Cool the burn under cool running water for 20 minutes and remove rings or clothing that is not stuck. For an electric shock, switch off the power before touching the person.",
     "circulation or bladder": "Go to an emergency department now; a limb without blood flow, or a bladder that cannot empty, is time-critical.",
+    "named as an emergency": "Stay with the person and stay on the line. The dispatcher will tell you what to do.",
+    "severe pain": "Severe pain needs to be seen now. Do not drive yourself.",
     "eye or testicle": "Go to an emergency department now; these are time-critical. Rinse a chemical splash with clean water for at least 15 minutes on the way to help.",
 }
 

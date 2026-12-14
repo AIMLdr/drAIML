@@ -1,10 +1,10 @@
 {
  "version": "3.0.0",
  "standard": "ragesearch/1",
- "built": "2026-12-14T00:39:45Z",
- "count": 27407,
- "documents": 9639,
- "sha256": "07e1809d6de0fcb7e28c89cb8f9de884aef7e0319e80d26360074d3f8f8defd3",
+ "built": "2026-12-14T02:40:28Z",
+ "count": 27528,
+ "documents": 9727,
+ "sha256": "0f01ff510b3c21a6e52d28796dc486736f9d864b54909aa780c997a39206f07a",
  "sources": [
   {
    "name": "MedlinePlus",
@@ -19,7 +19,7 @@
   {
    "name": "Europe PMC",
    "licence": "cc-by",
-   "count": 8571
+   "count": 8672
   },
   {
    "name": "Europe PMC",
@@ -29,7 +29,7 @@
   {
    "name": "Europe PMC",
    "licence": "cc0",
-   "count": 16
+   "count": 18
   },
   {
    "name": "NHS website",
@@ -40,23 +40,33 @@
    "name": "US Army fitness manual",
    "licence": "us-public-domain",
    "count": 203
+  },
+  {
+   "name": "US EPA",
+   "licence": "us-public-domain",
+   "count": 5
+  },
+  {
+   "name": "US Army field hygiene manual",
+   "licence": "us-public-domain",
+   "count": 13
   }
  ],
  "grades": {
   "guideline": 1430,
   "selfcare": 92,
   "label": 9574,
-  "review": 5779,
-  "reference": 8909,
+  "review": 5840,
+  "reference": 8927,
   "exercise": 239,
-  "rct": 808,
+  "rct": 843,
   "trial": 3,
-  "narrative": 79,
+  "narrative": 86,
   "observational": 336,
   "case": 66,
   "preclinical": 92
  },
- "topics": 1693,
+ "topics": 1705,
  "medicines": 1917,
  "gaps": {
   "queued": 0,

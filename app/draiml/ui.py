@@ -63,10 +63,11 @@ def leaflet(content: str, hits: list[dict]) -> str:
 TITLES = {"answer": "Answer", "evidence": "From the sources", "gap": "No good evidence", "causes": "Possible causes", "emergency": "Emergency", "firstaid": "What to do now"}
 
 
-def window_head(kind: str, who: str) -> str:
+def window_head(kind: str, who: str, name: str = "") -> str:
     """The title bar of a response window. The page (windows.js) works its buttons."""
     return (f'<div class="whead" data-kind="{esc(kind)}"><strong>{TITLES.get(kind, "Answer")}</strong><span class="who">{esc(who)}</span>'
-            '<span class="wbtns"><button type="button" data-act="fold" aria-expanded="true">Fold</button>'
+            '<span class="wbtns">' + (f'<button type="button" data-act="from" data-id="{esc(name)}">Ask from here</button>' if name else "") +
+            '<button type="button" data-act="fold" aria-expanded="true">Fold</button>'
             '<button type="button" data-act="full" aria-pressed="false">Full screen</button></span></div>')
 
 

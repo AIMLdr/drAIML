@@ -48,7 +48,7 @@ To let your own model write the answer, send it `p.messages` (chat format), then
 7. Do not send a person's name or other identifying details to a hosted model.
 
 ## Corpus files
-27,407 English passages from 9,639 documents, built 2026-12-14. About a third are US drug labels, and a quarter are NHS website pages.
+27,528 English passages from 9,727 documents, built 2026-12-14. About a third are US drug labels, and a quarter are NHS website pages.
 
 - [meta.json](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/meta.json): counts, licences, build date, hash
 - [passages.json.gz](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/passages.json.gz): `{"sources": [{"name", "licence"}], "passages": [[text, source number, reference, url, title, grade, date, section, citation, other names]]}`
@@ -62,11 +62,17 @@ Grades: guideline, reference (patient information), label (drug label), selfcare
 - [Installation](https://github.com/AIMLdr/drAIML/blob/main/docs/INSTALLATION.md): run it on a computer, with local or hosted models
 - [Ollama](https://github.com/AIMLdr/drAIML/blob/main/docs/OLLAMA.md): models on a computer or on Ollama cloud, step by step
 - [Hugging Face](https://github.com/AIMLdr/drAIML/blob/main/docs/HUGGINGFACE.md): hosted models, and medical models through Ollama
+- [Featured medical model](https://github.com/AIMLdr/drAIML/blob/main/docs/FEATUREDMEDICALMODEL.md): II-Medical-8B through Ollama, and running your own drAIML
+- [Every open medical dataset](https://github.com/AIMLdr/drAIML/blob/main/directory/datasets/README.md): 11,478 repositories by category and publisher
+- [Taking in new material](https://github.com/AIMLdr/drAIML/blob/main/docs/INGEST.md): a plan for folders and datasets, not yet built
+- [Your health data](https://github.com/AIMLdr/drAIML/blob/main/docs/PRIVACY.md): what stays, what leaves, and the clientside.context file
 - [Usage](https://github.com/AIMLdr/drAIML/blob/main/docs/USAGE.md): for people using the app
 - [Technical](https://github.com/AIMLdr/drAIML/blob/main/docs/TECHNICAL.md): how it works, the code, rebuilding the corpus
 - [Safety results](https://github.com/AIMLdr/drAIML/blob/main/docs/SAFETY.md): what was measured, and what was not
 
 ## Optional
+- [Organization](https://github.com/AIMLdr/drAIML/blob/main/docs/ORGANIZATION.md): the other repositories, Spaces and datasets
+- [Foundations](https://github.com/AIMLdr/drAIML/blob/main/docs/FOUNDATIONS.md): the first drAIML compared with this one
 - [Tests and measurements](https://github.com/AIMLdr/drAIML/blob/main/tests/README.md)
 - [Map of open medical datasets](https://github.com/AIMLdr/drAIML/blob/main/directory/README.md): every dataset counted by subject, with the most liked of each
 - [Open medical models and datasets](https://github.com/AIMLdr/drAIML/blob/main/docs/MODELS_AND_DATASETS.md)

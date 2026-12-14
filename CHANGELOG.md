@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.0.0 (2026-12-14)
+Released without meeting all the conditions once set for 4.0. [The roadmap](docs/ROADMAP.md) says which, and carries them into ten numbered steps.
+
+- **Your health data belongs to you.** The agreement now says so in plain words, and is asked again. You can save a consultation to your own device as `clientside.context`, with a passphrase if you like, remove everything from the browser with **Finish and remove**, and reopen the file later. See [Your health data](docs/PRIVACY.md).
+- **Several questions at once.** While one answer is being written, ask another: each opens its own window. **Ask from here** on any window follows up on that window. With more than one model set up, choose which answers, or ask up to four of them the same question.
+- **Two new buttons beside the question, only when they help.** **Stop** ends the answers being written. **Save** opens the panel to save or finish.
+- **Sanitation.** Safe water, clean hands, waste and field hygiene, from the US EPA and a US Army manual, with studies. The corpus has 27,528 passages. Setting up a sterile field is still not covered.
+- **Featured medical model:** [II-Medical-8B](docs/FEATUREDMEDICALMODEL.md) through Ollama, with a card, and how to run your own drAIML. Not tested here; its makers say it is not for medical use.
+- **Compared with [the original drAIML](docs/FOUNDATIONS.md).** Found and fixed: "This is an emergency" raised no alarm. Severe belly pain now does too.
+- **Tests:** a guide to field tests and sanitised testing, and a scan that keeps real people's details out of the test files.
+- The website has an expanding menu of topics, documents, sources and datasets. Every public project of the organization is [on one page](docs/ORGANIZATION.md).
+- **The organization map lists every dataset:** all 11,478 open medical dataset repositories, [by category and publisher](directory/datasets/README.md). Before, only the most liked could be read without the app.
+- [A design for taking in folders and datasets](docs/INGEST.md), with what we learned from md-embed. Not built in: a check found that it could return an adult dose for a child.
+- Fixed: rebuilding the whole corpus failed, because it called a function that had been renamed.
+- "Sterilise" and "sterilize" now find the same passages. Searches sent to other sites are no longer kept in the browser's cache.
+
 ## 3.3.2 (2026-12-14)
 - **Datasets: always the current list.** The page asks Hugging Face what was added, changed or closed since the saved list, and marks what is new. You can search the Hub for your words, see a dataset's latest changes, and search inside it.
 - **The datasets are mapped.** Each is in one of 23 categories, copies are traced to their original and set aside, and every update records what is new, changed or gone. The method and the Hub client come from [repomapper](https://github.com/cryptoAGI/repomapper).

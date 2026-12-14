@@ -1,4 +1,4 @@
-"""drAIML 3 — open medicine from an open corpus. Runs in the browser (stlite)."""
+"""drAIML: open medicine from an open corpus. Runs in the browser (stlite)."""
 import os
 
 import streamlit as st

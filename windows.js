@@ -38,6 +38,11 @@ export function startWindows(root) {
     const win = b.closest('[data-testid="stChatMessage"]'), src = b.parentElement.querySelector("pre");
     if (b.dataset.act === "fold") { const on = win.dataset.fold !== "1"; if (on) win.dataset.fold = "1"; else delete win.dataset.fold; b.textContent = on ? "Unfold" : "Fold"; b.setAttribute("aria-expanded", String(!on)); if (on) full(win, false); }
     else if (b.dataset.act === "full") { const on = win.dataset.full !== "1"; if (win.dataset.fold) win.querySelector('[data-act="fold"]').click(); full(win, on); }
+    else if (b.dataset.act === "from") {
+      const all = [...root.querySelectorAll(".asked")].filter((h) => h.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      full(win, false);
+      dispatchEvent(new CustomEvent("draiml:from", { detail: { id: b.dataset.id, question: all.at(-1)?.textContent || "" } }));
+    }
     else if (b.dataset.act === "copy") copy(src.textContent).then(() => say(b, "Copied"));
     else if (b.dataset.act === "save") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([src.textContent], { type: "text/plain" })); a.download = src.dataset.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say(b, "Saved"); }
     else if (b.dataset.act === "listen") listen(b, win);

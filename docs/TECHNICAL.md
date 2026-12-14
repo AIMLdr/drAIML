@@ -6,7 +6,7 @@ where the corpus is searched and the answers are checked.
 ```
 index.html  the page: loads Python, passes it app/, draws the question field and windows
   app/      pages, emergency rules, search, checks        (Python, in the browser)
-  corpus/   27,407 passages and their search index        (files)
+  corpus/   27,528 passages and their search index        (files)
   a model   Bonsai in the browser, or the one you choose  (optional)
 ```
 
@@ -48,6 +48,7 @@ Nothing a model writes is shown before step 5's checks.
 | `engines.py`, `claude.py` | every way to reach a model, its price, and where the question goes; Anthropic has a protocol of its own |
 | `chooser.py` | the model, keys and settings that Admin changes and the consultation uses |
 | `library.py` | which subjects a person's own library grows on, and what is sent |
+| `context.py` | writes, locks and reopens `clientside.context`, and refuses a damaged or altered file |
 | `local.py` | finds models on the person's computer, says what is missing, and gives Ollama room for the sources |
 | `bonsai.py` | talks to the model in the browser |
 | `medicines.py`, `catalogue.py` | medicine lookup; open models and datasets |
@@ -80,16 +81,22 @@ Rules to keep:
 - **Ollama** is called through its own `/api/chat`, not the OpenAI-style address, because only that one lets drAIML set how much the model reads (`num_ctx`). It asks for
   4,096 to 65,536 tokens in a few steps, since Ollama loads the model again whenever this changes.
 
+## Several questions at once
+`app/draiml/crew.py` runs each question as its own task inside one Streamlit run, so each has its own window and its own model. `field.js` sends a question either through Streamlit's own box, with the window and model between two invisible characters, or, during a run, over the page's message port (`spawn`). A model that is not set up is never asked, whatever the message says. `engines.or_stop` races every model against **Stop**. Answers are stored in the order they were asked.
+
 ## Two colour schemes
 `data-reader` on the page is `patient` (green) or `clinician` (blue). Both are sets of the same variables in `ui.css`, light and dark; a test checks their contrast.
 
 ## The website
 `site/` is plain files with no build step. A push to `main` that changes it publishes it through GitHub Pages (`.github/workflows/site.yml`). Its figures come from
 [SAFETY.md](SAFETY.md), and `tests/test_site.py` checks that they still agree.
+Its menu is written by `python scripts/site_menu.py` from the corpus, the dataset map and the docs. Run it after any of those change. It uses no script in the page.
 
 ## The corpus
 It grows without starting again: `scripts/corpus.py grow nhs` adds or refreshes one source, `add "search words"` looks for one subject, `prune` takes out retracted articles, and `verify` checks every licence
 and the hash. `scripts/nhs.py fetch` copies the NHS pages first.
+
+**Sanitation.** `scripts/sanitation.py fetch` copies the US EPA page on safe water. The US Army hygiene manual has to be downloaded by hand, because its site asks programs to stay away. `grow sanitation` puts both in, and `grow cleanstudies` asks Europe PMC about hygiene, sterilising, waste and safe water.
 
 **Physiotherapy and sport.** `scripts/exercises.py fetch` copies the NHS exercise pages and the US Army manual ATP 7-22.02 (needs `pdftotext`), `grow exercises` puts them in, and `grow sports` asks Europe PMC about some 100 injuries and
 methods. Everyday names such as "jumper's knee" are added as other names of an article, never to its text. Left out: NIAMS, whose site turns AI crawlers away, and Rx3, which states no terms of reuse.

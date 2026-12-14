@@ -57,7 +57,7 @@ common risk risks effect effects side long-term term available open source optio
 
 # British and American spellings of the same roots: haemorrhoids and hemorrhoids, coeliac and celiac.
 ROOTS = [x.split("/") for x in ("haemo/hemo haema/hema aemia/emia rrhoea/rrhea pnoea/pnea oedema/edema oesoph/esoph paedi/pedi coeliac/celiac tumour/tumor anaesth/anesth gynaec/gynec "
-                                "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar").split()]
+                                "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar sterilis/steriliz sanitis/sanitiz").split()]
 
 
 def respell(word: str) -> str:

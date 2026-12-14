@@ -105,6 +105,12 @@ def panel_options(hosted: list[dict]) -> list[str]:
     return [*out, "dmind|Bonsai-1.7B-Q1_0"]
 
 
+def voices() -> list[str]:
+    """The models a single question can be given to: the one in use first. Donated computers are not private, so only if already chosen."""
+    now = f"{ss.engine}|{ss.model}"
+    return list(dict.fromkeys(([now] if ready() else []) + [v for v in panel_options([]) if not v.startswith("dmind|")]))
+
+
 async def hosted_if(wanted: bool) -> list[dict]:
     return await catalogue.hosted_engines() if wanted else []
 
@@ -162,6 +168,8 @@ def failure(e: Exception) -> str:
         return f"The model did not answer ({e.message()}). {local.is_local(e.url) and local.hint(e) or hint}"
     if isinstance(e, bonsai.BonsaiError):
         return "You stopped Bonsai. It starts again with your next question." if str(e) == "stopped" else f"Bonsai stopped: {e}. Reload the page and try again."
+    if isinstance(e, engines.Stopped):
+        return "You stopped this answer."
     if isinstance(e, engines.Stalled):
         return f"The model stopped: {e}. Nothing it wrote is shown. Try again, or choose another model."
     return f"The model could not be reached ({type(e).__name__}). If it runs on your computer, check that it is running, then press “Find models on this computer” in Admin."
@@ -229,4 +237,5 @@ async def start_bonsai() -> bool:
 def announce() -> None:
     """Tell the page which model is in use, for the button in its header."""
     at, sentence = where()
-    bonsai.tell("model", name=name(), engine=ss.engine, ready=ready(), away=at in (engines.REMOTE, engines.VISITOR), where=sentence)
+    bonsai.tell("model", name=name(), engine=ss.engine, ready=ready(), away=at in (engines.REMOTE, engines.VISITOR), where=sentence,
+                voices=[{"v": v, "label": label(v) + (", not private" if v.startswith("dmind|") else "")} for v in voices()])

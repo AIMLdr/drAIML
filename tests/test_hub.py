@@ -186,3 +186,19 @@ def test_a_list_that_was_never_traced_is_not_taken_for_one_without_copies(monkey
     assert b.origins(b.saved()) == {}                                       # so the next update asks
     b.write({**out, "copies": {"b/QA": "a/qa"}})
     assert b.origins(b.saved()) == {"a/qa": "", "b/QA": "a/qa"}
+
+
+def test_every_dataset_is_on_exactly_one_page():
+    import re
+    import sys
+    from collections import Counter
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_directory
+    d = json.loads(gzip.decompress((ROOT / "directory/directory.json.gz").read_bytes()))
+    folder = ROOT / "directory/datasets"
+    pages = {p.name: p.read_text(encoding="utf-8") for p in folder.glob("*.md")}
+    assert pages == build_directory.full_list(d)          # after a change: python3 scripts/build_directory.py map
+    listed = Counter(i for name, t in pages.items() if name != "README.md" for i in re.findall(r"^\| \[([^\]]+)\]\(https://huggingface\.co/datasets/", t, re.M))
+    assert set(listed) == {r[0] for r in d["datasets"]} and max(listed.values()) == 1
+    said = re.search(r"All ([\d,]+) dataset", (ROOT / "docs/ORGANIZATION.md").read_text(encoding="utf-8"))[1]
+    assert said == f"{len(d['datasets']):,}" and max(len(t) for t in pages.values()) < 400_000

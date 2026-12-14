@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>drAIML · open medicine</title>
-<meta name="description" content="drAIML 3 — open medicine from an open corpus: answers with checked sources, in your browser." />
+<meta name="description" content="drAIML: open medicine from an open corpus: answers with checked sources, in your browser." />
 <link rel="alternate" type="text/plain" title="For programs and AI agents" href="llms.txt" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e7c7b'/><path d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='white'/></svg>" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.css" />
@@ -34,6 +34,7 @@
   .agree h2 { margin: 0 0 8px; font-size: 1.3rem; line-height: 1.2; }
   .agree p, .agree li { line-height: 1.45; margin: 0 0 8px; }
   .agree ul { margin: 0; padding-left: 20px; }
+  .agree .own { font-size: 1.12rem; line-height: 1.4; }
   .agree a { color: var(--accent); }
   .agree .warn { color: var(--warn); font-weight: 600; }
   .agree summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
@@ -187,19 +188,20 @@
 
 <dialog id="bonsai-agreement" aria-labelledby="agree-title">
   <div class="agree">
-    <h2 id="agree-title">Let Bonsai run in your browser?</h2>
-    <p>Bonsai is a small AI model. It reads the sources for you on this computer, so what you type stays here.</p>
+    <h2 id="agree-title">You and drAIML</h2>
+    <p class="own"><strong>Your health data belongs to you.</strong> Handle your personal health data responsibly. drAIML does not want to know your name.</p>
+    <p>Your words, your device, your choice. Keep, copy, share or delete your own information as you see fit. drAIML claims no right to it.</p>
     <ul>
-      <li><strong>Information, not a diagnosis.</strong> drAIML does not replace a doctor, physiotherapist or therapist. Bonsai is small and makes mistakes, so check
-        anything important with a clinician.</li>
       <li class="warn">In an emergency, call your local emergency number now.</li>
-      <li>It downloads once: 248 MB, kept in this browser until you remove it.</li>
-      <li>While it answers, it uses <span data-use>some</span> processor cores and 300 to 400 MB of memory. You can change that, pause it, stop it or remove it at any time.</li>
+      <li><strong>Information, not a diagnosis.</strong> drAIML does not replace a doctor, physiotherapist or therapist. It makes mistakes, so check anything important with a clinician.</li>
+      <li><strong>Bonsai, a small AI model, runs in your browser,</strong> so what you type stays here. It downloads once, 248 MB. While it answers, it uses <span data-use>some</span> processor
+        cores and 300 to 400 MB of memory. You can stop or remove it at any time.</li>
     </ul>
     <details><summary>Where it comes from, and licences</summary>
       <p><a href="https://huggingface.co/prism-ml/Bonsai-1.7B-gguf" target="_blank" rel="noopener">Bonsai-1.7B</a> (1-bit) comes from Prism ML's Hugging Face repository at a
         fixed revision, or from browseML's copy of it, and is checked against its published sha256. <a href="https://github.com/browseML/browseML" target="_blank" rel="noopener">browseML</a> runs it.</p>
-      <p>Bonsai-1.7B © Prism ML, Apache-2.0, built from Qwen3-1.7B (Apache-2.0). Created using Bonsai by Prism ML. browseML: MIT or Apache-2.0. drAIML: MIT.</p>
+      <p>Bonsai-1.7B © Prism ML, Apache-2.0, built from Qwen3-1.7B (Apache-2.0). Created using Bonsai by Prism ML. browseML: MIT or Apache-2.0.</p>
+      <p>drAIML is MIT: use, change and share it freely. It comes with no warranty.</p>
     </details>
   </div>
   <div class="agree-row">
@@ -211,7 +213,7 @@
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.js";
 import { oauthLoginUrl, oauthHandleRedirectIfPresent } from "https://cdn.jsdelivr.net/npm/@huggingface/hub@2.17.10/+esm";
-import { startBridge, captureWorkers, showDesk, tellPython } from "./bonsai.js";
+import { startBridge, captureWorkers, showDesk, tellPython, stopAnswers } from "./bonsai.js";
 import { init as initDonate } from "./donate.js";
 import "./rage/ragebar.js";
 import { attachRage } from "./rage/rage.js";
@@ -228,7 +230,7 @@ initDonate();
 showDesk();
 startAdmin(document.getElementById("root"));
 attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"), { library, finished: (q) => tellPython({ type: "ragebar", q }) });
-try { startField(document.getElementById("root")); } catch (e) { console.warn("[drAIML] question field", e); }   // Streamlit's own box remains
+try { startField(document.getElementById("root"), { tell: tellPython, stop: stopAnswers }); } catch (e) { console.warn("[drAIML] question field", e); }   // Streamlit's own box remains
 startWindows(document.getElementById("root"));
 
 const KEY = "draiml-oauth";

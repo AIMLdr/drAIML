@@ -10,7 +10,7 @@ const STOP = new Set(("the and for are was were this that with from what which w
 export const toks = (t) => (t || "").toLowerCase().match(/[a-z0-9]+/g) || [];
 export const queryTerms = (q) => [...new Set(toks(q).filter((w) => w.length > 2 && !STOP.has(w)))];
 const ROOTS = ("haemo/hemo haema/hema aemia/emia rrhoea/rrhea pnoea/pnea oedema/edema oesoph/esoph paedi/pedi coeliac/celiac tumour/tumor anaesth/anesth gynaec/gynec " +
-  "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar").split(" ").map((x) => x.split("/"));
+  "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar sterilis/steriliz sanitis/sanitiz").split(" ").map((x) => x.split("/"));
 export function respell(w) {                                           // British and American spellings
   if (w.length < 5) return w;
   const us = ROOTS.reduce((x, [a, b]) => x.replaceAll(a, b), w);

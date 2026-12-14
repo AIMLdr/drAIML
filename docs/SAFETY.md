@@ -111,6 +111,18 @@ Which exercises appear is decided by fixed rules, not a model. The rules were wr
 - The Army manual is written for fit soldiers. Its exercises are marked as harder, and are never shown to someone who mentions pain or an injury.
 - Of 94 questions about injuries, exercise and sports therapy, the corpus did not cover 5; before this source it was 27. The sources were chosen with this same list, so expect more gaps on new questions.
 
+## Sanitation
+Safe water, clean hands and waste now have sources. Setting up a sterile environment mostly does not. Of these ten questions, the corpus covers 4 of ten (marked):
+- **How do I make water safe to drink in an emergency?** **How long should I wash my hands?** **What is the difference between cleaning, disinfection and sterilisation?** **How do I clean a wound without sterile water?**
+- How do I sterilise instruments without an autoclave? How do I set up a sterile field? How do I disinfect a surface contaminated with blood? How should medical waste be disposed of? How do I dig a safe latrine? How do I prevent cholera in a camp?
+
+For the others drAIML says that the corpus does not cover it well, and offers to search further. "Covered" means that a passage holds the question's words, not that the answer is complete.
+The first four were covered before this source was added, but by weaker passages: safe water used to find a study of flavoured drinks. It now finds the EPA's instructions.
+The US Army manual is from 2015 and written for soldiers. It and the EPA give different boiling times, so drAIML uses only the EPA's. No infection-control specialist has reviewed this.
+
+## Several questions and models at once
+Each window runs its own emergency check and has its own sources. When several models answer the same question, they read the same passages, so agreement between them is weak evidence. They do not check each other here: that happens only in Possible causes.
+
 ## Datasets on Hugging Face
 drAIML lists datasets and shows their rows, but answers from none of them. Nobody has checked their content. The licence is what the author states, and the text inside may belong to someone else.
 

@@ -11,7 +11,7 @@ DISCLAIMER = ("drAIML provides information, not diagnosis, and does not replace 
 
 def response_text(m: dict, question: str = "") -> str:
     """Plain-text export of one answer, with its question, model and cited sources."""
-    lines = ["drAIML 3 — consultation response",
+    lines = ["drAIML consultation response",
              f"Date: {time.strftime('%Y-%m-%d %H:%M')}",
              f"Model: {m.get('model', '')}", ""]
     if question:

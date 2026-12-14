@@ -203,18 +203,54 @@ def read_me(out: dict, changes: list[dict]) -> str:
         c = changes[0]
         o += [f"**Last update, {c['from']} to {c['to']}:** {len(c['datasets']['new']):,} datasets new, {c['datasets']['refreshed']:,} changed, "
               f"{len(c['datasets']['closed']):,} no longer fit, {len(c['datasets']['gone']):,} gone or renamed. Their names are in [changes.json](changes.json).", ""]
-    o += ["The most liked of each category, copies left out:", ""]
+    o += ["**[Every dataset, by category and publisher](datasets/README.md)**", "", "The most liked of each category, copies left out:", ""]
     for c in out["categories"]:
         if c in groups and count[c]:
             best = sorted((r for r in rows if r["category"] == c and r["id"] not in copied), key=lambda r: (-r["likes"], -r["downloads"], r["id"]))[:8]
             o += [f"## {c}", ""] + [f"- {link(r['id'])}: {r['licence']}{', ' + r['task'] if r['task'] else ''}, {r['likes']:,} likes, changed {r['updated']}" for r in best] + [""]
     o += ["## Files", "", "- `directory.json.gz`: `fields` names the columns of `datasets` and `models`. `sorted` holds, for each dataset in order, its place in `categories`. `copies` maps a copy to its origin.",
-          "- `changes.json`: what the last 20 updates found.", "- `meta.json`: counts, and how many were left out and why.", ""]
+          "- [`datasets/`](datasets/README.md): the same list as pages to read.", "- `changes.json`: what the last 20 updates found.", "- `meta.json`: counts, and how many were left out and why.", ""]
     return "\n".join(o)
 
 
 def anchor(t: str) -> str:
     return re.sub(r"[^\w\- ]", "", t.lower()).replace(" ", "-")
+
+
+PAGE = 1000           # rows on one page: GitHub stops drawing much longer tables
+
+
+def full_list(out: dict) -> dict[str, str]:
+    """{file name: page}: every dataset, by category, by publisher. A category over PAGE rows is continued on more pages."""
+    rows = [dict(zip(FIELDS, r), category=out["categories"][c]) for r, c in zip(out["datasets"], out["sorted"])]
+    copied, pages, index = out.get("copies", {}), {}, []
+    cell = lambda t: re.sub(r"[|\r\n]+", " ", str(t)).strip()  # noqa: E731
+    for c in out["categories"]:
+        mine = sorted((r for r in rows if r["category"] == c), key=lambda r: r["id"].lower())
+        parts = [mine[n:n + PAGE] for n in range(0, len(mine), PAGE)]
+        names = [f"{anchor(c)}{f'-{n}' if n > 1 else ''}.md" for n in range(1, len(parts) + 1)]
+        if parts:
+            index.append(f"| {c} | {len(mine):,} | " + (f"[{parts[0][0]['id'].split('/')[0]} to {parts[0][-1]['id'].split('/')[0]}]({names[0]})" if len(parts) == 1 else "pages " + ", ".join(f"[{n}]({x})" for n, x in enumerate(names, 1))) + " |")
+        for n, (part, name) in enumerate(zip(parts, names), 1):
+            o = [f"# {c}" + (f", page {n} of {len(parts)}" if len(parts) > 1 else ""), "",
+                 f"{len(mine):,} datasets, by publisher. [All categories](README.md). Listed does not mean checked: the licence is what its author states.", "",
+                 "| Dataset | Licence | For | Likes | Changed |", "|---|---|---|---:|---|"]
+            o += [f"| [{r['id']}](https://huggingface.co/datasets/{r['id']}){' (a copy)' if r['id'] in copied else ''} | {cell(r['licence'])} | {cell(r['task'])} | {r['likes']:,} | {r['updated']} |" for r in part]
+            if len(parts) > 1:
+                o += ["", "Pages: " + ", ".join(f"[{i}]({x})" if i != n else str(i) for i, x in enumerate(names, 1))]
+            pages[name] = "\n".join(o) + "\n"
+    who = Counter(r["id"].split("/")[0] for r in rows if "/" in r["id"])
+    most: dict[str, Counter] = {}
+    for r in rows:
+        most.setdefault(r["id"].split("/")[0], Counter())[r["category"]] += 1
+    pages["README.md"] = "\n".join([
+        "# Every open medical dataset, by category and publisher", "",
+        f"{len(rows):,} datasets on Hugging Face from {len(who):,} publishers, read on {out['checked'][:10]}. Made by `scripts/build_directory.py`. Back to [the map](../README.md).", "",
+        "These belong to their publishers, not to drAIML. Listed does not mean checked, and drAIML does not answer from them.", "",
+        "| Category | Datasets | Publishers |", "|---|---:|---|", *index, "",
+        "## Who publishes most", "", "| Publisher | Datasets | Mostly |", "|---|---:|---|",
+        *[f"| [{w}](https://huggingface.co/{w}/datasets) | {n:,} | {most[w].most_common(1)[0][0]} |" for w, n in who.most_common(40)], ""])
+    return pages
 
 
 def write(out: dict, change: dict | None = None) -> None:
@@ -233,6 +269,13 @@ def write(out: dict, change: dict | None = None) -> None:
     meta = {"built": out["built"], "checked": out["checked"], "models": len(out["models"]), "datasets": len(out["datasets"]), "copies": len(out.get("copies", {})), "left_out": out["left_out"]}
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     (OUT / "README.md").write_text(read_me(out, changes), encoding="utf-8")
+    pages, full = full_list(out), OUT / "datasets"
+    full.mkdir(exist_ok=True)
+    for f in full.glob("*.md"):
+        if f.name not in pages:
+            f.unlink()          # a category that has fewer pages now
+    for name, text in pages.items():
+        (full / name).write_text(text, encoding="utf-8")
     print(f"wrote {p.name}: {len(out['models'])} models, {len(out['datasets'])} datasets, {len(out.get('copies', {}))} copies, {p.stat().st_size / 1e6:.2f} MB" + (f", {_api.calls} calls to the Hub" if _api else ""))
 
 

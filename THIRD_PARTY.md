@@ -21,5 +21,7 @@ Each passage carries its own source, licence and link.
 | [openFDA](https://open.fda.gov/license) drug labels | CC0. FDA does not endorse drAIML. Do not rely on openFDA to make decisions about medical care. |
 | [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | US government work |
 | [Europe PMC](https://europepmc.org) abstracts of open-access articles | CC BY, CC BY-SA or CC0, checked for each article. Authors keep their copyright; each passage names its article. |
+| [US EPA](https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water), emergency disinfection of drinking water | US government work. EPA does not endorse drAIML. |
+| US Army [ATP 7-22.02](https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN45013-ATP_7-22.02-001-WEB-4.pdf) and [TC 4-02.3](https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/tc4_02x3.pdf) | US government works, approved for public release. The Army does not endorse drAIML. |
 
 The WHO Model List of Essential Medicines is CC BY-NC-SA, so drAIML links to it and copies nothing.
