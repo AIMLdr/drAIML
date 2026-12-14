@@ -1,6 +1,6 @@
 """Who answers: the models, the keys and the settings that Admin changes and the consultation uses.
 
-Everything here lives in this tab (st.session_state) and goes when the tab closes.
+Everything here lives in this tab (st.session_state) and goes when the tab closes, unless the person has it remembered (remember.py).
 """
 from __future__ import annotations
 
@@ -8,11 +8,11 @@ import os
 
 import streamlit as st
 
-from . import bonsai, catalogue, engines, local, net, state
+from . import bonsai, catalogue, engines, local, net, pace, state
 
 ss = st.session_state
 GROUPS = {"On this device": ("bonsai",), "On a computer of yours": ("custom",),
-          "A service, with your own key": ("ollama", "hf", "groq", "mistral", "together", "openrouter", "anthropic", "openai"), "Shared by volunteers": ("dmind",)}
+          "A service, with your own key": ("ollama", "hf", "groq", "mistral", "together", "openrouter", "anthropic", "openai", "xai"), "Shared by volunteers": ("dmind",)}
 SERVICES = [k for k in GROUPS["A service, with your own key"]]
 ABOUT = {
     "bonsai": "Free and private, with no key. Small: it chooses the sources' sentences and does not write its own.",
@@ -20,10 +20,16 @@ ABOUT = {
     "ollama": "Large open models, run by Ollama.", "hf": "Open models from several hosts, billed to your Hugging Face account.",
     "groq": "Open models, with fast replies.", "mistral": "Mistral's own models, most of them open.", "together": "A wide choice of open models.",
     "openrouter": "One key for many hosts. Open and closed models.", "anthropic": "Claude models. Closed: nobody outside the company can inspect them.",
-    "openai": "GPT models. Closed: nobody outside the company can inspect them.", "dmind": "Free, but not private: a volunteer's computer reads your question.",
+    "openai": "GPT models. Closed: nobody outside the company can inspect them.", "xai": "Grok models. Closed. xAI keeps questions for 30 days, and says it does not train on them.",
+    "dmind": "Free, but not private: a volunteer's computer reads your question.",
 }
 KEYS_AT = {"ollama": "ollama.com/settings/keys", "hf": "huggingface.co/settings/tokens", "groq": "console.groq.com/keys", "mistral": "console.mistral.ai/api-keys",
-           "together": "api.together.ai/settings/api-keys", "openrouter": "openrouter.ai/keys", "anthropic": "platform.claude.com/settings/keys", "openai": "platform.openai.com/api-keys"}
+           "together": "api.together.ai/settings/api-keys", "openrouter": "openrouter.ai/keys", "anthropic": "platform.claude.com/settings/keys", "openai": "platform.openai.com/api-keys", "xai": "console.x.ai"}
+# What a person pays nothing for, as each service said on 13 December 2026. Nothing is said of services that publish no free plan.
+FREE = {"groq": "Its published base limits are 30 questions a minute and 1,000 a day for a model, and 8,000 tokens a minute.",
+        "openrouter": "Models marked free: 20 questions a minute and 50 a day, or 1,000 a day once you have bought 10 credits.",
+        "hf": "A free account has no monthly credit. PRO includes $2 a month.", "ollama": "No monthly fee. Cloud models are charged by use, three questions at a time.",
+        "xai": "No free plan found. Charged by use, with no minimum."}
 TYPED = "(type a model id)"
 
 
@@ -159,12 +165,20 @@ def key_field(k: str, at: str = "") -> None:
     ss.api_keys[k] = ss.api_keys[k].strip()
 
 
+def wrong_key(e: net.HTTPError) -> bool:
+    return e.status in (401, 403) or e.status == 400 and "api key" in e.body.lower()        # xAI answers 400
+
+
 def failure(e: Exception) -> str:
     if isinstance(e, net.HTTPError):
         if "third_party_data_sharing_blocked" in e.body:
             return "Together AI passes this model's questions to another company, and your account does not allow that. Choose another model."
         hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
                 429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now.", 529: "It is overloaded. Wait a minute."}.get(e.status, "")
+        if wrong_key(e):
+            hint = "Check the key, or sign in again."
+        if e.status == 429:
+            hint = "Your allowance with this service may be used up for today. Choose another model, or try again later." if pace.again(e) is None else "The service is still busy. Wait a minute."
         return f"The model did not answer ({e.message()}). {local.is_local(e.url) and local.hint(e) or hint}"
     if isinstance(e, bonsai.BonsaiError):
         return "You stopped Bonsai. It starts again with your next question." if str(e) == "stopped" else f"Bonsai stopped: {e}. Reload the page and try again."
@@ -218,7 +232,7 @@ async def check(k: str) -> str:
         ss.found[k] = await engines.find_models(e, state.key_for(k))
         return f"The key works: {counted(len(ss.found[k]))} to choose from."
     except net.HTTPError as x:
-        return "The key was refused. Check that it is complete and still active." if x.status in (401, 403) else f"{e.short} did not accept the request ({x.message()})."
+        return "The key was refused. Check that it is complete and still active." if wrong_key(x) else f"{e.short} did not accept the request ({x.message()})."
     except Exception as x:  # noqa: BLE001
         return f"{e.short} could not be reached ({type(x).__name__}). Check your connection."
 

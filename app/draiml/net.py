@@ -16,8 +16,9 @@ IN_BROWSER = sys.platform == "emscripten"
 
 
 class HTTPError(Exception):
-    def __init__(self, status: int, body: str, url: str):
+    def __init__(self, status: int, body: str, url: str, after: str | None = None):
         self.status, self.body, self.url = status, body, url
+        self.after = float(after) if after and after.replace(".", "", 1).isdigit() else None      # Retry-After, in seconds
         super().__init__(f"HTTP {status} from {url}: {body[:300]}")
 
     def message(self) -> str:
@@ -42,7 +43,7 @@ if IN_BROWSER:
             kw["cache"] = "no-store"
         resp = await pyfetch(url, **kw)
         if not resp.ok:
-            raise HTTPError(resp.status, await resp.string(), url)
+            raise HTTPError(resp.status, await resp.string(), url, resp.js_response.headers.get("retry-after"))
         return resp
 
     async def get_bytes(url: str, headers: dict | None = None) -> bytes:
@@ -96,7 +97,7 @@ else:
         try:
             return urllib.request.urlopen(req, timeout=timeout)
         except urllib.error.HTTPError as e:
-            raise HTTPError(e.code, e.read().decode("utf-8", "replace"), url) from None
+            raise HTTPError(e.code, e.read().decode("utf-8", "replace"), url, e.headers.get("Retry-After")) from None
 
     async def get_bytes(url: str, headers: dict | None = None) -> bytes:
         return await asyncio.to_thread(lambda: _open(url, headers=headers).read())

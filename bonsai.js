@@ -10,6 +10,7 @@ const AGREEMENT_VERSION = 2;               // 2: your health data belongs to you
 import { Donor } from "./dmind.js";
 import * as desk from "./desk.js";
 import * as library from "./library.js";
+import * as remembered from "./remember.js";
 import { showModel } from "./admin.js";
 
 let engine = null;              // the browseml.js module, imported on first use
@@ -236,9 +237,12 @@ export function startBridge(pageId, { signin } = {}) {
         reply(id, { type: "done" });
       } else if (type === "library") {
         reply(id, { type: "done", value: await library.answer(m, engine ? engine.data.received : 0) });
+      } else if (type === "remember") {
+        reply(id, { type: "done", value: await remembered.answer(m) });
       } else if (type === "fresh") {                 // someone has finished: nothing they asked about stays here
         speechSynthesis.cancel();
         await library.clear();
+        await remembered.clear().catch(() => {});
         location.reload();
       } else if (type === "crew" || type === "spawned") {      // questions are being answered, or one more was taken on
         window.dispatchEvent(new CustomEvent("draiml:" + type, { detail: m }));

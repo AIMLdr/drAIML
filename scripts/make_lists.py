@@ -25,7 +25,7 @@ def build(cat: dict, meta: dict) -> str:
     lines = ["# Open medical models and datasets", "",
              f"{len(cat['models'])} models and {len(cat['datasets'])} datasets, checked against Hugging Face on {cat['built'][:10]}. A model is listed only if it and every "
              "base model it names have an open licence. Licences are as each repository states them.", "",
-             "**Listed does not mean safe.** drAIML has not tested these models on medical questions, and does not answer from these datasets. "
+             "**Listed does not mean safe.** drAIML has not tested these models on medical questions, and answers from only [two of these datasets](INGEST.md#datasets-that-can-answer). "
              "Its answers come from [its own corpus](../README.md#where-answers-come-from).", "",
              f"The app's **Models and datasets** page also searches the full directory: {meta['models']:,} models and {meta['datasets']:,} datasets when this was written. For datasets, the page also asks Hugging Face what was added or changed since.", "",
              "_Written by `scripts/make_lists.py`. Edit `scripts/catalogue.yaml` instead of this file._"]

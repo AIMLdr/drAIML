@@ -2,7 +2,7 @@
 
 11,478 datasets, read from the Hub on 2026-12-14. Made by `scripts/build_directory.py` with the logic of [repomapper](https://github.com/cryptoAGI/repomapper).
 
-**Listed does not mean checked.** The licence is what each author states. The category is guessed from the name and topics. drAIML does not answer from these datasets.
+**Listed does not mean checked.** The licence is what each author states. The category is guessed from the name and topics. drAIML answers from only [two of these datasets](../docs/INGEST.md#datasets-that-can-answer).
 
 Search them in the app under **Models and datasets**, which also asks the Hub what changed since this day.
 

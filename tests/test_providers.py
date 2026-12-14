@@ -44,13 +44,13 @@ def test_each_provider_answers_and_sends_the_key(monkeypatch, key):
     monkeypatch.setattr(net, "post_sse", sse(says("Hel"), says("lo"), "[DONE]", seen=seen))
     assert ask(key) == "Hello"
     assert seen["headers"]["Authorization"] == "Bearer k" and seen["url"] == "http://x/v1/chat/completions"
-    assert ("max_completion_tokens" in seen["payload"]) == (key == "openai") and ("temperature" in seen["payload"]) == (key != "openai")
+    assert ("max_completion_tokens" in seen["payload"]) == (key in ("openai", "xai")) and ("temperature" in seen["payload"]) == (key not in ("openai", "xai"))
 
 
 @pytest.mark.parametrize("key", HOSTED)
 @pytest.mark.parametrize("status", [401, 402, 429, 503])
 def test_each_provider_reports_a_refusal(monkeypatch, key, status):
-    monkeypatch.setattr(net, "post_sse", sse(net.HTTPError(status, "no", "http://x")))
+    monkeypatch.setattr(net, "post_sse", sse(net.HTTPError(status, "no more requests per day" if status == 429 else "no", "http://x")))
     with pytest.raises(net.HTTPError):
         ask(key)
 

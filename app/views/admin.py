@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
-from draiml import bonsai, chooser, engines, library, local, state, ui
+from draiml import bonsai, chooser, engines, library, local, pace, remember, state, ui
 
 state.init()
 ss = st.session_state
@@ -43,7 +43,7 @@ st.html(ui.board([
      "on" if chooser.ready() else "off"),
     ("Question goes to", {engines.BROWSER: "Nowhere", engines.LOCAL: "Your computer", engines.VISITOR: "A volunteer"}.get(at, chooser.endpoint().short if ss.engine != "custom" else "Another address"),
      "It stays in this browser" if at == engines.BROWSER else "It stays with you" if at == engines.LOCAL else "Leave out anything that identifies you", "on" if at in (engines.BROWSER, engines.LOCAL) else "away"),
-    ("Keys", str(len(keys)), "kept in this tab only", "on" if keys else "off"),
+    ("Keys", str(len(keys)), "remembered on this device" if ss.remembering else "kept in this tab only", "on" if keys else "off"),
     ("Data this visit", size(used) if lib else "Not measured", f"{size(lib['usage'])} kept in this browser" if lib else "", "on" if lib else "off"),
 ]))
 
@@ -67,7 +67,7 @@ with drawer("model", "Model", f"{chooser.name()}, {engines.ENDPOINTS[ss.engine].
             st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
         elif ep.base_url:
             chooser.key_field(ss.engine)
-            st.caption(f"The key stays in this tab and is sent only to {ep.short}.")
+            st.caption(f"The key is sent only to {ep.short}. To have it here next time, open **API keys** and turn on **Remember on this device**.")
     if ss.engine == "custom" and not ss.get("looked") and local.is_local(ss.custom_url):      # choosing it is the request to look
         ss.looked = True
         with st.spinner("Looking for models on this computer…"):
@@ -87,7 +87,7 @@ with drawer("model", "Model", f"{chooser.name()}, {engines.ENDPOINTS[ss.engine].
         st.markdown("**Another address, or a key**")
         kept(st.text_input, "Address (OpenAI-compatible, ends in /v1)", "custom_url")
         chooser.key_field("custom")
-        st.caption("The key stays in this tab and is sent only to the address above.")
+        st.caption("The key is sent only to the address above.")
     where_to, sentence = chooser.where()
     (st.success if where_to in (engines.BROWSER, engines.LOCAL) else st.warning)(sentence)
     facts = chooser.known(ss.engine, ss.model)
@@ -100,11 +100,26 @@ with drawer("model", "Model", f"{chooser.name()}, {engines.ENDPOINTS[ss.engine].
 
 # ── keys ──
 with drawer("keys", "API keys", f"{len(keys)} of {len(chooser.SERVICES)} services" if keys else "none yet"):
-    st.markdown("A key lets drAIML use your own account with a service. It is kept in this tab, is sent only to that service, and is gone when you close the tab. Checking a key is free.")
+    st.markdown("A key lets drAIML use your own account with a service. It is sent only to that service. Checking a key is free.")
+    if bonsai.available():
+        want = st.toggle("Remember on this device", value=ss.remembering, help="Your keys, model and settings are then here next time. They are encrypted in this browser's own storage. "
+                         "Anyone who can use this browser can use them, so leave this off on a shared computer.")
+        if want != ss.remembering:
+            if want:
+                ss.remembering = True
+                try:
+                    await remember.keep()  # noqa: F704
+                except bonsai.BonsaiError:
+                    ss.remembering = False
+                    st.error("This browser does not let drAIML keep anything. A private window is the usual reason.")
+            else:
+                await remember.forget()  # noqa: F704
+            st.rerun()
+    st.caption("Remembered in this browser until you press **Forget all keys**." if ss.remembering else "Kept in this tab, and gone when you close it.")
     for k in chooser.SERVICES:
         e, held = engines.ENDPOINTS[k], chooser.has_key(k)
         with st.expander(f"**{e.short}** {'in use now' if ss.engine == k and held else 'key held' if held else 'no key'}", expanded=ss.get("service_open") == k, key=f"svc_{k}"):
-            st.caption(chooser.ABOUT[k])
+            st.caption(" ".join(x for x in (chooser.ABOUT[k], chooser.FREE.get(k, "")) if x))
             if k == "hf" and ss.get("hf_oauth"):
                 st.markdown(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. No token is needed.")
                 continue
@@ -123,6 +138,7 @@ with drawer("keys", "API keys", f"{len(keys)} of {len(chooser.SERVICES)} service
             st.caption(ss[f"said_{k}"] if held and ss.get(f"said_{k}") else f"Get a key at [{chooser.KEYS_AT[k]}](https://{chooser.KEYS_AT[k]}).")
     if keys and st.button("Forget all keys"):
         ss.api_keys = {}
+        await remember.forget()  # noqa: F704
         st.rerun()
 
 # ── Bonsai ──
@@ -164,8 +180,10 @@ if mine:
 with drawer("answers", "Answers", f"{ss.passages} passages, {'asks before it searches' if not ss.auto else 'searches by itself'}"):
     kept(st.slider, "Passages to read", "passages", 3, 10, help="More gives a model more to go on, and takes longer.")
     kept(st.select_slider, "Longest answer (tokens)", "longest", [512, 1024, 1500, 2048, 4096], help="Raise it if a model stops because it used its whole length thinking.")
-    kept(st.slider, "Temperature", "temperature", 0.0, 1.0, step=0.05, help="Lower keeps a model closer to the sources. OpenAI's and Anthropic's models set their own.")
-    kept(st.toggle, "Search open sources without asking", "auto", help="When the corpus has no good evidence, send the search words to Europe PMC and openFDA at once.")
+    kept(st.slider, "Temperature", "temperature", 0.0, 1.0, step=0.05, help="Lower keeps a model closer to the sources. OpenAI's, Anthropic's and xAI's models set their own.")
+    kept(st.toggle, "Search open sources without asking", "auto", help="When the corpus has no good evidence, send the search words to Europe PMC, openFDA and Hugging Face at once.")
+    kept(st.radio, "Pace with services", "pace", list(pace.MODES), format_func=pace.MODES.get, horizontal=True,
+         help="Casual asks each service one question at a time and waits when an allowance is near, so free plans last. It never slows Bonsai or your own computer.")
     st.caption("Emergency rules, first aid and the check against the sources are always on. No setting here turns them off.")
 
 # ── library ──
@@ -222,5 +240,6 @@ with drawer("account", "Account and this tab", f"signed in as {ss.hf_user}" if s
             st.download_button("Save the conversation", consult.transcript_markdown(ss.history), f"draiml-{date.today()}.md", "text/markdown")
         if (ss.history or ss.api_keys) and st.button("Clear this tab"):
             ss.history, ss.gap, ss.queue, ss.api_keys = [], None, None, {}
+            await remember.forget()  # noqa: F704
             st.rerun()
-    st.caption("Your questions, answers, keys and settings live in this tab and are gone when you close it. “Clear this tab” removes the conversation and the keys now. Bonsai and your library stay until you remove them above.")
+    st.caption("Your questions, answers, keys and settings live in this tab and are gone when you close it, except keys and settings you had remembered. “Clear this tab” removes the conversation and the keys now. Bonsai and your library stay until you remove them above.")

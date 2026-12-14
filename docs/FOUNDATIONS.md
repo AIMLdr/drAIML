@@ -36,7 +36,7 @@ That is still the purpose. Its four values are still the values:
 |---|---|
 | `chatter.py`: OpenAI, Groq, Together, Ollama | **Kept and extended:** `engines.py`, with Bonsai in the browser, Hugging Face, Mistral, OpenRouter, Anthropic and donated compute. The original asked one at a time; now up to four can answer side by side |
 | `draiml.py`: the Streamlit app | **Kept:** still Streamlit, now inside the visitor's browser instead of on a server |
-| `openmind.py`: keys saved in `.env` | **Changed:** keys stay in the tab's memory and are never written down |
+| `openmind.py`: keys saved in `.env` | **Changed:** keys stay in the tab's memory. Since 4.0.1 the browser keeps them, encrypted, if you ask |
 | `hippocratic.py`: emergency words, risk levels, scores for each principle | **Replaced** by `safety.py` and `verify.py`, which check the person's words and each sentence. The scores were not based on evidence |
 | `socratic.py`: premises, challenge, conclusion | **Partly kept:** in Possible causes, models question each other. For other questions it is [step 5](ROADMAP.md#ten-steps) |
 | `logic.py`: truth tables, contradictions | **Replaced:** health statements are rarely simply true or false. Contradiction between sources is also in step 5 |

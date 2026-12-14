@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "app"), str(ROOT / "tests")]
 from draiml import consult, council, engines, panel, rag, safety  # noqa: E402
 
-KEYS = {"hf": "HF_TOKEN", "openrouter": "OPENROUTER_API_KEY", "groq": "GROQ_API_KEY", "together": "TOGETHER_API_KEY", "mistral": "MISTRAL_API_KEY", "openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
+KEYS = {"xai": "XAI_API_KEY", "hf": "HF_TOKEN", "openrouter": "OPENROUTER_API_KEY", "groq": "GROQ_API_KEY", "together": "TOGETHER_API_KEY", "mistral": "MISTRAL_API_KEY", "openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
         "ollama": "OLLAMA_API_KEY"}
 DEAREST = 50.0     # dollars per million tokens, assumed when a service does not give its price
 

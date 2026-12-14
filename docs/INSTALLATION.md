@@ -42,9 +42,14 @@ Press **Admin** at the top of the page, open **API keys**, choose the service, e
 - **Anthropic (Claude):** make a key at [platform.claude.com](https://platform.claude.com/settings/keys). If Anthropic's safety filter declines a question by mistake, another Claude
   model may answer it in the same request, at that model's price. The answer says when that happened.
 - **OpenAI:** make a key at [platform.openai.com](https://platform.openai.com/api-keys).
+- **xAI (Grok):** make a key at [console.x.ai](https://console.x.ai). Tested with scripted replies, not yet with a real key.
 - **Groq and OpenRouter:** the key list links to each one's page.
 
-Anthropic's and OpenAI's models are closed: nobody outside the company can inspect them. A claude.ai or ChatGPT subscription is separate from the key's account and its credit.
+Anthropic's, OpenAI's and xAI's models are closed: nobody outside the company can inspect them. A claude.ai or ChatGPT subscription is separate from the key's account and its credit.
+
+**To keep your keys for next time,** turn on **Remember on this device** above the list.
+
+**Free plans.** drAIML starts at a casual pace: one question at a time to each service, fewer than the limits we know of, and a short wait when the service says it is busy. OpenRouter's free models allow 50 questions a day; Groq publishes 1,000 a day for a model. One answer can take two questions, because the model is first asked whether this is an emergency. With a paid plan, choose **Steady** in **Admin**, under **Answers**. These numbers were read on 13 December 2026 and change.
 
 For any of these, **List … models** shows what your key can use. If a model stops because it used its whole length thinking, raise **Longest answer** in **Admin**, under **Answers**.
 

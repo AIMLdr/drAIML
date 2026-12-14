@@ -5,7 +5,7 @@ import streamlit as st
 
 import asyncio
 
-from . import rag
+from . import pace, rag
 
 # Module globals survive Streamlit reruns inside the stlite worker. The download starts in the background
 # as soon as the app opens and is shielded, so a rerun (navigating, typing) never cancels it.
@@ -58,6 +58,8 @@ def init():
     ss.setdefault("custom_url", "http://localhost:11434/v1")
     for name, value in SETTINGS.items():
         ss.setdefault(name, value)
+    ss.setdefault("pace", "casual")
+    pace.mode = ss.pace
     ss.setdefault("found", {})   # engine -> the models its service listed, when asked
 
 

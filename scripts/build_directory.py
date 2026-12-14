@@ -189,7 +189,7 @@ def read_me(out: dict, changes: list[dict]) -> str:
     groups = {c["name"]: c["group"] for c in hub._map()[0]["categories"]}
     o = ["# Open medical datasets on Hugging Face, mapped", "",
          f"{len(rows):,} datasets, read from the Hub on {day}. Made by `scripts/build_directory.py` with the logic of [repomapper](https://github.com/cryptoAGI/repomapper).", "",
-         "**Listed does not mean checked.** The licence is what each author states. The category is guessed from the name and topics. drAIML does not answer from these datasets.", "",
+         "**Listed does not mean checked.** The licence is what each author states. The category is guessed from the name and topics. drAIML answers from only [two of these datasets](../docs/INGEST.md#datasets-that-can-answer).", "",
          "Search them in the app under **Models and datasets**, which also asks the Hub what changed since this day.", "",
          "| Category | Group | Datasets |", "|---|---|---:|"]
     o += [f"| {f'[{c}](#{anchor(c)})' if c in groups else c} | {groups.get(c, '')} | {count[c]:,} |" for c in out["categories"]]
@@ -246,7 +246,7 @@ def full_list(out: dict) -> dict[str, str]:
     pages["README.md"] = "\n".join([
         "# Every open medical dataset, by category and publisher", "",
         f"{len(rows):,} datasets on Hugging Face from {len(who):,} publishers, read on {out['checked'][:10]}. Made by `scripts/build_directory.py`. Back to [the map](../README.md).", "",
-        "These belong to their publishers, not to drAIML. Listed does not mean checked, and drAIML does not answer from them.", "",
+        "These belong to their publishers, not to drAIML. Listed does not mean checked, and drAIML answers from only [two of them](../../docs/INGEST.md#datasets-that-can-answer).", "",
         "| Category | Datasets | Publishers |", "|---|---:|---|", *index, "",
         "## Who publishes most", "", "| Publisher | Datasets | Mostly |", "|---|---:|---|",
         *[f"| [{w}](https://huggingface.co/{w}/datasets) | {n:,} | {most[w].most_common(1)[0][0]} |" for w, n in who.most_common(40)], ""])

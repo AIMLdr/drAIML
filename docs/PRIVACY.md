@@ -10,7 +10,7 @@ Health workers keep a room clean by bringing in only what is needed and leaving 
 1. **Bring in only what is needed.** No account, no name, no date of birth. Leave them out of your question too.
 2. **Work in a clean place.** Your conversation is held in this tab's memory. drAIML has no server for consultations and no analytics.
 3. **Take your notes with you.** **Save clientside.context** writes the conversation to a file on your device.
-4. **Leave nothing behind.** **Finish and remove** clears the conversation, your keys and your library from the browser, and starts drAIML again.
+4. **Leave nothing behind.** **Finish and remove** clears the conversation, your keys (remembered ones too) and your library from the browser, and starts drAIML again.
 5. **Come back when you want.** **Reopen a conversation you saved** reads the file in your browser. It is sent nowhere.
 
 ## `clientside.context`
@@ -26,6 +26,7 @@ The file holds your questions, drAIML's answers and their sources. It never hold
 | What | Where it is | Removed by Finish and remove |
 |---|---|---|
 | Conversation, keys | this tab's memory | yes |
+| Keys and settings, if you turn on **Remember on this device** | this browser, encrypted. Anyone who can use this browser can use them | no, until you press **Forget all keys**, **Clear this tab** or **Finish and remove** |
 | Your library: articles on subjects you asked about, if you turned it on | this browser | yes |
 | Files you saved | your device | no: delete them yourself |
 | Bonsai, the model | this browser | no: **Admin**, then **Remove from this browser** |
@@ -37,7 +38,7 @@ The file holds your questions, drAIML's answers and their sources. It never hold
 | use Bonsai, or a model on your own computer | nowhere |
 | use a hosted model | your question and the passages go to that company, under its rules. drAIML cannot call them back |
 | use donated compute | your question goes to a volunteer's computer. Not private |
-| search for more sources | the words shown, to Europe PMC and openFDA |
+| search for more sources | the words shown, to Europe PMC, openFDA and Hugging Face (open datasets) |
 | let your library grow | at most five words, names of topics or medicines only |
 | open drAIML at all | your internet address, as on any site, to Hugging Face and the public CDN that serves Streamlit's parts |
 

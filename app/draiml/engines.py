@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
-from . import claude, net
+from . import claude, net, pace
 
 HF_ROUTER = "https://router.huggingface.co/v1"
 
@@ -68,6 +68,9 @@ ENDPOINTS: dict[str, Endpoint] = {
     "mistral": Endpoint(
         "mistral", "Mistral AI", "Mistral AI", "https://api.mistral.ai/v1", True, "Mistral API key", "console.mistral.ai/api-keys",
         ("mistral-small-latest", "mistral-large-latest", "ministral-14b-latest", "ministral-8b-latest")),
+    "xai": Endpoint(
+        "xai", "Grok, from xAI (closed models)", "xAI", "https://api.x.ai/v1", True, "xAI API key", "console.x.ai",
+        ("grok-4.7", "grok-4.3"), new_params=True, closed=True),
     "openai": Endpoint(
         "openai", "OpenAI (closed models)", "OpenAI", "https://api.openai.com/v1", True, "OpenAI API key", "platform.openai.com/api-keys", new_params=True, closed=True),
     "anthropic": Endpoint(
@@ -173,6 +176,7 @@ _bonsai: asyncio.Lock | None = None
 def fresh() -> None:
     """New questions begin: an earlier Stop no longer counts."""
     global _stop, _bonsai
+    pace.fresh()
     _stop, _bonsai = asyncio.Event(), asyncio.Lock()
 
 
@@ -183,8 +187,8 @@ def halt() -> None:
 
 
 def waiting(endpoint: Endpoint) -> bool:
-    """Bonsai reads one question at a time, and is reading another."""
-    return endpoint.key == "bonsai" and _bonsai is not None and _bonsai.locked()
+    """It is answering as many questions as it may at once, so this one is next."""
+    return _bonsai is not None and _bonsai.locked() if endpoint.key == "bonsai" else endpoint.place == REMOTE and pace.place(endpoint.key).locked()
 
 
 async def or_stop(work):
@@ -207,14 +211,31 @@ async def or_stop(work):
 
 async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], **kw) -> AsyncIterator[tuple[str, str]]:
     """What the model says, as it says it, until it has finished or the person stops it."""
-    async with _bonsai if endpoint.key == "bonsai" and _bonsai else contextlib.nullcontext():
-        async with contextlib.aclosing(_stream(endpoint, model, messages, **kw)) as said:
-            while True:
-                try:
-                    piece = await or_stop(anext(said))
-                except StopAsyncIteration:
-                    return
-                yield piece
+    paced = endpoint.place == REMOTE
+    async with _bonsai if endpoint.key == "bonsai" and _bonsai else pace.place(endpoint.key) if paced else contextlib.nullcontext():
+        for tried in range(3):
+            if paced:
+                tokens = pace.size(messages, kw.get("max_tokens", 1500))
+                while (s := pace.wait(endpoint.key, tokens)) > 0:
+                    yield "wait", str(int(s) + 1)
+                    await or_stop(asyncio.sleep(s))
+                pace.note(endpoint.key, tokens)
+            begun = False
+            try:
+                async with contextlib.aclosing(_stream(endpoint, model, messages, **kw)) as said:
+                    while True:
+                        try:
+                            piece = await or_stop(anext(said))
+                        except StopAsyncIteration:
+                            return
+                        begun = True
+                        yield piece
+            except net.HTTPError as e:
+                s = pace.again(e) if paced and not begun and tried < 2 else None
+                if s is None:
+                    raise
+            yield "wait", str(s)
+            await or_stop(asyncio.sleep(s))
 
 
 async def _stream(endpoint: Endpoint, model: str, messages: list[dict], *, key: str | None = None,
@@ -240,6 +261,8 @@ async def _stream(endpoint: Endpoint, model: str, messages: list[dict], *, key: 
     payload |= {"max_completion_tokens": max_tokens} if endpoint.new_params else {"max_tokens": max_tokens, "temperature": temperature}
     if endpoint.key == "mistral" and _THINKS.match(model):
         payload["reasoning_effort"] = "low"
+    if endpoint.key == "xai" and re.match(r"grok-4\.([3-9]|\d\d)(?!\d)", model) and not model.startswith("grok-4.20"):
+        payload["reasoning_effort"] = "low"        # it thinks at full length unless told otherwise
     if own:
         payload = claude.payload(model, messages, max_tokens)
     from . import local
@@ -321,7 +344,7 @@ async def complete(endpoint: Endpoint, model: str, messages: list[dict], **kw) -
     """Non-streaming convenience: returns (reasoning, answer)."""
     reasoning, content = [], []
     async for kind, delta in stream_chat(endpoint, model, messages, **kw):
-        if kind != "receipt":
+        if kind not in ("receipt", "wait"):
             (reasoning if kind == "reasoning" else content).append(delta)
     think, answer = split_think("".join(content))
     return ("".join(reasoning) + think).strip(), answer

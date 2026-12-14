@@ -182,7 +182,7 @@ async def grow(question: str, index: rag.EvidenceIndex, going_on: bool = False) 
         return 0
     now.update(subject=words, said="")
     try:
-        rows, report = await ingest.live(words, DEPTH[depth - 1])
+        rows, report = await ingest.live(words, DEPTH[depth - 1], datasets=False)      # the person agreed to two services, not to Hugging Face
         rows = clean(rows)
         if not rows:
             now["said"] = f"Nothing new about {words}. " + ", ".join(f"{k}: {v}" for k, v in report.items())

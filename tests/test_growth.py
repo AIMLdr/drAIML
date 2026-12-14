@@ -121,7 +121,8 @@ class Page:
 
 
 def grown(monkeypatch, page, found):
-    async def live(words, size=8):
+    async def live(words, size=8, datasets=True):
+        assert not datasets                     # the library asks only the services its switch names
         page.asked.append((words, size))
         return found, {"Europe PMC": len(found)}
     monkeypatch.setattr(bonsai, "available", lambda: True)

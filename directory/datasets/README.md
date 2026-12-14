@@ -2,7 +2,7 @@
 
 11,478 datasets on Hugging Face from 3,694 publishers, read on 2026-12-14. Made by `scripts/build_directory.py`. Back to [the map](../README.md).
 
-These belong to their publishers, not to drAIML. Listed does not mean checked, and drAIML does not answer from them.
+These belong to their publishers, not to drAIML. Listed does not mean checked, and drAIML answers from only [two of them](../../docs/INGEST.md#datasets-that-can-answer).
 
 | Category | Datasets | Publishers |
 |---|---:|---|

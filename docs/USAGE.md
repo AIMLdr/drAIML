@@ -40,7 +40,7 @@ Press **Admin**, or the model's name beside it. The board at the top shows who a
 | Drawer | What it holds |
 |---|---|
 | Model | this device, a computer of yours, a service with your key, or donated compute; then the model |
-| API keys | a key for each service, **Check** (free), and **Forget all keys** |
+| API keys | a key for each service, **Check** (free), **Remember on this device**, and **Forget all keys** |
 | Bonsai on this computer | cores, graphics card, memory, download, remove |
 | Answers | how many passages to read, the longest answer, temperature, and searching without asking |
 | Your library and storage | [your library](#your-library), and what this browser keeps |
@@ -92,10 +92,10 @@ which one did. See [SAFETY.md](SAFETY.md#possible-causes) for what was measured.
 | drAIML.dmind, donated compute | another visitor's computer. Not private. |
 | This computer, or your own address | the address shown. drAIML looks for Ollama, llama.cpp, vLLM and LM Studio. |
 | Hugging Face, Groq, Mistral, Together, OpenRouter | that company, under your account or key. Together passes some models' questions to another company, and the page says which. |
-| Anthropic, OpenAI | that company, under your key. Their models are not open. |
+| Anthropic, OpenAI, xAI (Grok) | that company, under your key. Their models are not open. |
 | Ollama cloud | ollama.com, under your key |
 
-Keys stay in the tab and are forgotten when it closes. A Hugging Face sign-in stays until you sign out or it expires. The page shows a price when the service gives one; the service bills you, not drAIML.
+Keys are forgotten when the tab closes, unless you turn on **Remember on this device** in **Admin**, under **API keys**. Leave it off on a shared computer. A Hugging Face sign-in stays until you sign out or it expires. The page shows a price when the service gives one; the service bills you, not drAIML.
 Leave out names, dates of birth and anything else that identifies a person, whichever model you use.
 
 To set one up, see [Ollama](OLLAMA.md) (local and cloud), [Hugging Face](HUGGINGFACE.md), or [other local servers](INSTALLATION.md#use-a-model-on-your-computer).
@@ -112,7 +112,7 @@ Open **Models and datasets**, then **Datasets**, then **Open the list**.
 3. Choose a row to see its latest changes, read its first rows, and **find words inside it**. Hugging Face prepares a dataset the first time it is searched, which can take a minute.
 
 Your words go to Hugging Face only when you press **Ask** or search inside a dataset, so leave out anything that identifies a person. The answer to "what is new" is kept for six hours; **Check again** asks now.
-drAIML does not answer from these datasets and has not checked them.
+Two of these datasets can answer, when the corpus does not cover a question and you agree to search: [which, and why](INGEST.md#datasets-that-can-answer). The others are not checked, and drAIML does not answer from them.
 
 ## Exercises
 Choose **Physio and sport**, then ask about a part of the body, an injury, a warm-up or a return to sport. The answer comes from studies and health pages, as always. Under it, **Exercises, step by step** shows up to four
@@ -125,7 +125,7 @@ complete exercises in the source's own words: what to do, how long, how often.
 
 | You see | Do this |
 |---|---|
-| "The corpus does not cover this well" | Change the words, or press **Search** to look in Europe PMC and openFDA. Only the words shown are sent. |
+| "The corpus does not cover this well" | Change the words, or press **Search** to look in Europe PMC, openFDA and open datasets. Only the words shown are sent. |
 | An emergency warning you did not expect | If it is not happening now, press the button under it to go on. |
 | "did not answer" after a model's name | The others continue. The reason follows: often a wrong key, or no credit left. |
 | Bonsai is slow | It can take minutes on an older computer. [WebGPU](../webgpu/README.md) can make it faster. |

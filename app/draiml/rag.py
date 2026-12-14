@@ -39,6 +39,7 @@ GRADES = {
     "trial": (4, "Clinical trial"),
     "narrative": (5, "Review article"),
     "observational": (5, "Other human study or article"),
+    "encyclopedia": (5, "Encyclopedia article, not checked by clinicians"),
     "case": (6, "Case report"),
     "preclinical": (7, "Laboratory or animal study"),
 }

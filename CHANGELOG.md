@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.1 (2026-12-14)
+- **The corpus grows from open datasets.** When a question is not covered and you agree to search, drAIML also looks in two datasets it has checked: answers from US health institutes, and Wikipedia's medical articles. What it finds can answer, and joins your library if that is on. [Which, and why](docs/INGEST.md#datasets-that-can-answer). Other datasets on the subject are named, not used.
+- **Grok, from xAI,** can answer with your own key. It is a closed model. Tested with scripted replies, not yet with a real key.
+- **Remember on this device.** Turn it on in Admin and your keys, model and settings are there next time, encrypted in this browser. It is off until you ask. **Forget all keys**, **Clear this tab** and **Finish and remove** all remove them.
+- **Free plans last longer.** drAIML sends one question at a time to each service, stays under the allowances it knows, and waits when a service says it is busy. Choose **Steady** for a paid plan. Admin says what each service publishes about free use.
+
 ## 4.0.0 (2026-12-14)
 Released without meeting all the conditions once set for 4.0. [The roadmap](docs/ROADMAP.md) says which, and carries them into ten numbered steps.
 

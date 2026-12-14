@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from draiml import bonsai, crew, engines
+from draiml import bonsai, crew, engines, pace
 
 VOICES = ["bonsai|b", "custom|qwen3:8b", "groq|big"]
 
@@ -120,6 +120,8 @@ def test_bonsai_reads_one_question_at_a_time_and_others_do_not_wait(page, monkey
         yield "content", "x"
         now[k] -= 1
     monkeypatch.setattr(engines, "_stream", slow)
+
+    monkeypatch.setattr(pace, "mode", "steady")         # at a casual pace each service has one at a time too
 
     async def go():
         engines.fresh()

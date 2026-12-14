@@ -4,7 +4,7 @@ import re
 
 import streamlit as st
 
-from draiml import __version__, bonsai, chooser, consult, context, council, crew, engines, exercises, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
+from draiml import __version__, bonsai, catalogue, chooser, consult, context, council, crew, engines, exercises, firstaid, gaps, hub, ingest, library, panel, rag, safety, share, shelf, state, ui
 
 state.init()
 ss = st.session_state
@@ -265,7 +265,7 @@ async def write(p: consult.Prepared, key, ep: engines.Endpoint, model: str) -> t
     """The model's text, read to the end before anything is shown. Returns (text, receipt)."""
     text, receipt, note = "", "", st.empty()
     mine = ep.key == "custom" and engines.where(ep.key, model, ss.custom_url, known(ep.key, model))[0] == engines.LOCAL
-    note.caption("Bonsai reads one question at a time. This one is next." if engines.waiting(ep) else "Your computer is loading the model and reading the sources. The first answer takes longest." if mine else
+    note.caption(("Bonsai reads one question at a time. This one is next." if ep.key == "bonsai" else f"{ep.short} is answering another question. This one is next.") if engines.waiting(ep) else "Your computer is loading the model and reading the sources. The first answer takes longest." if mine else
                  "Writing… the answer appears once it has been checked.")
     thinking = False
     async for kind, d in engines.stream_chat(ep, model, p.messages, key=key, base_url=ss.custom_url if ep.key == "custom" else None,
@@ -274,6 +274,8 @@ async def write(p: consult.Prepared, key, ep: engines.Endpoint, model: str) -> t
             text += d
             if len(text) % 5 == 0:
                 note.caption(f"Writing… {len(text.split())} words. The answer appears once it has been checked.")
+        elif kind == "wait":
+            note.caption(f"Waiting about {d} seconds, to stay within what {ep.short} allows. Stop ends it.")
         elif kind == "reasoning" and not thinking:
             thinking = True
             note.caption("Thinking… the answer appears once it has been checked.")
@@ -281,6 +283,14 @@ async def write(p: consult.Prepared, key, ep: engines.Endpoint, model: str) -> t
             receipt = d
     note.empty()
     return engines.split_think(text)[1], receipt
+
+
+async def also(words: str) -> list[dict]:
+    """Datasets of the saved map that are named for these words. Nothing is sent."""
+    try:
+        return shelf.matches(hub.Listing(await catalogue.directory()), words)
+    except Exception:  # noqa: BLE001 — an extra, never worth an error
+        return []
 
 
 UNCHECKED = "The model could not check whether this is an emergency."
@@ -388,7 +398,7 @@ async def turn(job: crew.Job, past: list[dict], *, not_now: bool = False, terms:
     p = consult.prepare(question, past, index, **args)
     if not p.coverage.ok and (terms or ss.auto):
         terms = terms or gaps.suggest(p.coverage)
-        with st.spinner(f"Searching Europe PMC and openFDA for “{terms}”…"):
+        with st.spinner(f"Searching Europe PMC, openFDA and open datasets for “{terms}”…"):
             found, report = await ingest.live(terms)
         index.add_live(found)
         if library.available():
@@ -409,7 +419,7 @@ async def turn(job: crew.Job, past: list[dict], *, not_now: bool = False, terms:
             text = f"**No good evidence found.** drAIML searched its corpus and open sources for “{words}” ({tried}), and will not guess."
         else:
             text = "**The corpus does not cover this well.** drAIML will not guess."
-        job.gap = {"question": question, "terms": words, "tried": bool(report)}
+        job.gap = {"question": question, "terms": words, "tried": bool(report), "datasets": await also(words) if report else []}
         return {**base, "kind": "gap", "content": text, "hits": []}
     if not ready:
         return {**base, "kind": "evidence", "content": ("**Bonsai is not running." if engine == "bonsai" else "**No model is set up.") + "** " + no_answer("", p.hits, question).strip()}
@@ -503,9 +513,12 @@ if ss.queue:
     st.rerun()
 
 if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
+    if ss.gap.get("datasets"):
+        st.caption("Open datasets named for this subject. Nobody has checked them for drAIML, so it does not answer from them: " +
+                   " · ".join(f"[{d['id']}](https://huggingface.co/datasets/{d['id']}) ({d['licence'] or 'no licence stated'})" for d in ss.gap["datasets"]))
     with st.container(border=True):
         st.markdown("**Search open medical literature?**" if not ss.gap["tried"] else "**Try other words?**")
-        words = st.text_input("Only these words are sent, to Europe PMC and openFDA. Change them, and remove anything personal.", ss.gap["terms"])
+        words = st.text_input("Only these words are sent, to Europe PMC, openFDA and Hugging Face. Change them, and remove anything personal.", ss.gap["terms"])
         words = ingest.safe_terms(words)
         c1, c2 = st.columns(2)
         c1.button("Search", type="primary", use_container_width=True, disabled=not words, on_click=ask, args=(ss.gap["question"],), kwargs={"terms": words})

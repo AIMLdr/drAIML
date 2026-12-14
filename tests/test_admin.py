@@ -83,7 +83,7 @@ def test_closed_models_are_listed_as_not_open(monkeypatch):
     monkeypatch.setattr(net, "get_json", get)
     got = asyncio.run(engines.find_models(engines.ENDPOINTS["anthropic"], "k"))
     assert [m.id for m in got] == ["claude-sonnet-5-5", "claude-haiku-5-5"] and all(m.open is False for m in got)
-    assert {k for k, e in engines.ENDPOINTS.items() if e.closed} == {"anthropic", "openai"}
+    assert {k for k, e in engines.ENDPOINTS.items() if e.closed} == {"anthropic", "openai", "xai"}
     assert "Anthropic" in engines.where("anthropic", "claude-opus-5-5")[1]
 
 
@@ -92,7 +92,7 @@ def test_admin_offers_every_way_to_run_a_model_once():
     from draiml import chooser
     offered = [k for ks in chooser.GROUPS.values() for k in ks]
     assert sorted(offered) == sorted(engines.ENDPOINTS) and set(chooser.ABOUT) == set(engines.ENDPOINTS)
-    assert "localStorage" not in src and "write_text" not in src      # keys live in this tab only
+    assert "localStorage" not in src and "write_text" not in src      # keys leave this tab only through remember.py, when asked
 
 
 def test_the_header_and_the_app_agree_on_how_admin_opens():

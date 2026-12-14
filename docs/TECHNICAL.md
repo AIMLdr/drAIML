@@ -16,7 +16,7 @@ index.html  the page: loads Python, passes it app/, draws the question field and
 2. **First aid.** A short, practical message about one of 46 everyday problems gets its first aid card at once: no model and no search. A longer one goes through the
    model's emergency check first. A detail such as breathlessness, pregnancy or diabetes skips the card and goes on to the search.
 3. **Search.** RAGE, the Retrieval Augmented Generative Engine, searches the corpus by several methods and fuses them by rank.
-4. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
+4. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC, openFDA and the open datasets of `shelf.py`, sending only words you approve. Gaps that people
    report are searched for in the next corpus build.
 5. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
    citations, citations to a passage about something else, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
@@ -46,6 +46,8 @@ Nothing a model writes is shown before step 5's checks.
 | `exercises.py` | the physiotherapy skill: which whole exercises to show, and when to show none |
 | `council.py`, `panel.py` | several models, and possible causes |
 | `engines.py`, `claude.py` | every way to reach a model, its price, and where the question goes; Anthropic has a protocol of its own |
+| `shelf.py` | open datasets searched from the browser, each with the reason its licence covers the text |
+| `pace.py`, `remember.py` | a pace that free plans allow; keys kept on the device when asked |
 | `chooser.py` | the model, keys and settings that Admin changes and the consultation uses |
 | `library.py` | which subjects a person's own library grows on, and what is sent |
 | `context.py` | writes, locks and reopens `clientside.context`, and refuses a damaged or altered file |
@@ -142,4 +144,5 @@ python tests/evaluate.py symptoms alarm   # measure the search and the rules
 - There is no drAIML server for consultations, no record and no analytics. A chat ends with the tab.
 - Bonsai's questions stay in the browser. Every other choice sends the question where the page says.
 - The relay in `serve.py` answers only its own page on this computer, passes on two kinds of request, and neither stores nor logs them.
-- Keys are held in the tab's memory and sent only to the service they belong to.
+- Keys are held in the tab's memory and sent only to the service they belong to. If the person asks, `remember.js` keeps them in IndexedDB, sealed with an AES-GCM key that the browser will not export.
+- `pace.py` holds back questions to services: one at a time and under the smallest known allowance (**Casual**), or up to four at once (**Steady**). "Too many requests" is asked again at most twice, after the time the service names. Nothing is retried once words have arrived.

@@ -52,7 +52,7 @@ For comparison, v2 missed 29 of 36 phrasings in an earlier test.
   can do worse.
 
 ## Keys, and your library
-- API keys stay in the tab's memory, go only to the service they belong to, and are gone when the tab closes.
+- API keys go only to the service they belong to. They are gone when the tab closes, unless you turn on **Remember on this device**. Then this browser keeps them encrypted until you remove them. Anyone who can use the browser can use them, so leave it off on a shared computer.
 - The library is off until a person turns it on. It sends at most five words that name topics or medicines, never the question. What it keeps can show what somebody asked about.
 - With an Anthropic key, a question its safety filter declines may be answered by another Claude model. The answer names it.
 

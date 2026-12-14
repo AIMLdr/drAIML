@@ -57,7 +57,7 @@ Models that read pictures or listen come after that, each with its own tests: to
 **6. Understand everyday words.** Link everyday names, more British and American spellings ("sterilise" and "sterilize" already work) and medical terms. Build the symptom index with the corpus.
 *Done when:* a fitting condition is listed for 80% of descriptions nobody has tuned on.
 
-**7. Sanitation and field care.** Add open guidance on setting up a sterile field, sterilising instruments without an autoclave, cleaning up blood, medical waste, latrines and camps. Each needs a source whose licence allows it and a reviewer who does the work. [A tool for taking in folders and datasets](INGEST.md) is designed, and has faults to fix first.
+**7. Sanitation and field care.** Add open guidance on setting up a sterile field, sterilising instruments without an autoclave, cleaning up blood, medical waste, latrines and camps. Each needs a source whose licence allows it and a reviewer who does the work. [A tool for taking in folders and datasets](INGEST.md) is designed, and has faults to fix first. [Two datasets](INGEST.md#datasets-that-can-answer) can already be searched when a question is not covered.
 *Done when:* the corpus covers [the ten sanitation questions](SAFETY.md#sanitation). Today it covers 4.
 
 **8. Work without a connection.** Package the app, the corpus and Bonsai so a clinic can carry them on a memory stick, with smaller packs by subject.

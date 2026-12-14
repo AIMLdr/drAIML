@@ -49,7 +49,7 @@ st.markdown("""
 **What is left out:** papers under non-commercial, no-derivatives or unknown licences; retracted papers, preprints, letters and
 protocols; labels of unapproved and homeopathic products; exam questions and AI-written text.
 
-**How it grows:** when a consultation finds no good evidence, drAIML offers to search Europe PMC and openFDA with words you
+**How it grows:** when a consultation finds no good evidence, drAIML offers to search Europe PMC, openFDA and two open datasets with words you
 approve. You can report the words as a gap, so the next update of the corpus searches for them.
 """)
 st.caption(f"Gaps reported: {m['gaps']['queued']} · answered by this build: {m['gaps']['answered']}")

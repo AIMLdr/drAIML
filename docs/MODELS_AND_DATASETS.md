@@ -2,7 +2,7 @@
 
 70 models and 61 datasets, checked against Hugging Face on 2026-12-13. A model is listed only if it and every base model it names have an open licence. Licences are as each repository states them.
 
-**Listed does not mean safe.** drAIML has not tested these models on medical questions, and does not answer from these datasets. Its answers come from [its own corpus](../README.md#where-answers-come-from).
+**Listed does not mean safe.** drAIML has not tested these models on medical questions, and answers from only [two of these datasets](INGEST.md#datasets-that-can-answer). Its answers come from [its own corpus](../README.md#where-answers-come-from).
 
 The app's **Models and datasets** page also searches the full directory: 10,001 models and 11,478 datasets when this was written. For datasets, the page also asks Hugging Face what was added or changed since.
 

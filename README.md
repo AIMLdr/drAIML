@@ -106,7 +106,7 @@ The corpus is in English, and a third of it is US drug labels, so it leans towar
 - **Public is not the same as open.** We set aside 13,279 public medical models and 5,904 datasets that state no licence.
 
 ## Open medical datasets
-drAIML lists these for people who build medical AI. **It does not answer from them.**
+drAIML lists these for people who build medical AI. **It answers only from [two it has checked](docs/INGEST.md#datasets-that-can-answer)**, when its own corpus does not cover a question.
 
 | For | Datasets |
 |---|---|

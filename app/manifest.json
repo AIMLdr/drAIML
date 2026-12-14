@@ -1,5 +1,5 @@
 {
- "build": "10658f911898",
+ "build": "d7a2c5c56222",
  "requirements": [],
  "files": [
   "app.py",
@@ -27,13 +27,16 @@
   "draiml/medicines.py",
   "draiml/net.py",
   "draiml/oath.txt",
+  "draiml/pace.py",
   "draiml/panel.py",
   "draiml/prompt.txt",
   "draiml/rag.py",
   "draiml/ragesearch.py",
   "draiml/redflags.json",
+  "draiml/remember.py",
   "draiml/safety.py",
   "draiml/share.py",
+  "draiml/shelf.py",
   "draiml/state.py",
   "draiml/ui.py",
   "draiml/verify.py",

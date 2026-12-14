@@ -185,6 +185,7 @@
   "trial": 4,
   "narrative": 5,
   "observational": 5,
+  "encyclopedia": 5,
   "case": 6,
   "preclinical": 7
  },
@@ -199,6 +200,7 @@
   "trial": "Clinical trial",
   "narrative": "Review article",
   "observational": "Other human study or article",
+  "encyclopedia": "Encyclopedia article, not checked by clinicians",
   "case": "Case report",
   "preclinical": "Laboratory or animal study"
  }
