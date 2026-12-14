@@ -82,10 +82,10 @@ HELP = re.compile(r"^(Immediate action required|Urgent advice|Non-urgent advice)
 SIZE = 1400
 
 
-def passages(page: dict, taken: set[str] = frozenset()) -> list[dict]:
+def passages(page: dict, taken: set[str] = frozenset(), reader: Page | None = None) -> list[dict]:
     """One page as passages, cut under its own headings. A list stays with the line that introduces it.
     `taken`: headings a first aid card already holds."""
-    reader = Page()
+    reader = reader or Page()
     reader.feed(page["main"])
     title, part, sections, help_, help_open = "", "About", {}, [], False
     for tag, box, x in reader.out:

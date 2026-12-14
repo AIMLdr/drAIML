@@ -1,5 +1,5 @@
 {
- "build": "246d0f5a1ce9",
+ "build": "83ee3e629471",
  "requirements": [],
  "files": [
   "app.py",
@@ -13,8 +13,10 @@
   "draiml/consult.py",
   "draiml/council.py",
   "draiml/engines.py",
+  "draiml/exercises.py",
   "draiml/firstaid.py",
   "draiml/gaps.py",
+  "draiml/hub.py",
   "draiml/ingest.py",
   "draiml/library.py",
   "draiml/licences.py",

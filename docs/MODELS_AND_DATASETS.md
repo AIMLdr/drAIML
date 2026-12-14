@@ -4,7 +4,7 @@
 
 **Listed does not mean safe.** drAIML has not tested these models on medical questions, and does not answer from these datasets. Its answers come from [its own corpus](../README.md#where-answers-come-from).
 
-The app's **Models and datasets** page also searches the full directory: 9,990 models and 11,446 datasets.
+The app's **Models and datasets** page also searches the full directory: 10,001 models and 11,478 datasets when this was written. For datasets, the page also asks Hugging Face what was added or changed since.
 
 _Written by `scripts/make_lists.py`. Edit `scripts/catalogue.yaml` instead of this file._
 

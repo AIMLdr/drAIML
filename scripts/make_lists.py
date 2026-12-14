@@ -27,7 +27,7 @@ def build(cat: dict, meta: dict) -> str:
              "base model it names have an open licence. Licences are as each repository states them.", "",
              "**Listed does not mean safe.** drAIML has not tested these models on medical questions, and does not answer from these datasets. "
              "Its answers come from [its own corpus](../README.md#where-answers-come-from).", "",
-             f"The app's **Models and datasets** page also searches the full directory: {meta['models']:,} models and {meta['datasets']:,} datasets.", "",
+             f"The app's **Models and datasets** page also searches the full directory: {meta['models']:,} models and {meta['datasets']:,} datasets when this was written. For datasets, the page also asks Hugging Face what was added or changed since.", "",
              "_Written by `scripts/make_lists.py`. Edit `scripts/catalogue.yaml` instead of this file._"]
     for kind in ("datasets", "models"):
         lines += ["", f"## {kind.capitalize()}", "", *table(cat[kind], kind)]

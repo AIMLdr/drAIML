@@ -1,10 +1,10 @@
 {
  "version": "3.0.0",
  "standard": "ragesearch/1",
- "built": "2026-12-14T00:01:22Z",
- "count": 26603,
- "documents": 9071,
- "sha256": "870d08767144c65c468ed96a668344af9adcf3c0004fa054f3476dbaed078df6",
+ "built": "2026-12-14T00:39:45Z",
+ "count": 27407,
+ "documents": 9639,
+ "sha256": "07e1809d6de0fcb7e28c89cb8f9de884aef7e0319e80d26360074d3f8f8defd3",
  "sources": [
   {
    "name": "MedlinePlus",
@@ -19,12 +19,12 @@
   {
    "name": "Europe PMC",
    "licence": "cc-by",
-   "count": 8108
+   "count": 8571
   },
   {
    "name": "Europe PMC",
    "licence": "cc-by-sa",
-   "count": 4
+   "count": 6
   },
   {
    "name": "Europe PMC",
@@ -34,23 +34,29 @@
   {
    "name": "NHS website",
    "licence": "ogl-uk-3.0",
-   "count": 6878
+   "count": 7014
+  },
+  {
+   "name": "US Army fitness manual",
+   "licence": "us-public-domain",
+   "count": 203
   }
  ],
  "grades": {
   "guideline": 1430,
   "selfcare": 92,
   "label": 9574,
-  "review": 5483,
-  "reference": 8809,
-  "rct": 664,
+  "review": 5779,
+  "reference": 8909,
+  "exercise": 239,
+  "rct": 808,
   "trial": 3,
-  "narrative": 54,
+  "narrative": 79,
   "observational": 336,
   "case": 66,
   "preclinical": 92
  },
- "topics": 1690,
+ "topics": 1693,
  "medicines": 1917,
  "gaps": {
   "queued": 0,

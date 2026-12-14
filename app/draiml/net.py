@@ -49,6 +49,11 @@ if IN_BROWSER:
     async def get_json(url: str, headers: dict | None = None) -> Any:
         return json.loads(await (await _fetch(url, headers=headers)).string())
 
+    async def get_page(url: str) -> tuple[Any, str]:
+        """One page of a list, and its Link header, which says where the next page is."""
+        r = await _fetch(url)
+        return json.loads(await r.string()), r.js_response.headers.get("link") or ""
+
     async def post_json(url: str, payload: dict, headers: dict | None = None) -> Any:
         h = {"Content-Type": "application/json", **(headers or {})}
         return json.loads(await (await _fetch(url, "POST", h, json.dumps(payload))).string())
@@ -96,6 +101,12 @@ else:
 
     async def get_json(url: str, headers: dict | None = None) -> Any:
         return json.loads(await get_bytes(url, headers))
+
+    async def get_page(url: str) -> tuple[Any, str]:
+        def go():
+            with _open(url) as r:
+                return json.loads(r.read()), r.headers.get("Link", "")
+        return await asyncio.to_thread(go)
 
     async def post_json(url: str, payload: dict, headers: dict | None = None) -> Any:
         h = {"Content-Type": "application/json", **(headers or {})}

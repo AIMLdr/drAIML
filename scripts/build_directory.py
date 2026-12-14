@@ -1,6 +1,9 @@
 """List every open medical model and dataset on the Hugging Face Hub → directory/directory.json.gz
 
-    python3 scripts/build_directory.py            about 30 minutes; standard library only, no token
+    python3 scripts/build_directory.py update     ask for what changed since the last time; a few minutes
+    python3 scripts/build_directory.py --refresh  everything again, about 30 minutes; also drops repositories that were deleted
+
+Standard library only, no token. The rules for what is listed are in app/draiml/hub.py, which the page uses as well.
 
 "Medical": a medical tag, or a medical word in the repository's name. "Open": the licence gate in draiml/licences.py, for
 the model and every base model it names. Gated repositories, quantised copies and "uncensored" models are left
@@ -17,23 +20,15 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
+from draiml.hub import FIELDS, HUB, QUERIES, list_url, next_page, row, why_not  # noqa: E402
 from draiml.licences import is_open, licence_of  # noqa: E402
 
-HUB = "https://huggingface.co/api/"
 CACHE = ROOT / "build" / "cache" / "hub"
-TAGS = ["medical", "medicine", "healthcare", "health", "clinical", "biomedical", "radiology", "pathology", "medical-imaging",
-        "mental-health", "drug-discovery", "pubmed", "ehr"]
-WORDS = ["medical", "clinical", "biomed", "radiology", "pubmed", "medicine", "healthcare", "meditron", "dermatology", "oncology",
-         "pathology", "ecg", "x-ray", "icd10", "physiotherapy", "mental-health", "drug", "dental", "disease", "cancer", "nursing"]
-NAME = re.compile(r"medic|clinic|biomed|biobert|biogpt|health|radiolog|patholog|pubmed|\bpmc|mimic-?(iii|iv|cxr|3|4)|meditron|patient|disease|cancer|"
-                  r"tumou?r|diagnos|surg|dermat|\becg|x-?ray|\bmri\b|psychiat|psycholog|psychother|nurs(e|ing)|pharma|\bdrug|dental|retina|"
-                  r"histolog|histopath|icd-?(9|10|11)|physio|hospital|therap|symptom|oncolog|healthbench|doctor", re.I)
-UNSUITED = re.compile(r"abliterat|uncensor|heretic|roleplay|\brp\b|personalityengine|nsfw|derestrict", re.I)
-COPY = re.compile(r"gguf|ggml|gptq|\bawq\b|exl2|-mlx|mlx-|[-_](4|8|6)bit|bnb|onnx|openvino|[-_]i1$|fp8|imatrix", re.I)
 CLOSED_NAME = re.compile(r"llama[-_ ]?[234]|llama[-_ ]?(7|13|65|70)b|gemma", re.I)  # no base named, but the name says it
 
 
@@ -51,15 +46,15 @@ def get(url: str):
     raise RuntimeError(f"gave up on {url}")
 
 
-def crawl(kind: str, **params) -> list[dict]:
-    expand = ["cardData", "tags", "downloads", "likes", "gated", "lastModified"] + (["pipeline_tag"] if kind == "models" else [])
-    url = f"{HUB}{kind}?{urllib.parse.urlencode({**params, 'sort': 'downloads', 'limit': 500})}" + "".join(f"&expand[]={e}" for e in expand)
-    out = []
+def crawl(kind: str, since: str = "", **params) -> list[dict]:
+    """All of a list, or with `since` only what changed from that day on."""
+    url, out = list_url(kind, 500, card=True, direction=-1, sort="lastModified" if since else "downloads", **params), []
     while url:
         rows, link = get(url)
-        out += rows or []
-        m = re.search(r'<([^>]+)>; rel="next"', link)
-        url = m.group(1) if m else None
+        rows = rows or []
+        new = [r for r in rows if (r.get("lastModified") or "")[:10] >= since]
+        out += new
+        url = next_page(link) if len(new) == len(rows) else None
         time.sleep(0.3)
     return out
 
@@ -109,58 +104,76 @@ class Chain:
         return worst
 
 
-def collect(kind: str) -> dict[str, dict]:
+def collect(kind: str, refresh: bool = False, since: str = "") -> dict[str, dict]:
     f = CACHE / f"{kind}.json"
-    if f.exists() and time.time() - f.stat().st_mtime < 2 * 86400:
+    if not since and not refresh and f.exists() and time.time() - f.stat().st_mtime < 2 * 86400:
         return json.loads(f.read_text())
     found: dict[str, dict] = {}
-    for params in [{"filter": t} for t in TAGS] + [{"search": w} for w in WORDS]:
-        rows = crawl(kind, **params)
+    for how, word in QUERIES:
+        rows = crawl(kind, since, **{how: word})
         found.update({r["id"]: r for r in rows})
-        print(f"  {kind} {params}: {len(rows)}, {len(found)} in all", flush=True)
-    f.write_text(json.dumps(found))
+        print(f"  {kind} {how}={word}: {len(rows)}, {len(found)} in all", flush=True)
+    if not since:
+        f.write_text(json.dumps(found))
     return found
 
 
-def main() -> None:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    out = {"built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "fields": ["id", "licence", "downloads", "likes", "task", "updated", "named", "bases_known"],
-           "left_out": {}}
+def judge(found: dict[str, dict], one: str, known: dict[str, dict] | None = None) -> tuple[list[list], Counter]:
+    """The rows to list, and why the others are not."""
+    left, rows = Counter(), []
+    chain = Chain({**(known or {}), **found}) if one == "model" else None
+    for x in found.values():
+        why = why_not(x, one)
+        state = "open" if why or not chain else chain.ok(x)
+        if why or state == "closed":
+            left[why or "base model not open"] += 1
+        else:
+            rows.append(row(x, state == "open"))
+    if chain:
+        chain.save()
+    return rows, left
+
+
+def write(out: dict) -> None:
     for kind in ("models", "datasets"):
-        found, one, left, rows = collect(kind), kind[:-1], Counter(), []
-        chain = Chain(found) if one == "model" else None
-        for x in found.values():
-            named = bool(NAME.search(x["id"].split("/")[-1]))
-            if not named and not set(TAGS) & set(x.get("tags") or []):
-                left["not medical"] += 1
-            elif UNSUITED.search(x["id"]):
-                left["uncensored or role-play"] += 1
-            elif one == "model" and (COPY.search(x["id"]) or any(t.startswith("base_model:quantized:") for t in x.get("tags") or [])):
-                left["quantised copies"] += 1
-            elif not licence_of(x):
-                left["no licence stated"] += 1
-            elif not is_open(licence_of(x), one):
-                left["licence not open"] += 1
-            elif x.get("gated"):
-                left["gated"] += 1
-            else:
-                state = chain.ok(x) if chain else "open"
-                if state == "closed":
-                    left["base model not open"] += 1
-                    continue
-                task = x.get("pipeline_tag") or next((t.split(":", 1)[1] for t in x.get("tags") or [] if t.startswith("task_categories:")), "")
-                rows.append([x["id"], licence_of(x), x.get("downloads") or 0, x.get("likes") or 0, task, (x.get("lastModified") or "")[:7], int(named), int(state == "open")])
-        if chain:
-            chain.save()
-        rows.sort(key=lambda r: (-r[3], -r[2], r[0]))
-        out[kind], out["left_out"][kind] = rows, dict(left.most_common())
-        print(f"{kind}: {len(rows)} listed; left out {dict(left.most_common())}", flush=True)
+        out[kind].sort(key=lambda r: (-r[3], -r[2], r[0]))
     (ROOT / "directory").mkdir(exist_ok=True)
     p = ROOT / "directory" / "directory.json.gz"
     p.write_bytes(gzip.compress(json.dumps(out, separators=(",", ":"), ensure_ascii=False).encode(), 9, mtime=0))
-    (ROOT / "directory" / "meta.json").write_text(json.dumps({"built": out["built"], "models": len(out["models"]), "datasets": len(out["datasets"]), "left_out": out["left_out"]}, indent=1) + "\n")
-    print(f"wrote {p.name}: {p.stat().st_size / 1e6:.2f} MB")
+    meta = {"built": out["built"], "checked": out["checked"], "models": len(out["models"]), "datasets": len(out["datasets"]), "left_out": out["left_out"]}
+    (ROOT / "directory" / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print(f"wrote {p.name}: {len(out['models'])} models, {len(out['datasets'])} datasets, {p.stat().st_size / 1e6:.2f} MB")
+
+
+def stamp() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def build(refresh: bool) -> None:
+    now = stamp()
+    out = {"built": now, "checked": now, "fields": FIELDS, "left_out": {}}
+    for kind in ("models", "datasets"):
+        out[kind], left = judge(collect(kind, refresh), kind[:-1])
+        out["left_out"][kind] = dict(left.most_common())
+        print(f"{kind}: {len(out[kind])} listed; left out {dict(left.most_common())}", flush=True)
+    write(out)
+
+
+def update() -> None:
+    """Ask only for what changed since the last time, and lay it over the list. Deleted repositories go at the next full build."""
+    now, old = stamp(), json.loads(gzip.decompress((ROOT / "directory" / "directory.json.gz").read_bytes()))
+    if old["fields"] != FIELDS:
+        sys.exit("The directory has other columns. Run this once without `update`.")
+    since = (date.fromisoformat(old["checked"][:10]) - timedelta(days=1)).isoformat()
+    for kind in ("models", "datasets"):
+        found = collect(kind, since=since)
+        rows, _ = judge(found, kind[:-1], json.loads((CACHE / f"{kind}.json").read_text()) if (CACHE / f"{kind}.json").exists() else None)
+        had, keep = {r[0] for r in old[kind]}, {r[0] for r in rows}
+        print(f"{kind}: {len(found)} changed since {since}; {len(keep - had)} new, {len(keep & had)} refreshed, {len((set(found) - keep) & had)} no longer fit")
+        old[kind] = [r for r in old[kind] if r[0] not in found] + rows
+    write({**old, "checked": now})
 
 
 if __name__ == "__main__":
-    main()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    update() if "update" in sys.argv[1:] else build("--refresh" in sys.argv[1:])

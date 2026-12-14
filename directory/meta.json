@@ -1,22 +1,23 @@
 {
- "built": "2026-12-13T02:09:07Z",
- "models": 9990,
- "datasets": 11446,
+ "built": "2026-12-14T00:15:50Z",
+ "checked": "2026-12-14T00:18:07Z",
+ "models": 10001,
+ "datasets": 11478,
  "left_out": {
   "models": {
-   "no licence stated": 13265,
-   "quantised copies": 5094,
-   "licence not open": 3735,
+   "no licence stated": 13279,
+   "quantised copies": 5104,
+   "licence not open": 3743,
    "base model not open": 2226,
    "not medical": 774,
-   "gated": 317,
+   "gated": 319,
    "uncensored or role-play": 113
   },
   "datasets": {
-   "no licence stated": 5898,
-   "licence not open": 3593,
+   "no licence stated": 5904,
+   "licence not open": 3596,
    "not medical": 315,
-   "gated": 240,
+   "gated": 241,
    "uncensored or role-play": 2
   }
  }

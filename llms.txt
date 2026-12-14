@@ -48,13 +48,13 @@ To let your own model write the answer, send it `p.messages` (chat format), then
 7. Do not send a person's name or other identifying details to a hosted model.
 
 ## Corpus files
-26,603 English passages from 9,071 documents, built 2026-12-14. About a third are US drug labels, and a quarter are NHS website pages.
+27,407 English passages from 9,639 documents, built 2026-12-14. About a third are US drug labels, and a quarter are NHS website pages.
 
 - [meta.json](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/meta.json): counts, licences, build date, hash
 - [passages.json.gz](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/passages.json.gz): `{"sources": [{"name", "licence"}], "passages": [[text, source number, reference, url, title, grade, date, section, citation, other names]]}`
 - [medicines.json.gz](https://huggingface.co/spaces/PYTHAI/drAIML/resolve/main/corpus/medicines.json.gz): US generics and listed patents
 
-Grades: guideline, reference (patient information), label (drug label), selfcare (first aid advice), review, rct, trial, observational, case, narrative, preclinical.
+Grades: guideline, reference (patient information), label (drug label), selfcare (first aid advice), exercise (step-by-step exercises), review, rct, trial, observational, case, narrative, preclinical.
 
 ## Docs
 - [Website](https://draiml.pythai.net): what drAIML is, and how far to trust it, on one page

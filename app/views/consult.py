@@ -3,7 +3,7 @@ import re
 
 import streamlit as st
 
-from draiml import bonsai, chooser, consult, council, engines, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
+from draiml import bonsai, chooser, consult, council, engines, exercises, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -117,6 +117,14 @@ def draw(m: dict, i: int, question: str) -> None:
         st.html(page)
     else:
         st.markdown(m["content"])
+    if m.get("moves"):
+        with st.expander(f"Exercises, step by step ({len(m['moves']['moves'])})", expanded=kind != "answer" or ss.mode == "physiotherapy"):
+            st.markdown(exercises.lead(m["moves"]))
+            st.warning(exercises.STOP)
+            st.html(exercises.page(m["moves"]))
+            st.caption("The steps are the source's own words. No model chose or wrote them.")
+            licence()
+            st.html(ui.action_bar(exercises.text(m["moves"]), f"draiml-exercises-{i}.txt"))
     used = {int(n) for n in re.findall(r"\[(\d{1,2})\]", m["content"])}
     if hits:
         st.html(ui.source_bar(hits, used))
@@ -388,7 +396,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
                     p.hits, p.envelope, p.coverage = hits, env, cov
                     p.messages = consult.messages(question, past, hits, mode=ss.mode, audience=ss.audience, compact=quotes)
         base = {"role": "assistant", "notice": f"{UNCHECKED} {t.notice()}" if checked is None else t.notice(), "hits": [h.__dict__ for h in p.hits],
-                "legs": ui.legs_line(p.envelope)}
+                "legs": ui.legs_line(p.envelope), "moves": exercises.match(question, index, ss.mode == "physiotherapy") if ss.mode != "psychotherapy" else None}
         if not p.coverage.ok and ss.mode != "psychotherapy":
             words = terms or gaps.suggest(p.coverage)
             tried = " · ".join(f"{k}: {v}" for k, v in report.items())

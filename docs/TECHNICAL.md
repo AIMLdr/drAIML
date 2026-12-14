@@ -6,7 +6,7 @@ where the corpus is searched and the answers are checked.
 ```
 index.html  the page: loads Python, passes it app/, draws the question field and windows
   app/      pages, emergency rules, search, checks        (Python, in the browser)
-  corpus/   26,603 passages and their search index        (files)
+  corpus/   27,407 passages and their search index        (files)
   a model   Bonsai in the browser, or the one you choose  (optional)
 ```
 
@@ -43,6 +43,7 @@ Nothing a model writes is shown before step 5's checks.
 | `consult.py` | builds what a model is given, and decides what may be shown |
 | `verify.py` | removes claims the sources do not support; picks quotations for small models |
 | `firstaid.py` | chooses the first aid card and the question to ask; the cards are in `app/data/firstaid.json` |
+| `exercises.py` | the physiotherapy skill: which whole exercises to show, and when to show none |
 | `council.py`, `panel.py` | several models, and possible causes |
 | `engines.py`, `claude.py` | every way to reach a model, its price, and where the question goes; Anthropic has a protocol of its own |
 | `chooser.py` | the model, keys and settings that Admin changes and the consultation uses |
@@ -50,6 +51,7 @@ Nothing a model writes is shown before step 5's checks.
 | `local.py` | finds models on the person's computer, says what is missing, and gives Ollama room for the sources |
 | `bonsai.py` | talks to the model in the browser |
 | `medicines.py`, `catalogue.py` | medicine lookup; open models and datasets |
+| `hub.py` | Hugging Face: what counts as medical and open, what changed since the list was made, and searching inside a dataset. `scripts/build_directory.py` uses the same rules |
 | `ingest.py`, `licences.py`, `gaps.py` | reading sources, the licence gate, and unanswered questions |
 
 | Elsewhere | What is in it |
@@ -89,6 +91,12 @@ Rules to keep:
 It grows without starting again: `scripts/corpus.py grow nhs` adds or refreshes one source, `add "search words"` looks for one subject, `prune` takes out retracted articles, and `verify` checks every licence
 and the hash. `scripts/nhs.py fetch` copies the NHS pages first.
 
+**Physiotherapy and sport.** `scripts/exercises.py fetch` copies the NHS exercise pages and the US Army manual ATP 7-22.02 (needs `pdftotext`), `grow exercises` puts them in, and `grow sports` asks Europe PMC about some 100 injuries and
+methods. Everyday names such as "jumper's knee" are added as other names of an article, never to its text. Left out: NIAMS, whose site turns AI crawlers away, and Rx3, which states no terms of reuse.
+
+**The list of datasets stays current in the browser.** The saved list carries the time it was checked. The page asks the Hub, newest change first, for each medical tag and word, and stops at that time: 34 requests, about 1.5 seconds.
+With the list set back to 30 November it recovered all 11,478 datasets. Datasets that closed or lost their open licence are dropped.
+
 | File in `corpus/` | Content |
 |---|---|
 | `passages.json.gz` | `sources` (name and licence), and `passages`: lists of text, source number, reference, address, title, grade, date, section, citation, other names |
@@ -105,11 +113,12 @@ pip install numpy pytest streamlit pyyaml huggingface_hub
 python scripts/corpus.py build            # rebuild the corpus; --topics 25 for a quick trial
 python scripts/corpus.py gaps --issues    # collect gaps reported on GitHub, for the next build
 python scripts/firstaid.py                # copy the first aid pages again; it stops if one has changed its layout
-python scripts/corpus.py firstaid         # then put those cards in the corpus
+python scripts/corpus.py grow firstaid    # then put those cards in the corpus
 python scripts/corpus.py verify           # check the files against their hashes
 python scripts/build_catalogue.py         # recheck the shortlist in scripts/catalogue.yaml
 python scripts/make_lists.py              # rewrite docs/MODELS_AND_DATASETS.md from the shortlist
-python scripts/build_directory.py         # list every open medical model and dataset
+python scripts/exercises.py fetch         # copy the exercise pages and the manual; then: corpus.py grow exercises sports
+python scripts/build_directory.py update  # bring the list of models and datasets up to date; --refresh reads everything again
 python scripts/make_manifest.py           # after any change under app/
 pytest -q tests
 python tests/evaluate.py symptoms alarm   # measure the search and the rules

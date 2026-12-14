@@ -48,7 +48,7 @@ def about(h) -> bool:
 hits = [h for h in hits if about(h)]
 reference = [h for h in hits if h.grade == "reference"][:3]
 labels = [h for h in hits if h.grade == "label"]
-studies = sorted((h for h in hits if h.grade not in ("reference", "label")), key=lambda h: rag.GRADES[h.grade][0])[:8]
+studies = sorted((h for h in hits if h.grade not in ("reference", "label", "exercise")), key=lambda h: rag.GRADES[h.grade][0])[:8]
 for title, group in (("Overview", reference), ("What approved US labels say", labels[:8]), ("Studies, strongest kind first", studies)):
     if group:
         st.subheader(title)

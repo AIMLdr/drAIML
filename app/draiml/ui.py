@@ -81,7 +81,7 @@ def action_bar(text: str, name: str) -> str:
 
 
 def _strong(grade: str) -> str:
-    return "a" if grade in ("reference", "guideline", "label", "selfcare") else "b" if grade in ("review", "rct") else "c"
+    return "a" if grade in ("reference", "guideline", "label", "selfcare", "exercise") else "b" if grade in ("review", "rct") else "c"
 
 
 def source_bar(hits: list[dict], used: set[int]) -> str:

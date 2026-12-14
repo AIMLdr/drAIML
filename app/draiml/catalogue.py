@@ -10,7 +10,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-from . import net
+from . import hub, net
 from .licences import is_open, licence_of
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "catalogue.json"
@@ -49,7 +49,7 @@ async def directory() -> dict:
 def find(d: dict, kind: str, words: str = "", task: str = "", named: bool = True) -> list[dict]:
     ask = words.lower().split()
     rows = (dict(zip(d["fields"], r)) for r in d[kind])
-    return [r for r in rows if all(w in f"{r['id']} {r['task']}".lower() for w in ask) and (not task or r["task"] == task) and (r["named"] or not named)]
+    return [r for r in rows if all(w in f"{r['id']} {r['task']} {r.get('tags', '')}".lower() for w in ask) and (not task or r["task"] == task) and (r["named"] or not named)]
 
 
 def curated() -> dict:
@@ -121,45 +121,15 @@ async def hosted_engines() -> list[dict]:
     return _put("hosted", out)
 
 
-async def hub_search(kind: str, query: str = "", tag: str = "medical", limit: int = 60) -> list[dict]:
-    """Live Hub search for open medical models/datasets. Closed or gated results are dropped."""
-    key = f"search:{kind}:{tag}:{query}:{limit}"
-    cached = _get(key)
-    if cached is not None:
-        return cached
-    params = {"sort": "downloads", "limit": str(limit), "full": "false"}
-    if tag:
-        params["filter"] = tag
-    if query:
-        params["search"] = query
-    url = f"{HUB}/{'models' if kind == 'model' else 'datasets'}?{urllib.parse.urlencode(params)}"
-    url += "&expand[]=cardData&expand[]=tags&expand[]=downloads&expand[]=likes&expand[]=gated"
-    url += "&expand[]=pipeline_tag" if kind == "model" else ""
-    rows = await net.get_json(url)
-    out = []
-    for r in rows:
-        lic = licence_of(r)
-        if r.get("gated") or not is_open(lic, kind):
-            continue
-        if kind == "model" and ("gguf" in (r.get("tags") or []) or UNSUITED.search(r["id"])):
-            continue
-        out.append({"id": r["id"], "licence": lic, "downloads": r.get("downloads", 0), "likes": r.get("likes", 0),
-                    "pipeline": r.get("pipeline_tag")})
-    return _put(key, out)
-
-
-async def dataset_preview(repo: str, n: int = 5) -> dict:
-    """First rows via the datasets-server API (public, CORS-enabled)."""
-    key = f"preview:{repo}:{n}"
-    cached = _get(key)
-    if cached is not None:
-        return cached
-    splits = await net.get_json(f"https://datasets-server.huggingface.co/splits?dataset={urllib.parse.quote(repo)}")
-    s = splits["splits"][0]
-    q = urllib.parse.urlencode({"dataset": repo, "config": s["config"], "split": s["split"], "offset": 0, "length": n})
-    rows = await net.get_json(f"https://datasets-server.huggingface.co/rows?{q}")
-    return _put(key, {"config": s["config"], "split": s["split"], "rows": [r["row"] for r in rows.get("rows", [])],
-                      "num_rows": rows.get("num_rows_total")})
+async def datasets(refresh: bool = False) -> hub.Listing:
+    """Every open medical dataset, up to date with the Hub. Asked again after six hours, or on request."""
+    now = None if refresh else _get("listing")
+    if now is None:
+        now = hub.Listing(await directory())
+        await now.refresh()
+        if now.missed < len(hub.QUERIES):       # with no answer at all, the next visit asks again
+            _put("listing", now)
+    return now
 
 
 def ollama_command(gguf: str | None) -> str | None:

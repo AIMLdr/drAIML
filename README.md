@@ -50,8 +50,9 @@ Website: [draiml.pythai.net](https://draiml.pythai.net)
 To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 
 ## What it can do
-- **Answer a question** from 26,603 passages of open medicine.
+- **Answer a question** from 27,407 passages of open medicine.
 - **Say what to do now** for 46 everyday problems, such as a sprain, a burn or a nosebleed, and when to get help.
+- **Show exercises step by step**, for physiotherapy, sport and everyday fitness, beside what the studies say about an injury.
 - **List possible causes** of what you feel, to raise with a clinician. Several models can look at it, each on its own, and then question each other.
 - **Look up a medicine**: its label, its approved US generics and its listed US patents.
 - **Warn you** when your words sound like an emergency.
@@ -77,12 +78,13 @@ To run it on your own computer, see [Installation](docs/INSTALLATION.md).
 | Source | Passages | What it gives | Licence |
 |---|---|---|---|
 | [MedlinePlus](https://medlineplus.gov), US National Library of Medicine | 2,023 | conditions in plain language | US public domain |
-| [NHS website](https://www.nhs.uk) | 92 | first aid and self-care steps, and when to get help | Open Government Licence v3.0 |
+| [NHS website](https://www.nhs.uk) | 7,014 | health topics, first aid, exercises, and when to get help | Open Government Licence v3.0 |
 | [openFDA drug labels](https://open.fda.gov/apis/drug/label/) | 9,574 | uses, warnings, interactions | CC0 |
-| [Europe PMC](https://europepmc.org) open-access abstracts | 6,760 | reviews, trials, guidelines | CC BY, CC BY-SA or CC0, checked for each article |
+| [Europe PMC](https://europepmc.org) open-access abstracts | 8,593 | reviews, trials, guidelines | CC BY, CC BY-SA or CC0, checked for each article |
+| [US Army fitness manual](https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN45013-ATP_7-22.02-001-WEB-4.pdf), ATP 7-22.02 | 203 | strength, stretching and running drills, for fit adults | US public domain |
 | [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | (lookup) | generics and listed patents | US government work |
 
-The corpus is in English, and half of it is US drug labels, so it leans towards medicines and US practice.
+The corpus is in English, and a third of it is US drug labels, so it leans towards medicines and US practice.
 
 ## What building it taught us
 - **A correct citation does not make an answer safe.** Bonsai gave an adult three-medicine dose as the dose for children aged 2 to 59 months, and every
@@ -90,7 +92,7 @@ The corpus is in English, and half of it is US drug labels, so it leans towards 
 - **Emergency rules look better than they are.** On messages they had never seen, fixed rules caught 81 of 222. Adding the missed ones to the rules did not
   help with the next set.
 - **A small model helps as a second reader, but is not enough.** Asked only whether a message could be an emergency, Bonsai caught 46 of 60.
-- **Public is not the same as open.** We set aside 13,265 public medical models and 5,898 datasets that state no licence.
+- **Public is not the same as open.** We set aside 13,279 public medical models and 5,904 datasets that state no licence.
 
 ## Open medical datasets
 drAIML lists these for people who build medical AI. **It does not answer from them.**
@@ -105,7 +107,7 @@ drAIML lists these for people who build medical AI. **It does not answer from th
 | Medical text | [HiTZ/Multilingual-Medical-Corpus](https://huggingface.co/datasets/HiTZ/Multilingual-Medical-Corpus), [ncbi/Open-Patients](https://huggingface.co/datasets/ncbi/Open-Patients) |
 
 - **[The shortlist](docs/MODELS_AND_DATASETS.md):** 61 datasets and 70 models, each with its link and licence.
-- **The directory:** 11,446 datasets and 9,990 models, searchable in the app under **Models and datasets**.
+- **The directory:** 11,478 datasets and 10,001 models on 14 December 2026, searchable in the app under **Models and datasets**. The app asks Hugging Face for datasets added or changed since, and searches inside most of them.
 - **[PYTHAI/drAIML-evidence](https://huggingface.co/datasets/PYTHAI/drAIML-evidence):** version 2's evidence, kept for reference. Version 3 does not use it.
 
 ## PYTHAI and the projects behind drAIML

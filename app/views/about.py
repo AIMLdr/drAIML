@@ -32,7 +32,7 @@ st.markdown("""
 - **A correct citation does not make an answer safe.** Bonsai gave an adult dose as a child's dose, with every figure in the passage it cited. Small models now only quote, and doses are left out.
 - **Emergency rules look better than they are.** On messages they had never seen, fixed rules caught 38 of 132.
 - **A small model helps as a second reader.** Asked only whether a message could be an emergency, Bonsai caught 46 of 60.
-- **Public is not the same as open.** 13,265 medical models and 5,898 datasets on Hugging Face state no licence, so the directory leaves them out.
+- **Public is not the same as open.** 13,279 medical models and 5,904 datasets on Hugging Face state no licence, so the directory leaves them out.
 """)
 st.subheader("Links")
 st.markdown("""

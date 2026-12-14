@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- **Datasets: always the current list.** The page asks Hugging Face what was added, changed or closed since the saved list, and marks what is new. You can search the Hub for your words, see a dataset's latest changes, and search inside it.
+- **Physio and sport.** Physiotherapy now covers sports therapy, and shows whole exercises step by step, from the NHS website and a US Army manual. Fixed rules choose them; warning signs, operations and fresh injuries get none.
+- **The corpus has 27,407 passages** (26,603 before), with about 350 more studies on injuries, rehabilitation and training. Of 94 such questions, 5 are not covered; it was 27.
+- Runner's knee, jumper's knee, golfer's elbow and other everyday names now find their studies.
+- Fixed: a new search in the dataset list could open a row nobody had chosen.
+
 ## 3.3.1 (2026-12-14)
 - **Admin.** One page for the model, API keys, Bonsai, answers, your library and storage. A board at the top shows who answers and where your question goes; each drawer opens for the detail.
 - **The header shows which model answers**, beside drAIML's cross. Press it to change the model.

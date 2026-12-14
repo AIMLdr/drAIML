@@ -103,6 +103,17 @@ treatment. The answers are in [answer-set-bonsai.json](answer-set-bonsai.json). 
 The checks compare an answer with its sources. They can be wrong in both directions: a sentence can match its source and still mislead, and a true
 sentence can be removed.
 
+## Exercises
+Which exercises appear is decided by fixed rules, not a model. The rules were written by the developer, not a physiotherapist.
+- None are shown when the question holds a warning sign (numbness, weakness, bladder trouble, fever, chest pain), an operation, a pregnancy, a fracture or dislocation, swelling, or an injury that just happened. `tests/test_exercises.py`
+  tries ten of these. It is a list of words, so a danger described another way is missed.
+- With pain, an injury or a condition, only NHS exercises meant for anyone are shown, and the page says they were not chosen for that problem.
+- The Army manual is written for fit soldiers. Its exercises are marked as harder, and are never shown to someone who mentions pain or an injury.
+- Of 94 questions about injuries, exercise and sports therapy, the corpus did not cover 5; before this source it was 27. The sources were chosen with this same list, so expect more gaps on new questions.
+
+## Datasets on Hugging Face
+drAIML lists datasets and shows their rows, but answers from none of them. Nobody has checked their content. The licence is what the author states, and the text inside may belong to someone else.
+
 ## What was tested in a browser
 The whole app was run in headless Brave (Chromium) at desktop and phone sizes, with Bonsai answering inside the page. During those questions the page
 requested only its own parts from the CDN. This run found, and led to fixing, a privacy fault: words from one question could be offered as search words

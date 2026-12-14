@@ -34,6 +34,7 @@ GRADES = {
     "label": (1, "Approved drug label"),
     "review": (2, "Systematic review or meta-analysis"),
     "reference": (2, "Patient reference"),
+    "exercise": (2, "Exercise instructions"),
     "rct": (3, "Randomised controlled trial"),
     "trial": (4, "Clinical trial"),
     "narrative": (5, "Review article"),

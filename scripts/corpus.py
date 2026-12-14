@@ -39,6 +39,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "app"), str(ROOT / "scripts")]
 from draiml import firstaid, gaps as gapmod, ingest, net, rag  # noqa: E402
+import exercises  # noqa: E402
 import nhs  # noqa: E402
 
 OUT, CACHE = ROOT / "corpus", ROOT / "build" / "cache"
@@ -233,13 +234,32 @@ async def guidelines(refresh: bool) -> list[dict]:
         cursor = after
 
 
+async def sports(refresh: bool) -> list[dict]:
+    """Studies on exercise, injury and rehabilitation whose title names what was asked for. Other designs only where there are few strong ones."""
+    async def ask(t: str) -> list[dict]:
+        words, keep = ingest.safe_terms(t).lower().split(), []
+        for strong in (True, False):
+            got = ingest.parse_epmc(json.loads(await cached(ingest.epmc_url(t, 10, strong), refresh, "epmc") or b"{}"))
+            good = ("guideline", "review", "rct") if strong else ("guideline", "review", "rct", "trial", "narrative")
+            keep += [p for p in got if p["grade"] in good and sum(any(v in rag.toks(p["title"]) for v in rag.variants(w)) for w in words) >= min(2, len(words))]
+            if len({p["ref"] for p in keep}) > 2:
+                break
+        return keep
+
+    found, bad = await pool("sports and rehabilitation", [(t, lambda t=t: ask(t)) for t in exercises.STUDIES], 4)
+    print("nothing for: " + "; ".join(t for t in exercises.STUDIES if not found.get(t)) + f"\n{len(bad)} not answered", flush=True)
+    return list({(p["ref"], p["section"]): p for t in exercises.STUDIES for p in found.get(t, [])}.values())
+
+
 async def _now(rows: list[dict]) -> list[dict]:
     return rows
 
 
 SOURCES = {
     "medlineplus": Source("MedlinePlus health topics", medlineplus, lambda p: p["source"] == "MedlinePlus"),
-    "nhs": Source("NHS website health topics (first run scripts/nhs.py fetch)", lambda refresh: _now(nhs.rows()), lambda p: p["source"] == "NHS website" and p["grade"] == "reference"),
+    "nhs": Source("NHS website health topics (first run scripts/nhs.py fetch)", lambda refresh: _now(nhs.rows()), lambda p: p["source"] == "NHS website" and p["grade"] == "reference" and "/live-well/" not in p["url"]),
+    "exercises": Source("exercise steps: NHS Live Well and the US Army manual (first run scripts/exercises.py fetch)", lambda refresh: _now(exercises.rows()), lambda p: p["grade"] == "exercise" or "/live-well/" in p["url"]),
+    "sports": Source("sports injury and rehabilitation studies in Europe PMC", sports, lambda p: False, whole=False),
     "firstaid": Source("first aid cards (first run scripts/firstaid.py)", lambda refresh: _now(firstaid.passages()), lambda p: p["grade"] == "selfcare"),
     "guidelines": Source("practice guidelines in Europe PMC", guidelines, lambda p: p["source"] == "Europe PMC" and p["grade"] == "guideline", whole=False),
 }
@@ -383,11 +403,11 @@ async def build(a) -> None:
         gaps[g]["tried"] = date.today().isoformat()
 
     rows = [] if a.topics else current()
-    for name, got in (("medlineplus", topics), ("nhs", nhs.rows()), ("firstaid", firstaid.passages())):
+    for name, got in (("medlineplus", topics), ("nhs", nhs.rows()), ("firstaid", firstaid.passages()), ("exercises", exercises.rows())):
         if got:
             rows = merge(rows, got, SOURCES[name].mine)
     rows = merge(rows, [p for k in labs for p in labs[k]], lambda p: p["grade"] == "label")      # a label's newer version has another number
-    rows = merge(rows, [p for k in arts for p in arts[k]] + ([] if a.topics else await guidelines(a.refresh)))
+    rows = merge(rows, [p for k in arts for p in arts[k]] + ([] if a.topics else await guidelines(a.refresh) + await sports(a.refresh)))
     if not a.topics and (gone := await retracted(list(dict.fromkeys(p["ref"] for p in rows if p["source"] == "Europe PMC")))):
         print(f"retracted since: {len(gone)}")
         rows = [p for p in rows if p["ref"] not in gone]
@@ -398,6 +418,7 @@ def write(rows: list[dict], medicines: dict, gaps: dict, failures: list[str], to
     tmp = OUT.with_name("corpus.new")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir()
+    rows = [{**p, "aka": exercises.also(p["title"])} if p["source"] == "Europe PMC" else p for p in rows]
     keys = list(dict.fromkeys((p["source"], p["licence"]) for p in rows))
     sources = [{"name": s, "licence": l, "count": sum((p["source"], p["licence"]) == (s, l) for p in rows)} for s, l in keys]
     passages = [[keys.index((p["source"], p["licence"])) if f == "source" else p.get(f, "") for f in rag.FIELDS] for p in rows]

@@ -86,6 +86,22 @@ To set one up, see [Ollama](OLLAMA.md) (local and cloud), [Hugging Face](HUGGING
 - **Open medicine:** a condition or medicine, its generics, listed US patents, label text and studies.
 - **Models and datasets:** a shortlist checked against the Hub, and the full list of open medical repositories.
 
+### Find a dataset
+Open **Models and datasets**, then **Datasets**, then **Open the list**.
+1. The list shows every open medical dataset drAIML knows. It then asks Hugging Face what was added, changed, closed or given another licence since the list was made, and marks those **new** or **changed**.
+2. Type words, choose an order, or press **Ask Hugging Face for “…”** to look for the same words on the Hub now. Matches without a medical tag are marked **untagged**.
+3. Choose a row to see its latest changes, read its first rows, and **find words inside it**. Hugging Face prepares a dataset the first time it is searched, which can take a minute.
+
+Your words go to Hugging Face only when you press **Ask** or search inside a dataset, so leave out anything that identifies a person. The answer to "what is new" is kept for six hours; **Check again** asks now.
+drAIML does not answer from these datasets and has not checked them.
+
+## Exercises
+Choose **Physio and sport**, then ask about a part of the body, an injury, a warm-up or a return to sport. The answer comes from studies and health pages, as always. Under it, **Exercises, step by step** shows up to four
+complete exercises in the source's own words: what to do, how long, how often.
+- Gentle exercises come from the NHS website. Harder ones come from a US Army manual, and say so.
+- If you mention pain, an injury or a condition, only the gentle ones are shown. They are general exercises, not chosen for you: ask a physiotherapist which suit you.
+- With a warning sign, a fresh injury, an operation or a pregnancy in your question, none are shown.
+
 ## When something goes wrong
 
 | You see | Do this |

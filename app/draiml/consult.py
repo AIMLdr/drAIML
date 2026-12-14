@@ -22,12 +22,15 @@ MODES: dict[str, dict] = {
                "examples": ["Always thirsty, peeing a lot and losing weight", "Stiff painful knees in the morning",
                             "Heartburn after meals and a sour taste"]},
     "physiotherapy": {
-        "label": "Physiotherapy", "focus": "exercise rehabilitation physiotherapy", "role": "physiotherapy information assistant",
-        "examples": ["Exercises for knee osteoarthritis", "What helps plantar fasciitis?", "Rotator cuff pain: what does the evidence say?"],
-        "brief": """MODE: PHYSIOTHERAPY. Musculoskeletal pain, injury and rehabilitation.
+        "label": "Physio and sport", "focus": "exercise", "role": "physiotherapy and sports therapy information assistant",
+        "examples": ["Exercises for knee osteoarthritis", "How should I warm up before running?", "What helps plantar fasciitis?", "Balance exercises to prevent falls", "When can I play sport again after a concussion?"],
+        "brief": """MODE: PHYSIOTHERAPY AND SPORTS THERAPY. Musculoskeletal pain, injury, rehabilitation, exercise and return to sport.
 Screen first for signs that need urgent care: numbness around the groin, new bladder or bowel trouble, leg weakness that is
 getting worse, injury with deformity or no weight-bearing, fever with back pain, calf swelling. If any is present, no exercises.
-Otherwise offer graded, low-risk exercise and self-care that the passages support, and say when to see a physiotherapist."""},
+Otherwise offer graded, low-risk exercise and self-care that the passages support, and say when to see a physiotherapist.
+For an exercise give the starting position, the movement, how long or how many, and how to make it easier, only as far as a
+passage states them. A general fitness exercise is not a treatment: say so. For return to sport, give the criteria and stages a
+passage states, never a date of your own. Passages marked as a US Army manual are for fit adults, not for an injury."""},
     "psychotherapy": {
         "label": "Emotional support", "focus": "mental health psychological therapy", "role": "warm, non-judgemental support assistant",
         "examples": ["I feel anxious before every meeting", "What helps with insomnia?", "How does CBT work for panic?"],
@@ -44,7 +47,7 @@ CLINICIAN: dict[str, list[str]] = {
     "causes": ["Morning stiffness, swollen finger joints and fatigue for three months", "Polyuria, thirst and weight loss in a 19 year old", "Fatigue, weight gain and feeling cold, age 45",
                "Tremor, sweating, weight loss and a fast heartbeat"],
     "physiotherapy": ["Exercise for knee osteoarthritis: effect on pain and function", "Achilles tendinopathy: eccentric loading", "Exercise for rotator cuff tendinopathy",
-                      "Pelvic floor muscle training for urinary incontinence", "Exercise for chronic low back pain"],
+                      "Pelvic floor muscle training for urinary incontinence", "Exercise for chronic low back pain", "Exercise after anterior cruciate ligament reconstruction", "Neuromuscular training to prevent sports injuries"],
     "psychotherapy": ["CBT for insomnia: evidence", "EMDR or trauma-focused CBT for PTSD", "Generalised anxiety disorder: CBT or medicine", "Mindfulness for recurrent depression"],
 }
 
@@ -100,7 +103,7 @@ def facts(question: str, hits: list[Hit], most: int = 8) -> list[tuple[str, int]
                 continue
             seen.add(x)
             score = sum(any(v in body for v in rag.variants(w)) for w in words) + 1.5 * (treat and bool(TREAT.search(x))) + 2 * (cure and bool(CURE.search(x)))
-            score += 1.5 * (h.grade in ("reference", "guideline", "label", "selfcare")) - 2.0 * bool(STUDY.search(x)) + sum(rag.holds(f"{h.title} {x}", w) for w in named)
+            score += 1.5 * (h.grade in ("reference", "guideline", "label", "selfcare", "exercise")) - 2.0 * bool(STUDY.search(x)) + sum(rag.holds(f"{h.title} {x}", w) for w in named)
             found.append((score - 0.1 * h.rank - 0.03 * n, x, h.rank))
     return [(x, n) for _, x, n in sorted(found, key=lambda f: -f[0])[:most]]
 

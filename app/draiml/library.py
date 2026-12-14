@@ -18,7 +18,7 @@ DEPTH = (25, 100, 250)      # articles asked for the first time a subject comes 
 DAYS = 90                   # after that a subject is fetched again: articles get corrected and retracted
 LIMITS = [100, 500, 2000]   # MB; the same list as in library.js
 IN_MEMORY = 4000            # passages searched at once; indexing more than this is felt on a phone
-NAMES = ("reference", "selfcare", "label", "guideline")
+NAMES = ("reference", "selfcare", "label", "guideline", "exercise")
 NEEDED = ("text", "source", "licence", "ref", "url", "title", "grade", "date", "section", "cite")
 
 now = {"subject": "", "said": ""}       # what is being fetched, and how the last one ended

@@ -1,7 +1,10 @@
+import urllib.parse
+from datetime import date, timedelta
+
 import pandas as pd
 import streamlit as st
 
-from draiml import catalogue, local, state
+from draiml import catalogue, hub, local, net, state
 
 state.init()
 ss = st.session_state
@@ -18,7 +21,7 @@ def use(engine: str, model: str, url: str | None = None):
     st.switch_page("views/consult.py")
 
 
-tabs = st.tabs(["Hosted engines", "Medical specialists", "Medical vision", "Tools", "Datasets", "Everything open"])
+tabs = st.tabs(["Hosted engines", "Medical specialists", "Medical vision", "Tools", "Datasets", "All open models"])
 
 with tabs[0]:
     hosted = await catalogue.hosted_engines()  # noqa: F704
@@ -76,26 +79,102 @@ with tabs[3]:
                                for m in tools]), hide_index=True, use_container_width=True)
 
 with tabs[4]:
-    st.markdown("Open medical datasets. drAIML does **not** answer from these: its own sources are on the Corpus page. Many hold exam "
-                "questions or AI-written text, and a dataset's licence does not always cover the text inside it.")
-    st.dataframe(pd.DataFrame([{"dataset": d["id"], "kind": d["role"], "licence": d["licence"], "note": d.get("note", ""), "downloads": d["downloads"],
-                                "link": f"https://huggingface.co/datasets/{d['id']}"} for d in catalogue.curated_datasets()]),
-                 hide_index=True, use_container_width=True, column_config={"link": st.column_config.LinkColumn(display_text="open")})
+    st.markdown("drAIML does **not** answer from these: its own sources are on the Corpus page. Many hold exam questions or AI-written text, "
+                "and a dataset's licence does not always cover the text inside it.")
+    ss.setdefault("ds_show", "Every open dataset")
+    show = st.radio("Show", ["Every open dataset", "The shortlist"], key="ds_show", horizontal=True, label_visibility="collapsed")
+    if show == "The shortlist":
+        st.dataframe(pd.DataFrame([{"dataset": d["id"], "kind": d["role"], "licence": d["licence"], "note": d.get("note", ""), "downloads": d["downloads"],
+                                    "link": f"https://huggingface.co/datasets/{d['id']}"} for d in catalogue.curated_datasets()]),
+                     hide_index=True, use_container_width=True, column_config={"link": st.column_config.LinkColumn(display_text="open")})
+    elif not ss.get("ds_open"):
+        st.markdown("Search every open medical dataset on Hugging Face, with those added or changed today. Opening the list downloads about 3 MB and asks Hugging Face what is new.")
+        if st.button("Open the list", type="primary"):
+            ss.ds_open = True
+            st.rerun()
+    else:
+        try:
+            with st.spinner("Asking Hugging Face what is new…"):
+                now = await catalogue.datasets(refresh=ss.pop("ds_again", False))  # noqa: F704
+        except Exception as e:  # noqa: BLE001
+            st.error(f"The list could not be opened ({type(e).__name__}). Check your connection, then reload the page.")
+            st.stop()
+        c1, c2, c3 = st.columns([4, 2, 2])
+        words = c1.text_input("Words in the name, task or topic", placeholder="diabetes, radiology, nursing", key="ds_words")
+        order = c2.selectbox("Order", ["updated", "created", "likes", "downloads"], key="ds_order",
+                             format_func={"updated": "Last changed", "created": "Newest", "likes": "Most liked", "downloads": "Most downloaded"}.get)
+        task = c3.selectbox("Task", ["", *sorted({r["task"] for r in now.rows.values() if r["task"]})], format_func=lambda t: t or "any", key="ds_task")
+        wide = st.checkbox("Include general datasets that only carry a medical tag", value=True, key="ds_wide")
+        asked = ss.setdefault("ds_asked", {})
+        if words.strip() and st.button(f"Ask Hugging Face for “{words.strip()[:40]}”", help="Looks for these words in names and topics on the Hub now. Only these words are sent."):
+            try:
+                found = await hub.search(words)  # noqa: F704
+                asked[words] = (len(found), *now.asked(words, found))
+            except Exception:  # noqa: BLE001
+                st.warning("Hugging Face did not answer. The list below is what drAIML has.")
+        if words in asked:
+            n, untagged, left = asked[words]
+            st.caption(f"Hugging Face found {n}{' or more' if n >= 100 else ''}. " + (f"Left out: {', '.join(f'{k} {why}' for why, k in left.most_common())}. " if left else "")
+                       + f"[See them all there](https://huggingface.co/datasets?search={urllib.parse.quote(words)}).")
+        rows = now.find(words, task, wide, order)
+        more = [r for r in (asked[words][1] if words in asked else []) if r["id"] not in now.rows and not task]
+        rows += [{**r, "untagged": True} for r in more]
+        checked = (f"Up to date with Hugging Face: {now.added:,} added since the list was made on {now.built}." if not now.missed else
+                   f"Hugging Face did not answer, so this is the list of {now.built}." if now.missed >= len(hub.QUERIES) else
+                   f"Partly up to date: {now.missed} of {len(hub.QUERIES)} questions to Hugging Face were not fully answered.")
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.caption(f"{len(rows) - len(more):,} of {len(now.rows):,} datasets{', showing 500' if len(rows) > 500 else ''}{f', and {len(more)} that match your words but are not tagged as medical' if more else ''}. {checked}")
+            if st.button("Check again"):
+                ss.ds_again = True
+                st.rerun()
+        month = (date.today() - timedelta(days=30)).isoformat()
+        picked = st.dataframe(pd.DataFrame([{"": "untagged" if r.get("untagged") else "new" if r.get("created", "") >= month else "changed" if r["updated"] >= month else "", "dataset": r["id"], "last changed": r["updated"],
+                                             "licence": r["licence"], "task": r["task"], "downloads (30 days)": r["downloads"], "likes": r["likes"]} for r in rows[:500]],
+                                           columns=["", "dataset", "last changed", "licence", "task", "downloads (30 days)", "likes"]),
+                              hide_index=True, use_container_width=True, on_select="rerun", selection_mode="single-row",
+                              key=f"ds_table_{words}_{order}_{task}_{wide}_{len(more)}")      # a new search starts with nothing chosen
+        sel = [n for n in (picked.selection.rows if picked else []) if n < len(rows)]
+        if not sel:
+            st.caption("“New” and “changed” mean within the last 30 days. Choose a row to see what changed and to search inside.")
+        else:
+            r = rows[sel[0]]
+            with st.container(border=True):
+                st.subheader(r["id"])
+                st.markdown(f"[Open on Hugging Face](https://huggingface.co/datasets/{r['id']}) · {r['licence']}" + (f" · made {r['created']}" if r.get("created") else "") + f" · changed {r['updated']}")
+                log, where = await net.gather_limited([hub.history(r["id"]), hub.parts(r["id"])])  # noqa: F704
+                if not isinstance(log, Exception) and log:
+                    st.markdown("**Latest changes**")
+                    st.dataframe(pd.DataFrame(log, columns=["day", "what its author wrote"]), hide_index=True, use_container_width=True)
+                st.markdown("**Look inside**")
+                if isinstance(where, Exception) or not where:
+                    st.caption("Hugging Face cannot show the inside of this dataset. Its own page may have more.")
+                else:
+                    c1, c2 = st.columns([2, 3])
+                    part = c1.selectbox("Part", where, format_func=lambda p: p[1] if p[0] == "default" else f"{p[0]}, {p[1]}", key=f"ds_part_{r['id']}")
+                    inside = c2.text_input("Words to find in it", key=f"ds_in_{r['id']}", help="These words are sent to Hugging Face. Leave out anything that identifies a person.").strip()
+                    try:
+                        with st.spinner("The first search of a dataset can take a minute…" if inside else "Reading…"):
+                            got, total = await hub.look(r["id"], *part, inside)  # noqa: F704
+                        st.caption(f"{total:,} rows{' hold these words' if inside else ''}" + (f", showing {len(got)}" if total > len(got) else "") + ". Nobody has checked them for drAIML, and they are not medical advice.")
+                        if got:
+                            st.dataframe(pd.DataFrame(got), hide_index=True, use_container_width=True)
+                    except Exception as e:  # noqa: BLE001
+                        st.caption("Hugging Face cannot search inside this dataset." if inside and isinstance(e, net.HTTPError) and e.status < 500 else
+                                   "Hugging Face is still preparing this dataset. Try again in a minute." if isinstance(e, net.HTTPError) and e.status in (500, 503) else
+                                   "Hugging Face could not read this part.")
 
 with tabs[5]:
-    st.markdown("Every open medical model and dataset found on Hugging Face. Nobody has tested them for drAIML. Being listed means only that the "
-                "licence is open, for models including the base models they name.")
+    st.markdown("Every open medical model found on Hugging Face. Nobody has tested them for drAIML. Being listed means only that the licence is open, "
+                "including the base models they name.")
     if st.toggle("Load the full list"):
         d = await catalogue.directory()  # noqa: F704
-        c1, c2, c3 = st.columns([1, 2, 2])
-        kind = c1.radio("Show", ["models", "datasets"])
-        words = c2.text_input("Words in the name or task", placeholder="radiology, icd, whisper")
-        task = c3.selectbox("Task", ["", *sorted({r[4] for r in d[kind] if r[4]})], format_func=lambda t: t or "any")
-        wide = st.checkbox("Include general repositories that only carry a medical tag")
-        rows = catalogue.find(d, kind, words, task, named=not wide)
-        st.caption(f"{len(rows):,} of {len(d[kind]):,} {kind}, most liked first, showing up to 500. Read from the Hub on {d['built'][:10]}. Left out: "
-                   + ", ".join(f"{n:,} {why}" for why, n in d["left_out"][kind].items()) + ".")
-        pre = "https://huggingface.co/" + ("datasets/" if kind == "datasets" else "")
+        c2, c3 = st.columns(2)
+        words = c2.text_input("Words in the name, task or topic", placeholder="radiology, icd, whisper", key="m_words")
+        task = c3.selectbox("Task", ["", *sorted({r[4] for r in d["models"] if r[4]})], format_func=lambda t: t or "any", key="m_task")
+        wide = st.checkbox("Include general models that only carry a medical tag", key="m_wide")
+        rows = catalogue.find(d, "models", words, task, named=not wide)
+        st.caption(f"{len(rows):,} of {len(d['models']):,} models, most liked first, showing up to 500. Read from the Hub on {d.get('checked', d['built'])[:10]}. "
+                   f"Left out when the list was made on {d['built'][:10]}: " + ", ".join(f"{n:,} {why}" for why, n in d["left_out"]["models"].items()) + ".")
         st.dataframe(pd.DataFrame([{"name": r["id"], "licence": r["licence"], "task": r["task"], "downloads (30 days)": r["downloads"], "likes": r["likes"],
-                                    "updated": r["updated"], "base licences": "checked" if r["bases_known"] else "could not check", "link": pre + r["id"]} for r in rows[:500]]),
+                                    "updated": r["updated"], "base licences": "checked" if r["bases_known"] else "could not check", "link": "https://huggingface.co/" + r["id"]} for r in rows[:500]]),
                      hide_index=True, use_container_width=True, column_config={"link": st.column_config.LinkColumn(display_text="open")})
