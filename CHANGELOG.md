@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.1 (2026-12-14)
 - **Admin.** One page for the model, API keys, Bonsai, answers, your library and storage. A board at the top shows who answers and where your question goes; each drawer opens for the detail.
 - **The header shows which model answers**, beside drAIML's cross. Press it to change the model.
 - **Anthropic (Claude)** can answer, with your own key. Tested with scripted replies, not yet with a real key. OpenAI was there already.

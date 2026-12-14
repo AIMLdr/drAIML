@@ -52,6 +52,7 @@ Released as 3.2.0 to 3.2.5, with two parts still open: measuring a larger model,
 - Record model, provider, date, cost and raw output. Paid runs have a spending cap.
 
 ## 3.3: multi-model consultation
+3.3.1 brought Admin, Anthropic, the clinician view, the larger corpus and a personal library. The consultation below is not built yet.
 New `app/draiml/council.py`, with `panel.py` becoming its "possible causes" case. Up to four models and two rounds.
 
 1. **Emergency check:** rules, then the models. Use the 3.2 results to decide which models may raise the alarm.
