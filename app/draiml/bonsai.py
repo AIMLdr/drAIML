@@ -9,7 +9,7 @@ Streamlit runs in a Web Worker on the same origin. Python asks the page for a Me
 (huggingface.co's frame partitions BroadcastChannel, so the channel is only the fallback).
 Every message carries the page's id (DRAIML_PAGE_ID), so two open tabs never answer each other.
 
-    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "controls", ...}
+    Python -> page: {to, id, type: "status" | "ensure" | "chat" | "engine" | "model" | "library", ...}
     page -> Python: {to, id, type: "status" | "progress" | "ready" | "declined" | "piece" | "done" | "error", ...}
 """
 from __future__ import annotations
@@ -37,6 +37,14 @@ _bridging: asyncio.Future | None = None
 HELLO_WAIT_S = 3.0
 
 
+_listeners: dict = {}
+
+
+def on(kind: str, do) -> None:
+    """Call `do(message)` when the page sends a message of this kind by itself."""
+    _listeners[kind] = do
+
+
 class BonsaiError(RuntimeError):
     pass
 
@@ -53,6 +61,9 @@ def _page() -> str:
 def _on_message(ev) -> None:
     data = ev.data.to_py() if hasattr(ev.data, "to_py") else ev.data
     if not isinstance(data, dict) or data.get("to") != "py:" + _page():
+        return
+    if data.get("type") in _listeners:          # the page speaks first
+        _listeners[data["type"]](data)
         return
     q = _queues.get(str(data.get("id")))
     if q is not None:
@@ -187,6 +198,18 @@ async def donate(on: bool, pct: int = 10, wallet: str = "") -> dict:
         _queues.pop(rid, None)
 
 
+async def request(kind: str, *, wait: float = 30, **extra):
+    """One question to the page, one answer. Raises BonsaiError when it cannot."""
+    rid, q = await _start(kind, **extra)
+    try:
+        m = await _next(q, wait)
+        if m.get("type") == "error":
+            raise BonsaiError(m.get("message", "the page could not do this"))
+        return m.get("value")
+    finally:
+        _queues.pop(rid, None)
+
+
 async def donate_status() -> dict:
     if not available():
         return {}
@@ -199,19 +222,17 @@ async def donate_status() -> dict:
         _queues.pop(rid, None)
 
 
+def tell(kind: str, **extra) -> None:
+    """Say something to the page that needs no answer."""
+    if available():
+        asyncio.ensure_future(_post({"id": f"{kind}-{next(_ids)}", "type": kind, **extra}))
+
+
 def open_donate() -> None:
     """Open the page's donation panel."""
-    if available():
-        asyncio.ensure_future(_post({"id": f"open-{next(_ids)}", "type": "open_donate"}))
+    tell("open_donate")
 
 
 def request_signin() -> None:
     """Ask the page to start Sign in with Hugging Face (the page leaves for the OAuth screen)."""
-    if available():
-        asyncio.ensure_future(_post({"id": f"signin-{next(_ids)}", "type": "signin"}))
-
-
-def open_controls() -> None:
-    """Show the page's strip with what Bonsai uses, and the controls for it."""
-    if available():
-        asyncio.ensure_future(_post({"id": f"controls-{next(_ids)}", "type": "controls"}))
+    tell("signin")

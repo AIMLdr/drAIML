@@ -46,6 +46,9 @@ async def evidence_index() -> rag.EvidenceIndex | None:
             return None
 
 
+SETTINGS = {"passages": 6, "temperature": 0.2, "longest": 1500, "auto": False}      # changed in Admin
+
+
 def init():
     ss = st.session_state
     ss.setdefault("history", [])
@@ -53,6 +56,8 @@ def init():
     ss.setdefault("model", "Bonsai-1.7B-Q1_0")
     ss.setdefault("api_keys", {})
     ss.setdefault("custom_url", "http://localhost:11434/v1")
+    for name, value in SETTINGS.items():
+        ss.setdefault(name, value)
     ss.setdefault("found", {})   # engine -> the models its service listed, when asked
 
 

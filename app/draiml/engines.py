@@ -1,6 +1,6 @@
-"""Chat engines. Every engine speaks the OpenAI chat-completions protocol, so one code path serves
-Hugging Face Inference Providers, Groq, Mistral, Together, and any OpenAI-compatible endpoint (Ollama, vLLM,
-llama.cpp server, LM Studio, a dedicated HF Inference Endpoint).
+"""Chat engines. Almost every engine speaks the OpenAI chat-completions protocol, so one code path serves
+Hugging Face Inference Providers, Groq, Mistral, Together, OpenAI, and any OpenAI-compatible endpoint (Ollama, vLLM,
+llama.cpp server, LM Studio, a dedicated HF Inference Endpoint). Anthropic has its own protocol, in claude.py.
 
 Keys and tokens live only in the visitor's browser session. Nothing is stored server-side: there is
 no server — drAIML runs in the browser.
@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
-from . import net
+from . import claude, net
 
 HF_ROUTER = "https://router.huggingface.co/v1"
 
@@ -39,6 +39,7 @@ class Endpoint:
     terse: bool = False           # Bonsai: thinking is switched off, so the emergency check needs only one word back
     lists: bool = True            # it can say which models it has
     new_params: bool = False      # OpenAI's newer models refuse max_tokens and temperature
+    closed: bool = False          # its models are closed: nobody outside the company can inspect them
 
 
 ENDPOINTS: dict[str, Endpoint] = {
@@ -67,7 +68,10 @@ ENDPOINTS: dict[str, Endpoint] = {
         "mistral", "Mistral AI", "Mistral AI", "https://api.mistral.ai/v1", True, "Mistral API key", "console.mistral.ai/api-keys",
         ("mistral-small-latest", "mistral-large-latest", "ministral-14b-latest", "ministral-8b-latest")),
     "openai": Endpoint(
-        "openai", "OpenAI (closed models)", "OpenAI", "https://api.openai.com/v1", True, "OpenAI API key", "platform.openai.com/api-keys", new_params=True),
+        "openai", "OpenAI (closed models)", "OpenAI", "https://api.openai.com/v1", True, "OpenAI API key", "platform.openai.com/api-keys", new_params=True, closed=True),
+    "anthropic": Endpoint(
+        "anthropic", "Anthropic (Claude, closed models)", "Anthropic", claude.BASE, True, "Anthropic API key", "platform.claude.com/settings/keys",
+        ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"), closed=True),
     "dmind": Endpoint(
         "dmind", "drAIML.dmind, donated compute (free, not private)", "donated computers (not private)", "https://deltaverse.pythai.net/draiml-dmind/v1",
         False, suggested=("Bonsai-1.7B-Q1_0",), place=VISITOR, terse=True, lists=False),
@@ -144,7 +148,9 @@ def _cloud(model: str) -> bool:
     return model.split(":")[-1].endswith("cloud")
 
 
-def _headers(key: str | None) -> dict:
+def _headers(key: str | None, engine: str = "", model: str = "") -> dict:
+    if engine == "anthropic":
+        return claude.headers(key, model)
     return {"Authorization": f"Bearer {key}"} if key else {}
 
 
@@ -176,18 +182,22 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
         if messages and messages[-1]["role"] == "user":
             messages[-1]["content"] += " /no_think"
         max_tokens = min(max_tokens, 600)
-    url = (base_url or endpoint.base_url).rstrip("/") + "/chat/completions"
+    own = endpoint.key == "anthropic"
+    url = (base_url or endpoint.base_url).rstrip("/") + ("/messages" if own else "/chat/completions")
     payload = {"model": model, "messages": messages, "stream": True}
     payload |= {"max_completion_tokens": max_tokens} if endpoint.new_params else {"max_tokens": max_tokens, "temperature": temperature}
     if endpoint.key == "mistral" and _THINKS.match(model):
         payload["reasoning_effort"] = "low"
+    if own:
+        payload = claude.payload(model, messages, max_tokens)
     from . import local
     native = endpoint.place == LOCAL and await local.is_ollama(base_url or endpoint.base_url, key)
     if native:
         size = billions(model)
         url = url.removesuffix("/v1/chat/completions") + "/api/chat"
         payload = local.payload(model, messages, max_tokens, temperature, small=size is not None and size <= SMALL_BILLIONS, cloud=_cloud(model))
-    events, whole, wrote = (net.post_lines if native else net.post_sse)(url, payload, _headers(key)), False, False
+    events, whole, wrote = (net.post_lines if native else net.post_sse)(url, payload, _headers(key, endpoint.key, model)), False, False
+    reader = claude.Reader(model)
     while True:
         try:    # the first word can take minutes on a person's own computer; a hosted model that is silent this long has stalled
             data = await asyncio.wait_for(anext(events), PATIENCE[endpoint.place])
@@ -204,6 +214,16 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
             continue
         if ev.get("error"):
             raise net.HTTPError(500, json.dumps(ev["error"]), url)
+        if own:
+            for kind, text in reader.read(ev):
+                wrote = wrote or kind == "content"
+                yield kind, text
+            if reader.end == "refusal":       # what it wrote before that is not an answer either
+                raise Stalled("its maker's safety filter declined this question")
+            if reader.end in ("max_tokens", "model_context_window_exceeded") and not wrote:
+                raise Stalled(ALL_THINKING)
+            whole = bool(reader.end)
+            continue
         if native:
             d = ev.get("message") or {}
             if d.get("thinking"):
@@ -233,7 +253,7 @@ async def stream_chat(endpoint: Endpoint, model: str, messages: list[dict], *, k
         raise Stalled("the reply was cut off")
 
 
-ALL_THINKING = "it used its whole length thinking, before it wrote anything. Allow a longer answer under Settings"
+ALL_THINKING = "it used its whole length thinking, before it wrote anything. Allow a longer answer in Admin, under Answers"
 PATIENCE = {LOCAL: 600, VISITOR: 300, REMOTE: 120, BROWSER: 600}
 
 
@@ -269,7 +289,7 @@ async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str 
                            for m in tags if "bert" not in (m.get("details") or {}).get("family", "") and not NOT_CHAT.search(m["name"])), key=lambda m: (m.cloud, m.id))
         except (net.HTTPError, KeyError, TypeError, ValueError):
             pass        # another server: it has the OpenAI list
-    j = await net.get_json(base + "/models", _headers(key))
+    j = await net.get_json(base + "/models" + ("?limit=1000" if endpoint.key == "anthropic" else ""), _headers(key, endpoint.key))
     out, others = [], set()
     for m in (j if isinstance(j, list) else j.get("data") or j.get("models") or []):
         mid = m.get("id") or m.get("name") or ""
@@ -289,8 +309,10 @@ async def find_models(endpoint: Endpoint, key: str | None = None, base_url: str 
             price = _floats(p.get("prompt"), p.get("completion"))
         elif endpoint.key == "together" and all(isinstance(p.get(x), (int, float)) for x in ("input", "output")):     # already per million
             price = round(p["input"] + p["output"], 4)
-        out.append(Model(mid, open=False if endpoint.key == "openai" else m.get("is_open_weight"), billions=billions(mid), price=price,
+        out.append(Model(mid, open=False if endpoint.closed else m.get("is_open_weight"), billions=billions(mid), price=price,
                          passed_on=passed_on(endpoint.key, mid)))
+    if endpoint.key == "anthropic":     # newest first, as it lists them
+        return out
     return sorted(out, key=lambda m: (m.open is False, m.id.lower()))
 
 

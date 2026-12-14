@@ -85,7 +85,8 @@
     <p id="rage-sos" role="alert" hidden></p>
   </search>
   <div class="account">
-  <button class="chip" id="bonsai-chip" hidden title="What Bonsai uses, and your controls"></button>
+  <button class="model" id="model-chip"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z"/></svg><span data-name>Bonsai 1.7B</span></button>
+  <button class="hf" id="admin-open">Admin</button>
   <button class="hf" id="donate-open" title="Donate compute to drAIML.dmind and earn SHAMBA LUV">Donate compute</button>
   <span class="chip" id="dmind-chip" hidden role="status" title="Your donation to drAIML.dmind: 1 LUV per token you generated"></span>
   <span class="who" id="who"></span>
@@ -210,10 +211,12 @@
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.js";
 import { oauthLoginUrl, oauthHandleRedirectIfPresent } from "https://cdn.jsdelivr.net/npm/@huggingface/hub@2.17.10/+esm";
-import { startBridge, captureWorkers, showDesk } from "./bonsai.js";
+import { startBridge, captureWorkers, showDesk, tellPython } from "./bonsai.js";
 import { init as initDonate } from "./donate.js";
 import "./rage/ragebar.js";
 import { attachRage } from "./rage/rage.js";
+import * as library from "./library.js";
+import { startAdmin } from "./admin.js";
 import { startField } from "./field.js";
 import { startWindows } from "./windows.js";
 
@@ -223,7 +226,8 @@ captureWorkers(PAGE_ID);   // before mount: Python reaches this page through a p
 startBridge(PAGE_ID, { signin: () => document.getElementById("signin").click() });
 initDonate();
 showDesk();
-attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"));
+startAdmin(document.getElementById("root"));
+attachRage(document.getElementById("rage-q"), document.getElementById("rage-sos"), { library, finished: (q) => tellPython({ type: "ragebar", q }) });
 try { startField(document.getElementById("root")); } catch (e) { console.warn("[drAIML] question field", e); }   // Streamlit's own box remains
 startWindows(document.getElementById("root"));
 

@@ -9,7 +9,15 @@ const STOP = new Set(("the and for are was were this that with from what which w
   "some any all not but yes our ours ask tell me my mine please").split(" "));
 export const toks = (t) => (t || "").toLowerCase().match(/[a-z0-9]+/g) || [];
 export const queryTerms = (q) => [...new Set(toks(q).filter((w) => w.length > 2 && !STOP.has(w)))];
-export function variants(w) {
+const ROOTS = ("haemo/hemo haema/hema aemia/emia rrhoea/rrhea pnoea/pnea oedema/edema oesoph/esoph paedi/pedi coeliac/celiac tumour/tumor anaesth/anesth gynaec/gynec " +
+  "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar").split(" ").map((x) => x.split("/"));
+export function respell(w) {                                           // British and American spellings
+  if (w.length < 5) return w;
+  const us = ROOTS.reduce((x, [a, b]) => x.replaceAll(a, b), w);
+  return us !== w ? us : ROOTS.reduce((x, [a, b]) => x.replaceAll(b, a), w);
+}
+export const variants = (w) => [...new Set([...forms(w), ...forms(respell(w))])];
+function forms(w) {
   const out = [w];
   if (w.length > 4) {
     if (w.endsWith("ies")) out.push(w.slice(0, -3) + "y");
@@ -128,13 +136,29 @@ const load = () => (engine ||= (async () => {
   return new Rage(await unpack(at(`corpus/passages.json.gz?v=${meta.sha256.slice(0, 12)}`)), new Set(words.generic));
 })().catch((e) => { engine = null; throw e; }));
 
-export function attachRage(input, sos, { perPage = 8 } = {}) {
+/** The person's own library (library.js), searched beside the corpus: subjects that hold a word of the question. */
+async function fromLibrary(library, q, ranks, k = 3) {
+  const s = await library.state(), want = queryTerms(q).flatMap(variants);
+  const slugs = Object.entries(s.subjects).filter(([, x]) => x.terms.split(" ").some((w) => want.includes(w))).slice(0, 4).map(([slug]) => slug);
+  if (!slugs.length) return [];
+  const rows = await library.read(slugs), licences = [...new Set(rows.map((p) => p.licence))];
+  const mine = new Rage({ sources: licences.map((licence) => ({ licence })), passages: rows.map((p) => [p.text, licences.indexOf(p.licence), p.ref, p.url, p.title, p.grade, p.date, p.section, p.cite, p.aka || ""]) }, new Set(words.generic));
+  return mine.search(q, ranks, k).results.map((r) => ({ ...r, own: true }));
+}
+
+/** @param opts.library library.js; @param opts.finished called with the words when a search was finished: Enter, or a result opened */
+export function attachRage(input, sos, { perPage = 8, library = null, finished = null } = {}) {
   flags ||= fetch(at("app/draiml/redflags.json")).then((r) => r.json()).then((r) => { triage = makeTriage(r); }).catch(() => {});
   input.addEventListener("focus", () => { load().catch(() => {}); }, { once: true });
   window.Ragebar.attach(input, {
     perPage, debounce: 250,
-    source: async (q) => { await flags; return (await load()).search(q, words.ranks, perPage); },
-    parse: (env) => env.results.map((r) => ({ title: r.title, url: r.url, detail: [words.grades[r.grade], r.section, r.date.slice(0, 4)].filter(Boolean).join(", ") })),
+    source: async (q) => {
+      await flags;
+      const env = (await load()).search(q, words.ranks, perPage), own = library ? await fromLibrary(library, q, words.ranks).catch(() => []) : [];
+      const refs = new Set(env.results.map((r) => r.ref)), extra = own.filter((r) => !refs.has(r.ref));
+      return extra.length ? { ...env, results: [...env.results.slice(0, perPage - extra.length), ...extra] } : env;
+    },
+    parse: (env) => env.results.map((r) => ({ title: r.title, url: r.url, detail: [r.own ? "Your library" : "", words.grades[r.grade], r.section, r.date.slice(0, 4)].filter(Boolean).join(", ") })),
     onquery: (q) => {
       const t = triage ? triage(q) : { emergency: false };
       sos.hidden = !t.emergency;
@@ -142,6 +166,9 @@ export function attachRage(input, sos, { perPage = 8 } = {}) {
     },
   });
   const box = input.parentNode;
+  const done = () => { const q = input.value.trim(); if (finished && q.length > 3 && !(triage && triage(q).emergency)) finished(q); };
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) done(); });
+  box.addEventListener("click", (e) => { if (e.target.closest("a")) done(); });
   document.addEventListener("click", (e) => { if (!box.contains(e.target)) box.classList.add("closed"); });
   input.addEventListener("focus", () => box.classList.remove("closed"));
 }

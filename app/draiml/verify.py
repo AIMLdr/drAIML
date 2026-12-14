@@ -115,12 +115,22 @@ def why_remove(s: str, hits: dict[int, Hit]) -> str | None:
         if not any(CURE_SUPPORT.search(x) and not NOT_CURE.search(x) for x in re.split(r"(?<=[.!?;])\s+", src)):
             return "no cited passage describes a cure"
     m = CHANGE.search(body)
+    if good and unrelated(body, [hits[n] for n in good]):
+        return "the cited passage is about something else"
     if m and not DEFER.search(body):
         verb = m.group(1).lower().split()[0]
         same = r"\b(stop\w*|discontinu\w*|withdraw\w*|interrupt\w*)\b" if verb in ("stop", "quit", "discontinue", "come", "skip") else r"\b(increas\w*|reduc\w*|doubl\w*|halv\w*|adjust\w*)\b"
         if not re.search(same, src, re.I):
             return "it suggests changing a medicine without evidence"
     return None
+
+
+def unrelated(body: str, cited: list[Hit]) -> bool:
+    """Is the cited passage about something else altogether? Cautious: a fair paraphrase keeps at least the subject's name, so only
+    a sentence of four or more content words that shares at most one of them, and under 15%, counts."""
+    words = {_stem(w) for w in query_terms(body) if w not in FILLER}
+    shared = words & {_stem(w) for h in cited for w in toks(f"{h.title} {h.aka} {h.text}")}
+    return len(words) >= 4 and len(shared) <= 1 and len(shared) / len(words) < 0.15
 
 
 def _stem(w: str) -> str:
@@ -164,7 +174,7 @@ def source_sentences(h: Hit) -> list[str]:
     out = []
     if h.grade == "preclinical":  # an animal result quoted alone reads like a result in people
         return out
-    if h.grade == "selfcare" and h.section.startswith("When"):  # "You could have a blood clot" means nothing without its list
+    if h.section.startswith("When to get help"):  # "You could have a blood clot" means nothing without its list
         return out
     for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n", h.text):
         x = re.sub(r"^(background|objectives?|introduction|methods?|results?|conclusions?|findings|aims?|purpose)(/\w+)?:?\s+(?=[A-Z])", "", x.strip(), flags=re.I)

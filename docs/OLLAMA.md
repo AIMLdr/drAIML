@@ -63,7 +63,7 @@ launchctl setenv OLLAMA_ORIGINS "https://pythai-draiml.static.hf.space"
 This lets that one page use your Ollama. To undo it, remove the setting and restart Ollama. If `OLLAMA_ORIGINS` is already set, put a comma between the addresses.
 
 **4. Choose it in drAIML.** Online, use [drAIML in its own tab](https://pythai-draiml.static.hf.space/): inside the huggingface.co page, browsers do not let it reach
-your computer. Open **Answered by** and choose **This computer, or your own address**. drAIML looks for your models, picks one that should fit, and
+your computer. Open **Admin**, then **Model**, and choose **On a computer of yours**. drAIML looks for your models, picks one that should fit, and
 shows its size. If something is missing, it says what, with the steps for your system. After a change, press **Find models on this computer**.
 
 If your browser asks whether the page may reach devices on your network, allow it. Safari does not allow this from the online version, so run `serve.py` there.
@@ -87,7 +87,7 @@ The second line adds the model to your list without downloading it. Then follow 
 [cloud models](https://ollama.com/search?c=cloud).
 
 **With a key, and no Ollama installed.** [Run drAIML on your computer](INSTALLATION.md#run-it-on-your-computer), and create a key at
-[ollama.com/settings/keys](https://ollama.com/settings/keys). Under **Answered by**, choose **Ollama cloud**, enter the key and press **List Ollama cloud's models**.
+[ollama.com/settings/keys](https://ollama.com/settings/keys). In **Admin**, under **Model**, choose **A service, with your own key** and **Ollama cloud**, enter the key and press **List Ollama cloud's models**.
 `serve.py` passes your question on and stores nothing. The key is forgotten when you close the tab.
 
 **Privacy:** your question leaves your computer. Ollama says it does not store prompts or train on them: see its [cloud FAQ](https://docs.ollama.com/cloud/faq).
@@ -101,7 +101,7 @@ Leave out anything that identifies a person.
 | "Browsers do not let drAIML reach your computer from inside another site" | Open [drAIML in its own tab](https://pythai-draiml.static.hf.space/). |
 | "does not allow this page yet" | Do step 3, then press **Find models on this computer**. |
 | "is not on this computer yet" | Run the `ollama pull` line it shows. |
-| "it used its whole length thinking" | Raise **Longest answer** under **Settings**, or choose another model. |
+| "it used its whole length thinking" | Raise **Longest answer** in **Admin**, under **Answers**, or choose another model. |
 | "requires more system memory" | Close other programs, or choose a smaller model. |
 | "address already in use" after `ollama serve` | Ollama is already running. Change its settings as in step 3 instead. |
 | "has no model to chat with" | Run `ollama pull` as in step 2. |

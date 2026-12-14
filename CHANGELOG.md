@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+- **Admin.** One page for the model, API keys, Bonsai, answers, your library and storage. A board at the top shows who answers and where your question goes; each drawer opens for the detail.
+- **The header shows which model answers**, beside drAIML's cross. Press it to change the model.
+- **Anthropic (Claude)** can answer, with your own key. Tested with scripted replies, not yet with a real key. OpenAI was there already.
+- **Clinician** turns the page blue and offers questions clinicians ask, for each kind of question. A test checks that the corpus covers every one.
+- **The corpus is larger:** 26,603 passages, up from 18,449, with 1,430 from guidelines (62 before) and the NHS website's health topics. Of 87 everyday topics, 4 lack a plain source; it was 26.
+- **Your own library.** drAIML can read more about the subjects you ask about and keep it in your browser. It is off until you turn it on.
+- **The download shows its speed**, the time left, and the data used. A cut connection picks up where it stopped.
+- **Fixed: a sentence could cite a passage about something else.** Most of these are now removed. See [docs/SAFETY.md](docs/SAFETY.md#answers).
+
 ## 3.2.5 (2026-12-13)
 - **First aid comes first.** "Swollen ankle, what should I do?" used to return ten studies and no advice. It now opens with what to do (rest it, wrapped ice, support,
   raise it), asks what happened, then gives the steps and the signs that need a doctor. It needs no model and no download.

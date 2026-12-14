@@ -102,6 +102,7 @@ export async function download(url, total, progress, { signal, hold, piece = PIE
 }
 
 /** Read a response's body into buf from `at`, never past `limit`; `seen` gets the running end. */
+export const data = { received: 0 };                        // drAIML: bytes that really arrived, also those of a piece that was cut and sent again
 async function readInto(r, buf, at, limit, seen, hold) {
   const reader = r.body.getReader();
   let n = at;
@@ -110,6 +111,7 @@ async function readInto(r, buf, at, limit, seen, hold) {
       if (hold) await hold();
       const { done, value } = await reader.read();
       if (done) return;
+      data.received += value.length;
       if (n + value.length > limit) throw new Error("the download is longer than the model");
       buf.set(value, n); n += value.length;
       seen(n);

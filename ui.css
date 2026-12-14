@@ -20,6 +20,12 @@
 :root[data-theme="dark"] { --bg: #081a1a; --surface: #12302f; --ink: #e6f3f1; --muted: #a9c6c3; --accent: #5fd0cb; --accent-ink: #04201f; --line: #2f5b58;
   --edge: #4d9a96; --foot: #041010; --frame: #041414; --frame-ink: #e6f3f1; --frame-line: #2f5b58; --glass: #0d2625;
   --warn: #f58a90; --warn-ink: #1b0709; --marker: #5f5311; --marker-ink: #fff7d6; }
+/* written for a clinician: the same page in theatre blue, so the reader in use is plain at a glance */
+:root { --lamp: #7fe0d8; }
+:root[data-reader="clinician"] { --bg: #dbe4f3; --surface: #ffffff; --ink: #10203f; --muted: #465676; --accent: #1f4f9e; --accent-ink: #ffffff; --line: #a3b5d4; --edge: #3f64a3;
+  --foot: #93a9cf; --frame: #142c57; --frame-ink: #f0f5ff; --frame-line: #0b1b3a; --glass: #edf2fb; --lamp: #a9c8ff; }
+@media (prefers-color-scheme: dark) { :root[data-reader="clinician"]:not([data-theme="light"]) { --bg: #0c1526; --surface: #182640; --ink: #e8eefa; --muted: #b0bfda; --accent: #8fb8ff; --accent-ink: #071430; --line: #3a5078; --edge: #6488c4; --foot: #060b16; --frame: #060d1c; --frame-ink: #e8eefa; --frame-line: #3a5078; --glass: #121e35; --lamp: #a9c8ff; } }
+:root[data-reader="clinician"][data-theme="dark"] { --bg: #0c1526; --surface: #182640; --ink: #e8eefa; --muted: #b0bfda; --accent: #8fb8ff; --accent-ink: #071430; --line: #3a5078; --edge: #6488c4; --foot: #060b16; --frame: #060d1c; --frame-ink: #e8eefa; --frame-line: #3a5078; --glass: #121e35; --lamp: #a9c8ff; }
 
 /* ── the frame ── */
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
@@ -37,7 +43,7 @@ body > header #rage-q { border: 2px solid var(--edge); }
 body > header .rb-stat { color: var(--frame-ink); }
 body > header .rb-stat.rb-hot { color: #ffb3b7; }
 body > header .rb-meter { background: #ffffff2e; }
-body > header .rb-meter i { background: #7fe0d8 !important; }
+body > header .rb-meter i { background: var(--lamp) !important; }
 .account button { white-space: nowrap; }
 .account { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 42px; flex-wrap: wrap; }
 .sos a:focus-visible, .brand:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
@@ -46,7 +52,7 @@ body > header .rb-meter i { background: #7fe0d8 !important; }
 @media (max-width: 760px) {
   body > header { grid-template-columns: auto 1fr; padding: 6px 16px 8px; gap: 4px 12px; }
   #signin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* still read aloud */
-  #bonsai-chip { display: none; }   /* the page says the same in words */
+  #donate-open { display: none; }   /* Admin has it too, and here the room goes to the model and Admin */
   #ragebar { grid-column: 1 / -1; grid-row: 2; }
 }
 
@@ -74,6 +80,7 @@ body > header .rb-meter i { background: #7fe0d8 !important; }
   background: none; min-height: 48px; padding: 8px 2px; }
 #root .st-key-examples button > div { justify-content: flex-start; width: 100%; }
 #root .st-key-examples button p { font-size: 1.1rem; text-align: left; }
+#root .st-key-open_admin { display: none; }      /* admin.js presses it */
 #root .st-key-examples button:hover, #root .st-key-examples button:focus-visible { color: var(--accent); border-color: var(--accent); }
 
 /* ── the marked-up leaflet ── */
@@ -210,10 +217,7 @@ body.reading #root { transform: translateZ(0); } /* a full window fills the page
 #desk .knob input[type="checkbox"] { width: 18px; height: 18px; vertical-align: -3px; margin: 0 6px 0 0; accent-color: var(--accent); }
 #desk .knob p, #desk .using { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.4; }
 #desk .using, #desk .more .acts { grid-column: 1 / -1; }
-#bonsai-chip { background: none; font: inherit; font-size: .9rem; cursor: pointer; min-height: 32px; }
-body > header #bonsai-chip { color: var(--frame-ink); border-color: var(--edge); }
-body > header #bonsai-chip[data-state="ready"]::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7fe0d8; margin-right: 7px; }
-#desk button:focus-visible, #bonsai-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#desk button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 760px) { #desk .line { padding: 8px 16px; } #desk .cells { flex-basis: 100%; order: 3; max-width: none; } #desk .more { padding: 12px 16px 16px; } }
 
 /* ── first aid: the conclusion, the steps, when to get help ── */
@@ -227,3 +231,71 @@ body > header #bonsai-chip[data-state="ready"]::before { content: ""; display: i
 #root .leaflet .care .soon { border-left-color: var(--accent); }
 #root .leaflet .care .now h4 { color: var(--warn); }
 #root .leaflet .care .from { margin-top: .75rem; font-size: .95rem; }
+
+/* ── the header's way into Admin: the model in use, with drAIML's cross and a lamp ── */
+.model { display: inline-flex; align-items: center; gap: 8px; max-width: 15rem; min-height: 40px; padding: 4px 12px 4px 5px; font: 600 .95rem "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  color: var(--frame-ink); background: transparent; border: 1px solid var(--edge); border-radius: 9px; box-shadow: inset 0 0 0 2px var(--frame), inset 0 0 0 3px color-mix(in srgb, var(--edge) 55%, transparent); cursor: pointer; }
+.model svg { width: 28px; height: 28px; flex: none; } .model rect { fill: var(--frame-ink); } .model path { fill: var(--frame); }
+.model[data-state="unset"] path { fill: #9a6a00; }
+.model[data-state="off"] path { fill: #5b7876; }
+.model[data-state="busy"] path { animation: lamp 1.2s ease-in-out infinite; }
+.model [data-name] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model:hover, #admin-open:hover { border-color: var(--frame-ink); }
+.model:focus-visible, body > header button.hf:focus-visible { outline: 3px solid var(--frame-ink); outline-offset: 2px; }
+#admin-open { font-weight: 700; } #admin-open[aria-busy] { font-weight: 400; }
+@keyframes lamp { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .model path { animation: none !important; } }
+@media (max-width: 760px) { .model { max-width: 9.5rem; } }
+@media (max-width: 400px) { .model [data-name] { max-width: 5.2rem; } .brand span { display: none; } }
+
+/* Streamlit fixes its widgets' colours when it starts; these follow the scheme in use */
+#root .stApp, #root .stApp :is([data-testid="stMain"], [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-testid="stTopNavLink"], [data-testid="stTextInputField"], [data-testid="stSelectbox"] input, h1, h2, h3):not(button *, .stAlert *) { color: var(--ink); }
+#root [data-testid="stCaptionContainer"] [data-testid="stMarkdownContainer"], #root [data-testid="stCaptionContainer"] { color: var(--muted); }
+#root [data-testid="stTopNavLink"][aria-current], #root [data-testid="stTopNavLink"]:hover { background: color-mix(in srgb, var(--accent) 14%, var(--glass)); }
+#root button[data-testid="stBaseButton-primary"]:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#root [data-testid="stRadioOption"][data-selected] > div > div:first-child { background: var(--accent); border-color: var(--accent); }
+#root [data-testid="stRadioOption"]:not([data-selected]) > div > div:first-child { border-color: var(--edge); } #root [data-testid="stRadioOption"]:not([data-selected]) > div > div:first-child > div { background: var(--surface); }
+#root [data-testid="stCheckbox"][data-selected] label > div:has(> div:empty) { background: var(--accent); }
+#root [data-testid="stSlider"] [data-rac][style*="left"] { background: var(--accent); } #root [data-testid="stSliderThumbValue"], #root [data-testid="stSliderThumbValue"] * { color: var(--accent) !important; }
+/* the filled part of a slider is drawn with its own colour; turning the whole track's hue is the one way to move it */
+:root[data-reader="clinician"] #root [data-testid="stSlider"] div:empty:not([data-rac]) { filter: hue-rotate(38deg); }
+
+/* ── Admin: a ward panel. One dark board of readings, and drawers with a keyline inside the edge ── */
+#root .board { display: grid; grid-template-columns: repeat(4, 1fr); margin: .25rem 0 1.25rem; background: var(--frame); color: var(--frame-ink); border: 1.5px solid var(--frame-line); border-radius: 14px; box-shadow: inset 0 0 0 4px var(--frame), inset 0 0 0 5px var(--edge), 0 5px 0 var(--foot); padding: 14px 6px; }
+#root .board div { padding: 4px 16px; border-left: 1px solid var(--edge); min-width: 0; } #root .board div:first-child { border-left: 0; }
+#root .board dt { font-size: .95rem; opacity: .85; display: flex; align-items: center; gap: 8px; }
+#root .board dt::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--lamp); }
+#root .board [data-lamp="on"] dt::before { background: var(--lamp); }
+#root .board [data-lamp="away"] dt::before { border-color: #ffd479; background: #ffd479; }
+#root .board dt { white-space: nowrap; }
+#root .board dd { margin: 2px 0 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#root .board dd.note { font-size: .92rem; font-weight: 400; opacity: .85; }
+#root [class*="st-key-drawer_"] details { background: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--line), 0 3px 0 var(--foot); }
+#root [class*="st-key-drawer_"] summary { min-height: 56px; padding: 10px 18px; }
+#root [class*="st-key-drawer_"] summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+#root [class*="st-key-drawer_"] summary [data-testid="stMarkdownContainer"] { flex: 1; width: 100%; }
+#root [class*="st-key-drawer_"] summary p { display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 1rem; }
+#root [class*="st-key-drawer_"] summary strong { color: var(--ink); font-size: 1.18rem; }
+#root [class*="st-key-drawer_"] details[open] > summary { background: var(--glass); border-bottom: 1.5px solid var(--edge); border-radius: 11px 11px 0 0; box-shadow: inset 0 0 0 3px var(--glass), inset 0 0 0 4px var(--line); }
+#root [class*="st-key-drawer_"] [data-testid="stExpanderDetails"] { padding: 16px 18px 20px; }
+/* choices: one card each, the chosen one filled at the edge */
+#root [class*="st-key-drawer_"] [role="radiogroup"] { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+#root [class*="st-key-drawer_"] [data-testid="stRadio"], #root [class*="st-key-drawer_"] .stElementContainer:has([data-testid="stRadio"]) { width: 100% !important; }
+#root [class*="st-key-drawer_"] [role="radiogroup"] > div { position: relative; margin: 0; padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; }
+#root [class*="st-key-drawer_"] [role="radiogroup"] > div:hover { border-color: var(--edge); }
+#root [class*="st-key-drawer_"] [role="radiogroup"] > div[data-selected] { border-color: var(--accent); box-shadow: inset 5px 0 0 var(--accent); background: var(--glass); }
+#root [class*="st-key-drawer_"] [role="radiogroup"] > div:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+#root [class*="st-key-drawer_"] [role="radiogroup"] label { position: static; cursor: pointer; } #root [class*="st-key-drawer_"] [role="radiogroup"] label::after { content: ""; position: absolute; inset: 0; }      /* the whole card can be pressed */
+#root [class*="st-key-drawer_"] [role="radiogroup"] label p { font-size: 1.08rem; font-weight: 600; }
+#root [class*="st-key-drawer_"] [role="radiogroup"] [data-testid="stRadioCaption"] p { font-size: .95rem; line-height: 1.35; }
+/* the services inside the keys drawer: plain rows, so the drawers stay the larger thing */
+#root [class*="st-key-svc_"] details { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+#root [class*="st-key-svc_"] summary { min-height: 48px; padding: 6px 4px; } #root [class*="st-key-svc_"] summary strong { font-size: 1.05rem; }
+#root [class*="st-key-svc_"] details[open] > summary { background: none; border: 0; box-shadow: none; }
+#root [class*="st-key-svc_"] [data-testid="stExpanderDetails"] { padding: 2px 4px 16px 26px; }
+#root .stVerticalBlock:has(> [class*="st-key-svc_"]) { gap: .4rem; }
+#root [data-testid="stMainBlockContainer"]:has(.board) { max-width: 900px; }
+@media (max-width: 760px) {
+  #root .board { grid-template-columns: 1fr 1fr; row-gap: 12px; } #root .board div:nth-child(odd) { border-left: 0; } #root .board dd { font-size: 1.12rem; }
+  #root [class*="st-key-drawer_"] [role="radiogroup"] { grid-template-columns: 1fr; }
+}

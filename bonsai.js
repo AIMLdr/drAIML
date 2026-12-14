@@ -9,6 +9,8 @@ const AGREEMENT_VERSION = 1;
 
 import { Donor } from "./dmind.js";
 import * as desk from "./desk.js";
+import * as library from "./library.js";
+import { showModel } from "./admin.js";
 
 let engine = null;              // the browseml.js module, imported on first use
 let visitorBusy = false;        // the visitor's own question is being answered: lending waits
@@ -114,12 +116,13 @@ async function ensureOnce(onProgress) {
   const ended = new AbortController();
   const cancelled = new Promise((_, no) => { cancel = () => { ended.abort(); b.exit(); no(new DOMException("cancelled", "AbortError")); }; });
   cancelled.catch(() => {});
+  const before = b.data.received;
   const e = donor.engineOptions();   // the visitor's GPU choice (off unless they turned it on)
   try {
     const info = await Promise.race([cancelled, b.load((got, total, phase) => {
       if (ended.signal.aborted) return;
       if (phase === "download" || phase === "retry") {
-        if (!paused) desk.tell({ phase, got, total });
+        if (!paused) desk.tell({ phase, got, total, used: b.data.received - before });
         say(paused ? "download paused" : phase === "retry" ? "connection dropped, trying again" : `${desk.mb(got)} of ${desk.mb(total)} MB`, got / total);
       } else if (phase === "verify") { desk.tell({ phase: "open" }); say("checking and starting", null, true); }
     }, () => {}, { threads: desk.prefs().cores, signal: ended.signal, hold: () => paused, ...e })]);
@@ -147,10 +150,22 @@ export async function reloadEngine(onProgress = () => {}) {
   return info;
 }
 
+/** Admin's side of the controls that the strip has. */
+async function engineAnswer(m) {
+  if (m.op === "set") { desk.keep({ cores: m.cores, free: m.free }); controls.setGraphics(m.gpu, m.gpuPct); controls.idle(); }
+  else if (m.op === "restart") await reloadEngine();
+  else if (m.op === "unload") await controls.unload();
+  else if (m.op === "forget") await controls.forget();
+  const b = await mod();
+  return { ...desk.reading(), ...controls.graphics(), hasGpu: !!navigator.gpu, loaded: b.isReady(), cached: await b.isCached() };
+}
+
 // ── the bridge ────────────────────────────────────────────────────────────────────────────────────────────────────
 // Python asks over a MessagePort handed to Streamlit's own worker. Inside huggingface.co's frame the browser partitions
 // BroadcastChannel (the worker and this page land in different partitions), so the channel stays only as a fallback.
-let handler = null;
+let handler = null, toPython = null;
+/** Tell Python something it did not ask for. False until it has spoken first. */
+export function tellPython(msg) { if (!toPython) return false; toPython(msg); return true; }
 /** Call before stlite mounts: watches the workers this page starts and answers a "draiml:hello" with a port. */
 export function captureWorkers(pageId) {
   const Native = window.Worker;
@@ -181,6 +196,7 @@ export function startBridge(pageId, { signin } = {}) {
 
   handler = async (m, send) => {
     const { id, type } = m;
+    toPython = (msg) => send({ ...msg, to: "py:" + pageId });
     const reply = (rid, msg) => send({ ...msg, id: rid, to: "py:" + pageId });
     const ensure = (rid) => ensureEngine((text, frac) => reply(rid, { type: "progress", text, frac }));
     try {
@@ -216,11 +232,16 @@ export function startBridge(pageId, { signin } = {}) {
       } else if (type === "open_donate") {
         window.dispatchEvent(new CustomEvent("draiml:donate"));
         reply(id, { type: "done" });
+      } else if (type === "library") {
+        reply(id, { type: "done", value: await library.answer(m, engine ? engine.data.received : 0) });
       } else if (type === "signin") {
         if (signin) signin();
-      } else if (type === "controls") {
-        desk.show(true);
-        reply(id, { type: "done" });
+      } else if (type === "model") {
+        showModel(m);
+      } else if (type === "reader") {
+        document.documentElement.dataset.reader = m.reader === "clinician" ? "clinician" : "patient";
+      } else if (type === "engine") {
+        reply(id, { type: "done", value: await engineAnswer(m) });
       }
     } catch (e) {
       reply(id, { type: "error", message: String((e && e.message) || e) });

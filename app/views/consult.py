@@ -1,10 +1,9 @@
 import asyncio
-import os
 import re
 
 import streamlit as st
 
-from draiml import bonsai, catalogue, consult, council, engines, firstaid, gaps, ingest, local, net, panel, rag, safety, share, state, ui
+from draiml import bonsai, chooser, consult, council, engines, firstaid, gaps, ingest, library, panel, rag, safety, share, state, ui
 
 state.init()
 ss = st.session_state
@@ -14,216 +13,44 @@ ss.setdefault("gap", None)      # {"question", "terms"}: a question waiting for 
 ss.setdefault("queue", None)    # work a button asked for: {"question", "not_now"?, "terms"?}
 
 if not ss.history and not ss.queue:
-    st.title("What do you want to know about your health?")
+    st.title("What do you want to look up?" if ss.audience == "clinician" else "What do you want to know about your health?")
     st.markdown("drAIML looks it up in openly licensed medicine and shows you where every sentence comes from.")
 first = st.container()      # the question box, until there is a conversation; then it moves to the bottom of the page
 controls = st.container()
 
 
-# ── who answers ──
-def kept(widget, title: str, name: str, *args, store=None, changed=None, **kw):
-    """A widget whose value lives in `store[name]`. Giving a widget a starting value that changes makes Streamlit build a new one
-    and lose every second choice, so the value is put in its key instead."""
-    store = ss if store is None else store
-    key = f"{name}_kept" if store is ss else f"{name}_kept_key"
-    ss[key] = store[name]
-
-    def take():
-        store[name] = ss[key]
-        if changed:
-            changed()
-    widget(title, *args, key=key, on_change=take, **kw)
-    return store[name]
+# ── who answers: chosen in Admin ──
+ep = chooser.endpoint()
+known, small, place, label, failure = chooser.known, chooser.small, chooser.place, chooser.label, chooser.failure
+hosted = await chooser.hosted_if(ss.mode == "causes" and chooser.has_key("hf"))  # noqa: F704
 
 
-def known(engine: str, model: str) -> engines.Model | None:
-    """What the service said about this model, if it was asked."""
-    return next((m for m in ss.found.get(engine, []) if m.id == model), None)
+def admin() -> None:
+    ss.drawer = "model"
+    ss.to_admin = True
 
 
-def small(v: str) -> bool:
-    engine, _, model = v.partition("|")
-    return engines.is_small(engine, model, known(engine, model))
-
-
-def place(v: str) -> str:
-    engine, _, model = v.partition("|")
-    return engines.where(engine, model, ss.custom_url, known(engine, model))[0]
-
-
-def label(v: str) -> str:
-    """A panel member, "engine|model", as a person reads it."""
-    engine, _, model = v.partition("|")
-    if engine == "bonsai":
-        return "Bonsai"
-    if engine == "dmind":
-        return "Bonsai on a donated computer"
-    at = {engines.LOCAL: "this computer", engines.REMOTE: "ollama.com" if engine == "custom" and (known(engine, model) or engines.Model("")).cloud else
-          engines.urlsplit(ss.custom_url).hostname if engine == "custom" else engines.ENDPOINTS[engine].short}[place(v)]
-    return f"{model.split('/')[-1]} ({at})"
-
-
-def panel_options(hosted: list[dict]) -> list[str]:
-    """Models that could answer now: Bonsai in the browser, and those of every service that is set up."""
-    out = [f"bonsai|{bonsai.MODEL_ID}"] if bonsai.available() else []
-    for k, e in engines.ENDPOINTS.items():
-        if k in ("bonsai", "dmind") or (e.needs_key and not state.key_for(k)) or not (e.base_url or k == "custom"):
-            continue
-        ids = [m["id"] for m in hosted if m["curated"] and not m["vision"]] if k == "hf" else [m.id for m in ss.found.get(k, [])] or list(e.suggested)
-        out += [f"{k}|{i}" for i in ids]
-    return [*out, "dmind|Bonsai-1.7B-Q1_0"]
-
-
-def pick_model(label: str, current: str, key: str, hosted: list[dict]) -> str:
-    if ss.engine == "bonsai":
-        st.markdown(f"[{bonsai.TITLE}]({bonsai.MODEL_URL}) · Apache-2.0")
-        return bonsai.MODEL_ID
-    notes: dict[str, str] = {}
-    if ss.engine == "hf":
-        info = {e["id"]: e for e in hosted}
-        ids = list(info) or [current or "openai/gpt-oss-120b"]
-        notes = {i: "recommended" for i in ids if info.get(i, {}).get("curated")}
-    elif ss.found.get(ss.engine):
-        ids = [m.id for m in ss.found[ss.engine]]
-        notes = {m.id: m.note() for m in ss.found[ss.engine]}
-    else:
-        ids = list(engines.ENDPOINTS[ss.engine].suggested)
-    typed = "(type a model id)"
-    if ss.engine != "hf":
-        ids.append(typed)
-    if current not in ids or current == typed:
-        ss.typed, ss.choice = "" if current == typed else current, ids[0] if ss.engine == "hf" or not current else typed
-    else:
-        ss.choice = current
-
-    def chosen():
-        ss.model = "" if ss.choice == typed else ss.choice
-    choice = kept(st.selectbox, label, "choice", ids, changed=chosen, format_func=lambda i: f"{i} ({notes[i]})" if notes.get(i) else i)
-    if choice != typed:
-        return choice
-    return kept(st.text_input, "Model id", "typed", changed=lambda: ss.update(model=ss.typed.strip()), placeholder="e.g. qwen3:8b").strip()
-
-
-def failure(e: Exception) -> str:
-    if isinstance(e, net.HTTPError):
-        if "third_party_data_sharing_blocked" in e.body:
-            return "Together AI passes this model's questions to another company, and your account does not allow that. Choose another model."
-        hint = {401: "Check the key, or sign in again.", 402: "The provider account is out of credit.", 404: "The provider does not serve this model now.",
-                429: "The provider is busy. Wait a minute.", 503: "It is overloaded, or nobody is donating compute right now."}.get(e.status, "")
-        return f"The model did not answer ({e.message()}). {local.is_local(e.url) and local.hint(e) or hint}"
-    if isinstance(e, bonsai.BonsaiError):
-        return "You stopped Bonsai. It starts again with your next question." if str(e) == "stopped" else f"Bonsai stopped: {e}. Reload the page and try again."
-    if isinstance(e, engines.Stalled):
-        return f"The model stopped: {e}. Nothing it wrote is shown. Try again, or choose another model."
-    return f"The model could not be reached ({type(e).__name__}). If it runs on your computer, check that it is running, then press “Find models on this computer” under “Answered by”."
-
-
-async def find() -> None:
-    """Ask the chosen service, or this computer, which models it has."""
-    try:
-        if ss.engine == "custom" and local.is_local(ss.custom_url):
-            servers = await local.find(ss.custom_url, state.key_for("custom"))
-            ready = [x for x in servers if x.models]
-            on, memory = local.system()
-            if not ready:
-                ss.found["custom"], ss.model, ss.note = [], "", local.advice(servers, os.environ.get("DRAIML_ORIGIN", ""), on, bool(os.environ.get("DRAIML_FRAMED")))
-                return
-            mine = next((x for x in ready if x.url == ss.custom_url.replace("127.0.0.1", "localhost").rstrip("/")), ready[0])
-            ss.custom_url, ss.found["custom"] = mine.url, mine.models
-            ids, wanted = [m.id for m in mine.models], ss.model
-            if wanted not in ids:
-                ss.model = f"{wanted}:latest" if f"{wanted}:latest" in ids else local.best(mine.models, memory)
-            here = sum(not m.cloud for m in mine.models)
-            others = ", ".join(f"{x.name or 'another'} at {x.url}" for x in ready if x is not mine)
-            ss.note = (f"{mine.name or 'Your server'} at {mine.url}: {here} on this computer" + (f", {len(mine.models) - here} on ollama.com" if here < len(mine.models) else "") + "."
-                       + ("" if here else " None of these runs on this computer.") + (f" Also running: {others}." if others else ""))
-            if wanted and wanted != ss.model and f"{wanted}:latest" != ss.model:
-                ss.note = (f"**{wanted} is not on this computer yet.** " + (f"In a terminal, run:\n```\nollama pull {wanted}\n```\nThen press **Find models on this computer** and choose it." if mine.name == "Ollama" else "")
-                           + (f" Until then, {ss.model} answers." if ss.model else ""))
-            return
-        ss.found[ss.engine] = await engines.find_models(ep, state.key_for(ss.engine), ss.custom_url if ss.engine == "custom" else None)
-        ss.note = f"{len(ss.found[ss.engine])} models."
-    except Exception as e:  # noqa: BLE001
-        ss.note = failure(e)
-
-
+if ss.pop("to_admin", False):
+    st.switch_page("views/admin.py")
 with controls:
     m1, m2 = st.columns([5, 2], vertical_alignment="center")
-    who = st.popover("Add models" if ss.mode == "causes" else f"Answered by {engines.ENDPOINTS[ss.engine].short}")
-
-with who:
-    labels = {k: v.label for k, v in engines.ENDPOINTS.items()}
-
-    def new_engine():   # a model id from one provider means nothing to another
-        e = engines.ENDPOINTS[ss.engine]
-        first = ss.found[ss.engine][0].id if ss.found.get(ss.engine) else e.suggested[0] if e.suggested else "openai/gpt-oss-120b" if ss.engine == "hf" else ""
-        ss.model, ss.note = first, ""
-    kept(st.selectbox, "Who answers", "engine", list(labels), changed=new_engine, format_func=labels.get)
-    ep = engines.ENDPOINTS[ss.engine]
-    def note() -> None:
-        if ss.get("note"):
-            (st.info if "**" in ss.note else st.caption)(ss.note)      # steps to follow, or a plain count
-
-    def key_field() -> None:
-        ss.api_keys.setdefault(ss.engine, "")
-        kept(st.text_input, ep.key_label, ss.engine, store=ss.api_keys, type="password", help=ep.key_help)
-        ss.api_keys[ss.engine] = ss.api_keys[ss.engine].strip()
-        st.caption("The key stays in this tab and is sent only to " + ("the address above." if ss.engine == "custom" else f"{ep.short}."))
-    if ep.needs_key:
-        if ss.engine == "hf" and ss.get("hf_oauth"):
-            st.caption(f"Signed in as {ss.hf_user or 'a Hugging Face user'}. Calls bill that account.")
-        elif ep.base_url:
-            key_field()
-    hosted = await catalogue.hosted_engines() if ss.engine == "hf" or (ss.mode == "causes" and state.key_for("hf")) else []  # noqa: F704
-    if ss.engine == "custom":
-        if not ss.get("looked") and local.is_local(ss.custom_url):      # choosing "this computer" is the request to look on it
-            ss.looked = True
-            with st.spinner("Looking for models on this computer…"):
-                await find()  # noqa: F704
-            st.rerun()
-        note()
-    ss.model = pick_model("Model", ss.model, "pick", hosted)
-    if ss.engine == "ollama" and not ep.base_url:
-        st.info("Ollama cloud does not accept questions from a web page. Two ways to use it: run drAIML on your computer (`python3 serve.py`), or sign in with "
-                "`ollama signin` and choose **This computer** here. Your own Ollama then lists its cloud models too.")
-    where_to, sentence = engines.where(ss.engine, ss.model, ss.custom_url, known(ss.engine, ss.model))
-    (st.success if where_to in (engines.BROWSER, engines.LOCAL) else st.warning)(sentence)
-    if known(ss.engine, ss.model) and known(ss.engine, ss.model).open is False:
-        st.caption("This model is not open. Nobody outside the company that makes it can inspect it.")
-    if ss.model and not ep.terse and engines.is_small(ss.engine, ss.model, known(ss.engine, ss.model)):
-        st.caption("A small model, or one of unknown size: it chooses the sources' sentences and does not write its own.")
-    if ep.lists and ep.base_url and st.button("Find models on this computer" if ss.engine == "custom" else f"List {ep.short}'s models", disabled=ep.needs_key and not state.key_for(ss.engine)):
-        await find()  # noqa: F704
-        st.rerun()
-    if ss.engine == "custom":
-        with st.expander("Address and key", expanded=not local.is_local(ss.custom_url)):
-            kept(st.text_input, "Address (OpenAI-compatible, ends in /v1)", "custom_url")
-            key_field()
-    else:
-        note()
-    if ss.engine == "bonsai" and bonsai.available():
-        bs = await bonsai.status()  # noqa: F704
-        st.caption("Ready." if bs.get("loaded") else "Saved in this browser; starts with your first question." if bs.get("cached")
-                   else f"Downloads once ({bonsai.SIZE_MB} MB) after you accept the agreement.")
-        if st.button("What Bonsai uses on this computer", help="Processor cores, graphics card, memory, and removing it."):
-            bonsai.open_controls()
-    with st.expander("Settings"):
-        k_evidence = st.slider("Passages to read", 3, 10, 6)
-        temperature = st.slider("Temperature", 0.0, 1.0, 0.2, 0.05)
-        max_tokens = st.select_slider("Longest answer (tokens)", [512, 1024, 1500, 2048, 4096], 1500)
-        auto = st.toggle("Search open sources without asking", False,
-                         help="When the corpus has no good evidence, send the search words to Europe PMC and openFDA at once.")
-    if ss.history:
-        a, b = st.columns(2)
-        if a.button("Clear", use_container_width=True):
+    st.button("Add models in Admin" if ss.mode == "causes" else f"Answered by {chooser.name()}", key="who", on_click=admin, help="Change the model, keys and settings")
+    at, sentence = chooser.where()
+    if ss.mode != "causes" and at in (engines.REMOTE, engines.VISITOR):
+        st.caption(sentence)
+if ss.history:
+    with controls.container(horizontal=True):
+        if st.button("Clear the conversation"):
             ss.history, ss.gap, ss.queue = [], None, None
             st.rerun()
-        b.download_button("Save", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown", use_container_width=True)
+        st.download_button("Save the conversation", consult.transcript_markdown(ss.history), "draiml.md", "text/markdown")
 
 # ── mode and reader: visible on a phone too ──
 def choose(name: str) -> None:
     if ss[f"{name}_pick"] is None:  # a second tap clears the choice; keep it instead
         ss[f"{name}_pick"] = ss[name]
+    if name == "audience" and ss[name] != ss.audience_pick:
+        ss.offer = True                 # a new reader gets that reader's questions, even in the middle of a conversation
     ss[name] = ss[f"{name}_pick"]
 
 
@@ -237,7 +64,7 @@ for col, name, text, options, show in ((m1, "mode", "Kind of question", list(con
 members: list[str] = []
 if ss.mode == "causes":
     with controls:
-        options = panel_options(hosted)
+        options = chooser.panel_options(hosted)
         ss.panel_pick = [v for v in ss.get("panel_pick", ss.get("panel", options[:1])) if v in options]  # its own key: a changing default loses picks
         members = st.multiselect("Models on the panel", options, key="panel_pick", max_selections=panel.MAX_VOICES, format_func=label,
                                  placeholder="No model yet: the sources answer alone",
@@ -251,11 +78,12 @@ if ss.mode == "causes":
         if away:
             st.warning(f"What you describe is sent to: {', '.join(away)}. Leave out anything that identifies you.")
         elif len(options) < 3:
-            st.caption("The sources and Bonsai work together on this device. To add larger models, open “Add models” and "
+            st.caption("The sources and Bonsai work together on this device. To add larger models, open Admin and "
                        "choose this computer, or a service you have a key for.")
 
 
 def ask(question: str, **kw) -> None:
+    ss.offer = False
     ss.queue = {"question": question, **kw}
 
 
@@ -393,22 +221,17 @@ for i, m in enumerate(ss.history):
 
 
 # ── the turn ──
+def goes_on(question: str, past: list, index: rag.EvidenceIndex) -> bool:
+    """The same subject as the question before."""
+    prev = next((m["content"] for m in reversed(past) if m["role"] == "user"), "")
+    return bool(prev) and (consult.topic(question, past) != question or library.same(question, prev, index))
+
+
 def no_answer(why: str, hits: list, question: str) -> str:
     """What to say when there is no checked answer: the sources' best sentences, or plainly that they do not answer it."""
     best = consult.review("", hits, question, True).text
     return f"{why} " + (f"This is what the sources say:\n\n{best}" if best else
                         "**The sources found do not answer this clearly.** Tell me more below, or ask a pharmacist, a nurse advice line or a clinician. What was found is under Sources.")
-
-
-async def start_bonsai() -> bool:
-    with st.status("Getting Bonsai ready…") as box:
-        try:
-            await bonsai.ensure(lambda text, frac: box.update(label=f"Bonsai: {text}"))
-        except bonsai.BonsaiError as e:
-            box.update(label="Bonsai was not started" + ("" if str(e) == "declined" else f": {e}"), state="error")
-            return False
-        box.update(label="Bonsai is ready in this browser", state="complete")
-    return True
 
 
 async def write(p: consult.Prepared, key) -> tuple[str, str]:
@@ -419,7 +242,7 @@ async def write(p: consult.Prepared, key) -> tuple[str, str]:
                  "Writing… the answer appears once it has been checked.")
     thinking = False
     async for kind, d in engines.stream_chat(ep, ss.model, p.messages, key=key, base_url=ss.custom_url if ss.engine == "custom" else None,
-                                             max_tokens=max_tokens, temperature=temperature):
+                                             max_tokens=ss.longest, temperature=ss.temperature):
         if kind == "content":
             text += d
             if len(text) % 5 == 0:
@@ -506,7 +329,7 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             return
         if ss.mode == "causes":
             who = list(members)
-            if any(v.startswith("bonsai|") for v in who) and not await start_bonsai():
+            if any(v.startswith("bonsai|") for v in who) and not await chooser.start_bonsai():
                 who = [v for v in who if not v.startswith("bonsai|")]
             ss.gap = None
             ss.history.append(await causes(question, [member(v) for v in who], not_now))
@@ -528,9 +351,9 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
         elif ss.engine == "bonsai":
             if bonsai.available() and not (await bonsai.status()).get("loaded") and (index := await state.evidence_index()):
                 # nobody should wait for a download to read what the search already has
-                show_early(consult.prepare(question, past, index, k=k_evidence, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
+                show_early(consult.prepare(question, past, index, k=ss.passages, audience=ss.audience, mode=ss.mode, compact=True, not_now=not_now),
                            "What the search found first. Bonsai is getting ready, and may change the choice.")
-            ready = bonsai.available() and await start_bonsai()
+            ready = bonsai.available() and await chooser.start_bonsai()
         checked = await second_reader(question, key) if ready and t.personal and not not_now else False
         if checked:
             ss.history.append({"role": "assistant", "kind": "emergency", "content": t.banner()})
@@ -545,16 +368,21 @@ async def turn(question: str, *, not_now: bool = False, terms: str = "", new: bo
             ss.history.append({"role": "assistant", "kind": "evidence", "content": "The corpus could not be loaded, so drAIML has nothing to answer from."})
             return
         report = {}
-        args = dict(k=k_evidence, audience=ss.audience, mode=ss.mode, compact=quotes, not_now=not_now)
+        if library.available():
+            await library.bring(index, consult.topic(question, past))
+            library.follow(consult.topic(question, past), index, going_on=deeper or goes_on(question, past, index))
+        args = dict(k=ss.passages, audience=ss.audience, mode=ss.mode, compact=quotes, not_now=not_now)
         p = consult.prepare(question, past, index, **args)
-        if not p.coverage.ok and (terms or auto):
+        if not p.coverage.ok and (terms or ss.auto):
             terms = terms or gaps.suggest(p.coverage)
             with st.spinner(f"Searching Europe PMC and openFDA for “{terms}”…"):
                 found, report = await ingest.live(terms)
             index.add_live(found)
+            if library.available():
+                await library.keep(terms, found)
             p = consult.prepare(question, past, index, **args)
             if not p.coverage.ok and found:  # the person's own words for it may differ from the question's
-                hits, env = rag.search(index, terms, k_evidence)
+                hits, env = rag.search(index, terms, ss.passages)
                 cov = rag.coverage(index, terms, hits)
                 if cov.ok:
                     p.hits, p.envelope, p.coverage = hits, env, cov
@@ -615,14 +443,20 @@ if ss.gap and ss.history and ss.history[-1].get("kind") == "gap":
         c1.button("Search", type="primary", use_container_width=True, disabled=not words, on_click=ask, args=(ss.gap["question"],), kwargs={"terms": words})
         c2.link_button("Report this gap (public)", gaps.report_url(words), use_container_width=True, help="Opens a GitHub issue holding only these words.")
 
+def offer(title: str) -> None:
+    with st.container(key="examples", gap=None):
+        st.caption(title)
+        for ex in consult.examples(ss.mode, ss.audience):
+            st.button(ex, use_container_width=True, on_click=ask, args=(ex,))
+
+
 if ss.history:
+    if ss.get("offer"):
+        offer("Questions a clinician might ask next" if ss.audience == "clinician" else "Or ask one of these")
     prompt = st.chat_input("Describe something else" if ss.mode == "causes" else "Ask another question")
 else:
     prompt = first.chat_input("Describe what you feel, where, and for how long" if ss.mode == "causes" else "Type your question", key="first_question")
-    with st.container(key="examples", gap=None):
-        st.caption("Or start with one of these")
-        for ex in consult.MODES[ss.mode]["examples"]:
-            st.button(ex, use_container_width=True, on_click=ask, args=(ex,))
+    offer("Questions clinicians ask" if ss.audience == "clinician" else "Or start with one of these")
 
 if prompt:
     ask(prompt)

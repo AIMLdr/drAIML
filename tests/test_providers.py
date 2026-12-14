@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import serve  # noqa: E402
 
 HOSTED = [k for k, e in engines.ENDPOINTS.items() if k != "bonsai"]
+OPENAI_STYLE = [k for k in HOSTED if k != "anthropic"]
 
 
 def sse(*events, seen=None, wait=0.0):
@@ -37,7 +38,7 @@ def ask(key, model="m"):
     return asyncio.run(engines.complete(engines.ENDPOINTS[key], model, [{"role": "user", "content": "q"}], key="k", base_url="http://x/v1"))[1]
 
 
-@pytest.mark.parametrize("key", HOSTED)
+@pytest.mark.parametrize("key", OPENAI_STYLE)
 def test_each_provider_answers_and_sends_the_key(monkeypatch, key):
     seen = {}
     monkeypatch.setattr(net, "post_sse", sse(says("Hel"), says("lo"), "[DONE]", seen=seen))

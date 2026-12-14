@@ -2,6 +2,8 @@
 // drAIML · the model strip: Bonsai arriving in this browser, what it is using while it works, and the person's controls over it.
 // It sits between the header and the page and covers nothing. bonsai.js says what is happening; this file draws it and passes on what was pressed.
 
+import { engineIs } from "./admin.js";
+
 const PREFS = "draiml-engine";
 const PIECES = 15;                       // the download comes in this many parts (browseml.js PIECE, 16 MB each)
 export const reported = () => navigator.hardwareConcurrency || 2;
@@ -15,7 +17,7 @@ export function prefs() {
   const half = Math.max(1, Math.min(4, Math.floor(reported() / 2)));
   return { cores: Math.max(1, Math.min(mostCores(), Math.round(+p.cores) || half)), free: !!p.free };
 }
-function keep(p) { try { localStorage.setItem(PREFS, JSON.stringify({ ...prefs(), ...p })); } catch {} }
+export function keep(p) { try { localStorage.setItem(PREFS, JSON.stringify({ ...prefs(), ...p })); } catch {} }
 
 export const mb = (n) => Math.round(n / 1e6);
 export function left(seconds) {
@@ -28,17 +30,22 @@ export const filled = (got, total, n = PIECES) => Array.from({ length: n }, (_, 
 const $ = (s) => document.querySelector(`#desk ${s}`);
 let act = {}, s = { phase: "away" }, open = false, hide = 0, tick = 0, sure = 0;
 
+/** Speed as people meet it: files in megabytes, lines in megabits. */
+export const rate = (bytes) => `${(bytes / 1e6).toFixed(1)} MB a second (${Math.round(bytes * 8 / 1e6)} Mbit/s)`;
+export const spell = (sec) => (sec < 90 ? `${Math.round(sec)} s` : `${Math.round(sec / 60)} min`);
+const extra = () => ((s.used || 0) - (s.got || 0) > 1e6 ? `${mb(s.used)} MB of data used, because parts were sent again` : "");
+
 /** What each phase says, and which buttons it offers. */
 function words() {
   const cores = `${s.threads || prefs().cores} of ${reported()} processor cores`;
   const secs = s.since ? Math.round((Date.now() - s.since) / 1000) : 0;
   const size = `${mb(s.got || 0)} of ${mb(s.total || 0)} MB`;
   switch (s.phase) {
-    case "download": return ["Bonsai is arriving in your browser", [size, s.speed ? `${(s.speed / 1e6).toFixed(1)} MB a second` : "", s.speed ? left((s.total - s.got) / s.speed) : ""], ["pause", "cancel"]];
+    case "download": return ["Bonsai is arriving in your browser", [size, s.speed ? rate(s.speed) : "", extra(), s.speed ? left((s.total - s.got) / s.speed) : ""], ["pause", "cancel"]];
     case "retry": return ["The connection dropped. Bonsai is picking up where it stopped", [size], ["pause", "cancel"]];
     case "paused": return ["Paused. Nothing is downloading", [size], ["resume", "cancel"]];
     case "open": return ["Checking Bonsai and starting it", ["comparing it with its published fingerprint", secs > 2 ? `${secs} s` : ""], ["cancel"]];
-    case "ready": return ["Bonsai is ready in this browser", [s.memory ? `${mb(s.memory)} MB of memory` : ""], []];
+    case "ready": return ["Bonsai is ready in this browser", [s.took ? `downloaded ${mb(s.used)} MB in ${spell(s.took)}, ${rate(s.used / s.took)} on average` : "", s.memory ? `${mb(s.memory)} MB of memory` : ""], []];
     case "reading": return ["Bonsai is reading the sources", [`using ${cores}`, `${secs} s`], ["stop"]];
     case "writing": return ["Bonsai is choosing", [`using ${cores}`, `${secs} s`], ["stop"]];
     case "stopped": return ["Bonsai is stopped and its memory is free", ["it starts again with your next question"], []];
@@ -47,6 +54,8 @@ function words() {
     default: return ["Bonsai is not in this browser", ["it downloads once, 248 MB, after you agree"], []];
   }
 }
+/** What Admin shows. */
+export const reading = () => ({ ...prefs(), most: mostCores(), reported: reported(), threads: s.threads || 0, memory: s.memory || 0, used: s.used || 0, took: s.took || 0, tps: s.tps || 0 });
 const ARRIVING = ["download", "retry", "paused"], WORKING = ["reading", "writing"], LOADED = ["ready", ...WORKING];
 
 function draw() {
@@ -65,8 +74,7 @@ function draw() {
   parts.forEach((f, i) => cells.children[i].style.setProperty("--f", f));
   if (ARRIVING.includes(s.phase)) { cells.setAttribute("role", "progressbar"); cells.setAttribute("aria-label", "Download"); cells.setAttribute("aria-valuenow", Math.round(100 * (s.got || 0) / (s.total || 1))); }
   else ["role", "aria-label", "aria-valuenow"].forEach((a) => cells.removeAttribute(a));
-  const chip = document.getElementById("bonsai-chip");
-  if (chip) { chip.hidden = s.phase === "away"; put(chip, LOADED.includes(s.phase) ? "Bonsai is on" : "Bonsai"); chip.dataset.state = LOADED.includes(s.phase) ? "ready" : "busy"; }
+  engineIs(WORKING.includes(s.phase) || ARRIVING.includes(s.phase) || s.phase === "open" ? "busy" : LOADED.includes(s.phase) ? "on" : "off");
   if (open) controls();
 }
 
@@ -80,7 +88,7 @@ function controls() {
   go.disabled = WORKING.includes(s.phase) || ARRIVING.includes(s.phase) || s.phase === "open";
   $("[data-unload]").hidden = s.phase !== "ready";
   $("[data-forget]").hidden = !(loaded || ["asleep", "stopped"].includes(s.phase));
-  set($("[data-using]"), loaded ? `Now: ${s.threads || 1} core${s.threads > 1 ? "s" : ""} while answering, none between questions. ${s.memory ? mb(s.memory) + " MB of memory. " : ""}${s.tps ? `Last answer: ${s.tps.toFixed(1)} tokens a second. ` : ""}${s.card || ""}`
+  set($("[data-using]"), loaded ? `${s.took ? `Downloaded this visit: ${mb(s.used)} MB in ${spell(s.took)}. ` : ""}Now: ${s.threads || 1} core${s.threads > 1 ? "s" : ""} while answering, none between questions. ${s.memory ? mb(s.memory) + " MB of memory. " : ""}${s.tps ? `Last answer: ${s.tps.toFixed(1)} tokens a second. ` : ""}${s.card || ""}`
     : "Now: nothing. Bonsai is not running.");
 }
 function fill() {
@@ -111,7 +119,9 @@ export function tell(change) {
     const now = performance.now(), m = was === "download" ? s.marks || [] : [];
     m.push([now, change.got]); while (m.length > 2 && now - m[0][0] > 6000) m.shift();
     const dt = (now - m[0][0]) / 1000;
-    change = { ...change, marks: m, speed: dt > 1 ? (change.got - m[0][1]) / dt : 0 };
+    if (was !== "download" && was !== "retry" && was !== "paused") s.took = 0;
+    else if (was === "download" && s.at) s.took = (s.took || 0) + (now - s.at) / 1000;      // a pause is not download time
+    change = { ...change, at: now, marks: m, speed: dt > 1 ? (change.got - m[0][1]) / dt : 0 };
   }
   s = { ...s, ...change };
   if (change.phase && change.phase !== was && !(WORKING.includes(was) && s.phase === "writing")) s.since = ["open", "reading"].includes(s.phase) ? Date.now() : 0;
@@ -142,5 +152,4 @@ export function startDesk(actions) {
     }
   });
   box.addEventListener("input", (e) => { if (e.target.id === "dk-free") { keep({ free: e.target.checked }); act.idle(); } draw(); });
-  document.getElementById("bonsai-chip").addEventListener("click", () => show(true));
 }

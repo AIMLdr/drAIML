@@ -1,10 +1,10 @@
 {
  "version": "3.0.0",
  "standard": "ragesearch/1",
- "built": "2026-12-13T22:26:25Z",
- "count": 18449,
- "documents": 6660,
- "sha256": "c3ff4bd4648f4eea43872ff87b42bf0058f0df9f6386b234aff4471e76ff382c",
+ "built": "2026-12-14T00:01:22Z",
+ "count": 26603,
+ "documents": 9071,
+ "sha256": "870d08767144c65c468ed96a668344af9adcf3c0004fa054f3476dbaed078df6",
  "sources": [
   {
    "name": "MedlinePlus",
@@ -19,7 +19,7 @@
   {
    "name": "Europe PMC",
    "licence": "cc-by",
-   "count": 6741
+   "count": 8108
   },
   {
    "name": "Europe PMC",
@@ -29,20 +29,20 @@
   {
    "name": "Europe PMC",
    "licence": "cc0",
-   "count": 15
+   "count": 16
   },
   {
    "name": "NHS website",
    "licence": "ogl-uk-3.0",
-   "count": 92
+   "count": 6878
   }
  ],
  "grades": {
-  "guideline": 62,
+  "guideline": 1430,
   "selfcare": 92,
   "label": 9574,
   "review": 5483,
-  "reference": 2023,
+  "reference": 8809,
   "rct": 664,
   "trial": 3,
   "narrative": 54,
@@ -50,6 +50,7 @@
   "case": 66,
   "preclinical": 92
  },
+ "topics": 1690,
  "medicines": 1917,
  "gaps": {
   "queued": 0,

@@ -22,8 +22,8 @@ agree to it.
 
 ## Use a model on your computer
 1. Start a server with at least one model: [Ollama](OLLAMA.md), llama.cpp (port 8080), vLLM (port 8000) or LM Studio (port 1234).
-2. In drAIML, open **Answered by** and choose **This computer, or your own address**. It looks for models, and says what is missing if there are none.
-3. For another address or a key, open **Address and key** there.
+2. In drAIML, open **Admin**, then **Model**, and choose **On a computer of yours**. It looks for models, and says what is missing if there are none.
+3. For another address or a key, fill in **Another address, or a key** there.
 
 With `serve.py` on its usual port, Ollama needs no settings. The online version needs [permission from Ollama](OLLAMA.md#on-your-computer) first. Models of up to
 4 billion parameters choose the sources' sentences; larger ones write, and are checked.
@@ -32,14 +32,21 @@ With `serve.py` on its usual port, Ollama needs no settings. The online version 
 Larger models on ollama.com, through your own Ollama or with a key. It needs an account with credit: see [Ollama cloud](OLLAMA.md#ollama-cloud).
 
 ## Use a hosted service
-- **Hugging Face:** sign in on the online version, or use a token: see [Hugging Face](HUGGINGFACE.md).
-- **Mistral AI:** make a key at [console.mistral.ai](https://console.mistral.ai/api-keys), choose **Mistral AI** under **Answered by** and enter it. In Mistral's free mode,
-  what you send [may be used for training](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) unless you switch that off in its Admin panel.
-- **Together AI:** make a key at [api.together.ai](https://api.together.ai/settings/api-keys), choose **Together AI** and enter it. New accounts
-  [do not store questions](https://docs.together.ai/docs/privacy-and-security). Models marked "passed to another company" need a setting that turns storage on, so choose another.
-- **Others:** choose Groq, OpenRouter or OpenAI and enter your key.
+Press **Admin** at the top of the page, open **API keys**, choose the service, enter your key and press **Check**. Checking is free. **Answer with it** then uses that service.
 
-For any of these, **List … models** shows what your key can use. If a model stops because it used its whole length thinking, raise **Longest answer** under **Settings**.
+- **Hugging Face:** sign in on the online version, or use a token: see [Hugging Face](HUGGINGFACE.md).
+- **Mistral AI:** make a key at [console.mistral.ai](https://console.mistral.ai/api-keys), and enter it. In Mistral's free mode,
+  what you send [may be used for training](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) unless you switch that off in its Admin panel.
+- **Together AI:** make a key at [api.together.ai](https://api.together.ai/settings/api-keys), and enter it. New accounts
+  [do not store questions](https://docs.together.ai/docs/privacy-and-security). Models marked "passed to another company" need a setting that turns storage on, so choose another.
+- **Anthropic (Claude):** make a key at [platform.claude.com](https://platform.claude.com/settings/keys). If Anthropic's safety filter declines a question by mistake, another Claude
+  model may answer it in the same request, at that model's price. The answer says when that happened.
+- **OpenAI:** make a key at [platform.openai.com](https://platform.openai.com/api-keys).
+- **Groq and OpenRouter:** the key list links to each one's page.
+
+Anthropic's and OpenAI's models are closed: nobody outside the company can inspect them. A claude.ai or ChatGPT subscription is separate from the key's account and its credit.
+
+For any of these, **List … models** shows what your key can use. If a model stops because it used its whole length thinking, raise **Longest answer** in **Admin**, under **Answers**.
 
 [Usage](USAGE.md#who-answers-and-where-your-question-goes) shows where each choice sends your question.
 
@@ -62,4 +69,4 @@ pytest -q tests
 [Technical](TECHNICAL.md) explains the code.
 
 ## Remove it
-Delete the folder. To remove Bonsai, press **What Bonsai uses on this computer** under **Answered by**, then **Remove from this browser**, or clear the site's data in your browser.
+Delete the folder. To remove Bonsai, open **Admin**, then **Bonsai on this computer**, and press **Remove from this browser**. To remove your library, press **Delete the whole library** under **Your library and storage**, or clear the site's data in your browser.

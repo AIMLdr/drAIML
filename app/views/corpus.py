@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from draiml import gaps, rag, safety, state, ui
+from draiml import gaps, library, rag, safety, state, ui
 
 state.init()
 st.title("Corpus")
@@ -39,11 +39,17 @@ st.dataframe(pd.DataFrame([{"source": s["name"], "licence": ui.LICENCE.get(s["li
              hide_index=True, use_container_width=True)
 st.subheader("Kinds of evidence")
 st.dataframe(pd.DataFrame([{"kind": rag.GRADES[g][1], "passages": n} for g, n in m["grades"].items() if n]), hide_index=True, use_container_width=True)
+if library.available():
+    st.subheader("Your library on this device")
+    st.markdown("drAIML can read more about the subjects you ask about, and keep it in this browser for your next question.")
+    if st.button("Open your library in Admin"):
+        st.session_state.drawer = "library"
+        st.switch_page("views/admin.py")
 st.markdown("""
 **What is left out:** papers under non-commercial, no-derivatives or unknown licences; retracted papers, preprints, letters and
 protocols; labels of unapproved and homeopathic products; exam questions and AI-written text.
 
 **How it grows:** when a consultation finds no good evidence, drAIML offers to search Europe PMC and openFDA with words you
-approve. You can report those words as a gap, and the next build searches for them.
+approve. You can report the words as a gap, so the next update of the corpus searches for them.
 """)
 st.caption(f"Gaps reported: {m['gaps']['queued']} · answered by this build: {m['gaps']['answered']}")

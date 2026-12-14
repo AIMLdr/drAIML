@@ -6,7 +6,7 @@ where the corpus is searched and the answers are checked.
 ```
 index.html  the page: loads Python, passes it app/, draws the question field and windows
   app/      pages, emergency rules, search, checks        (Python, in the browser)
-  corpus/   18,449 passages and their search index        (files)
+  corpus/   26,603 passages and their search index        (files)
   a model   Bonsai in the browser, or the one you choose  (optional)
 ```
 
@@ -19,7 +19,7 @@ index.html  the page: loads Python, passes it app/, draws the question field and
 4. **Gap.** If the corpus does not cover the question, drAIML offers to search Europe PMC and openFDA, sending only words you approve. Gaps that people
    report are searched for in the next corpus build.
 5. **Answer.** Small models such as Bonsai only choose sentences, and you read the source's own words. Larger models write, and code removes invented
-   citations, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
+   citations, citations to a passage about something else, figures the source does not contain, unsupported cures, and unsupported advice to change a medicine. You see what was removed.
 
 **"Cure"** appears only when a cited source describes one. **Open medicine**, a separate page, shows which medicines have approved US generics and which
 US patents are listed.
@@ -44,7 +44,9 @@ Nothing a model writes is shown before step 5's checks.
 | `verify.py` | removes claims the sources do not support; picks quotations for small models |
 | `firstaid.py` | chooses the first aid card and the question to ask; the cards are in `app/data/firstaid.json` |
 | `council.py`, `panel.py` | several models, and possible causes |
-| `engines.py` | every way to reach a model, its price, and where the question goes |
+| `engines.py`, `claude.py` | every way to reach a model, its price, and where the question goes; Anthropic has a protocol of its own |
+| `chooser.py` | the model, keys and settings that Admin changes and the consultation uses |
+| `library.py` | which subjects a person's own library grows on, and what is sent |
 | `local.py` | finds models on the person's computer, says what is missing, and gives Ollama room for the sources |
 | `bonsai.py` | talks to the model in the browser |
 | `medicines.py`, `catalogue.py` | medicine lookup; open models and datasets |
@@ -55,6 +57,8 @@ Nothing a model writes is shown before step 5's checks.
 | `app/views/` | one file for each page |
 | `index.html`, `ui.css`, `field.js`, `windows.js` | the frame, its look, the question field, the answer windows |
 | `rage/` | the RAGEbar; it searches the same index in JavaScript |
+| `admin.js` | the header's model button and Admin button |
+| `library.js` | keeps a person's library in the browser's Cache Storage |
 | `browseml/`, `bonsai.js`, `desk.js`, `webgpu/` | Bonsai's engine, its strip and controls, and the WebGPU helper |
 | `router/`, `dmind.js`, `donate.js` | [donated compute](../router/README.md) |
 | `serve.py` | the local file server, and the relay to Ollama cloud |
@@ -74,11 +78,16 @@ Rules to keep:
 - **Ollama** is called through its own `/api/chat`, not the OpenAI-style address, because only that one lets drAIML set how much the model reads (`num_ctx`). It asks for
   4,096 to 65,536 tokens in a few steps, since Ollama loads the model again whenever this changes.
 
+## Two colour schemes
+`data-reader` on the page is `patient` (green) or `clinician` (blue). Both are sets of the same variables in `ui.css`, light and dark; a test checks their contrast.
+
 ## The website
 `site/` is plain files with no build step. A push to `main` that changes it publishes it through GitHub Pages (`.github/workflows/site.yml`). Its figures come from
 [SAFETY.md](SAFETY.md), and `tests/test_site.py` checks that they still agree.
 
 ## The corpus
+It grows without starting again: `scripts/corpus.py grow nhs` adds or refreshes one source, `add "search words"` looks for one subject, `prune` takes out retracted articles, and `verify` checks every licence
+and the hash. `scripts/nhs.py fetch` copies the NHS pages first.
 
 | File in `corpus/` | Content |
 |---|---|

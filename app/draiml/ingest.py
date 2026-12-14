@@ -36,7 +36,8 @@ def safe_terms(text: str, limit: int = 8) -> str:
 
 def clean(s: str) -> str:
     s = re.sub(r"</?(h\d|p|li|ul|br|title|sec)[^>]*>", " ", s or "", flags=re.I)
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+    s = html.unescape(re.sub(r"<[^>]+>", "", s))      # some titles hold their marks escaped; "p <0.05" is not a mark
+    return re.sub(r"\s+", " ", re.sub(r"</?(i|b|em|strong|su[bp]|sc|scp|u|italic|bold)>", "", s, flags=re.I)).strip()
 
 
 def split_text(text: str, size: int = MAX_CHARS) -> list[str]:
@@ -142,10 +143,24 @@ def parse_label(payload: dict, max_parts: int = 3) -> list[dict]:
 
 def epmc_url(terms: str, size: int, strong: bool = True) -> str:
     words = [f'TITLE_ABS:"{w}"' for w in safe_terms(terms).split()]
-    q = " AND ".join(words) + ' AND OPEN_ACCESS:y AND HAS_ABSTRACT:y AND (LICENSE:"cc by" OR LICENSE:"cc0" OR LICENSE:"cc by-sa") AND NOT SRC:PPR AND LANG:eng'
+    q = " AND ".join(words) + f" AND {OPEN_ONLY}"
     if strong:
         q += ' AND (PUB_TYPE:"systematic review" OR PUB_TYPE:"meta-analysis" OR PUB_TYPE:"randomized controlled trial" OR PUB_TYPE:"practice guideline" OR TITLE:"systematic review" OR TITLE:"guideline")'
     return f"{EPMC}?query={quote(q)}&format=json&resultType=core&pageSize={size}"
+
+
+OPEN_ONLY = 'OPEN_ACCESS:y AND HAS_ABSTRACT:y AND (LICENSE:"cc by" OR LICENSE:"cc0" OR LICENSE:"cc by-sa") AND NOT SRC:PPR AND LANG:eng'
+
+
+def guidelines_url(cursor: str = "*", size: int = 250) -> str:
+    q = f'(PUB_TYPE:"practice guideline" OR PUB_TYPE:"guideline") AND {OPEN_ONLY}'
+    return f"{EPMC}?query={quote(q)}&format=json&resultType=core&pageSize={size}&cursorMark={quote(cursor)}"
+
+
+def status_url(refs: list[str]) -> str:
+    """Those of these articles (PMC… or PMID…) that are marked as retracted."""
+    which = " OR ".join(f"EXT_ID:{r[4:]}" if r.startswith("PMID") else f"PMCID:{r}" for r in refs)
+    return f"{EPMC}?query={quote(f'({which}) AND PUB_TYPE:{chr(34)}retracted publication{chr(34)}')}&format=json&resultType=lite&pageSize=1000"
 
 
 async def europepmc(terms: str, size: int = 8) -> list[dict]:
@@ -173,13 +188,13 @@ async def fda_label(term: str, limit: int = 5) -> list[dict]:
         raise
 
 
-async def live(terms: str) -> tuple[list[dict], dict]:
+async def live(terms: str, size: int = 8) -> tuple[list[dict], dict]:
     """Ask every live source at once. Returns (passages, {source: count or error}): a failing source is reported."""
     words = safe_terms(terms)
     names = ("Europe PMC", "openFDA drug labels")
     # labels are named by ingredient, so try each long word as one
     labels = [fda_label(w) for w in dict.fromkeys([words, *[w for w in words.split() if len(w) > 5]][:4])]
-    res = await asyncio.gather(europepmc(words), *labels, return_exceptions=True)
+    res = await asyncio.gather(europepmc(words, size), *labels, return_exceptions=True)
     out, report = [], {}
     for name, part in ((names[0], res[:1]), (names[1], res[1:])):
         good = [p for r in part if not isinstance(r, BaseException) for p in r]

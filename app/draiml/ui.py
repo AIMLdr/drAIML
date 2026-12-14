@@ -70,6 +70,11 @@ def window_head(kind: str, who: str) -> str:
             '<button type="button" data-act="full" aria-pressed="false">Full screen</button></span></div>')
 
 
+def board(cells: list[tuple[str, str, str, str]]) -> str:
+    """The readings at the top of Admin: (what, reading, note, lamp)."""
+    return '<dl class="board">' + "".join(f'<div data-lamp="{lamp}"><dt>{esc(what)}</dt><dd>{esc(reading)}</dd><dd class="note">{esc(note)}</dd></div>' for what, reading, note, lamp in cells) + "</dl>"
+
+
 def action_bar(text: str, name: str) -> str:
     return ('<div class="acts"><button type="button" data-act="copy">Copy</button><button type="button" data-act="save">Save as text</button>'
             f'<button type="button" data-act="listen">Listen</button><pre hidden data-name="{esc(name)}">{esc(text)}</pre></div>')

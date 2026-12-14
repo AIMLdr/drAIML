@@ -20,9 +20,9 @@ buy it first. See [pricing](https://huggingface.co/docs/inference-providers/pric
 - **Sign in** (online version only): press **Sign in with Hugging Face** at the top of the page. It asks for permission to run models on your account.
 - **Use a token** (works everywhere):
   [create one here](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). Keep only
-  **Make calls to Inference Providers** ticked. Under **Answered by**, choose **Hugging Face Inference Providers** and paste it.
+  **Make calls to Inference Providers** ticked. In **Admin**, under **Model**, choose **A service, with your own key** and **Hugging Face**, and paste it.
 
-**3. Choose a model** under **Answered by**. The list shows models that are running now, have an open licence, and suit this use. To start, try `openai/gpt-oss-120b`.
+**3. Choose a model** in the same place. The list shows models that are running now, have an open licence, and suit this use. To start, try `openai/gpt-oss-120b`.
 
 **To disconnect:** a sign-in stays in this browser until you press **Sign out** or it expires. You can also remove drAIML in
 [connected applications](https://huggingface.co/settings/connected-applications). A token is forgotten when you close the tab, and you can delete it in

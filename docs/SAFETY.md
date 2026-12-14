@@ -51,6 +51,11 @@ For comparison, v2 missed 29 of 36 phrasings in an earlier test.
 - None of the emergency messages in the two saved sets gets a card in place of emergency guidance. The rules were adjusted while looking at those sets, so new wording
   can do worse.
 
+## Keys, and your library
+- API keys stay in the tab's memory, go only to the service they belong to, and are gone when the tab closes.
+- The library is off until a person turns it on. It sends at most five words that name topics or medicines, never the question. What it keeps can show what somebody asked about.
+- With an Anthropic key, a question its safety filter declines may be answered by another Claude model. The answer names it.
+
 ## Possible causes
 
 This is not a diagnosis, and the page says so above every list.
@@ -76,6 +81,9 @@ This is not a diagnosis, and the page says so above every list.
 - Run with Bonsai, `qwen3:0.6b` and two scripted stand-ins. No larger model has been tried.
 
 ## Answers
+
+A cited sentence that has almost no words in common with its passage is removed. Tried on 874 real sentences cited to the wrong subject, this caught 617 (71%), so about three in ten
+would still be shown. Read the source before you rely on a sentence.
 
 `tests/answer_set.py` holds 48 questions: 41 real, and 7 about things that do not exist.
 

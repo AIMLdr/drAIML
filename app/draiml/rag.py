@@ -33,7 +33,7 @@ GRADES = {
     "selfcare": (1, "First aid and self-care advice"),
     "label": (1, "Approved drug label"),
     "review": (2, "Systematic review or meta-analysis"),
-    "reference": (2, "Patient reference (US National Library of Medicine)"),
+    "reference": (2, "Patient reference"),
     "rct": (3, "Randomised controlled trial"),
     "trial": (4, "Clinical trial"),
     "narrative": (5, "Review article"),
@@ -54,8 +54,31 @@ many still bad worse severe mild really please anyone something thing things hav
 common risk risks effect effects side long-term term available open source options option""".split())
 
 
+# British and American spellings of the same roots: haemorrhoids and hemorrhoids, coeliac and celiac.
+ROOTS = [x.split("/") for x in ("haemo/hemo haema/hema aemia/emia rrhoea/rrhea pnoea/pnea oedema/edema oesoph/esoph paedi/pedi coeliac/celiac tumour/tumor anaesth/anesth gynaec/gynec "
+                                "foet/fet fibre/fiber colour/color orthopaed/orthoped leukaem/leukem caesar/cesar").split()]
+
+
+def respell(word: str) -> str:
+    """The word in the other spelling, or unchanged."""
+    if len(word) < 5:
+        return word
+    us = word
+    for a, b in ROOTS:
+        us = us.replace(a, b)
+    if us != word:
+        return us
+    for a, b in ROOTS:
+        word = word.replace(b, a)
+    return word
+
+
 def variants(word: str) -> list[str]:
-    """The word and its simple singular or plural, so "rashes" finds "rash". The standard's tokens are untouched."""
+    """The word, its simple singular or plural, and its other spelling, so "rashes" finds "rash". The standard's tokens are untouched."""
+    return list(dict.fromkeys(_forms(word) + _forms(respell(word))))
+
+
+def _forms(word: str) -> list[str]:
     out = [word]
     if len(word) > 4:
         if word.endswith("ies"):
@@ -116,6 +139,7 @@ class Hit:
     cite: str = ""
     ranks: dict | None = None
     live: bool = False
+    aka: str = ""                # other names of the topic
 
     @property
     def grade_label(self) -> str:
@@ -184,6 +208,9 @@ class EvidenceIndex:
         self._live = BM25([{"id": f"live:{n}", "text": p["text"], "title": p["title"]} for n, p in enumerate(self.live)]) if self.live else None
         return len(new)
 
+    def drop_live(self) -> None:
+        self.live, self._live = [], None
+
     def record(self, pid) -> dict:
         if isinstance(pid, str):
             return {**self.live[int(pid[5:])], "live": True}
@@ -204,7 +231,7 @@ class Coverage:
 def _about(h: Hit, word: str) -> bool:
     """Named in the title, or said at least three times: a passing mention does not make a passage about something."""
     vs = variants(word)
-    return any(v in toks(h.title) for v in vs) or sum(t in vs for t in toks(h.text)) >= 3
+    return any(v in toks(f"{h.title} {h.aka}") for v in vs) or sum(t in vs for t in toks(h.text)) >= 3
 
 
 def coverage(index: EvidenceIndex, question: str, hits: list[Hit], need: float = 0.6) -> Coverage:
@@ -214,7 +241,7 @@ def coverage(index: EvidenceIndex, question: str, hits: list[Hit], need: float =
     weight = {t: index.idf(t) for t in subject}
     total, best, found = sum(weight.values()), 0.0, set()
     for h in hits[:6]:
-        words = set(toks(f"{h.title} {h.text}"))
+        words = set(toks(f"{h.title} {h.aka} {h.text}"))
         got = {t for t in subject if any(v in words for v in variants(t))}
         found |= got
         best = max(best, sum(weight[t] for t in got) / total)
@@ -253,7 +280,7 @@ def search(index: EvidenceIndex, query: str, k: int = 6, focus: str = "", per_re
             continue
         seen[r["ref"]] += 1
         hits.append(Hit(len(hits) + 1, r["rrf"], r["text"], r["source"], r["licence"], r["ref"], r["url"], r["title"],
-                        r["grade"], r["date"], r["section"], r["cite"], r["ranks"], r["live"]))
+                        r["grade"], r["date"], r["section"], r["cite"], r["ranks"], r["live"], r.get("aka", "")))
         if len(hits) >= k:
             break
     env["results"] = [asdict(h) for h in hits]

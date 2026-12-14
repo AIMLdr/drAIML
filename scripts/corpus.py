@@ -1,14 +1,19 @@
 """Maintain drAIML's corpus: openly licensed evidence, rebuilt from its sources and grown from reported gaps.
 
-    python scripts/corpus.py build                      full build into corpus/ (about 30 minutes the first time)
-    python scripts/corpus.py build --topics 40          small build for a trial
+    python scripts/corpus.py grow nhs guidelines        bring in or update single sources; the rest stays (see SOURCES)
+    python scripts/corpus.py grow gaps                  search for the queued gaps only
+    python scripts/corpus.py add "heel pain insoles"    search Europe PMC and openFDA for these words, and keep what passes
+    python scripts/corpus.py prune                      ask Europe PMC which articles were retracted, and take them out
+    python scripts/corpus.py build                      ask every source again (about 30 minutes the first time)
+    python scripts/corpus.py build --topics 40          small build for a trial, into an empty corpus
     python scripts/corpus.py gaps --issues              read "corpus gap: …" issues on GitHub into corpus/gaps.json
     python scripts/corpus.py gaps --add "lenacapavir"   add search words by hand
-    python scripts/corpus.py firstaid                   after scripts/firstaid.py: put the new cards in the corpus
     python scripts/corpus.py stats | verify
 
 Responses are cached in build/cache, so a rebuild asks only for what is new; --refresh asks again.
-A build is written to a new folder, verified, then swapped in: a failed build leaves the old corpus in place.
+Every command adds to the corpus that is there and prints what came in, changed and went. Articles stay until they are retracted; a source
+that gives everything it has (SOURCES, whole) replaces its own passages. The result is written to a new folder, verified, then swapped in:
+a failed run leaves the old corpus in place.
 """
 from __future__ import annotations
 
@@ -25,14 +30,16 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 import zipfile
+from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "app"))
+sys.path[:0] = [str(ROOT / "app"), str(ROOT / "scripts")]
 from draiml import firstaid, gaps as gapmod, ingest, net, rag  # noqa: E402
+import nhs  # noqa: E402
 
 OUT, CACHE = ROOT / "corpus", ROOT / "build" / "cache"
 MEDLINE = "https://medlineplus.gov/xml.html"
@@ -205,6 +212,134 @@ async def pool(label: str, jobs: list, limit: int):
     return out, bad
 
 
+@dataclass(frozen=True)
+class Source:
+    """One place the corpus comes from. To add a source: a function that returns passages (rag.FIELDS, with a licence from OPEN), and a line in SOURCES."""
+    about: str
+    fetch: object                 # async (refresh) -> passages
+    mine: object                  # passage -> is it from here
+    whole: bool = True            # fetch returns all there is, so what is missing from it goes
+
+
+async def guidelines(refresh: bool) -> list[dict]:
+    """Every practice guideline in Europe PMC under an open licence: its abstract, with the recommendations it states."""
+    out, cursor = [], "*"
+    while True:
+        got = json.loads(await cached(ingest.guidelines_url(cursor), refresh, "epmc"))
+        out += [p for p in ingest.parse_epmc(got) if p["grade"] == "guideline"]
+        after = got.get("nextCursorMark")
+        if not after or after == cursor or not got["resultList"]["result"]:
+            return out
+        cursor = after
+
+
+async def _now(rows: list[dict]) -> list[dict]:
+    return rows
+
+
+SOURCES = {
+    "medlineplus": Source("MedlinePlus health topics", medlineplus, lambda p: p["source"] == "MedlinePlus"),
+    "nhs": Source("NHS website health topics (first run scripts/nhs.py fetch)", lambda refresh: _now(nhs.rows()), lambda p: p["source"] == "NHS website" and p["grade"] == "reference"),
+    "firstaid": Source("first aid cards (first run scripts/firstaid.py)", lambda refresh: _now(firstaid.passages()), lambda p: p["grade"] == "selfcare"),
+    "guidelines": Source("practice guidelines in Europe PMC", guidelines, lambda p: p["source"] == "Europe PMC" and p["grade"] == "guideline", whole=False),
+}
+
+
+def current() -> list[dict]:
+    """The passages in corpus/ now."""
+    if not (OUT / "meta.json").exists():
+        return []
+    ix = rag.load_local(OUT)
+    return [ix.record(i) for i in range(ix.N)]
+
+
+def merge(old: list[dict], new: list[dict], mine=None) -> list[dict]:
+    """`new` joins `old`. A document that comes again replaces its earlier text. `mine` marks a source whose missing documents go."""
+    refs = {p["ref"] for p in new}
+    rows, seen = [], set()
+    for p in [p for p in old if p["ref"] not in refs and not (mine and mine(p))] + new:
+        h = (p["ref"], p["section"], p["text"])
+        if h not in seen and p["licence"] in OPEN:
+            seen.add(h)
+            rows.append(p)
+    return rows
+
+
+def changes(old: list[dict], new: list[dict]) -> str:
+    """What came in, changed and went, by document."""
+    def docs(rows):
+        d = {}
+        for p in rows:
+            d.setdefault(p["ref"], [p["source"], p["grade"], p["title"], []])[3].append(p["text"])
+        return d
+    a, b, lines = docs(old), docs(new), []
+    for word, refs in (("in", [r for r in b if r not in a]), ("changed", [r for r in b if r in a and sorted(a[r][3]) != sorted(b[r][3])]), ("out", [r for r in a if r not in b])):
+        d = a if word == "out" else b
+        kinds = {}
+        for r in refs:
+            kinds.setdefault(f"{d[r][0]}, {d[r][1]}", []).append(d[r][2])
+        lines += [f"  {word}: {len(t)} {k} ({'; '.join(x[:50] for x in t[:4])}{' …' if len(t) > 4 else ''})" for k, t in kinds.items()]
+    return "\n".join(lines) or "  nothing changed"
+
+
+def install(rows: list[dict], gaps: dict | None = None, medicines: dict | None = None, failures: list[str] = (), took: float = 0.0) -> None:
+    old = current()
+    print(changes(old, rows), flush=True)
+    write(rows, medicines if medicines is not None else json.loads(gzip.decompress((OUT / "medicines.json.gz").read_bytes())),
+          read_gaps() if gaps is None else gaps, list(failures), took)
+
+
+async def search_for(terms: str) -> list[dict]:
+    found, report = await ingest.live(terms)
+    print(f"  {terms}: {len({p['ref'] for p in found})} documents; " + ", ".join(f"{k} {v}" for k, v in report.items()), flush=True)
+    return found
+
+
+async def grow(names: list[str], refresh: bool) -> None:
+    t0, rows, gaps = time.time(), current(), read_gaps()
+    for name in names:
+        if name == "gaps":
+            for g in gaps:
+                found = await search_for(g)
+                rows = merge(rows, found)
+                gaps[g].update(passages=len(found), tried=date.today().isoformat())
+            continue
+        s = SOURCES[name]
+        got = await s.fetch(refresh)
+        if not got:
+            sys.exit(f"{name} gave nothing, so nothing was changed")
+        rows = merge(rows, got, s.mine if s.whole else None)
+    install(rows, gaps, took=time.time() - t0)
+
+
+async def add(terms: list[str]) -> None:
+    rows = current()
+    for t in terms:
+        rows = merge(rows, await search_for(ingest.safe_terms(t)))
+    install(rows)
+
+
+async def retracted(refs: list[str]) -> set[str]:
+    """Which of these articles Europe PMC now marks as retracted or withdrawn."""
+    out = set()
+    parts = [refs[i:i + 80] for i in range(0, len(refs), 80)]
+    answers, bad = await pool("retractions", [(n, lambda p=p: net.get_json(ingest.status_url(p))) for n, p in enumerate(parts)], 4)
+    if bad:
+        sys.exit(f"{len(bad)} of {len(parts)} checks failed, so nothing was changed: {bad[0]}")
+    for got in answers.values():
+        out |= {r for x in got["resultList"]["result"] for r in (x.get("pmcid"), f"PMID{x.get('pmid')}")}
+    return out & set(refs)
+
+
+async def prune() -> None:
+    rows = current()
+    refs = list(dict.fromkeys(p["ref"] for p in rows if p["source"] == "Europe PMC"))
+    gone = await retracted(refs)
+    print(f"{len(refs)} articles checked, {len(gone)} retracted")
+    if gone:
+        install([p for p in rows if p["ref"] not in gone])
+
+
 async def build(a) -> None:
     t0, failures = time.time(), []
     topics = await medlineplus(a.refresh)
@@ -247,13 +382,16 @@ async def build(a) -> None:
         gaps[g]["passages"] = len(arts.get(f"gap {g}", [])) + len(labs.get(g, []))
         gaps[g]["tried"] = date.today().isoformat()
 
-    rows, seen = [], set()
-    for p in topics + firstaid.passages() + [p for k in labs for p in labs[k]] + [p for k in arts for p in arts[k]]:
-        h = hashlib.sha256(f"{p['ref']}|{p['text']}".encode()).hexdigest()
-        if h not in seen and p["licence"] in OPEN:
-            seen.add(h)
-            rows.append(p)
-    write(rows, {k: v for k, v in orange.items()}, gaps, failures, time.time() - t0)
+    rows = [] if a.topics else current()
+    for name, got in (("medlineplus", topics), ("nhs", nhs.rows()), ("firstaid", firstaid.passages())):
+        if got:
+            rows = merge(rows, got, SOURCES[name].mine)
+    rows = merge(rows, [p for k in labs for p in labs[k]], lambda p: p["grade"] == "label")      # a label's newer version has another number
+    rows = merge(rows, [p for k in arts for p in arts[k]] + ([] if a.topics else await guidelines(a.refresh)))
+    if not a.topics and (gone := await retracted(list(dict.fromkeys(p["ref"] for p in rows if p["source"] == "Europe PMC")))):
+        print(f"retracted since: {len(gone)}")
+        rows = [p for p in rows if p["ref"] not in gone]
+    install(rows, gaps, orange, failures, time.time() - t0)
 
 
 def write(rows: list[dict], medicines: dict, gaps: dict, failures: list[str], took: float) -> None:
@@ -269,7 +407,7 @@ def write(rows: list[dict], medicines: dict, gaps: dict, failures: list[str], to
     (tmp / "medicines.json.gz").write_bytes(gzip.compress(json.dumps(medicines, separators=(",", ":")).encode(), 9, mtime=0))
     grades = {g: sum(p["grade"] == g for p in rows) for g in rag.GRADES}
     meta = {"version": "3.0.0", "standard": "ragesearch/1", "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "count": len(rows),
-            "documents": len({p["ref"] for p in rows}), "sha256": hashlib.sha256(raw).hexdigest(), "sources": sources, "grades": grades,
+            "documents": len({p["ref"] for p in rows}), "sha256": hashlib.sha256(raw).hexdigest(), "sources": sources, "grades": grades, "topics": sum(1 for r in {p["ref"].split("/")[0] for p in rows if p["grade"] == "reference"}),
             "medicines": len(medicines), "gaps": {"queued": len(gaps), "answered": sum(bool(g.get("passages")) for g in gaps.values())},
             "failures": len(failures)}
     (tmp / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
@@ -283,14 +421,6 @@ def write(rows: list[dict], medicines: dict, gaps: dict, failures: list[str], to
     (ROOT / "build" / "failures.txt").write_text("\n".join(failures))
     print(f"installed corpus/: {len(rows)} passages in {took:.0f}s; {len(failures)} lookups failed (build/failures.txt)")
     stats()
-
-
-def add_firstaid() -> None:
-    """Put the current first aid cards in the corpus, and leave everything else as it is."""
-    ix = rag.load_local(OUT)
-    rows = [{**ix.record(i), "aka": ix.record(i).get("aka", "")} for i in range(ix.N)]
-    rows = [p for p in rows if p["grade"] != "selfcare"] + firstaid.passages()
-    write(rows, json.loads(gzip.decompress((OUT / "medicines.json.gz").read_bytes())), read_gaps(), [""] * ix.meta["failures"], 0.0)
 
 
 def verify(folder: Path = OUT) -> list[str]:
@@ -329,7 +459,11 @@ def main():
     g = sub.add_parser("gaps")
     g.add_argument("--issues", action="store_true")
     g.add_argument("--add", nargs="*")
-    sub.add_parser("firstaid")
+    r = sub.add_parser("grow", help="; ".join(f"{k}: {s.about}" for k, s in SOURCES.items()))
+    r.add_argument("names", nargs="+", choices=[*SOURCES, "gaps"])
+    r.add_argument("--refresh", action="store_true")
+    sub.add_parser("add").add_argument("terms", nargs="+")
+    sub.add_parser("prune")
     sub.add_parser("stats")
     sub.add_parser("verify")
     a = ap.parse_args()
@@ -337,8 +471,12 @@ def main():
         asyncio.run(build(a))
     elif a.cmd == "gaps":
         asyncio.run(gaps_cmd(a))
-    elif a.cmd == "firstaid":
-        add_firstaid()
+    elif a.cmd == "grow":
+        asyncio.run(grow(a.names, a.refresh))
+    elif a.cmd == "add":
+        asyncio.run(add(a.terms))
+    elif a.cmd == "prune":
+        asyncio.run(prune())
     elif a.cmd == "stats":
         stats()
     else:

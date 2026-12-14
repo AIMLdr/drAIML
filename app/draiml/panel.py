@@ -239,7 +239,7 @@ def _topics(index: EvidenceIndex) -> dict[str, list[int]]:
     if not hasattr(index, "_pages"):
         pages: dict[str, list[int]] = {}
         for i, p in enumerate(index.passages):
-            if p[5] == "reference":
+            if p[5] == "reference" and index.sources[p[1]]["name"] != "NHS website":   # its symptom lists are laid out differently; not measured yet
                 pages.setdefault(p[2], []).append(i)
         index._pages = pages
     return index._pages

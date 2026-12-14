@@ -37,6 +37,22 @@ professional support when distress lasts or gets in the way of life. Use the hea
 **Something to try** · **Support options** · **A question for you**."""},
 }
 
+# What a clinician is offered to start with. tests/test_admin.py checks that the corpus answers each one.
+CLINICIAN: dict[str, list[str]] = {
+    "general": ["Type 2 diabetes treatment guideline", "Metformin in renal impairment: contraindications", "Apixaban versus warfarin in atrial fibrillation: bleeding risk", "Tramadol and serotonin syndrome",
+                "Lithium toxicity and monitoring", "Statin side effects and muscle symptoms"],
+    "causes": ["Morning stiffness, swollen finger joints and fatigue for three months", "Polyuria, thirst and weight loss in a 19 year old", "Fatigue, weight gain and feeling cold, age 45",
+               "Tremor, sweating, weight loss and a fast heartbeat"],
+    "physiotherapy": ["Exercise for knee osteoarthritis: effect on pain and function", "Achilles tendinopathy: eccentric loading", "Exercise for rotator cuff tendinopathy",
+                      "Pelvic floor muscle training for urinary incontinence", "Exercise for chronic low back pain"],
+    "psychotherapy": ["CBT for insomnia: evidence", "EMDR or trauma-focused CBT for PTSD", "Generalised anxiety disorder: CBT or medicine", "Mindfulness for recurrent depression"],
+}
+
+
+def examples(mode: str, audience: str) -> list[str]:
+    return CLINICIAN[mode] if audience == "clinician" else MODES[mode]["examples"]
+
+
 COMPACT = ("You are drAIML, a {role}. If this could be an emergency, first say to call the emergency number. "
            "Answer the question from the facts you are given and nothing else. Use two to five short sentences in plain words. "
            "Begin with the direct answer. Copy numbers exactly. Say \"cure\" only if a fact does. If the facts do not answer the "
@@ -77,7 +93,7 @@ def facts(question: str, hits: list[Hit], most: int = 8) -> list[tuple[str, int]
     treat, cure = bool(TREAT.search(question)), bool(CURE.search(question))
     found, seen = [], set()
     for h in hits:
-        title = set(rag.toks(h.title))
+        title = set(rag.toks(f"{h.title} {h.aka}"))
         for n, x in enumerate(source_sentences(h)):
             body = set(rag.toks(x))
             if x in seen or not all(any(v in body or v in title for v in rag.variants(w)) for w in subject[:4]):

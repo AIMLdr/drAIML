@@ -17,7 +17,7 @@ Each passage carries its own source, licence and link.
 | Source | Terms |
 |---|---|
 | [MedlinePlus](https://medlineplus.gov) health topic summaries, US National Library of Medicine | US public domain. Attribution is requested. NLM does not endorse drAIML. No licensed encyclopaedia text or images are included. |
-| [NHS website](https://www.nhs.uk), first aid and self-care pages | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Information from the NHS website is licensed under the Open Government Licence v3.0. Copied as at 13 December 2026; each card links to its page. No pictures or logos are included. The NHS does not endorse drAIML. |
+| [NHS website](https://www.nhs.uk), health topics, first aid and self-care pages | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Information from the NHS website is licensed under the Open Government Licence v3.0. Copied as at 13 December 2026; each card links to its page. No pictures or logos are included. The NHS does not endorse drAIML. |
 | [openFDA](https://open.fda.gov/license) drug labels | CC0. FDA does not endorse drAIML. Do not rely on openFDA to make decisions about medical care. |
 | [FDA Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) | US government work |
 | [Europe PMC](https://europepmc.org) abstracts of open-access articles | CC BY, CC BY-SA or CC0, checked for each article. Authors keep their copyright; each passage names its article. |
